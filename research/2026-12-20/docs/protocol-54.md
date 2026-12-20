@@ -1,0 +1,3 @@
+# P54. Additional spatial checks after the CEED discovery
+
+20 December 2026, 22:01 UTC. Check the five historical data sources directly, preserving the study folds for comparability. Quantify the frequency and maximum size of within-event discrepancies in the source coordinates, their separation from station locations, and any implied sequence leakage. For Chile use the separate event table, where source locations occur once per event. In STEAD distinguish a record's own source ID from the event formed by the original grouping. Keep all records for the primary evaluation and report any problems. No degrees of freedom in forecasting depend on this screen.

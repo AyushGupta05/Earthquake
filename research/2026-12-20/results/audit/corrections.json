@@ -1,0 +1,162 @@
+{
+  "experiments/dominance.py": {
+    "updated": "ae746fc39f8488b7803202a893816f345bc0fc4993a55672b65728ad5eef3a02",
+    "explanation": "Set reported excess tail cost to zero for unchanged reference forecasts at or above the cutoff. Does not change the act."
+  },
+  "results/price_screen_chile.csv": {
+    "updated": "bc87adc66cd789272623e7dc05554b12d7b1e6aad3bc52654708ac90231aa95b",
+    "explanation": "Corrected diagnostic costs from the same unchanged development predictions. See diagnostic.patch."
+  },
+  "experiments/prepare_ceed.py": {
+    "updated": "26fa7ce77938a6f7a397553ac765680a0d447d12d15ee0345ecc667e993feeb8",
+    "explanation": "Added a named h5py fallback for one 2023 object whose layout is missing from the short HDF5 headers. Verify address, dimensions, size and type. No change to selection or scoring."
+  },
+  "experiments/replay.py": {
+    "updated": "4a39a2ed919680d5b7db639df72c9bb120dbb9ddd65e6e4a04f8dc8886ffcd64",
+    "explanation": "For a forecast entirely empty on the float16 export grid, preserve its two omitted tails in their nearest bins. Needed on INSTANCE eqdgr row 408000. All other forecasts are unchanged. See docs/grid.md. Apply horizontal rotations after physical calibration. Actual rotation runs used GEOFON with identical horizontal factors and are numerically unchanged. Identity is unchanged everywhere."
+  },
+  "experiments/local_fit.py": {
+    "updated": "734dc08d643ec98210a5ad9b6c356429fd7d2d4c6c242ea27c06843b424a9fa7",
+    "explanation": "Apply the same empty-export handling to single-seed local forecasts, before any California fit. Existing GEOFON arrays are retained and checked separately. See docs/grid.md. Removed unused imports or unused local assignments. No change to decisions or reported measurements. Reject local forecasts with missing root configuration or associated model. Avoid rewriting matching configurations. Document the fixed evaluation grid. No optimizer or inference change. Pin the local optimization, waveform and histogram implementation when continuing training. The pending CEED run uses the same numerical functions. The completed GEOFON run predates the revised zero-mass guard and is kept separate."
+  },
+  "experiments/sign_audit.py": {
+    "updated": "c4f81e09c85d0fe396c0ef30eda7b75c918d79d07a003fc333318f2e1dc7298c",
+    "explanation": "Omit the optional split-sign diagnostic for an entire catalogue when an outer fold cannot be subdivided into three intact sequence blocks. Italy first exposed this problem. F, the fitted-sign rule, P4 and P5 are unchanged. Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/ordered_budget.py": {
+    "updated": "01e34caa328d8130557567b8b364fb9d9b2c705bdbd5e26d8fa3a3f63b369a79",
+    "explanation": "Use an explicit sum for reporting calibration loss and reject nonfinite measurements. The macOS BLAS dot product emitted invalid floating-status warnings. No price, fit or decision uses this diagnostic."
+  },
+  "experiments/ordered_budget_audit.py": {
+    "updated": "f9c6e0725bd14c2db129d732311ec6673ff7e68139a7ecb63b417ecbeeb00f05",
+    "explanation": "Italy includes two single-sequence folds. Keep every primary row and omit the optional separate-half analysis when an intact split of any fold is impossible."
+  },
+  "experiments/exposure_policy.py": {
+    "updated": "5c34b0786c9d15bc547531f05524336d58bfd177e3f4d4b85b96f069904f24ba",
+    "explanation": "Batch the independent profile ratios using the same support recurrence. Replace BLAS vector products with explicit sums after Apple Accelerate emitted runtime warnings. No changes to the method or inputs."
+  },
+  "experiments/exposure_guard.py": {
+    "updated": "5a787db64613d6f73871e428231cf75d7b5dc855637c6fb8cbfd2ca99a4d1b87",
+    "explanation": "Batch the independent profile ratios using the same support recurrence. Replace BLAS vector products with explicit sums after Apple Accelerate emitted runtime warnings. No changes to the method or inputs."
+  },
+  "experiments/probe.py": {
+    "updated": "4057fb0536585368f0706076f0efa45f2db9031406f8bc9f858ef8cdfb0dc2e8",
+    "explanation": "Allow the nonseismic transfer benchmark to switch off the seismic M4 boundary. Default for P15 and P16 unchanged."
+  },
+  "experiments/mix_only.py": {
+    "updated": "4d5f0a3bcf94fb928e1b29d9584fcb80c1d1853d1ff9ea75f03e476226534f5e",
+    "explanation": "Support a separate Chile one-second trigger check with the earlier cached prefix provider. Original panel and prefix recovery unchanged."
+  },
+  "experiments/tilt_audit.py": {
+    "updated": "84bf19a1b98cdb1b48ef36bd04ae69e17dc3f4b0db86a2ac74a38ef5ad7bffef",
+    "explanation": "Add missing import of the ledger context before the first run on any dataset. No rule, parameter or data selection changed."
+  },
+  "experiments/blend.py": {
+    "updated": "b1508030c314d115ba905a44006adf882e1743c7c0d2262e349663356e282275",
+    "explanation": "Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/lattice.py": {
+    "updated": "1a0eebf0229151fd183bf61356175b15f4462c460de596e0c99e53d01614fa49",
+    "explanation": "Initialize the rectangle accumulator explicitly before the first layer for static checking. The same first-layer update is skipped."
+  },
+  "experiments/pricing.py": {
+    "updated": "dc6c7c025362691629df20eb76672b751371b5e761a37d8bb09d509b02597903",
+    "explanation": "Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/signs.py": {
+    "updated": "3047ef88dfc342d67a0566ea6b751079509808eeead1f91599c1654bbaa302d6",
+    "explanation": "Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/training_panel.py": {
+    "updated": "b10ae732ac1ab4752791fa909522e9d3eb443d46de5cc27d9e9d19d1ac12849f",
+    "explanation": "Require exact archive model, source, waveform, feature and inference configuration fingerprints before reusing training panels. Legacy unsigned panels remain separate. Sampling and predictions are unchanged. Reject n below four, the minimum for three populated strata. All panels use 24,000, including CEED additional seeds run from the identical pre-guard source."
+  },
+  "experiments/menu_projection.py": {
+    "updated": "3e925267a05e1d77ab0a577649d50241fb8524a67a54518cd7017862f5e9f8ac",
+    "explanation": "Share the same vectorized PAVA calculation with the P21 control. No change to P22 calculations."
+  },
+  "experiments/order_repair.py": {
+    "updated": "118cdcb50c8606ecc3233c3b39e3f7f41f0cbbddb86194c28059b0ccd39c97d4",
+    "explanation": "Move the P22 max-min calculation to the shared repair module for reuse."
+  },
+  "experiments/landmark.py": {
+    "updated": "6179b97ad10d80e58374bb5d3ae3e8d50ccea611a25e13e9bd37105c5e2deb51",
+    "explanation": "Report arithmetic point pooling separately from integrated layer pooling. Recalculated the six-setting audit without changing the P21 forecasts."
+  },
+  "tests/test_landmark.py": {
+    "updated": "41ada501247c52d9f25116828be0b00a806ca1a4f9347a3f684661e97e70d639",
+    "explanation": "Discriminate point and bit pooling by a three-way violation."
+  },
+  "experiments/routing.py": {
+    "updated": "375b5adae33f4497d6aca2977cea7145a57120b2293850268973458768668ed9",
+    "explanation": "Select P30_family once per fold, using the average of the three deadline costs and allowing price choices to vary across leaves. Preserve the separate per-deadline control as P30_family_time. No change to P30."
+  },
+  "experiments/routing_audit.py": {
+    "updated": "f08ef4b7589b49f156afc122079770ba772a942fa2e679c462dd7c518e8d9ec5",
+    "explanation": "Joint fold calculation and an explicit cross-deadline check on the actual neural queries. The fold objective and bounds are repeated once per deadline, with scope=fold. Corrected before any complete outer fold."
+  },
+  "tests/test_routing.py": {
+    "updated": "c6903f311c5a3c3121c7e30bd06d0ae0d8e4d6a8f3d0bed3c21c118a8c3e5777",
+    "explanation": "Exercise conflicting optimal families at three deadlines."
+  },
+  "experiments/profile_stops.py": {
+    "updated": "55c4d692c52620cb6646d3c5751e9686b519e90814fe0d5b516c879a0bcdb823",
+    "explanation": "Added a rescaled transposed game only when HiGHS rejects the first linear program. Measure the successful dual combination in original units and count fallbacks. The primary path failed on GEOFON fold 0 at 3 seconds, after Italy had completed."
+  },
+  "tests/test_profile_stops.py": {
+    "updated": "6a0dfb367bc596000d6b7494e8d5dd98a8bd8ca96d7875062dc47ff4b99ce841",
+    "explanation": "Check the rescaled game against an analytic example with row scales differing by nine orders of magnitude."
+  },
+  "experiments/uncross.cpp": {
+    "updated": "aacd172867bdffb56783ce466046cadf176367b0bcfd38569fb94fcd6fa0f0d0",
+    "explanation": "Added a lower-portion tie rule when an interval following a comparison is the singleton high-only price. The supported paths use intervals with positive lengths. No primary decision depends on a singleton."
+  },
+  "experiments/uncross.py": {
+    "updated": "f8e693ab0a2a9e46f7b88f1279360bb8d93197f109cc30609280f09349445874",
+    "explanation": "Build a replacement native library in a new file before activating it."
+  },
+  "tests/test_uncross.py": {
+    "updated": "ae3ca556befe672363d308b16eeca8a74ebbc448c6146bf9d51d588b6d84bdb3",
+    "explanation": "Exercise the pure-high degenerate interval counterexample in the theory note."
+  },
+  "experiments/strong_benchmark.py": {
+    "updated": "32ffb848c230f30066e1cc4b8b3766508a54ac511879eeda545e3a8de6f76072",
+    "explanation": "Persist high-label calibration counts and empty folds for each direction. Counts are a separate audit on the identical splits. No model or score was changed."
+  },
+  "tests/test_strong_controls.py": {
+    "updated": "f4bfe10d7ca28e79a3a7126dfd18994066b5424ffc853d7c247cc0c6136379c8",
+    "explanation": "Check calibration count and zero-high reporting."
+  },
+  "experiments/paired_profiles.py": {
+    "updated": "0a226559f2f2b27360aebe099a7f9bb242bf09221aa441e1569278b0b128a390",
+    "explanation": "Register the separate P41 revision decisions in the sensitivity audits. Earlier comparisons are unchanged. Add the P42 resolution group separately to the robustness checks. Include a distinct group of P43 site and three-network variants. Add separate P45 ablation outputs to the paired analyses. Register the P47 comparison for use with the existing P39 and P40 diagnostics. Register P49 in the optional comparison list. Add compact and calonly groups for P58, P60 and mixed P63 diagnostics. Include P49 as an additional comparator for those groups. P66 register shared and disjoint comparisons, loading the matched held-panel booster and P60/P63 comparator in the disjoint check."
+  },
+  "experiments/census_sanity.py": {
+    "updated": "6da1931a63e96f27aab402877d6c0a405c6892f26f3a3d6bb8841552535c7f7e",
+    "explanation": "P55 supplemental summary. Include equally weighted event fractions for large errors and repeat alarm and impact counts with STEAD record-level labels. No forecast or exclusion metric changes."
+  },
+  "tests/test_census_sanity.py": {
+    "updated": "a407f9df9a38bb5a79626ad524d81de6632164ff20b36523a2a4ba1ceedc9d3b",
+    "explanation": "Test distinct record and event weights for the large-error diagnostic."
+  },
+  "experiments/ceed_origins.py": {
+    "updated": "d70dd80398513a277a72b2a891a67a0c855b4cbd4d09f6d881ca0f2b791b9f70",
+    "explanation": "Parse bounded initial HDF5 group blocks larger than 24 bytes for sc2015 event ci37359784. No change to earlier inputs."
+  },
+  "tests/test_ceed_origins.py": {
+    "updated": "478223bad81ff079c2a4d8f13fbdb0a30539e90090135c1fc1dfac78904aa578",
+    "explanation": "Exercise 80-byte object header."
+  },
+  "experiments/gate_audit.py": {
+    "updated": "f3e34141e95b43a9632ed93fd59a393a1e137033023b5ba1eb61a7ac1220ab45",
+    "explanation": "Disambiguate scalar drift versus the old order from changes relative to the free mixture. The duplicate field stopped report writing after the first fit. Separate --depth evaluation and files for P65, sharing the P64 scorer."
+  },
+  "experiments/gate_schedule.py": {
+    "updated": "64381808770e32adeefa48a10317d33248f6138ccff44b347d842df6ed1b26ef",
+    "explanation": "P65 adds an optional optimal-depth schedule. The P64 schedules are unchanged."
+  },
+  "tests/test_connectivity.py": {
+    "updated": "69ae32effff848e1b4d75d01e5dfe4c7d11cf6f907d21f9659eb2cd46fb8ab76",
+    "explanation": "Use an explicit contraction for the independent covariance check to avoid spurious Apple Accelerate floating point warnings."
+  }
+}

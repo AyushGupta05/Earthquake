@@ -1,0 +1,52 @@
+import unittest
+
+import torch
+from experiments.bin_repair import exportable
+
+
+class BoundaryTest(unittest.TestCase):
+    def test_real_tail_endpoints_and_rounding(self):
+        p = torch.zeros(5,101)
+        p[2,:] = 2.**-25
+        p[3,20] = 2.**-24
+        p[4,0] = .12
+        left = torch.tensor([1.,0.,.45,.7,.2])
+        end = left+p.sum(1)
+        fixed = exportable(p,left,end)
+        self.assertEqual(fixed[0,0],1.)
+        self.assertEqual(fixed[1,-1],1.)
+        torch.testing.assert_close(fixed[2,[0,-1]],torch.tensor([.45,.55]),atol=5.e-6,rtol=0.)
+        self.assertTrue((fixed.half().float().sum(1)>0).all())
+        self.assertTrue(torch.equal(fixed[3:],p[3:]))
+        self.assertFalse(p[0].any())
+
+    def test_nonfinite_and_incompatible_cdf_still_fail(self):
+        p = torch.zeros(3,101)
+        p[1,12] = float("nan")
+        left = torch.tensor([0.,0.,float("inf")])
+        right = torch.tensor([1.,.5,0.])
+        self.assertTrue((~exportable(p,left,right).isfinite().all(1)).all())
+        with self.assertRaises(ValueError):
+            exportable(p,left[:1],right)
+
+    def test_normal_histograms_are_bitwise_unchanged(self):
+        p = torch.rand((52,101))
+        p /= p.sum(1,keepdim=True)
+        result = exportable(p,torch.zeros(52),torch.ones(52))
+        self.assertTrue(torch.equal(result,p))
+class GridTest(unittest.TestCase):
+    def test_boundary_screen_and_errors(self):
+        import numpy as np
+        from experiments.grid import inspect
+        x=np.zeros((4,3,101),dtype=np.float16)
+        x[0,:,0]=1.
+        x[1,:,-1]=1.
+        x[2,:,[0,-1]]=.5
+        x[3,:,1]=2.**-24
+        mass,edge=inspect(x,batch=2)
+        np.testing.assert_equal(mass[:3],np.ones((3,3)))
+        np.testing.assert_equal(edge[:,0],[True,True,True,False])
+        for val in (0.,float("nan"),-1.):
+            x[0,1,0]=val
+            with self.assertRaises(ValueError):
+                inspect(x)

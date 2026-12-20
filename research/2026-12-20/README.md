@@ -1,0 +1,40 @@
+# Reducing error on large earthquakes from the first five seconds
+
+Can a station report a more accurate magnitude for large earthquakes without increasing mean absolute error across all records? We test this at 1, 3 and 5 seconds after the P arrival in each of five catalogues. Every estimate uses one station. Each deadline is evaluated separately. This is a retrospective research study. It has no operational early-warning validation.
+
+This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
+
+## Main observations at this checkpoint
+
+* The [compact rule](experiments/compact.py) reduced all-record and large-earthquake MAE in all 15 development comparisons against the original three-network mixture. The equal-weight average of cell-specific changes was −2.77% and −20.62%, respectively. The comparison also passed against the equal pool of the 15 component networks and the prior eqdgr model, each separately. Some absolute margins against the pool are below 0.0001 magnitude units. These point results do not establish joint statistical superiority.
+* The compact rule **uses 15 networks**. It combines a correction learned from stations that observed the same training events with a decision from at most two reweighted posterior medians. See [P58](docs/protocol-58.md), the earlier [comparison of model disagreements](docs/useful-vote.md), [station agreement](docs/site-contraction.md) and [P60](docs/protocol-60.md) for the version with calibration independent of neural training. [P63](docs/protocol-63.md) explains two unsupported Italian folds.
+* The mathematical result concerns a different output, a [menu of forecasts for a range of tradeoffs](docs/finite-order.md). It removes crossings everywhere and protects each supported risk on the design law. [Optimal parallel depth](docs/parallel.md) is known for the specified gates. Risk protection need not transfer to new earthquakes. The best scalar evidence does not require ordering the full menu.
+* Important negative results include [a causal decoder](docs/decoder-results.md), the CWA comparison against an ordinary boosted residual and [labels and timing](docs/limits.md). [P66](docs/protocol-66.md) was developed after examining the Taiwan failures. Please retain this distinction when reporting it.
+
+The large-label cutoffs are M7 for GEOFON, M6 for northern Chile, M5 for INSTANCE, STEAD and CWA. Large-label error is the average absolute error conditional on the **recorded label** reaching this cutoff. The upper tail of absolute residuals is a separate statistic. The point criterion is strictly lower large-label MAE and nonincreasing overall MAE. A pooled average over datasets cannot satisfy a failed cell.
+
+## Results and reproduction
+
+Every compact result file contains a row named P58 at each deadline. Negative deltas indicate improvement. The original archived inference and a strict test-input replay are separate. The latter recomputes the prefix supplied to fixed networks. It does not undo preprocessing during training.
+
+| Catalogue | Archive | Strict replay | Paired comparisons |
+|---|---|---|---|
+| GEOFON | [estimates](results/ledger_geofon_compact.csv) | [estimates](results/ledger_geofon_compact_prefix.csv) | [uncertainty](results/paired_profiles_geofon_compact.csv) |
+| Chile | [estimates](results/ledger_chile_compact.csv) | [estimates](results/ledger_chile_compact_prefix.csv) | [uncertainty](results/paired_profiles_chile_compact.csv) |
+| INSTANCE | [estimates](results/ledger_instance_compact.csv) | [estimates](results/ledger_instance_compact_prefix.csv) | [uncertainty](results/paired_profiles_instance_compact.csv) |
+| STEAD | [estimates](results/ledger_stead_compact.csv) | [estimates](results/ledger_stead_compact_prefix.csv) | [uncertainty](results/paired_profiles_stead_compact.csv) |
+| CWA | [estimates](results/ledger_cwa_compact.csv) | [estimates](results/ledger_cwa_compact_prefix.csv) | [uncertainty](results/paired_profiles_cwa_compact.csv) |
+
+For the code in this directory use Python 3.10 and the [tested environment](requirements-mac.txt). The following checks do not require the waveforms.
+
+~~~sh
+python -m experiments.check_freezes
+python -m experiments.optimal_depth
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers
+do
+    python -m "experiments.$module" || exit 1
+done
+OMP_NUM_THREADS=1 python -m unittest discover -s tests -q
+~~~
+
+The archived weights, raw station records, intermediate probability tensors and machine-local paths are excluded. An evaluation that needs them must use the corresponding data and model releases. The [literature notes](docs/related-work.md) and [experiment index](docs/experiment-index.md) trace the development path. The later California checks are defined in [P03](docs/protocol-03.md), [P39](docs/protocol-39.md), [P51](docs/protocol-51.md), [the split correction](docs/protocol-53.md) and [P59](docs/protocol-59.md). [P67](docs/protocol-67.md) specifies a fresh five-dataset run with separate network training, decision fitting and evaluation folds.

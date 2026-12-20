@@ -1,0 +1,8 @@
+# P55. Label, exposure and alarm stress tests
+
+20 December 2026 at 22:04 UTC. All historical outcomes have been inspected, except that the STEAD metadata discovery is new. This is a diagnostic. The original protocols and forecast parameters remain unchanged.
+
+1. For P49 and the P19_min, P32, P36 and P41 comparisons, report actual new and lost true and false threshold crossings at M4, 3.95, T and T−.05. The M4 and T outcomes use their own high label sets. For each near-threshold bin boundary use that corresponding integer as the truth. Include large absolute errors and high-label losses under an equal weight per event. Do not infer operational alert performance from these station readings.
+2. Report overall and tail MAE signs against the free mixture, heterogeneous pool and eqdgr. Repeat after excluding invalid prefixes, exact overlaps, potential same-catalogue shared origins and then cross-catalogue matches. Recalculate these with the verified CEED coordinates. Include a separate sensitivity excluding whole events affected by problematic recordings.
+3. STEAD uses merged labels and locations. Repeat with each recording's original magnitude, recomputing the tail. Include exclusion of whole merged events covering multiple source coordinates or time-qualified identifiers. Distinguish re-used identifiers from overlaps. Include a population removing all three anomalies, as well as the earlier broader screening.
+4. Report archive and strict inputs including the Chile trigger. Include the California tests separately when available. No use of the corrected label or the screening indicators for training or forecast construction.

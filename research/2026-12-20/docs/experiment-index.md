@@ -1,0 +1,91 @@
+# How to navigate the experiments
+
+The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
+
+## Primary question
+
+Use the magnitude estimate from one three-component station record at 1, 3 or 5 s after the assigned P pick. Each reference prediction is the median of the original **mix_nll** distribution averaged over three independent initializations in the held-out sequence fold. Retain the archive’s magnitude grid, preprocessing and row weights for the historical comparison. Training may include distance as an auxiliary label. Inference may not use event location, a true distance, a later window or another station.
+
+The high-label endpoint is MAE restricted to actual catalogue magnitude at least 5 in INSTANCE, STEAD and CWA, 6 in northern Chile, and 7 in GEOFON. The other endpoint is MAE on **all** records. Both are absolute errors in that catalogue's magnitude units. Differences throughout are method minus reference unless marked otherwise. An exact point pass requires a negative high-label difference and a nonpositive all-record difference **in the same cell**. A method passes the project if all 15 cells pass. The older +0.002 allowance is a secondary comparison.
+
+For absolute errors among the worst predictions, the secondary criterion tests the whole 95–99% CVaR range with fractional inclusion at the boundary. That is a different meaning of tail from a large observed earthquake. Also inspect extreme-event weights, threshold crossings, changed-event counts, the frequency of individual large-event harm, effects just below the cutoff and uncertainty by sequence. Main analyses use the original folds. Alternate labels and independently cropped waveforms are distinct sensitivity tests.
+
+## Main branches
+
+| Test | What changes | Networks per prediction | Why it matters |
+|---|---|---:|---|
+| [P1](protocol-01.md) | Limit an upward movement with a pointwise CDF allowance | 15 | Provides a deliberately conservative local alternative |
+| [P2](protocol-02.md) | Spend a share of estimated MAE improvement at a fitted tail price | 15 | Has a robust objective with a common least-favourable distribution |
+| [P3](protocol-04.md) | Add a stop-loss constraint relative to the original prediction | 15 | Tests protection for large residuals as well as large labels |
+| [P4](protocol-05.md) | Learn the sign probability and stress the two conditional magnitudes separately | 15 | Isolates directions where the median tends to underpredict |
+| [P5](protocol-05.md) | Combine evidence from P3, P4 and a free-model floor | 15 | Tests stability when the statistical model is wrong |
+| [P6](protocol-06.md) | Optimize worst-case conditional improvement under uncertain tail prevalence | 15 | Distinguishes unnormalized tail savings from conditional risk |
+| [P7](protocol-07.md) | Learn an ordered amplitude likelihood and blend its tilted median with the reference | 6 | Tests whether improving the evidence itself moves the frontier |
+| [P8](protocol-08.md) | Infer lower bounds on bounded positive residual moments and optimize a grouped correction | 6 | Reduces reliance on the entire posterior density |
+| [P9](protocol-09.md) | Average the reference with tilted static and distance-supervised estimates | 9 | Simple complementary-model control |
+| [P10](protocol-10.md) | Compete with all calibrated high-event rates respecting a specified ordering over groups | 6 | Separates score ranking from probability calibration |
+| [P11](protocol-11.md) | Use quantile constraints to allocate separate movement lengths at each input | 15 | Exact worst-ordered-gain allocation with a small lookup table |
+| [P12](protocol-12.md) | Use a running balance at each station and require competitiveness at each arrival | 15 | Replaces a fixed-distribution constraint with a sequential modeled expense constraint |
+
+These counts include the reference. The catalogue-trained classifier or regression fit, table lookup, numerical transform and hardware latency have different costs. A 15-model probability pool contains 3 copies of each of mix, mixgr, eqgr, mixdgr and eqdgr. P11's **static** version uses 6 models and its **joint** version uses 18. P7–P10 include experimental smaller-width models with different inputs from the archived models. Comparisons with homogeneous ensembles are available on two smaller retraining runs, [GEOFON and CEED](protocol-03.md). Historical 15-model and 3-model comparison alone does not identify the value of a new loss or architecture.
+
+## Later experiments
+
+The first and second columns link to the local plans and the implementations or mathematical notes. Three and fifteen are counts of neural inferences per station prefix. Auxiliary regressions, training costs, model size and device latency are separate. Entries labelled “audit” score forecasts already fitted. P13 and P26 splits and their descendants use extra calibration labels and should always be marked as such.
+
+| Test | Question and implementation | Neural inferences |
+|---|---|---:|
+| [P13](protocol-13.md) | Can a [measured expense](../experiments/ordered_budget.py) protect an entire set of possible rankings? | 15 |
+| [P14](protocol-14.md) | Can a [gate](exposure-policy.md) protect different ways of weighting events by coverage? | 15 |
+| [P15](protocol-15.md) | Does the waveform help estimate the cost of an [upward probe](probe.md)? | 15 |
+| [P16](protocol-16.md) | What happens to the [probe](single.md) on the free mixture alone? | 3 |
+| [P17](protocol-17.md) | Learn a [decision tree ensemble](coverage-curve.md) robust to changes in station counts | 15 |
+| [P18](protocol-18.md) | Can [signed movements](signed-surplus.md) improve both endpoints of P15? | 15 |
+| [P19](protocol-19.md) | [Adjust the whole posterior](coverage-tilt.md) to account for possible count weights | 15 |
+| [P20](protocol-20.md) | Select a point or a complete schedule of [weighted medians](lattice.md) | 15 |
+| [P21](protocol-21.md) | Choose between calibrated and original medians with [order constraints](../experiments/landmark.py) | 15 |
+| [P22](protocol-22.md) | Can [separate high-cost regressions](../experiments/menu_projection.py) be put in order safely? | 15 |
+| [P23](protocol-23.md) | Combine the [two lists](../experiments/cost_lists.py) with [price-specific projections](price-projection.md) | 15 |
+| [P24](protocol-24.md) | [Approximate all trade-offs](frontier-certificate.md) with one bank of forecasts and measured gaps | 15 |
+| [P25](protocol-25.md) | [Train ordered trees](../experiments/student.py) with a larger teacher available during training | 3 or 15 |
+| [P26](protocol-26.md) | Optimize the geometric mean of [two worst-case gains](../experiments/robust_gain.py) | 15 or 3 |
+| [P27](protocol-27.md) | Extract [prefix geometry](../experiments/directional.py) invariant to nonsingular channel mixing | features |
+| [P28](protocol-28.md) | Evaluate [distance and attenuation](../experiments/geometry_fit.py) with and without invariant features | varies |
+| [P29](protocol-29.md) | Could a [hindsight-tuned deterministic mixture](../experiments/benchmarks.py) match each decision? | audit |
+| [P30](protocol-30.md) | [Select one family](../experiments/routing.py) before evaluating a network | 3 |
+| [P31](protocol-31.md) | Follow a family of cost preferences with [delayed feedback](feedback.md) | 15 |
+| [P32](protocol-32.md) | Protect both large earthquakes and [extreme residuals](../experiments/profile_stops.py) | 15 |
+| [P33](protocol-33.md) | Compare measured [velocity and acceleration](../experiments/weak_motion.py) over a finite prefix | audit |
+| [P34](protocol-34.md) | Can a station anticipate [agreement with another sensor](../experiments/peer.py)? | features |
+| [P35](protocol-35.md) | [Correct around the pooled median](../experiments/centered.py) and compete with two baselines | 15 or 3 |
+| [P36](protocol-36.md) | [Put all prices in order](finite-order.md) while protecting each user's expected loss | 15 |
+| [P37](protocol-37.md) | [Balance local gains](../experiments/local_direction.py) in a quadratic approximation | 15 or 3 |
+| [P38](protocol-38.md) | Add [stronger scalar controls](../experiments/strong_controls.py) on numeric regression tasks | audit |
+| [P39](protocol-39.md) | [Freeze external comparisons](../experiments/paired_profiles.py) and assess station and sequence dependence | audit |
+| [P40](protocol-40.md) | Separate [selection, relabelling and severity](../experiments/severity.py) | audit |
+| [P41](protocol-41.md) | Learn with [joint uncertainty in labels, coverage and tail membership](revision-envelope.md) | 15 |
+| [P42](protocol-42.md) | Incorporate the training panel's [magnitude resolution](../experiments/resolution.py) | 15 |
+| [P43](protocol-43.md) | Distil [within-event movements](../experiments/site_diffusion.py) into a station correction | 15 or 3 |
+| [P44](protocol-44.md) | Find the [first adverse revision radius](../experiments/joint_stress.py) for each frozen decision | audit |
+| [P45](protocol-45.md) | Separate [station and waveform corrections](../experiments/site_steps.py) at two inference budgets | 15 or 3 |
+
+## Additional analyses
+
+| Topic | Explanation or design | Code |
+|---|---|---|
+| Literature and collisions | [Prior art](related-work.md) | Additional citations appear in each theory note |
+| Conditional mean limit | [When the goal is impossible](limits.md) | [Slope check](../experiments/active.py) |
+| Density and error tails | [P2](method.md), [P3](stoploss.md), [P6](conditional.md) | [Dominance](../experiments/dominance.py), [guard](../experiments/guarded.py), [fractional objective](../experiments/conditional.py) |
+| Empirical controls | [Sign and decrease tests](signed.md), [boosting](residual-control.md), [polarity](orbit.md) | [Signed audit](../experiments/signed_audit.py), [residuals](../experiments/residual.py), [polarity](../experiments/orbit.py) |
+| Waveform models | [Amplitude response](response.md), [ablations](ablation.md), [path mixture](path.md), [causal decoder](decoder-results.md) | [Response](../experiments/response.py), [variants](../experiments/ablation.py), [decoder](../experiments/decoder.py) |
+| Allocation | [Moments](moments.md), [group ranks](rank-budget.md), [quantile ranks](quantile-budget.md), [online reserve](online.md) | [P8](../experiments/moment.py), [P10](../experiments/rank_budget.py), [P11](../experiments/quantile_budget.py), [P12](../experiments/online.py) |
+| Matched error | [Exact price curve](price-path.md) | [Direct comparison](../experiments/comparison.py), [fold-specific price envelope](../experiments/price_envelope.py) |
+| Data integrity | [Grid resolution](grid.md), [revised labels](revisions.md) | [Shared traces](../experiments/overlap.py), [overlapping events](../experiments/event_matches.py), [independent readback](../experiments/check_windows.py) |
+| Statistical uncertainty | [Paired analysis](inference.md), [label budget](active.md) | [Group resampling](../experiments/paired.py), [label sampling](../experiments/active_audit.py) |
+| Other domains | [Transfer](transfer.md), [harder shifts](transfer-extension.md), [28-task benchmark](benchmark.md) | [Numeric score](../experiments/ird_score.py), [P11](../experiments/ird_quantile.py), [P12](../experiments/ird_online.py) |
+
+## Status of the fixed tests
+
+The protocol files state what had already been seen at each choice. They are local records, not independently timestamped public registrations. The earlier project already examined historical aggregate results on all five catalogues. Treat all these data as development evidence, even for methods specified before some reconstructions finished. Keep the original tests and the most informative later results side by side. Many rules were explored. A narrow interval for a selected result is not evidence of independent replication.
+
+The files named **freeze** under results record selected design and code hashes. [Verification](../experiments/check_freezes.py) checks either the original files or their preserved initial versions plus [documented changes](../results/audit/corrections.json). The validation catches drift relative to those local records. It cannot prove when a choice was made.

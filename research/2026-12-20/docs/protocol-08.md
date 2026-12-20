@@ -1,0 +1,15 @@
+# Grouped measurements of correction benefit
+
+Recorded locally 20 December 2026 at 13:24 UTC. The static response head and all its postprocessing have so far been scored only on GEOFON. I tested the possible corrections on the archived and small retrained versions there. I also tested the pooled version on Chile. I have not seen predictions on the further study datasets. Historical aggregate scores were known. The first 4 of 15 Chile response models are on disk and have not been scored. This is an internal development specification. It has no external registration.
+
+## P8
+
+Use the three-seed reference and three static response heads of protocol 07. The total is **six** networks per input. The rule uses only the corresponding station prefix at inference. Use the original reference for the historical 15 cells. Include the smaller GEOFON baseline, CEED M5 and full-precision independently cropped inputs as secondary analyses. Keep the group lookup table from training unchanged for the latter input sensitivity.
+
+Use the method **joint** in [moment_audit.py](../experiments/moment_audit.py) with source **static**. Include all other variations in the same program and the equivalent fit using the old pooled distribution for comparison. The measurements on the training panel are changes in absolute loss for fixed upward steps. In each group take the most pessimistic of the stressed nominal measurements and the measurements shrunk from the observed training estimates toward the nominal, with a prior effective sample size of 32. Apply the same tail floor as for the stressed law. Use one fourth of the maximal modeled improvement to increase the high-label saving. Use the fixed partition, thresholds, scale, knots and exact step allocation in the code.
+
+This was selected after the pooled joint version missed mean nonincrease at 1 second on the small GEOFON reference. The joint version with the static likelihood passed all six GEOFON comparisons, including 1 second. It missed the secondary continuous CVaR criterion at 5 seconds on the archived version. No selection on the remaining catalogues. Report the training predictions' in-sample status and the limits of the ambiguity class. A worst-case calculation within that class gives no general population guarantee for those settings.
+
+## Scoring
+
+The primary claim requires strictly lower high-label MAE and no higher all-record MAE in each of the 15 original comparisons, without rounding tolerance. Also compare to the current and prior frontier at the same all-record error, the identical six-model guard with a conventional tilt, P7, P2 and P6 with the static law, and free ensembles where available. Check the number of individual high-label errors worsened and all changes to the original M3.95 decision and the actual T. The cut at T−0.05 can change. Report worst-fraction errors over the continuous 1% to 5% range, uncertainty by sequence, individual-event weights, sensitivity near T, coverage of follow-up groups, and exposure to distribution shift. Keep all prior tests intact.

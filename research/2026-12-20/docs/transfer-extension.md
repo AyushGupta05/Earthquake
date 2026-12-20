@@ -1,0 +1,8 @@
+# P8 extension of the [regression transfer experiment](transfer.md)
+
+Dated 20 December at 14:02 UTC, after examining the earlier forest transfer results and before running P8 outside earthquake data. I keep the data, splits, cut, teacher, trees and binning. Compare [P8](protocol-08.md) using the heterogeneous five-bank pool and the same reference. Use every training row and the fixed groups, shrinkage, knots and spending. Disable the M4-specific cap. Use both the original in-sample training panel and a version with **out-of-fold** training forecasts, where the forests for each fifth of training units are fitted without those units. The final test forecasts in both cases still come from forests trained on all training data. Compare with nominal, observed-only, and zero-spend variants. Pooling inputs across the inner folds uses the fixed outer training bin edges and tail cutoff. The new diagnostic is independent of the held-out test labels, but I know results for those splits under other methods. Do not count the two split types or these extensions as separate independent tasks.
+
+The auxiliary random division into training subfolds tests the sensitivity to a teacher predicting its own examples. It is permissible for this retrospective training diagnosis to access later months inside the training block. It would be a different experiment to train on an expanding window.
+## Further exploratory comparison
+
+At 14:17 UTC I added P10, the [rank-based allocation](rank-budget.md), to both versions of the same experiment, after viewing the P8 results. All splits, predictions, groups and budgets remain fixed.
