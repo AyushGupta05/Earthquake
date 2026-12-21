@@ -27,6 +27,12 @@ The [reporting-time analysis](docs/reporting-time.md) asks whether a user could 
 
 The first two [three-network comparisons](results/three/archive) with P69, on GEOFON and Chile, improved both errors against the historical three-free predictor for all six assignments of seeds. At 1 s the direct three-family pool missed at least one endpoint in both catalogues for every assignment. The three-network corrected rule also missed overall non-increase against that pool in Chile at 1 s by 0.000007. Single-record CPU replay disclosed sensitivity of a learned split to floating-point noise in the estimated tail probability. The [P72 protocol](docs/protocol-72.md) specifies a separate refit. The original comparisons remain in the tables.
 
+## Independent calibration and stronger controls
+
+The [new training and budget comparisons](docs/fresh-results.md) show why it matters which reference is used. On GEOFON with fresh small models, P58 improved both errors at all three deadlines against 15 ordinary mixtures trained with the same budget. Across the first four three-network archive tests P69 passed 12/12 against the historical mixture. It passed 9/12 against its own uncorrected pool. Three misses were at 1 s. [Refitting the unstable split](docs/stability.md) reduced numerical discrepancies and left those three misses in place. The [cluster evidence calculation](docs/report-evidence.md) is too weak to certify improvement for all reporting rules.
+
+Two further results concern the mathematical problem behind the correction. The [finite comparison study](docs/communication.md) measures the information required to repair a crossed forecast pair. The [class characterization](docs/class-order.md) asks when such a repair can be done inside a restricted set of rules. A [stable grid combiner](docs/grid-fields.md) derived from these ideas passed only 10/15 historical comparisons against the mixture and 1/15 against the equal pool. Retain that failure when assessing the empirical value of the theory.
+
 ## Results and reproduction
 
 Every compact result file contains a row named P58 at each deadline. Negative deltas indicate improvement. The original archived inference and a strict test-input replay are separate. The latter recomputes the prefix supplied to fixed networks. It does not undo preprocessing during training.
@@ -44,7 +50,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core
 do
     python -m "experiments.$module" || exit 1
 done

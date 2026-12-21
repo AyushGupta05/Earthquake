@@ -14,7 +14,7 @@ METHODS = ("P49","P49_nosite","P2","P19_min","P36","P36_raw","P36_binary_mean",
 def effective(w):
     if not len(w):
         return 0.
-    return float(w.sum()**2/(w@w))
+    return float(w.sum()**2/np.sum(np.square(w,dtype=np.float64)))
 
 
 def paired(delta,weight,group):

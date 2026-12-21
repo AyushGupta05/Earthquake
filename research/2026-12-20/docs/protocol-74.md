@@ -1,0 +1,11 @@
+# P74. Which part of the finite comparison matters?
+
+21 December 2026 at 01:07 UTC. Mechanism test after seeing the numeric results of P73 and some waveform results including the GEOFON pilot. In 40,320 fitted numeric comparisons only 239 messages were internal. The finite protection theorem is useful even at such low rates, but attributing the test improvement to the new two-output formula without isolating the preference for an existing endpoint would be misleading.
+
+Repeat the P73 experiment with the same source forecasts, price order, pair schedule and model selection. Compare the following rules. Use the training law for all message choices. Include held-out applications for which a pair had no calibration inversions.
+
+* Reproduce P73. Prefer the lower forecast if the left price weakly approves, then the higher if the right weakly approves, and otherwise the split formula. Independently replay every original comparison and check the numeric losses against P73.
+* **cut_first_endpoints** keeps exactly these endpoint decisions whenever possible. Only on a conflict use the P68 common cut under the right price. **mid_first_endpoints** instead uses the midpoint on these conflicts. The former retains the design guarantee, while the latter can fail. **binary** uses the lower estimate whenever the left price approves and otherwise the higher, ignoring the second check. **upper_first** reverses the priority if both approve and uses the P73 chain for conflicts.
+* **common_middle** and **common_right** use the real-valued fitted cut under the geometric mean of the two prices and the right price respectively, without first testing endpoints. Both preserve design risks individually. **grid** chooses between the calibration-law common cuts at both endpoints and the fixed internal levels at quarters of the ramp including its start and end. A coarse grid has no general guarantee here.
+
+Count individual and simultaneous failures at the original tolerance and at 1e−4. Compare the worst excess, average change, number of changed decisions, and whether P73 and cut_first_endpoints differ at all over the entire fit. Keep tests without crossings in the base table and show results for the other subset. For the numeric panel, count paired wins by dataset across both directions and repeats. No independent validation is implied by these comparisons.

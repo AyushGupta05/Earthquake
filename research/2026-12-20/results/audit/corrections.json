@@ -162,5 +162,25 @@
   "experiments/stopping_users.py": {
     "updated": "3f1e74324a0b77cfe95b1ad975be7678558d5b6846009a1d64e47f93e1bd21d3",
     "explanation": "Apple Accelerate emitted floating-point warnings for the reference hindsight statistic during the first strict audit. Use the same explicit summation as the optimizer bound. The stopping policies and their input losses are unchanged."
+  },
+  "experiments/ramp_audit.py": {
+    "updated": "b4e58e5258adfd62b486ddd1597fd165ace9b73d51232bbd63495348a9420ae7",
+    "explanation": "Avoid Mac BLAS overflow and divide warnings in a vector by matrix reduction. Sum explicitly and reject nonfinite candidate risks before selecting. Repeat the whole comparison. Let the P74 mechanism comparison reuse the original split and data loading functions. The default scoring callback is unchanged."
+  },
+  "experiments/transport_stats.py": {
+    "updated": "3e298bd44126081e7790b62d8110ece4a9cbd4504ba741403b9e02c6312946ce",
+    "explanation": "Avoid repeated Apple vector-product warnings in effective-sample-size reporting. Use explicit float64 squares. Recompute and check the supplemental sizes from stored inputs. The predictive comparisons are unaffected."
+  },
+  "experiments/field_core.py": {
+    "updated": "c001f16992b77ea7f600f4129ed42ed6f29b241b38e1c8d0db6bf4e88a621434",
+    "explanation": "Reproduce exact copied input values using the interpolation vertices. A float64 test had shown residuals up to 2.7e-15 from grid conversion alone. Retain the exact range of the inputs."
+  },
+  "experiments/field_fit.py": {
+    "updated": "c464a969db6e7bb986d20231d2bd7a6882d261855586fdc03991c846f348a5ff",
+    "explanation": "Preserve unanimous vertices and exact endpoint copies through numerical interpolation, including the fallback."
+  },
+  "tests/test_field_core.py": {
+    "updated": "cf709212b9e13ae1fb5df5f6709b32a901ea4a92208d83a3923da9ca5f32f33c",
+    "explanation": "Add exact endpoint and abstention checks on the production grid."
   }
 }

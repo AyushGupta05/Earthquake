@@ -88,6 +88,11 @@ The first and second columns link to the local plans and the implementations or 
 | [P70](protocol-70.md) | Evaluate all [monotone reporting rules](reporting-time.md) with shared scores | audit |
 | [P71](protocol-71.md) | [Optimize against adaptive reporting](../experiments/time_game.py) with a computable upper bound | 3 or 15 |
 | [P72](protocol-72.md) | [Integrate the upper probability directly](../experiments/survival_tree.py) and test numerical sensitivity of the trees | 3 or 15 |
+| [P73](protocol-73.md) | [Finite messages](communication.md) for ordered forecasts under continuously varying prices | theory and audit |
+| [P74](protocol-74.md) | [Test both endpoint choices](../experiments/endpoint_gates.py) before splitting | audit |
+| [P75](protocol-75.md) | [Worst reporting policy](report-evidence.md) with independent clusters and evidence bounds | inference |
+| [P76](protocol-76.md) | [Characterize classes](class-order.md) allowing ordered optimal forecasts, [enumerate witnesses](../experiments/class_audit.py) | theory |
+| [P77](protocol-77.md) | [Combine two estimates](grid-fields.md) using a common rounding threshold and exact cuts | 3 or 15 |
 
 ## Additional analyses
 
