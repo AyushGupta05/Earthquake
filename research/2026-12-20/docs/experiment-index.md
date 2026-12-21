@@ -2,6 +2,10 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+[P191](three-benchmarks.md) changes the final decision using separate comparisons on small and large events. [P192](protocol-192.md) specifies the numerical checks, [P193](protocol-193.md) the earthquake comparisons and [P194](protocol-194.md) the external regression tests.
+
+[P190](fast-recovery.md) examines how to combine a nearly optimal switch with recovery from a severely biased model. Its [numerical checks](fast-checks.md) include a failure for the unmodified response.
+
 [P186](resolvent.md) uses all the factors of a test product and derives an exact threshold. [P187](resolvent-computation.md) analyzes the cost. The [checks](resolvent-checks.md) include a rational optimizer. [P188](protocol-188.md) and [P189](protocol-189.md) define the downstream comparisons.
 
 [P183's derivation](switch.md) and [numerical checks](switch-checks.md) concern how much evidence of model error should trigger a full switch to measured comparisons. [P184](protocol-184.md) and [P185](protocol-185.md) test the resulting rules on regression and earthquake data.

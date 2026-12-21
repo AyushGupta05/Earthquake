@@ -1,0 +1,15 @@
+# P192. Numerical checks and controls for three benchmarks
+
+21 December 2026, 23:15 UTC. Information as in [P191](protocol-191.md), with the [derivation](three-benchmarks.md) now available. The first P189 GEOFON pilot passed all three point comparisons. I have not tested the new decision rule on existing candidate tables.
+
+The main decision rule is (1)–(3) of P191, with independent simplex variables for the low and high parts of the ordinary benchmark and the high benchmark. Include the reference in each simplex. Require nonnegative ordinary and high lower gains and maximize their geometric mean with weights 2/3 and 1/3 respectively. Use the same forecast table, row masses, cutoff, observed reference, gain estimates and fallback as in the earlier common-mixture decision. When every supplied high gain is zero, preserve the old ordinary decision. Keep the old common lottery as an incumbent and retain it on a tie. The lower numbers used in fitting are called estimated certificates. They can be wrong. They require external evidence before any claim about actual risk.
+
+## Computation
+
+Use supporting planes of the two convex charges and the utility. Measure an upper estimate by checking a weighted sum of the planes directly. Report gaps and stopping criteria. Estimate gains with full numerical precision. For the old decision retain its original integer score grid. Guard against infeasible starting scores from rounding. The old rule including its exact floating-point reconstruction is a control. Relative numerical tolerances can be fixed on synthetic cases before the empirical comparison. Do not assume exact optimization on runs stopped for time or iteration count. Keep the best feasible incumbent.
+
+Controls include requiring the same mixture for both high roles, using the same mixture in both parts of the ordinary role, restricting the family to the original common lottery, and comparing to raw averaging of the selected distributions without the interval projection. Include the special cases of always reporting c and always projecting onto I after fitting. The last three are diagnostics on the same fitted prices. A pure-triple comparison on small systems and an independent optimization of the explicit per-record linear program check the calculation.
+
+## Verification
+
+Check exact equality on the example where no common mixture works, and the growing support construction. For small random designs include independent scalarized linear programs, reconstruct the worst-case charges from labels and signed extremes directly, check feasible lower and upper bounds, ties, degenerate gains, duplicate rows, translation and positive scale, and designs with no high labels. Test label information entering the estimator only through aggregate gains. For an extension test fixed signed prices against direct distributional optimization on the knot representation. Confirm that a row issued individually agrees with its value in a batch. These tests do not establish that an empirically fitted certificate is valid on later earthquakes.
