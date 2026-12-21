@@ -141,6 +141,9 @@ The first and second columns link to the local plans and the implementations or 
 | [P123](protocol-123.md) | [Check the individual guarantee after a region or year change](retained-results.md#transfer-across-time-and-region) | 15 |
 | [P124](protocol-124.md) | [Test the same principle in both tails of 28 other regressions](retained-results.md#different-tasks) | Forests |
 | [P125](protocol-125.md) | [Can a different constant in each fold explain the gain?](fold-fractions.md) | Hindsight comparison |
+| [P126](protocol-126.md) | [Robust learning from groups, solution and limits](bag-frontier.md) | Theory and numerical checks |
+| [P127](protocol-127.md)–[P129](protocol-129.md) | [Can the fifth second help train earlier decisions?](bag-results.md) | 6 and 15, transfer and 28 numeric tasks |
+| [P130](protocol-130.md) | [Japan temporal split](protocol-130.md) | Additional independent catalogue |
 
 ## Additional analyses
 

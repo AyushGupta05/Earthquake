@@ -1,0 +1,7 @@
+# P128. Keep the grouped training table fixed across years and regions
+
+21 December 2026, 10:56 UTC. I know the first two GEOFON and Chile smaller pilot results, GEOFON historical replay and corrected northern California source results for P127. Both versions improved on the ordinary mixture at all three source deadlines in California. I have seen the P123 transfer failures. P127 transfer results have not been calculated.
+
+Use the [P123 transfer populations](protocol-123.md) exactly. Recheck input, model, P84 replay, P58 reconstruction and P127 profile identities. Transfer all P127 tables without any update at six and fifteen networks. Preserve every protected decision and verify the nonincrease of individual large-label errors. Use only the two contemporaneous point forecasts at each given deadline. Include single-row checks.
+
+For each source fit and panel report ordinary, high and equal-event changes versus the original mixture, threshold crossings and counts, on all and clean recordings, with M4 and M5 analyses. Give the primary P127 comparison with the other ingredients and the extra homogeneous reference when available. Include current-teacher, paired, ungrouped, constant and half-step comparisons with P127 itself. Retain every failure. Include the two earlier and two later panels as separate comparisons on known earthquakes. Source variation is not independent replication.

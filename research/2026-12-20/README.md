@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What to try first
 
+A [new test of later information](docs/bag-results.md) found that a model trained using five-second forecasts can improve much earlier decisions. A teacher using the current deadline worked about as well. The [optimization result](docs/bag-frontier.md) explains when the training uncertainty can be summarized by a single assignment of labels. A [separate Japan plan](docs/protocol-130.md) specifies the next test before scoring any Japanese model.
+
 Two comparisons help separate predictive information from postprocessing. [P120](docs/monotone.md) gave an increasing function of one score all the test labels. The pooled median could be recalibrated to improve on both P58 errors in every historical comparison, but failed in 11 of 12 smaller retraining comparisons. Limiting its slope to one ruled it out in 12 of 15 historical comparisons as well. [P119](docs/robust-pairs.md) examines how uncertain scores affect that calculation.
 
 For individual protection, [P121](docs/retained.md) gives every large event a known fraction of its available improvement. [P122](docs/retained-results.md) passed all 15 historical comparisons at both network budgets with zero new protected crossings or large-label harms. A simple half step was more reliable than the learned curve on the first four five-model pilots. [A stronger control](docs/fold-fractions.md) also removed most apparent advantages of fitting the curve. The protection transfers to southern California, where the ordinary MAE still increased.
