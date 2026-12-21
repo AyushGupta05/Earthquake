@@ -161,6 +161,10 @@ The first and second columns link to the local plans and the implementations or 
 | Statistical uncertainty | [Paired analysis](inference.md), [label budget](active.md) | [Group resampling](../experiments/paired.py), [label sampling](../experiments/active_audit.py) |
 | Other domains | [Transfer](transfer.md), [harder shifts](transfer-extension.md), [28-task benchmark](benchmark.md) | [Numeric score](../experiments/ird_score.py), [P11](../experiments/ird_quantile.py), [P12](../experiments/ird_online.py) |
 
+## External comparisons and repeated evidence
+
+[P130–132](japan.md) test the frozen learner in Japan. [P133](protocol-133.md) fits supervised controls with the same predictions and covariates. [P134](pairing.md) derives sharp constraints on agreement with two crossed sources of repeated evidence. [P135](pairing-results.md) compares the resulting coefficient with the original rule, unrestricted pairs and pair deletion.
+
 ## Status of the fixed tests
 
 The protocol files state what had already been seen at each choice. They are local records, not independently timestamped public registrations. The earlier project already examined historical aggregate results on all five catalogues. Treat all these data as development evidence, even for methods specified before some reconstructions finished. Keep the original tests and the most informative later results side by side. Many rules were explored. A narrow interval for a selected result is not evidence of independent replication.

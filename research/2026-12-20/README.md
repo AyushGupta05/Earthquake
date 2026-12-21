@@ -4,11 +4,15 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
+## What happened on later earthquakes?
+
+**[Japan's chronological test failed at all three deadlines](docs/japan.md).** P58 reduced ordinary MAE by 10.75% on average and raised M6+ MAE by 8.00%. The rule assigned 0.10% weight to a tilted forecast that would have reduced both errors, by 21.09% and 34.85%. Those controls were fixed before training. The test includes ten large events from seven sequences. The [study of repeated evidence](docs/pairing-results.md) also failed to fix this. A simpler residual regressor and a fixed half step are serious alternatives.
+
 ## Five-catalogue result
 
 **[P58 and P66 both passed all 15 smaller retraining comparisons](docs/pilot-results.md)** at 1, 3 and 5 seconds. P58 reduced high-magnitude MAE by 34.70% and overall MAE by 4.33%, averaging percentage changes equally across comparisons. P66 reduced them by 35.19% and 4.63% and passed against all six reference methods. Pooling individual records instead gives 6.60% and 8.78% high-magnitude reductions. Taiwan supplies 95% of the high records.
 
-For the next full-size run, keep P58 as the primary method, P66 as its station extension and the tilted endpoint alone as a serious competitor. The simpler endpoint beat P58 on both errors in 14 pilot comparisons. It passed just seven of 15 against the equal pool using the historical networks with strict prefixes. Individual errors and false threshold crossings can increase, and neither proposed method passed every statistical or worst-residual check. These pilots retrained 675 smaller networks on familiar catalogues.
+The fixed full-size comparison keeps P58 as the primary method, P66 as its station extension and the tilted endpoint alone as a competitor. The simpler endpoint beat P58 on both errors in 14 pilot comparisons. It passed just seven of 15 against the equal pool using the historical networks with strict prefixes. Individual errors and false threshold crossings can increase, and neither proposed method passed every statistical or worst-residual check. These pilots retrained 675 smaller networks on familiar catalogues.
 
 ## What to try first
 
