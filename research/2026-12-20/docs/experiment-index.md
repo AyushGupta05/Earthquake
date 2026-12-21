@@ -104,6 +104,9 @@ The first and second columns link to the local plans and the implementations or 
 | [P86](protocol-86.md) | [Full menu feasibility](menu-law.md) with median ties | 3 or 15 |
 | [P87](protocol-87.md) | [Minimum number of distributions](menu-size.md) when the cutoff is known first | 3 or 15 |
 | [P88](protocol-88.md) | [Conflict as a correction signal](menu-results.md) | 3 or 15 |
+| [P89](protocol-89.md) | [Minimax mixtures and sharp relative compression](mixture.md) | theory |
+| [P90](protocol-90.md) | [Can fitted residual corrections beat a fixed quarter step?](mixture-results.md) | 3 or 15 |
+| [P91](protocol-91.md) | [No constant rules assumed, with integer certificates](compact-prices.md) | theory |
 
 ## Additional analyses
 

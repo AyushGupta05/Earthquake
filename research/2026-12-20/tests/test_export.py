@@ -5,6 +5,21 @@ from experiments.bin_repair import exportable
 
 
 class BoundaryTest(unittest.TestCase):
+    def test_flat_saturated_float32_sum(self):
+        eps = torch.finfo(torch.float32).eps
+        p = torch.zeros(6,101)
+        p[4,12] = 2.**-26
+        p[5,12] = -1.e-8
+        left = 1.+eps*torch.tensor([9.,16.,17.,8.,9.,9.])
+        end = left.clone()
+        end[3] += eps
+        actual = exportable(p,left,end)
+        expected = torch.zeros_like(p[:2])
+        expected[:,0] = 1.
+        self.assertTrue(torch.equal(actual[:2],expected))
+        self.assertTrue(actual[2:].isnan().all())
+        self.assertTrue(exportable(p.double(),left.double(),end.double()).isnan().all())
+
     def test_real_tail_endpoints_and_rounding(self):
         p = torch.zeros(5,101)
         p[2,:] = 2.**-25

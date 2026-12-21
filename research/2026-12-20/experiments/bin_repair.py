@@ -12,8 +12,15 @@ def exportable(prob, left, end):
     """
     if prob.ndim!=2 or prob.shape[1]<2 or left.shape!=prob.shape[:1] or end.shape!=left.shape:
         raise ValueError("Need two CDF endpoints per histogram")
-    empty = prob.amax(1)<=2.**-25
-    valid = ((end>=left-1.e-6)&(left>=-1.e-6)&(end<=1.+1.e-6)
+    largest = prob.amax(1)
+    empty = largest<=2.**-25
+    within = end<=1.+1.e-6
+    # A float32 sum of normalized mixture weights can exceed one by a
+    # few ulps. Allow this only on a flat, fully lower-saturated CDF.
+    if left.dtype == end.dtype == prob.dtype == torch.float32:
+        saturated = (left == end) & (left >= 1.) & (largest == 0.)
+        within = within | (saturated & (end <= 1.+16*torch.finfo(torch.float32).eps))
+    valid = ((end>=left-1.e-6)&(left>=-1.e-6)&within
              &((end-left).abs()<=1.e-5)&(prob.amin(1)>=0))
     result = prob.clone()
     result[:,0] += torch.where(empty,left.clamp(0.,1.),0.)
