@@ -59,3 +59,20 @@ The [P67 reduced pilot](fresh.md) tests the same examples with retrained network
 The large reductions reflect the difficulty of this pilot's trained baseline. They cannot be extrapolated to new earthquakes, other training budgets or operational performance. The 15-network and three-network predictions use different banks, so attributing all of their difference to the number of models would be misleading.
 
 [Matched pilot](../results/fresh/pilot/matched/chile_ledger.csv) · [Three members](../results/three/pilot/chile_ledger.csv) · [Assignments](../results/three/pilot/chile_seeds.csv) · [P82 at 15](../results/deadline/pilot/chile_controls.csv) · [P82 at three](../results/deadline/three-pilot/chile_controls.csv)
+## Fresh INSTANCE training
+
+The [small retraining run](protocol-67.md) used five outer folds, each with 27 newly fitted networks including the cost controls. All 1,159,249 records received out-of-fold predictions. The M5+ subset has 1,757 records, 31 events and **11 sequence groups**. Two outer folds have just one high sequence each. A score change on these data is weak evidence about earthquakes in a different time period.
+
+| Deadline | Overall, mix | Overall, P58 | M5+, mix | M5+, P58 | Overall change | M5+ change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 s | .377238 | .366212 | 1.773857 | 1.145578 | −2.92% | −35.42% |
+| 3 s | .349448 | .333124 | 1.614298 | .948883 | −4.67% | −41.22% |
+| 5 s | .337091 | .316758 | 1.572877 | .858850 | −6.03% | −45.40% |
+
+P58 passed against the free mixture, fifteen free mixtures, the equal heterogeneous pool, the ordinary correction, mixdgr and eqdgr separately at all three deadlines. The paired family check against the original mixture also passed all three. With 16 single-station examples from each fold the maximum absolute difference from batch P58 was .003354 at 5 s. This sample is a numerical audit. It does not establish identical output under arbitrary devices or batch sizes.
+
+**The largest residuals deserve a separate test.** The 99% CVaR of absolute error, the average of the worst one percent with fractional boundary weighting, changed by −.02290, +.00848 and +.03779 at 1, 3 and 5 s. The M5+ average improved throughout. Nevertheless 122, 90 and 58 individual M5+ records respectively got worse and 1,226, 1,343 and 1,535 false M5 threshold crossings were added. The fixed P58 control and the [coverage-constrained P98](continuum-results.md) passed the full 95–99% residual band as well as the two original comparisons. In exchange the average M5+ reductions in Italy were 19.58% and 11.55% respectively, compared with 40.68% for P58. P98 also protects individual high labels by construction.
+
+Across these first three retraining pilots P58 passed nine of nine ordinary comparisons against each of the six controls. Relative to the three-member free mixture, it reduced overall MAE by 4.60% and high-label MAE by 40.53% on average. It passed nine of nine multiplicity-profile and leave-one-sequence tests, seven of nine residual-band checks and eight of nine family checks. This subset does not establish a five-catalogue result. These fits use smaller models and only a sample of training records. The same development earthquakes have been evaluated repeatedly.
+
+[Ledger](../results/fresh/pilot/matched/instance_ledger.csv) · [Paired comparisons](../results/fresh/pilot/matched/instance_paired.csv) · [Fit inventory](../results/fresh/pilot/matched/instance_network.csv) · [Single-station checks](../results/fresh/pilot/matched/instance_station.csv)

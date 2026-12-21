@@ -112,6 +112,11 @@ The first and second columns link to the local plans and the implementations or 
 | [P94](protocol-94.md) | [Greatest upward rule protecting every scale interval](scale.md) | theory |
 | [P95](protocol-95.md) | [Test interval protection at three budgets](scale-results.md) | 3, 5 or 15 |
 | [P96](protocol-96.md) | [Transfer to 28 numeric datasets](scale-transfer.md) | 5 or 9 forests |
+| [P97](protocol-97.md) | [Protection from changes in recording counts](scale-coverage.md) | No new training |
+| [P98](protocol-98.md) | [Joint coverage and scale tests](continuum-results.md) | 5 or 15 |
+| [P99](protocol-99.md) | [Matched five-member controls and single replacements](../results/matched/) | 3 or 5 |
+| [P100](protocol-100.md) | [All scales and largest-class characterization](continuum.md) | No new training |
+| [P101](protocol-101.md) | [All-threshold test and observed collapse](continuum-results.md) | 5 or 15 |
 
 ## Additional analyses
 

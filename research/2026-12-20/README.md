@@ -6,9 +6,11 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What to try first
 
-For accuracy, prioritize the compact **P58** method with 15 networks. It passed the 15 historical comparisons and every deadline of the smaller disjoint-training pilots in GEOFON and [Chile](docs/fresh-results.md#fresh-chile-training-with-a-disjoint-calibration-fold) against the three-mixture baseline. The Chile result is especially sensitive to the network budget. The three-network P69, P78 and P82 variants all raised overall MAE at 1 s there after retraining. The other retraining results are pending in this snapshot.
+For accuracy, prioritize the compact **P58** method with 15 networks. It passed the 15 historical comparisons and every deadline of the first three smaller disjoint-training pilots in GEOFON, [Chile](docs/fresh-results.md#fresh-chile-training-with-a-disjoint-calibration-fold) and [INSTANCE](docs/fresh-results.md#fresh-instance-training) against the three-mixture baseline. The Chile result is especially sensitive to the network budget. The three-network P69, P78 and P82 variants all raised overall MAE at 1 s there after retraining. Across the first three pilots P58 averaged −4.60% overall and −40.53% for high labels. In Italy the average of the worst 1% of absolute residuals increased at 3 and 5 s. The five-catalogue retraining claim remains open.
 
 For a method that protects each large observation, see [the largest feasible upward correction](docs/scale.md). It has a characterization of when two feasible policies can be combined without losing protection. In the [earthquake study](docs/scale-results.md), the five-network locked variant reduced mean and high-label MAE in all 15 historical cells, with zero new threshold crossings and no individual high-label harm. It missed 1 s in the retrained Chile pilot. A [simple five-network average](docs/five-results.md) passed that pilot but does not protect individuals. In [28 other regression tasks](docs/scale-transfer.md), the interval method met the two targets in 49 of 56 directions against the same five forests pooled.
+
+[Removing the scale knots entirely](docs/continuum.md) leads to a proposed largest-class theorem. The stable rules that keep their decision when both endpoints shrink toward it form the largest class containing the fixed averages with a universally greatest feasible correction. This has a cost. On historical predictions, protecting every threshold left only a 0.17% average reduction on high labels at fifteen networks. [Protecting half-unit ranges while varying event weights](docs/continuum-results.md) gave 10.63% with zero high-label harm. The robust guarantee concerns the calibration law.
 
 For the machine learning question, [when can one distribution serve every tail price?](docs/posterior.md) gives a proposed characterization. [A full-menu test](docs/menu-law.md) finds rare but measurable conflicts. [Using them to correct individual forecasts](docs/menu-results.md) failed the joint objective. The [secondary specialist comparison](docs/menu-results.md#correction-to-a-secondary-comparison) now uses one designated network in both calibration and evaluation.
 
@@ -64,7 +66,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum
 do
     python -m "experiments.$module" || exit 1
 done
