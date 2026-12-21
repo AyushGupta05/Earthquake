@@ -4,6 +4,12 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
+## What looks most promising?
+
+**[Comparing forecasts by transferring residuals](docs/exchange-results.md)** gave smaller high-magnitude and overall errors at every deadline on all five original catalogues. The mean reductions were **38.02% and 4.88%** on separately retrained smaller networks, or **11.18% and 4.74%** when pooling the recordings. It also beat a fifteen-network ordinary ensemble in all 15 comparisons there. The [rule](docs/exchange.md) estimates how much to trust a forecast comparison after assigning the error from one earthquake to another. An important control with the same menu and only observed labels also passed all 15. The new estimator's incremental value is unresolved. This is a secondary experiment. The original primary methods and their failures remain below.
+
+The [mathematical result](docs/block-guard.md) concerns the cost of adapting to dependence. It gives a finite guarantee under independence and a proposed matching leading constant for bounded rare gains. The [first attempt](docs/pairing-guard.md) and its replacement both have serious finite-sample failures. This result concerns estimating gains, without a guarantee of lower forecast error.
+
 ## What happened on later earthquakes?
 
 **[The USGS time test passed](docs/usgs-results.md)** at each deadline. With zero M6+ calibration examples, P137, P58 and P66 coincided and reduced high error by 4.00% and overall error by 2.28%. A simpler tilted endpoint improved both by more. The [three-network test of residual borrowing](docs/protocol-146.md) reduced the two by 8.70% and 3.45%, with a larger sample showing 7.92% and 3.58%. This secondary comparison was specified before scoring. Only eight sequences support the primary high comparison. All six M6 calls by that three-network method at 5 seconds in the primary sample were false. These are estimates of magnitude, with no evidence of reliable warning decisions.
