@@ -89,3 +89,18 @@ python -m experiments.predictable_checks
 python -m experiments.predictable_numeric
 python -m experiments.predictable_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
 ~~~
+## Later events and full training
+
+These comparisons were specified in [P155](protocol-155.md) after examining earlier versions on these sources. A pair in the table gives percentage changes in overall and high MAE against the three mixture networks, in that order. Each entry passed both point criteria. The last column counts the simultaneous descriptive checks for each set of networks. Overlapping records make these rows dependent.
+
+| Test | 1 second | 3 seconds | 5 seconds | Simultaneous |
+|---|---:|---:|---:|---:|
+| [Full GEOFON](../results/predictable_risk/full/geofon_ledger.csv) | −3.80 / −15.12 | −5.61 / −21.95 | −5.90 / −23.76 | 3/3 |
+| [Later Japan](../results/predictable_risk/time/knet_ledger.csv) | −15.49 / −12.14 | −23.48 / −32.71 | −24.83 / −38.56 | 2/3 |
+| [Japan rotation](../results/predictable_risk/rotate/knet_ledger.csv) | −8.39 / −11.71 | −13.84 / −26.60 | −15.93 / −33.56 | 3/3 |
+| [Later USGS, capped](../results/predictable_risk/primary/mlaapde_ledger.csv) | −2.82 / −3.97 | −2.93 / −7.16 | −3.17 / −10.99 | 1/3 |
+| [Same fits, enlarged USGS test](../results/predictable_risk/enlarged/mlaapde_ledger.csv) | −3.27 / −6.55 | −3.14 / −6.56 | −3.44 / −9.27 | 2/3 |
+
+The [plug-in control](../results/predictable_risk/time/knet_other.csv) gave larger mean reductions in later Japan, 24.98% overall and 33.15% high vs 21.27% and 27.80%. In the rotation P153 added 571 false crossings and 890 true crossings. The later Japanese sample added 77 false and 350 true crossings. On full GEOFON the integrated model alone reduced overall MAE slightly more on average, 5.17% vs 5.11%, and high MAE slightly less, 19.52% vs 20.27%.
+
+The capped USGS calibration period contained zero M6+ cases. Among the new M6 crossings, two at each deadline, **all six were false** in the primary evaluation. The [expanded evaluation](../results/predictable_risk/enlarged/mlaapde_alerts.csv) added 34 false and four true above the same threshold across deadlines. Lower high MAE alone is insufficient evidence of reliable alerts.

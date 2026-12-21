@@ -12,7 +12,7 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 The [mathematical result](docs/block-guard.md) concerns the cost of adapting to dependence. It gives a finite guarantee under independence and a proposed matching leading constant for bounded rare gains. The [first attempt](docs/pairing-guard.md) and its replacement both have serious finite-sample failures. This result concerns estimating gains, without a guarantee of lower forecast error.
 
-[Estimating the full covariance of the comparisons](docs/menu-covariance.md) gives a proposed simultaneous guarantee for any fixed linear contrast. [Its first measurements](docs/gain-results.md) improved high-gain estimation on small samples but missed the GEOFON pilot at 1 and 3 seconds.
+[Estimating the full covariance of the comparisons](docs/menu-covariance.md) gives a proposed simultaneous guarantee for any fixed linear contrast. [Its measurements](docs/gain-results.md) improved high-gain estimation on small samples and passed 15/15 on the earlier networks but only 9/15 on the smaller retrained networks.
 
 ## What happened on later earthquakes?
 
@@ -24,7 +24,13 @@ In [Japan's five rotating folds](docs/japan.md), P58 passed all three deadlines,
 
 The [proxy diagnostic](docs/trim-vote.md) developed after seeing Japan put more weight on the tilted forecast and passed there. The endpoint alone still did better, and the diagnostic left **all 60** earlier calibration decisions examined in that report unchanged. The [USGS time split](docs/usgs-data.md) brings a separate obstacle. After removing sequences shared with later periods the primary calibration sample had no M6+ observations. The additional uncapped training run has two high calibration sequences.
 
-[Predictable weighting](docs/predictable-results.md) improved estimates of the benefit to rare cases in small calibration sets, yet simpler choices remained competitive. [Comparing every pair](docs/paired-oracle.md) relaxes a key assumption about stations with a common label. Its [exact examples](docs/paired-checks.md) show both a gain over a single learned weight and sensitivity to a wrong model. [Reassigning whole labels](docs/assignment.md) preserves observed magnitudes and their frequencies. [Exact calculations](docs/assignment-checks.md) show how a false assumption about relative probabilities can raise the error even when the method predicts a gain. [Limiting each adjustment](docs/origin.md) can reduce that damage. [Exact and simulated checks](docs/origin-checks.md) quantify the cost. A [new comparison using the analytic model mean](docs/protocol-164.md) aims to reduce the simulation burden.
+[Predictable weighting](docs/predictable-results.md) improved estimates of the benefit to rare cases in small calibration sets, yet simpler choices remained competitive. [Comparing every pair](docs/paired-oracle.md) relaxes a key assumption about stations with a common label. Its [exact examples](docs/paired-checks.md) show both a gain over a single learned weight and sensitivity to a wrong model. [Reassigning whole labels](docs/assignment.md) preserves observed magnitudes and their frequencies. [Exact calculations](docs/assignment-checks.md) show how a false assumption about relative probabilities can raise the error even when the method predicts a gain. [Limiting each adjustment](docs/origin.md) can reduce that damage. [Exact and simulated checks](docs/origin-checks.md) quantify the cost. A [new comparison using the analytic model mean](docs/excess.md) aims to reduce the simulation burden.
+
+**[Full-size GEOFON, later Japan and later USGS](docs/predictable-results.md#later-events-and-full-training)** each gave both point improvements with P153 at 1, 3 and 5 seconds. In later Japan the plug-in control still did better on average. All six new M6 crossings in the primary USGS test were false. These later analyses build on previous results from the same experiments.
+
+## How much of an estimated gain should we trust?
+
+The [pairwise approach](docs/paired-results.md) reduced high-gain estimation error against observed gains by 38.3% at 32 calibration groups and lost against a scalar model. [Assignment averaging](docs/assignment-results.md) even predicted a reduction in high pair error where the measured change was an increase. The [one-panel alternative](docs/excess.md) uses a known model mean and simulates only a correction. [Controlled calculations](docs/excess-checks.md) show a sharp practical tradeoff under a wrong model. [Stratification](docs/stratified-quantiles.md) can reduce simulation error for bounded differences of losses. These are separate estimation results. None proves a gain after forecast selection.
 
 ## Five-catalogue result
 
@@ -116,7 +122,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core
 do
     python -m "experiments.$module" || exit 1
 done
