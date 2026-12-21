@@ -131,6 +131,8 @@ The first and second columns link to the local plans and the implementations or 
 | [P113](protocol-113.md) | [Which relative-improvement paths are nested?](rays.md) | Theory and enumeration |
 | [P114](protocol-114.md) | [Calibrate on one set of sequences and correct the other](../experiments/ray_split.py) | 5 or 15 |
 | [P115](protocol-115.md) | [Protected rules in earlier and later California](../experiments/protected_transfer.py) | 15 |
+| [P116](protocol-116.md) | [Design corrections to reduce the risk of a harmful split](balanced.md) | Theory and enumeration |
+| [P117](protocol-117.md) | [Pool predictions and audit a single event split](../experiments/balanced_split.py) | 5 or 15 |
 
 ## Additional analyses
 
