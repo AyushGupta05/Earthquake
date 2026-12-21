@@ -15,6 +15,7 @@ from experiments.fresh_split import BUDGETS,prepare
 from experiments.head_panel import read_heads
 from experiments.ledger import context,record
 from experiments.paired_profiles import comparisons
+from experiments.projection import UniformBins
 from experiments.replay import DURATIONS,THRESHOLDS,median
 from experiments.replay_identity import file_id
 from experiments.screen import HEADS,read as historical
@@ -31,6 +32,18 @@ def pool(bank,ix):
     for h in HEADS[1:]:
         sl += bank[h][ix]
     return sl/len(HEADS)
+
+
+def pool_reference(p,tag):
+    """Match the archived comparator. California P03 stored an unrounded quantile."""
+    if tag != "ceed_local":
+        return median(p)
+    flat = p.reshape(-1,p.shape[-1])
+    out = np.empty(len(flat))
+    for start in range(0,len(flat),8192):
+        ix = slice(start,start+8192)
+        out[ix] = UniformBins(flat[ix]).quantile(.5)
+    return out.reshape(p.shape[:-1])
 
 
 def assignments(root,tag,ctx,t,scale):
@@ -114,7 +127,7 @@ def fit(root,tag,stage,ctx,t,r,controls,dest):
         rows = [dict(catalogue=tag,stage=stage,fold=k,**row) for row in logs]
         fits.extend(rows)
         save(folder,f"witness{k}",**certs)
-        np.testing.assert_array_equal(median(test[0]),controls["pool"][te])
+        np.testing.assert_array_equal(pool_reference(test[0],tag),controls["pool"][te])
         pred = apply(*test,t,coeff)
         out["internal"][te] = test[1]
         for name,q in pred.items():

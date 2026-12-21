@@ -45,6 +45,21 @@ The northern sample includes 109 M5+ records from 18 events in 12 sequences. Aft
 
 The raw station callable and batch path were compared on three examples per year and deadline. The maximum P49 differences in fold 0 were .00721 north and .00145 south. The [extractor](../experiments/temporal_tables.py) verifies the sizes, method roster, direct differences and joint signs, and reports maximum deviations by year and deadline. The full sample includes all comparison methods and references. The primary candidate also has annual and exclusion tables. No single-record inference logs are needed in the publication.
 
+## Earlier years with corrected source locations
+
+The P51 cohorts stay fixed. Applying the P53 source correction to the 2019–23 fits changes the weights learned by the networks and the subsequent calibration. The following are fold-zero P58 differences, method minus comparator, in magnitude units. The overall metric uses sampling weights to account for the subsample of small events. All eligible high observations were selected. Columns without M5+ use **overall MAE**.
+
+| 2014–18 | vs mix | M5+ vs mix | vs equal pool | M5+ vs equal pool |
+|---|---:|---:|---:|---:|
+| [North](../results/temporal/transfer/verified/nc_fold0_primary.csv) 1 s | −.003093 | −.285081 | +.001324 | −.330356 |
+| North 3 s | −.004305 | −.312935 | +.001172 | −.328165 |
+| North 5 s | −.005731 | −.335864 | +.000325 | −.322129 |
+| [South](../results/temporal/transfer/verified/sc_fold0_primary.csv) 1 s | −.004082 | −.235628 | +.010578 | −.197869 |
+| South 3 s | −.007935 | −.208316 | +.001596 | −.271281 |
+| South 5 s | −.003408 | −.248780 | −.000266 | −.242318 |
+
+The comparison to the original mixtures passed all six, including leave-one-sequence and equal-event checks. All six also passed for M4+. The equal pool won overall in five of six. The joint comparison to eqdgr passed in all three northern cells and one southern cell. The clean northern set still passed all three versus mix with 38 high recordings. The clean southern high-label set is empty. Both the [northern](../results/temporal/transfer/verified/nc_fold0_controls.csv) and [southern](../results/temporal/transfer/verified/sc_fold0_controls.csv) tables give the remaining controls.
+
 ## Later-year stress test
 
 [P59](protocol-59.md), [P61](protocol-61.md) and [P62](protocol-62.md) fix the primary P58 forecast at fold 0 and require separate northern and southern reports. The [2024–25 inventory](../results/forward_inputs.csv) has only seven M5+ northern recordings of two earthquakes in a **single** sequence and 32 M5+ southern recordings of two earthquakes in two sequences. A delete-sequence check on the first subset cannot be calculated. The full fixed assignment remains useful as a stress test. It is too small for a reliable inference about the average behavior on future large earthquakes.
@@ -82,3 +97,21 @@ python -m experiments.temporal_tables --period forward --split verified --folds 
 ~~~
 
 Run the table commands only after completing the corresponding transfer predictions. The last two are for the corrected models. Additional source folds should be summarized separately.
+## Transferring the protected corrections
+
+[P115](protocol-115.md) froze the order, interval and fixed-step rules learned in 2019–23 and repeated the comparison on both periods. The quantities below count deadlines passing the unrounded two-metric test for M5+ against the original mixture in fold zero. The last column uses the equal fifteen-member pool as reference for the same 12 cells. All the restricted corrections protect high labels **relative to mix**. No individual guarantee applies relative to the pool.
+
+| Rule | [North 2014–18](../results/protected/transfer/transfer_nc_fold0_comparison.csv) | [South 2014–18](../results/protected/transfer/transfer_sc_fold0_comparison.csv) | [North 2024–25](../results/protected/forward/forward_nc_fold0_comparison.csv) | [South 2024–25](../results/protected/forward/forward_sc_fold0_comparison.csv) | vs pool |
+|---|---:|---:|---:|---:|---:|
+| P58, unrestricted | 3 | 3 | 3 | 3 | 4 |
+| P95, intervals | 2 | 0 | 3 | 0 | 2 |
+| P98, event weighting | 2 | 0 | 3 | 0 | 2 |
+| P101, all scales | 0 | 3 | 3 | 3 | 0 |
+| P103, allowance | 2 | 0 | 3 | 0 | 1 |
+| P108, allocation | 2 | 0 | 3 | 0 | 0 |
+| Fixed .25 cap | 2 | 0 | 3 | 0 | 2 |
+| Half the .25-capped step | 3 | 0 | 3 | 0 | 0 |
+
+The fixed .25 step **raised** overall MAE by .006646, .006438 and .010719 in the later southern years, despite reducing high MAE by .19134, .18696 and .20082. Across both regions and periods it added 212 false and 237 true M5 crossings. Locking the thresholds removed the new crossings and left the joint count unchanged. P101 passed more cells but every improvement in M5+ MAE was below .002. A tiny improvement from nearly unchanged forecasts has a different practical meaning from P58's changes.
+
+These are comparisons on the same source fits and target observations. They are useful for rejecting overly broad transfer claims. They do not give independent validations of successive choices.

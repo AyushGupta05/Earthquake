@@ -4,7 +4,7 @@
 
 ABE uses two ordinary mixture networks and one distance-supervised equivariant network. A, the first mixture, is also the reference inside the adjustment. The two mixtures trade roles when A and B are exchanged. The vector of seed positions 012 was fixed before this test. All six ordered assignments use three neural networks at inference. The three ordinary networks used as the benchmark are a separate computation.
 
-## The first two historical replays
+## Historical replays
 
 Each number counts assignments out of six which reduced high-label MAE and did not raise overall MAE. The columns are in time order at 1, 3 and 5 seconds. They are repeated analyses of the same observations. None is an independent earthquake sample.
 
@@ -12,6 +12,7 @@ Each number counts assignments out of six which reduced high-label MAE and did n
 |---|---:|---:|---:|---:|
 | [GEOFON](../results/seeds/archive/geofon_seeds.csv) | 6 / 6 / 6 | 6 / 6 / 6 | 6 / 6 / 6 | 0 / 0 / 0 |
 | [Chile](../results/seeds/archive/chile_seeds.csv) | 6 / 6 / 6 | 3 / 6 / 6 | 6 / 6 / 6 | 0 / 0 / 0 |
+| [INSTANCE](../results/seeds/archive/instance_seeds.csv) | 6 / 6 / 6 | 6 / 6 / 6 | 6 / 6 / 6 | 0 / 0 / 0 |
 
 The Chile 1 s result depends on which question is asked. At worst overall MAE decreased by .002249 relative to the historical three mixtures. Against the assignment's own pool, the worst difference was **+.000023**. High-label MAE improved in all six cases. No assignment passed the paired criterion against the more expensive corrected five. Failure on a joint test does not imply the comparator wins both endpoints.
 
@@ -24,3 +25,4 @@ The Chile 1 s result depends on which question is asked. At worst overall MAE de
 * In [Chile](../results/seeds/archive/chile_precision.csv), using identical coefficients almost eliminated the 1 and 3 s maxima. At 5 s the maximum remained .000570 even with the same coefficient. One numerical mechanism cannot explain all discrepancies.
 
 These estimates are diagnostics on selected examples. The code does not establish a uniform error bound, nor has the smoothing variant been validated as a better predictor.
+For [INSTANCE](../results/seeds/archive/instance_precision.csv), the maximum prediction difference was .002250, compared with at most .00000088 in a member probability. The maximum difference under smoothing was .0000083 on the selected rows. As in GEOFON, this does not establish an accuracy benefit.

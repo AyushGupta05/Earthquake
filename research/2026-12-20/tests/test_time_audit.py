@@ -10,7 +10,8 @@ import pandas as pd
 from experiments.fresh_fit import write,token
 from experiments.replay_identity import file_id
 from experiments.stop_policy import build
-from experiments.time_audit import fit,triplet,MODES,pool
+from experiments.time_audit import fit,triplet,MODES,pool,pool_reference
+from experiments.projection import UniformBins
 from experiments.screen import HEADS
 from experiments.replay import median
 
@@ -38,6 +39,13 @@ class Tests(unittest.TestCase):
                 h.write(b"bad")
             with self.assertRaises(ValueError):
                 triplet(root,"geofon","archive",role)
+
+    def test_ceed_comparator(self):
+        x = np.random.default_rng(92).uniform(size=(2733,3,101))
+        expected = UniformBins(x.reshape(-1,101)).quantile(.5).reshape(x.shape[:-1])
+        self.assertTrue((median(x)!=expected).any())
+        np.testing.assert_array_equal(pool_reference(x,"ceed_local"),expected)
+        np.testing.assert_array_equal(pool_reference(x,"geofon"),median(x))
 
     def test_selection(self):
         rng = np.random.default_rng(74)

@@ -206,5 +206,17 @@
   "experiments/miss_budget.py": {
     "updated": "f3d6db093c3ebbd1eb5e942b4d477015f840aa39e058bea982ea53b8e6ba8004",
     "explanation": "P106 also checks the time-arithmetic header before loading the native code."
+  },
+  "experiments/time_audit.py": {
+    "updated": "91b5d9bae2ba67f900695cde4ead2943008ba0f21a72022b77086438cb8fce4f",
+    "explanation": "Reconstruct the P03 California pool comparator with its original double-precision uniform-bin quantile. Retain exact equality and keep the prediction rule and other catalogue readouts unchanged."
+  },
+  "experiments/field_audit.py": {
+    "updated": "f3c27bb6718c7be986e62655d240916cb5c7ba1219192c19a0fe01649bf93189",
+    "explanation": "Apply the original P03 California pool quantile consistently to both calibration and held-out values before fitting and verifying P77. The former float32 check could not match the double-precision control."
+  },
+  "tests/test_time_audit.py": {
+    "updated": "e0f08d4d05419cb9ed620670974c30a7226dfa43f07ee7421e9ac5ff763ff06d",
+    "explanation": "Exercise the two pool comparator conventions across a block boundary."
   }
 }

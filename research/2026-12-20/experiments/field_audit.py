@@ -14,9 +14,9 @@ from experiments.field_core import Problem
 from experiments.field_fit import train
 from experiments.ledger import record,context
 from experiments.paired_profiles import comparisons
-from experiments.replay import DURATIONS,THRESHOLDS,median
+from experiments.replay import DURATIONS,THRESHOLDS
 from experiments.stopping_users import inputs
-from experiments.time_audit import assignments,bank_data,triplet,STAGES
+from experiments.time_audit import assignments,bank_data,triplet,STAGES,pool_reference
 
 
 def clipped(pair,y,w,other):
@@ -55,8 +55,8 @@ def fit(root,tag,stage,ctx,t,r,ctrl,dest):
         else:
             cal,test = bank_data(root,tag,role,scale,r,ctrl["eqdgr"],uid)
         (pc,_,rc,ec),(pt,rt,et) = cal,test
-        np.testing.assert_array_equal(median(pt),ctrl["pool"][te])
-        p = median(pc).astype(float)
+        np.testing.assert_array_equal(pool_reference(pt,tag),ctrl["pool"][te])
+        p = pool_reference(pc,tag).astype(float)
         h = ctrl["pool"][te].astype(float)
         np.add.at(seen,te,1)
         tables = {}
