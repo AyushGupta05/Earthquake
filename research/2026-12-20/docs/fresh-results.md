@@ -1,5 +1,7 @@
 # What survives matching the network budget?
 
+**[The complete 15-network pilot](pilot-results.md)** supersedes the interim totals below. The three-member results are a separate experiment.
+
 ## Three networks per method
 
 [P69](protocol-69.md) fixes one network under each of three likelihoods. The comparator has the same three initializations, each using the ordinary mixture likelihood. There are also comparisons with a pooled median of the **same three** networks and a correction fitted to the homogeneous networks. Across the five historical catalogues, every permutation of the three initialization indices passed both point criteria against the historical mixture at each deadline. This is sensitivity to initialization assignments within the available models. The six permutations share trained networks.

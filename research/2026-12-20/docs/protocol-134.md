@@ -1,0 +1,13 @@
+# P134. How much can two pieces of evidence depend on the same earthquake or sensor?
+
+21 December 2026, 11:42 UTC. The last CWA neural pilot training run is finishing. I have not seen its scores, any Japanese models, or any P133 results. The previous 15-network study has a shared P58 coefficient fitted to the high-label calibration panel. Its two draws can come from a single earthquake sequence and from the same station. The concern is strongest when a few groups supply most of the evidence. This is an exploratory proposal. The older test choices stay unchanged.
+
+## Mathematical target
+
+Use the useful and harmful movement lengths of P49 and P58 as two colors of mass on edges of a bipartite graph. One endpoint names the sequence, the other the station. Sum across the three deadlines. Normalize to a probability distribution over colored edges. Seek couplings of two draws with the stated marginal that **simultaneously minimize the collision probability for every individual vertex**. Allow unavoidable repeats. No record or group may be excluded to obtain feasibility. Condition on the observation weights.
+
+* Establish existence via bipartite flow integrality. Derive sharp bounds on the probability of agreement about useful movement, without constructing an array with one entry per pair of records. Try a description using residual mass split by color and a small family of Hall obstructions. Verify all formulations against an independently generated transport linear program. Check random small and degenerate cases including only one sequence or site, and test both LP endpoints. Include examples showing where local vertex conditions alone are insufficient.
+* For a feasible coupling use the P58 pair objective, including its factor two for agreement about harmful movement. Optimize maximum regret relative to the best interpolation coefficient that knows the coupling. Compare with maximizing the uncentered loss before taking the decision, independent draws, and deleting colliding pairs without restoring their marginals. Report sharply calculable regret, the range of possible decisions and the limits of any forecast claim. Calibration-pair regret is not test MAE.
+* Study how many grouping dimensions can be protected this way. Include a counterexample if simultaneous vertexwise minimum collision is not generally possible on three axes. Check related work on dependent rounding, marginal transport and crossing families. Mathematical originality must still be assessed.
+
+If the mathematical and numerical checks pass, test the resulting interpolation on exactly the two P58 endpoints with the original inputs and row weights. Retain all competing estimators. A later protocol will set the details before scoring the new pair method.

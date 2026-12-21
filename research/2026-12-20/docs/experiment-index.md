@@ -82,7 +82,7 @@ The first and second columns link to the local plans and the implementations or 
 | [P60](protocol-60.md) and [P63](protocol-63.md) | Hold out whole sequences for **all** decision fitting, using a specified fallback on unsupported folds | 15 |
 | [P64](protocol-64.md) and [P65](protocol-65.md) | Determine [optimal parallel depth](parallel.md) of the repair | theory |
 | [P66](protocol-66.md) | Weight the specialist by [event–station connectivity](../experiments/connectivity.py) | 15 |
-| [P67](protocol-67.md) | [Retrain](fresh.md) with separate training, calibration and evaluation sequences, including matched controls | 3 or 15 |
+| [P67](protocol-67.md) | [Retrain](fresh.md) with separate training, calibration and evaluation sequences and [all five pilot results](pilot-results.md) | 3 or 15 |
 | [P68](protocol-68.md) | [One clipped cutoff per pair](clipped-order.md) and a lower bound for a finite alphabet | theory and 15 |
 | [P69](protocol-69.md) | [Three different likelihoods](../experiments/triplet.py), matching the network count of the free reference | 3 |
 | [P70](protocol-70.md) | Evaluate all [monotone reporting rules](reporting-time.md) with shared scores | audit |

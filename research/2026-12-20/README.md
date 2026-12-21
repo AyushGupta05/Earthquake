@@ -4,6 +4,12 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
+## Five-catalogue result
+
+**[P58 and P66 both passed all 15 smaller retraining comparisons](docs/pilot-results.md)** at 1, 3 and 5 seconds. P58 reduced high-magnitude MAE by 34.70% and overall MAE by 4.33%, averaging percentage changes equally across comparisons. P66 reduced them by 35.19% and 4.63% and passed against all six reference methods. Pooling individual records instead gives 6.60% and 8.78% high-magnitude reductions. Taiwan supplies 95% of the high records.
+
+For the next full-size run, keep P58 as the primary method, P66 as its station extension and the tilted endpoint alone as a serious competitor. The simpler endpoint beat P58 on both errors in 14 pilot comparisons. It passed just seven of 15 against the equal pool using the historical networks with strict prefixes. Individual errors and false threshold crossings can increase, and neither proposed method passed every statistical or worst-residual check. These pilots retrained 675 smaller networks on familiar catalogues.
+
 ## What to try first
 
 A [new test of later information](docs/bag-results.md) found that a model trained using five-second forecasts can improve much earlier decisions. A teacher using the current deadline worked about as well. The [optimization result](docs/bag-frontier.md) explains when the training uncertainty can be summarized by a single assignment of labels. The [Japan plan](docs/protocol-130.md), [data audit](docs/protocol-131.md) and [reproduction commands](docs/protocol-132.md) cover a separate chronological test on a public network.
@@ -16,7 +22,7 @@ The [corrected northern California check](docs/california.md) has now been run s
 
 A [randomized audit](docs/ray-results.md) identified a limit on what can be certified from some earthquake sequences about the others. A fixed upward step of at most .25 toward P58, stopping at the high cutoff, gained 11.96% on high labels and 1.43% overall in historical replay without harming a single high label. It increased the number of false threshold crossings. In the [four California transfer panels](docs/california.md#transferring-the-protected-corrections) the same step passed only five of twelve comparisons.
 
-For accuracy, prioritize the compact **P58** method with 15 networks. It passed the 15 historical comparisons and every deadline of the first four smaller disjoint-training pilots in GEOFON, [Chile](docs/fresh-results.md#fresh-chile-training-with-a-disjoint-calibration-fold), [INSTANCE](docs/fresh-results.md#fresh-instance-training) and [STEAD](docs/fresh-results.md#fresh-stead-training) against the three-mixture baseline. The Chile result is especially sensitive to the network budget. The three-network P69, P78 and P82 variants all raised overall MAE at 1 s there after retraining. Across these four pilots P58 averaged −4.98% overall and −42.42% for high labels. It worsened 660 individual high-label errors across deadlines. In Italy the average of the worst 1% of absolute residuals increased at 3 and 5 s. The five-catalogue retraining claim remains open.
+The three-network P69, P78 and P82 variants all raised overall MAE at 1 s in the Chile pilot. That makes the compute-matched comparisons especially relevant.
 
 Could ordinary averaging explain this? [A hindsight comparison](docs/blend-results.md) gives the competitor every test label. No convex blend of three point forecasts with separate weights per fold could match both P58 errors in any of the 15 historical cells. Giving the competitor an additive offset let it improve on both in five. A [second randomized audit](docs/balance-results.md) found that the simpler event-level correction outperformed the proposed allocation in the main comparison.
 
