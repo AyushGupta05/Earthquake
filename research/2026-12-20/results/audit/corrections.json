@@ -238,5 +238,21 @@
   "experiments/trim_proxy.py": {
     "updated": "fcaaecf2e4a9a94dffd8cd18e4cf90ac755297f4fccf16f21221bd04bd157912",
     "explanation": "Use explicit elementwise sums and contractions for dense one-dimensional products after BLAS raised matmul warnings on larger calibration panels. No LP constraint, cost, normalization, endpoint or decision definition changed. Re-run every diagnostic and prediction comparison."
+  },
+  "experiments/menu_covariance.py": {
+    "updated": "d012fa4b25b7ca53da24107bdead9d348ef0ebccf858bdcacbd002bf2f2e333d",
+    "explanation": "The first P151 dataset stopped before producing scores when independent numerical rank truncation in K and K plus scaled W violated a covariance limit by 1.14e-6. Compute a single joint SVD of the two truncated factors instead. Keep the original abort threshold. The same case now has a 1.17e-12 residual."
+  },
+  "tests/test_menu_covariance.py": {
+    "updated": "a61063c5dd76cbd8f3d7c0e0e4772f490405e521fce676fc2bf43d7380d0b05c",
+    "explanation": "Added 75 nearly dependent small-matrix examples after P151's precision check."
+  },
+  "experiments/menu_policy.py": {
+    "updated": "434281b5b47bb345057bd891688c665551d358eda0bacd7f3f529fe4c897f751",
+    "explanation": "After the capped USGS gain audit and before inspecting the Japanese rotation or uncapped USGS scores, rescale the P145_law diagnostic to unconditional gain units. The original rounded P145_law decision is retained. Recompute capped USGS and restart the five pilots before reading their P152 results."
+  },
+  "tests/test_menu_policy.py": {
+    "updated": "21c5484657d90ebeb4b2a437db40abad514f191355ea9d70cd6e216157c7369a",
+    "explanation": "Require the unnormalized design gain and the exact original P145_law plan in one comparison."
   }
 }
