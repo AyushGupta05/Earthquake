@@ -179,3 +179,14 @@ The files named **freeze** under results record selected design and code hashes.
 [P148](pairing-guard.md) and [P149](block-guard.md) study dependence between transferred residuals. [P150–152](menu-covariance.md) extend them to all contrasts with [initial results](gain-results.md). [P153–155](predictable.md) treat the model as a source of conditional information. [Exact, simulated and fitted comparisons](predictable-results.md) examine how much to borrow.
 
 [P156–158](paired-oracle.md) give a weaker assumption where different stations can have different beliefs about the same label. [Small systems](paired-checks.md) isolate the effect of the assumptions and failures under drift. [P159](protocol-159.md), [P160](protocol-160.md) and [P161](protocol-161.md) propose averaging assignments of recorded labels and testing a separate fallback when there are none above the cutoff.
+[P156 empirical tests](paired-results.md) compare paired smoothing, observation and model averaging. [The full reassignment study](assignment-results.md) finds an incorrect prediction of improvement on 28 familiar problems. [P162–163](origin.md) protect the starting estimate along an assignment path. [P164–166](excess.md) exploit a known conditional mean, with [finite checks](excess-checks.md) and [P167](stratified-quantiles.md) on stratification.
+
+[P168](protocol-168.md) and [P169](protocol-169.md) define an independent set of 25 regression problems. The [source roles](../results/ctr_sources.csv) and [input summaries](../results/ctr_index.csv) give the pinned versions. After the environment and native code setup in the project guide, run the following in order.
+
+~~~sh
+python -m experiments.ctr_sources prepare --download
+python -m experiments.ctr_sources fit
+python -m experiments.ctr_eval pair
+python -m experiments.ctr_eval simulated
+python -m experiments.ctr_eval report
+~~~
