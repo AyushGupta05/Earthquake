@@ -8,11 +8,15 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 **[Japan's chronological test failed at all three deadlines](docs/japan.md).** P58 reduced ordinary MAE by 10.75% on average and raised M6+ MAE by 8.00%. The rule assigned 0.10% weight to a tilted forecast that would have reduced both errors, by 21.09% and 34.85%. Those controls were fixed before training. The test includes ten large events from seven sequences. The [study of repeated evidence](docs/pairing-results.md) also failed to fix this. A simpler residual regressor and a fixed half step are serious alternatives.
 
+The [proxy diagnostic](docs/trim-vote.md) developed after seeing Japan put more weight on the tilted forecast and passed there. The endpoint alone still did better, and the diagnostic left **all 60** earlier calibration decisions examined in that report unchanged. The [USGS time split](docs/usgs-data.md) brings a separate obstacle. After removing sequences shared with later periods the primary calibration sample had no M6+ observations. The additional uncapped training run has two high calibration sequences.
+
 ## Five-catalogue result
 
 **[P58 and P66 both passed all 15 smaller retraining comparisons](docs/pilot-results.md)** at 1, 3 and 5 seconds. P58 reduced high-magnitude MAE by 34.70% and overall MAE by 4.33%, averaging percentage changes equally across comparisons. P66 reduced them by 35.19% and 4.63% and passed against all six reference methods. Pooling individual records instead gives 6.60% and 8.78% high-magnitude reductions. Taiwan supplies 95% of the high records.
 
 The fixed full-size comparison keeps P58 as the primary method, P66 as its station extension and the tilted endpoint alone as a competitor. The simpler endpoint beat P58 on both errors in 14 pilot comparisons. It passed just seven of 15 against the equal pool using the historical networks with strict prefixes. Individual errors and false threshold crossings can increase, and neither proposed method passed every statistical or worst-residual check. These pilots retrained 675 smaller networks on familiar catalogues.
+
+**[Full-size GEOFON](docs/full-geofon.md)** is the first completed full retraining run, with 135 model fits. P66 reduced overall MAE by 5.01% and M7+ MAE by 19.04%, averaged over three deadlines. The tilted endpoint alone reduced both errors further at all three. The [supervised controls](docs/yardstick.md) give a second serious challenge. One selector passed 15/15 historical comparisons and 14/15 pilots. Changing the selection reference reversed those counts.
 
 ## What to try first
 

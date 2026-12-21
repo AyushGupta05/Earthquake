@@ -230,5 +230,13 @@
   "experiments/pair_vote.py": {
     "updated": "c249f96452847453da2e44305b6a20c614bd442fd0a44c62fa48a639e2096981",
     "explanation": "P135. Replace the BLAS vector product in the deleted-pair control with an explicit sum of nonnegative terms and check finiteness after floating-point warnings. Neither the main objective nor its fitting code changed."
+  },
+  "experiments/trim_checks.py": {
+    "updated": "8071b10f1313ca95c7d99ab9af2d90fb3829c26bf55413bcf68902d2444504f8",
+    "explanation": "In the independent dense verification, use explicit sums instead of three small matrix products with Apple BLAS warnings, and require finite errors. Repeated all 1,200 cases with RuntimeWarnings promoted to exceptions. All counts agreed and all summary numbers differed by less than 1e-12. No model or linear program changed."
+  },
+  "experiments/trim_proxy.py": {
+    "updated": "fcaaecf2e4a9a94dffd8cd18e4cf90ac755297f4fccf16f21221bd04bd157912",
+    "explanation": "Use explicit elementwise sums and contractions for dense one-dimensional products after BLAS raised matmul warnings on larger calibration panels. No LP constraint, cost, normalization, endpoint or decision definition changed. Re-run every diagnostic and prediction comparison."
   }
 }

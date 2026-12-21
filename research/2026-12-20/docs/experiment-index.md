@@ -163,7 +163,9 @@ The first and second columns link to the local plans and the implementations or 
 
 ## External comparisons and repeated evidence
 
-[P130–132](japan.md) test the frozen learner in Japan. [P133](protocol-133.md) fits supervised controls with the same predictions and covariates. [P134](pairing.md) derives sharp constraints on agreement with two crossed sources of repeated evidence. [P135](pairing-results.md) compares the resulting coefficient with the original rule, unrestricted pairs and pair deletion.
+[P130–132](japan.md) test the frozen learner in Japan. [P133](yardstick.md) fits supervised controls with the same predictions and covariates. [P134](pairing.md) derives sharp constraints on agreement with two crossed sources of repeated evidence. [P135](pairing-results.md) compares the resulting coefficient with the original rule, unrestricted pairs and pair deletion.
+
+[P136](trim-theory.md) and [P144](protocol-144.md) investigate how much paired forecast disagreement must be removed to obtain dominance across thresholds and deadlines. [P137](trim-vote.md) uses the resulting statistic as a floor in the original decision. [P138–P143](usgs-data.md) define a chronological USGS test, an expanded test panel and a full-data sensitivity. The first P67 full-width comparison is in [GEOFON](full-geofon.md).
 
 ## Status of the fixed tests
 
