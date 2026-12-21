@@ -99,6 +99,11 @@ The first and second columns link to the local plans and the implementations or 
 | [P81](protocol-81.md) | [Two directions of 28 regression tasks](interval-results.md#beyond-seismology) | 5 forests |
 | [P82](protocol-82.md) | [Learn with a deadline constraint](interval-results.md) | 3 or 15 |
 | [P83](protocol-83.md) | [Protect thresholds or every high label](boundaries.md) | 3, 5 or 15 |
+| [P84](protocol-84.md) | Transfer of the deadline restriction to earlier and later California | 15 |
+| [P85](protocol-85.md) | [One distribution across prices](posterior.md) and three-query contradictions | 3 or 15 |
+| [P86](protocol-86.md) | [Full menu feasibility](menu-law.md) with median ties | 3 or 15 |
+| [P87](protocol-87.md) | [Minimum number of distributions](menu-size.md) when the cutoff is known first | 3 or 15 |
+| [P88](protocol-88.md) | [Conflict as a correction signal](menu-results.md) | 3 or 15 |
 
 ## Additional analyses
 

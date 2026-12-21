@@ -38,7 +38,7 @@ def predictor(root,rules,tag,stage,k):
     return policy,file_id(p)
 
 
-def calibrated(root,rules,tag,stage,ctx,refs):
+def calibrated(root,rules,tag,stage,ctx,refs,with_held_expert=False):
     three = stage.startswith("three-")
     scale = stage.removeprefix("three-")
     scale = "archive" if scale=="prefix" else scale
@@ -59,13 +59,21 @@ def calibrated(root,rules,tag,stage,ctx,refs):
             training,held = bank_data(root,tag,role,scale,refs["mix"],refs["eqdgr"],uid)
         policy,digest = predictor(root,rules,tag,stage,k)
         p,_,r,expert = training
-        # The held matrices here are deliberately unused. Test decisions are
-        # made with the previously saved outputs from each single deadline.
+        # In the three-network control, refs["eqdgr"] is a separate three-seed
+        # competitor. Use the designated specialist alone on both sides of the split.
+        test_expert = held[2]
+        if test_expert.shape!=(len(te),3) or not np.isfinite(test_expert).all():
+            raise ValueError("Missing test specialist")
+        if not three:
+            np.testing.assert_array_equal(test_expert,refs["eqdgr"][te])
         del held
         for j,d in enumerate(DURATIONS):
             a = policy.epochs[d].estimate(p[:,j],r[:,j],station[ix],spec[ix,j],
                                           u[ix,j],places[ix],policy.g,True)
-            yield role,j,d,policy.g,digest,(a["P58_anchor"],a["P58_tilt"],expert[:,j])
+            panel = (a["P58_anchor"],a["P58_tilt"],expert[:,j])
+            if with_held_expert:
+                panel += (test_expert[:,j],)
+            yield role,j,d,policy.g,digest,panel
         del training,p,r,expert
 
 
@@ -77,13 +85,13 @@ def run(root,rules,dest,tag,stage):
     folder.mkdir(parents=True,exist_ok=True)
     counts = np.zeros((len(ctx["y"]),3),np.int8)
     prior_all = np.full_like(refs["mix"],np.nan,dtype=float)
-    for role,j,d,g,digest,cal in calibrated(root,rules,tag,stage,ctx,refs):
+    for role,j,d,g,digest,cal in calibrated(root,rules,tag,stage,ctx,refs,True):
         ix,te,k = role.panel,role.test,role.testfold
-        test = bank["anchor"][te,j],bank["tilt"][te,j],refs["eqdgr"][te,j]
+        test = bank["anchor"][te,j],bank["tilt"][te,j],cal[3]
         a,b,_ = test
         np.testing.assert_allclose(a+g*(b-a),bank["full"][te,j],atol=1.e-9,rtol=0.)
         prior_all[te,j] = forecast(a,bank["full"][te,j],d)
-        values,model,stats = experiment(*cal,ctx["y"][ix],role.weights,ctx["seq"][ix],t,
+        values,model,stats = experiment(*cal[:3],ctx["y"][ix],role.weights,ctx["seq"][ix],t,
                                         g,g*np.sqrt(d/5.),test)
         for name,value in values.items():
             if name not in out:

@@ -37,3 +37,25 @@ The [three-network GEOFON pilot](../results/three/pilot/geofon_ledger.csv) also 
 ## Correction to the fourth deposit
 
 The text in commit 0081e604 described two counts as M4. For the first four historical sets the 2,164 additional false and 18 lost true crossings used the catalogue-specific large-label thresholds. At an exact M4 cutoff on labels and forecasts the corresponding counts are 6,322 and 3,282. At 3.95 on forecasts and M4 on labels they are 6,662 and 3,466. In the 15-network GEOFON pilot 301 additional false crossings are for M7. There were 623 additional false crossings at M4, or 605 with 3.95 on forecasts. This was a prose error. [Independent recounts and protections](boundaries.md) checked both columns of the existing tables and added separate M4 tables. No MAE values changed.
+## Fresh Chile training with a disjoint calibration fold
+
+The [P67 reduced pilot](fresh.md) tests the same examples with retrained networks, a smaller training budget and a separate calibration fold. Chile contributes 505,666 recordings, including 103 M6+ records from just 12 events in eight sequences. Each entry is change in overall MAE followed by change in high-label MAE relative to the newly trained three-mixture baseline. Negative is better.
+
+| Budget and rule | 1 s | 3 s | 5 s |
+|---|---:|---:|---:|
+| 3, P69 | **+.002751** / −.871380 | −.001971 / −1.453085 | −.002777 / −1.482122 |
+| 3, P78 | **+.002951** / −.556438 | −.001529 / −1.240882 | −.002777 / −1.482122 |
+| 3, P82 | **+.002805** / −.625356 | −.001615 / −1.356701 | −.002824 / −1.452003 |
+| 15 mixtures | −.000533 / **+.050212** | −.000634 / −.006516 | −.000867 / **+.007363** |
+| 15, P58 | −.001411 / −.890263 | −.008905 / −1.463804 | −.012438 / −1.546513 |
+| 15, P66 | −.000628 / −.889746 | −.008727 / −1.463069 | −.012764 / −1.545713 |
+| 15, P78 | −.001729 / −.543721 | −.008589 / −1.261859 | −.012438 / −1.546513 |
+| 15, P82 | −.001750 / −.618744 | −.008633 / −1.367051 | −.012443 / −1.524709 |
+
+**The three-network result does not fully reproduce.** All six assignments of P69 failed at 1 s and passed at 3 and 5 s. Its own equal pool already had an overall MAE increase of .007506 for the designated assignment at 1 s. Correction reduced that increase to .002751. Applying the compact correction to the three ordinary mixtures instead passed all three, with smaller high-label gains. That homogeneous variant passed only eight of 15 original comparisons in historical replay.
+
+**The 15-network test passed.** Both P58 and P66 improved the two errors at all three deadlines against mix, mixdgr, eqdgr, the heterogeneous median pool, ordinary aggregation and 15 free mixtures. Relative to mix, P58 reduced overall error by 0.57%, 4.03% and 5.70% and high-label error by 39.25%, 68.07% and 72.39%. The family-adjusted upper bounds missed at 1 s. P82 improved on P78 at 1 and 3 s but lost .021804 high-label MAE at 5 s. Against P58, P82 gave up high-label accuracy at all three deadlines. This comparison argues for keeping the unmodified compact rule in the larger budget test.
+
+The large reductions reflect the difficulty of this pilot's trained baseline. They cannot be extrapolated to new earthquakes, other training budgets or operational performance. The 15-network and three-network predictions use different banks, so attributing all of their difference to the number of models would be misleading.
+
+[Matched pilot](../results/fresh/pilot/matched/chile_ledger.csv) · [Three members](../results/three/pilot/chile_ledger.csv) · [Assignments](../results/three/pilot/chile_seeds.csv) · [P82 at 15](../results/deadline/pilot/chile_controls.csv) · [P82 at three](../results/deadline/three-pilot/chile_controls.csv)

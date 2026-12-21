@@ -6,6 +6,10 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What to try first
 
+For accuracy, prioritize the compact **P58** method with 15 networks. It passed the 15 historical comparisons and every deadline of the smaller disjoint-training pilots in GEOFON and [Chile](docs/fresh-results.md#fresh-chile-training-with-a-disjoint-calibration-fold) against the three-mixture baseline. The Chile result is especially sensitive to the network budget. The three-network P69, P78 and P82 variants all raised overall MAE at 1 s there after retraining. The other retraining results are pending in this snapshot.
+
+For the machine learning question, [when can one distribution serve every tail price?](docs/posterior.md) gives a proposed characterization. [A full-menu test](docs/menu-law.md) finds rare but measurable conflicts. [Using them to correct individual forecasts](docs/menu-results.md) failed the joint objective. The [secondary specialist comparison](docs/menu-results.md#correction-to-a-secondary-comparison) now uses one designated network in both calibration and evaluation.
+
 For the three-network setting, start with the [deadline study](docs/interval-results.md). One model per likelihood with a conservative adjustment at 1 s improved both MAEs in all 15 historical comparisons with the original baseline and all 15 with the same three models pooled. The simple schedule averaged −1.70% overall and −18.42% for large labels against the original baseline. A [learned combination](docs/interval-rule.md) gave −1.73% and −18.82%. Nearby choices reached the same number of wins. There is no clear evidence yet that learning this last step is necessary. [Decision counts](docs/boundaries.md) give the costs and outcomes when preserving thresholds.
 
 The [budget comparison](docs/fresh-results.md#correction-to-the-fourth-deposit) corrects two threshold names in the fourth deposit. The earlier counts referred to each catalogue's large-label cutoff. M4 results are tabulated separately.
