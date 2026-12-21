@@ -126,7 +126,10 @@ The first and second columns link to the local plans and the implementations or 
 | [P108](protocol-108.md) | [Transfer the ordering to held-out earthquakes](movement-results.md) | 5 or 15 |
 | [P109](protocol-109.md) | [Reallocate the correction on 28 other datasets](movement-results.md#does-reallocation-ever-help-against-a-scalar) | 5 or 9 forests |
 | [P110](protocol-110.md) | [Exact worst-case deterioration under a priority shift](priority-shift.md) | Theory and audit |
-| [P111](protocol-111.md) | [Six assignments for two ordinary and one specialist network](../experiments/paired_seeds.py) | 3 |
+| [P111](protocol-111.md) | [Six assignments for two ordinary and one specialist network](seeds.md) | 3 |
+| [P112](protocol-112.md) | [Compare a single station to a batch](seeds.md#one-station-versus-a-batch) | 3 |
+| [P113](protocol-113.md) | [Which relative-improvement paths are nested?](rays.md) | Theory and enumeration |
+| [P114](protocol-114.md) | [Calibrate on one set of sequences and correct the other](../experiments/ray_split.py) | 5 or 15 |
 
 ## Additional analyses
 

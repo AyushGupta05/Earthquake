@@ -76,3 +76,19 @@ P58 passed against the free mixture, fifteen free mixtures, the equal heterogene
 Across these first three retraining pilots P58 passed nine of nine ordinary comparisons against each of the six controls. Relative to the three-member free mixture, it reduced overall MAE by 4.60% and high-label MAE by 40.53% on average. It passed nine of nine multiplicity-profile and leave-one-sequence tests, seven of nine residual-band checks and eight of nine family checks. This subset does not establish a five-catalogue result. These fits use smaller models and only a sample of training records. The same development earthquakes have been evaluated repeatedly.
 
 [Ledger](../results/fresh/pilot/matched/instance_ledger.csv) · [Paired comparisons](../results/fresh/pilot/matched/instance_paired.csv) · [Fit inventory](../results/fresh/pilot/matched/instance_network.csv) · [Single-station checks](../results/fresh/pilot/matched/instance_station.csv)
+
+## Fresh STEAD training
+
+Across **996,894** held-out recordings, the 1,676 M5+ records come from 718 earthquakes in 456 sequences. All 135 fits finished. Entries are computed using the same smaller training budget and disjoint calibration as in the other pilots. The protected variant is [P95 with threshold locks](scale-results.md) using the same fifteen members.
+
+| Time | Overall MAE, mixture → P58 | M5+ MAE, mixture → P58 | Change in both MAEs for locked P95 |
+|---|---:|---:|---:|
+| 1 s | .32076 → .30615 | 1.37573 → .82069 | −2.37% / −25.47% |
+| 3 s | .28378 → .26642 | 1.29831 → .64326 | −3.16% / −32.34% |
+| 5 s | .26990 → .24914 | 1.29203 → .60075 | −4.10% / −33.15% |
+
+P58 passed against the ordinary three mixtures, fifteen ordinary mixtures, the heterogeneous pool, ordinary correction, mixdgr and eqdgr separately at 1, 3 and 5 s. The simple heterogeneous pool itself increased overall MAE by .00078 at 1 s. The largest sample discrepancy between a CPU singleton and a P58 batch was .000723 at 3 s. P58 raised 205 individual high-label errors across the three deadlines and added 3,688 false M5 crossings. Locked P95 changed no decisions at the four protected thresholds and raised no individual high-label error. Both rules passed the residual-band, family and event diagnostics at all three deadlines in STEAD.
+
+Across the **first four pilots** P58 passed all 12 comparisons against each of the six controls. Changes against the ordinary three averaged −4.98% overall and −42.42% high. Event, exposure and deletion diagnostics passed 12, the residual band 10 and the family check 11. There were 660 individually harmed high observations and 8,990 new false high-threshold crossings. The P66 alternative achieved similar averages, −5.00% and −42.42%, but its event, exposure and deletion checks each dropped to 11. These counts and comparisons remain separate from full-sized retraining.
+
+[Ledger](../results/fresh/pilot/matched/stead_ledger.csv) · [Network runs](../results/fresh/pilot/matched/stead_network.csv) · [Single-station checks](../results/fresh/pilot/matched/stead_station.csv) · [P95](../results/scales/15/pilot/stead_ledger.csv) · [P98](../results/scale_coverage/15/pilot/stead_ledger.csv) · [P103](../results/allowance/15/pilot/stead_ledger.csv)

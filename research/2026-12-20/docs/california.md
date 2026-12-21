@@ -49,6 +49,32 @@ The raw station callable and batch path were compared on three examples per year
 
 [P59](protocol-59.md), [P61](protocol-61.md) and [P62](protocol-62.md) fix the primary P58 forecast at fold 0 and require separate northern and southern reports. The [2024–25 inventory](../results/forward_inputs.csv) has only seven M5+ northern recordings of two earthquakes in a **single** sequence and 32 M5+ southern recordings of two earthquakes in two sequences. A delete-sequence check on the first subset cannot be calculated. The full fixed assignment remains useful as a stress test. It is too small for a reliable inference about the average behavior on future large earthquakes.
 
+The designated model completed the unmodified later-year test on 21 December at 08:35 UTC. The following changes are in magnitude units. Negative means an improvement. Each M5+ column compares exactly the same recordings. The last two columns show overall changes against the stronger alternatives. P58 improved M5+ versus both alternatives in every row.
+
+| Region and deadline | Overall vs mix | M5+ vs mix | M4+ vs mix | Overall vs pool | Overall vs eqdgr |
+|---|---:|---:|---:|---:|---:|
+| [North](../results/temporal/forward/verified/nc_fold0_primary.csv) 1 s | −.006125 | −.060349 | **+.02796** | −.002288 | −.013218 |
+| North 3 s | −.007146 | −.106463 | **+.00100** | −.001355 | −.006610 |
+| North 5 s | −.008430 | −.255424 | −.01834 | −.001409 | −.005308 |
+| [South](../results/temporal/forward/verified/sc_fold0_primary.csv) 1 s | −.000164 | −.374765 | −.01612 | **+.012616** | **+.014624** |
+| South 3 s | −.008453 | −.351885 | −.01022 | **+.002590** | **+.011332** |
+| South 5 s | −.006637 | −.404931 | −.01239 | **+.000625** | **+.002521** |
+
+This is 3/3 against all three comparators in the north and 3/3 against the original mixture in the south. **Southern overall MAE increased versus the fifteen-member pool and versus eqdgr at all deadlines.** The southern improvement over the ordinary mixture at 1 s was only .045%. It reversed when weighting events equally, when limiting to native 100 Hz records and on the 2024 rows alone. The signs against the ordinary mixture survived the predefined clean filter on the combined years in both regions. In the north there are 69,207 total records, 409 M4+ records in 25 sequences and no M5+ records in 2025. In the south the counts are 84,217 total and 510 M4+ records in 25 sequences.
+
+### Each of the four M5+ events
+
+Cells show P58 MAE followed by the range of its station predictions. Ranges are extrema, not uncertainty intervals. Refer to the [northern](../results/forward/verified/forward_nc_fold0_events.csv) and [southern](../results/forward/verified/forward_sc_fold0_events.csv) tables for the ordinary mixture MAE and other rules.
+
+| Year, catalogue label and records | 1 s | 3 s | 5 s |
+|---|---:|---:|---:|
+| North 2024, M7.00, 3 | 2.147 (3.90–5.40) | 2.048 (4.14–5.39) | 1.434 (5.34–5.81) |
+| North 2024, M5.25, 4 | .218 (5.32–5.62) | .165 (5.34–5.46) | .132 (5.35–5.43) |
+| South 2024, M5.22, 6 | .548 (2.73–5.46) | .317 (4.30–5.53) | .304 (4.37–5.67) |
+| South 2025, M5.21, 26 | .331 (3.14–5.87) | .178 (4.65–5.59) | .163 (4.43–5.51) |
+
+Even after 5 s every station underestimated the M7.00 event by more than a magnitude unit. On the M5.25 event 1 s MAE rose from .121 to .218. Across deadlines the M5 forecasts added 68 false and six true crossings in the north, and 125 false and 61 true crossings in the south. These are station records counted at each deadline. Four northern and eleven southern high-label errors increased. The [north](../results/temporal/forward/verified/nc_fold0_controls.csv) and [south](../results/temporal/forward/verified/sc_fold0_controls.csv) control tables retain the other alternatives. No uncertainty calculation can create more large events.
+
 ~~~sh
 python -m experiments.temporal_tables --period transfer --split initial
 python -m experiments.temporal_tables --period transfer --split verified --folds 0
