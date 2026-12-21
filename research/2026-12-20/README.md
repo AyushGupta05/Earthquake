@@ -16,7 +16,11 @@ The [mathematical result](docs/block-guard.md) concerns the cost of adapting to 
 
 **[A proposed bound for correcting a wrong model](docs/restart.md)** uses the size of the actual measurements to decide when to resume an update. The [second result](docs/menu-geometry.md) identifies cutoff probabilities from expected absolute-error differences with as few as three distinct forecasts. Both concern estimating comparisons under stated assumptions. Their use in choosing forecasts is an empirical question.
 
+**[Using every other group](docs/leave-out.md)** gives a proposed sharp regularizer of 17/8 for a self-normalized estimator. [Products of evidence](docs/evidence-products.md) and [a second-moment bound](docs/leave-guard.md) offer two other ways to account for correlation between estimates. The [28-task experiment](docs/restart-results.md) showed a 57% reduction in high-pair estimation error for a sequential rule, with a simpler variance bound slightly ahead. The [separate 25-task test](docs/ctr-results.md) of an earlier method missed both primary targets.
+
 ## What happened on later earthquakes?
+
+[Refitting on all 90,113 eligible USGS training records](docs/usgs-results.md#separate-fit-on-all-eligible-records) increased the test support to 103 M6+ recordings of 21 earthquakes. The protected P127 rule with 15 networks reduced mean high MAE by 15.06% and overall MAE by 2.74%. Its much simpler whole step was competitive. It preserved the original zero M6 calls. This study overlaps the primary USGS test.
 
 **[The USGS time test passed](docs/usgs-results.md)** at each deadline. With zero M6+ calibration examples, P137, P58 and P66 coincided and reduced high error by 4.00% and overall error by 2.28%. A simpler tilted endpoint improved both by more. The [three-network test of residual borrowing](docs/protocol-146.md) reduced the two by 8.70% and 3.45%, with a larger sample showing 7.92% and 3.58%. This secondary comparison was specified before scoring. Only eight sequences support the primary high comparison. All six M6 calls by that three-network method at 5 seconds in the primary sample were false. These are estimates of magnitude, with no evidence of reliable warning decisions.
 

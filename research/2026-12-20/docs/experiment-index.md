@@ -2,6 +2,8 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+The latest tests distinguish gains on [a larger USGS sample](usgs-results.md#separate-fit-on-all-eligible-records), [estimation on 28 tasks](restart-results.md) and [a new 25-task comparison](ctr-results.md). Read the last one for a prespecified failure against a simpler baseline. The proposed covariance results are collected in [the leave-one-out calculation](leave-out.md), [evidence products](evidence-products.md) and [a rule based on measured energy](leave-guard.md).
+
 ## Primary question
 
 Use the magnitude estimate from one three-component station record at 1, 3 or 5 s after the assigned P pick. Each reference prediction is the median of the original **mix_nll** distribution averaged over three independent initializations in the held-out sequence fold. Retain the archive’s magnitude grid, preprocessing and row weights for the historical comparison. Training may include distance as an auxiliary label. Inference may not use event location, a true distance, a later window or another station.
