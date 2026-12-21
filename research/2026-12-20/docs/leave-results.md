@@ -56,4 +56,4 @@ python -m experiments.leave_numeric
 python -m experiments.leave_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
 ~~~
 
-The subsequent [25-source transfer](protocol-180.md) uses the same forest banks as [the first test on those sources](ctr-results.md). It is exploratory.
+The subsequent [25-source transfer](ctr-transfer.md) uses the same forest banks as [the first test on those sources](ctr-results.md). It is exploratory.
