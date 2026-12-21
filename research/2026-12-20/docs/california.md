@@ -1,0 +1,58 @@
+# What transferred to California?
+
+[Training plan](protocol-03.md) · [Other candidates](protocol-39.md) · [Correction](protocol-53.md) · [Older years](protocol-51.md) · [Later years](protocol-59.md) · [Source](https://arxiv.org/abs/2502.11500)
+
+California is a separate experiment. It does not enter any of the original 15 counts. The source years and scoring procedures matter here. A new neural fit tested on a held-out block in 2019–23, a frozen model run on **earlier** records and a frozen model run on **later** records answer three different questions.
+
+## Why we retrained
+
+The latitude and longitude columns used in the first CEED grouping described stations. Treating a station as an event source introduced a substantial error. Grouping earthquakes using the event locations in the HDF5 headers showed that [13 of 14 true M5+ sequences](../results/ceed_split_repair.csv) crossed folds in the original version. Those sequences contained 194 of 196 M5+ recordings. The correction was specified before reading California magnitude results. We retained the first run for diagnosis. After replacing these locations we recomputed groups and folds and trained 75 new neural models from scratch. The inference inputs do not include source coordinates or source distance.
+
+The 2019–23 northern evaluation uses 305,260 recordings of 68,756 earthquakes in 13,514 sequences. M5+ includes 196 recordings of 21 earthquakes in 14 sequences. Their effective sequence count under recording weights is about 8.1. Estimates use a single station, a supplied P pick and one of the 1, 3 and 5 second crops. The base network is the smaller half-width version specified in P03. All neural training, calibration and testing in this section use the corrected grouping. Decision calibration in P03 can reuse neural training events, unlike the smaller [separate-calibration pilots](fresh.md).
+
+## Held-out sequence folds in 2019–23
+
+P2 is the original protected candidate here. [P39](protocol-39.md) separately names the P36 ordered and P32 residual comparisons. P58 is the subsequent compact candidate named for the **later-year** transfer. These designations are unchanged. Table cells show MAE on all recordings followed by MAE on M5+ recordings. Smaller values are better.
+
+| Estimator | 1 s | 3 s | 5 s |
+|---|---:|---:|---:|
+| Ordinary three-mixture median | .28730 / 1.03374 | .21599 / .92398 | .19595 / .92362 |
+| Three distance-supervised equivariant models | .29329 / .74846 | .21777 / .64688 | .19629 / .67868 |
+| Equal fifteen-model pool | .28230 / .89928 | .21057 / .77730 | .18976 / .79009 |
+| [P2](../results/verified/confirm_ceed_local_m5.csv) | .28592 / .78713 | .21418 / .66273 | .19384 / .67398 |
+| [P58](../results/verified/ledger_ceed_local_compact.csv) | .27969 / .63015 | .20873 / .48642 | .18788 / .50230 |
+
+* **P2** passed at all three deadlines against the three ordinary models. The average changes in overall and M5+ MAE were −.80% and −26.39%. No individual M5+ error increased. The comparison still held on removing each sequence in turn. P2 lost on overall MAE to the simple fifteen-model pool at all three times. It made 318 additional false and 280 additional true upward crossings at M5, counted across deadlines. The separate zero in alert_flips in that table concerns the 3.95 cutoff. In the [M4 repricing sensitivity](../results/verified/confirm_ceed_local_m4.csv), with 1,380 recordings in 72 M4+ sequences, the corresponding changes were −.81% overall and −6.55% on high labels. Repricing differs from applying an unchanged M5 rule to a different subgroup.
+* **P58** passed against each of the first three rows in every column. Against the ordinary three the means were −3.38% overall and −44.00% on M5+. The signs survived equal event weighting, leave-one-sequence deletion, exclusion of flagged examples, and the study's family-wise upper bound. Every CVaR from 95% to 99% passed. There were 41 M5+ recording–deadline pairs with larger error, 368 additional false and 298 additional true upward crossings. Restricting the method to retain the original side of M5 gave −3.38% overall and −33.28% on M5+ and still harmed 37 individual pairs.
+* The five folds share training sets. These are retrospective estimates with few independent large events and substantial prior exploration. The family-wise diagnostics do not account for every model tried. The figures do not establish earthquake warning performance, especially when P picks would have to be estimated live.
+
+A second [calibration test](protocol-60.md) used only sequences withheld from each neural fit. The fitted calibration rule for each third of a held-out fold used the other two thirds, with the same original network weights. [P60](../results/verified/ledger_ceed_local_calonly.csv) passed at all three deadlines, averaging −3.26% overall and −40.21% on high labels. The training and evaluation histories overlap across fold fits. Treat this as a sensitivity analysis.
+
+The extended homogeneous ensemble is being fitted separately. Its training uses the implementation fingerprint of the corrected 75 networks. An attempted restart with the later [flat-CDF guard](grid.md) correctly stopped before any additional fit because the implementation digest had changed. Restoring the guard used for those 75 networks reproduced the required digest. Do not substitute an implementation by editing its fingerprint.
+
+## Earlier-year stress test, diagnostic version
+
+The [initial training split](../results/temporal/transfer/initial/) had the grouping problem above. The **test** clusters use the corrected locations. The test years, 2014–18, precede the training years. Apply fold 0 exactly as specified in [P51](protocol-51.md), with no adaptation. Lower magnitudes are sampled by region and year and reweighted. The table shows P49 minus the three-free reference. Values in each cell give the changes on all records and M5+ records, in magnitude units. These comparisons cannot replace the corrected training run.
+
+| Panel | 1 s | 3 s | 5 s |
+|---|---:|---:|---:|
+| [Northern, 41,508 records](../results/temporal/transfer/initial/nc_fold0_primary.csv) | −.00332 / −.36122 | −.00506 / −.37723 | −.00577 / −.36910 |
+| [Southern, 43,297 records](../results/temporal/transfer/initial/sc_fold0_primary.csv) | −.00616 / −.29898 | −.00384 / −.28003 | **+.00360** / −.24503 |
+
+In the north the result passed three times against the specialist and once against the simple pool. In the south it passed once against the specialist and **zero** times against the pool. Across all five source fits the joint counts versus the original reference were 15/15 and 12/15 in the north and south respectively. The other four fits are sensitivity tests using the same test earthquakes. The simple pool itself passed all three southern comparisons against the ordinary reference in fold 0. Thus overcoming the regional change is an important open problem.
+
+The northern sample includes 109 M5+ records from 18 events in 12 sequences. After excluding potential shared origins, repeated or zero prefixes and nonpositive arrival lags there were only 38 M5+ records of eight events in four sequences. P49 still passed three times against the ordinary reference in that subset. The south has 237 records from eight M5+ events in six sequences, and **no** M5+ observations left in the exclusion analysis. Those comparisons have no scores. At M4+ the same southern 5 s failure persisted. The training site offset table covered 88.3% of the weighted northern sample and 5.1% of the southern sample. These rates do not establish causality. The no-offset control also missed 5 s in the south.
+
+The raw station callable and batch path were compared on three examples per year and deadline. The maximum P49 differences in fold 0 were .00721 north and .00145 south. The [extractor](../experiments/temporal_tables.py) verifies the sizes, method roster, direct differences and joint signs, and reports maximum deviations by year and deadline. The full sample includes all comparison methods and references. The primary candidate also has annual and exclusion tables. No single-record inference logs are needed in the publication.
+
+## Later-year stress test
+
+[P59](protocol-59.md), [P61](protocol-61.md) and [P62](protocol-62.md) fix the primary P58 forecast at fold 0 and require separate northern and southern reports. The [2024–25 inventory](../results/forward_inputs.csv) has only seven M5+ northern recordings of two earthquakes in a **single** sequence and 32 M5+ southern recordings of two earthquakes in two sequences. A delete-sequence check on the first subset cannot be calculated. The full fixed assignment remains useful as a stress test. It is too small for a reliable inference about the average behavior on future large earthquakes.
+
+~~~sh
+python -m experiments.temporal_tables --period transfer --split initial
+python -m experiments.temporal_tables --period transfer --split verified --folds 0
+python -m experiments.temporal_tables --period forward --split verified --folds 0
+~~~
+
+Run the table commands only after completing the corresponding transfer predictions. The last two are for the corrected models. Additional source folds should be summarized separately.

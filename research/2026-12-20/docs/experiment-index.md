@@ -123,12 +123,16 @@ The first and second columns link to the local plans and the implementations or 
 | [P105](protocol-105.md) | [Test against that oracle outside seismology](allowance-results.md#does-the-method-need-an-earthquake-signal) | 5 or 9 forests |
 | [P106](protocol-106.md) | [Floating-point diagnostics and corrections](precision-106.md) | Recheck |
 | [P107](protocol-107.md) | [The entire curve of flat fractions and its area](rank-curve.md) | Theory |
-| [P108](protocol-108.md) | [Transfer the ordering to held-out earthquakes](protocol-108.md) | 5 or 15 |
+| [P108](protocol-108.md) | [Transfer the ordering to held-out earthquakes](movement-results.md) | 5 or 15 |
+| [P109](protocol-109.md) | [Reallocate the correction on 28 other datasets](movement-results.md#does-reallocation-ever-help-against-a-scalar) | 5 or 9 forests |
+| [P110](protocol-110.md) | [Exact worst-case deterioration under a priority shift](priority-shift.md) | Theory and audit |
+| [P111](protocol-111.md) | [Six assignments for two ordinary and one specialist network](../experiments/paired_seeds.py) | 3 |
 
 ## Additional analyses
 
 | Topic | Explanation or design | Code |
 |---|---|---|
+| External tests | [California results and corrected grouping](california.md) | [Aggregate checks](../experiments/temporal_tables.py) |
 | Literature and collisions | [Prior art](related-work.md) | Additional citations appear in each theory note |
 | Conditional mean limit | [When the goal is impossible](limits.md) | [Slope check](../experiments/active.py) |
 | Density and error tails | [P2](method.md), [P3](stoploss.md), [P6](conditional.md) | [Dominance](../experiments/dominance.py), [guard](../experiments/guarded.py), [fractional objective](../experiments/conditional.py) |

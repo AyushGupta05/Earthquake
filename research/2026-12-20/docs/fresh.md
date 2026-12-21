@@ -27,6 +27,20 @@ python -m experiments.fresh_split --dest .cache/replicated-splits
 
 Compare the ten tables with the [reference counts and split hashes](../results/fresh/). On the Mac I tested that all ten tables reproduce byte for byte in a copy of the publication tree linked to only the 38 prepared inputs. The small CPU test below also reproduced the archived small-test forecast file exactly on the same software stack. That comparison establishes numerical reproducibility on this machine. It supplies no evidence about relative accuracy.
 
+## Single command
+
+Run in a clean private working directory under the research checkout. The default work folder is .cache/reproduction. The runner checks the two original scripts against their archived hashes, supplies the fixed constants only if absent, and verifies the inputs and split assignments against the published manifests. The last command is the planned run for the later compute allocation.
+
+~~~sh
+python -m experiments.fresh_pipeline --scale full --check-only
+python -m experiments.fresh_pipeline --scale smoke --tags geofon --device cpu --host --samples 4
+python -m experiments.fresh_pipeline --scale full --device cuda --host
+~~~
+
+The first command verified 38 files and all 25 full-scale assignments on the Mac. Two identical local GEOFON smoke invocations gave the same prediction file digest on 2,560 test records. The second run checked all 30 completed ensembles and trained zero new networks. This tests the restart path and the training and inference interfaces. The CPU timing and numerical comparison are specific to this machine. The CUDA command has not been executed.
+
+The [runner](../experiments/fresh_pipeline.py) executes separate processes for training, matched scoring and station checks, in that order for each catalogue. It uses POSIX file locks. It stops on a failure. The subdirectories of the selected work folder contain checkpoints, reports and runs. On success the status file in runs/SCALE/TAG-LIST has complete set to true and records the prediction digests. Check the status and digests for this invocation before using any saved report, for example after an interrupted run. Inspect comparisons.csv and overview.csv there for a pilot or full run. The [summary](../experiments/fresh_summary.py) checks training counts, roles, single-station counts and the signs of the paired differences. It keeps each comparator separate. A subset run never qualifies for all_five_pass. Even a true value in that column is only a point comparison for that scale and reference. This runner covers P58 and P66 and the matched controls. Use the separate experiments for the other methods.
+
 ## Smoke test
 
 ~~~sh
