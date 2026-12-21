@@ -1,6 +1,12 @@
 # What survives matching the network budget?
 
-**[The complete 15-network pilot](pilot-results.md)** supersedes the interim totals below. The three-member results are a separate experiment.
+**[The complete 15-network pilot](pilot-results.md)** supersedes the interim totals below. [Three-network summary](three-networks.md) compares the two three-member designs and the later test in Japan.
+
+## Final five-catalogue totals
+
+The designated three-likelihood comparison P69 passed all 15 strict historical trials and 14 of 15 independent-training pilots. In the final [Taiwan pilot](../results/three/pilot/cwa_ledger.csv) its all-record changes at 1, 3 and 5 seconds were −.003482, −.003425 and −.002284. High-label changes were −.048782, −.030665 and −.032002. All three passes disappeared with equal event weights in Taiwan. Across the five pilots the original three-likelihood design passed 84 of 90 assignment comparisons. The miss at 1 s in Chile occurred with all six assignments.
+
+Keeping **two free mixtures and one distance-supervised equivariant member** instead gave 90 of 90 point passes across the five pilots, compared with the same historical type of three-mixture reference. The [individual harms](three-networks.md#what-is-driving-the-result) and the [Japan failure](three-networks.md#what-survives-a-different-information-budget) remain. The interim results below preserve the sequence of development.
 
 ## Three networks per method
 

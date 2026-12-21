@@ -2,6 +2,8 @@
 
 [Primary design published before collection](https://github.com/AyushGupta05/Earthquake/blob/3243c782a57bc851834bbbb7adaad733f1e68d91/research/2026-12-20/docs/protocol-138.md) · [Sampling and crops](protocol-139.md) · [Fitting](protocol-140.md) · [Expanded coverage](protocol-141.md) · [Uncapped version](protocol-142.md) · [Scoring definitions](protocol-143.md)
 
+[Results on the primary and expanded samples](usgs-results.md)
+
 ## Why this is a hard test
 
 The USGS [MLAAPDE archive](https://www.usgs.gov/publications/mlaapde-a-machine-learning-dataset-determining-global-earthquake-source-parameters) provides an opportunity to evaluate the learning procedure outside the five original catalogues and Japan. The initial regional sample had seven M6+ calibration traces. **All seven belonged to sequences also appearing later.** Removing earlier overlapping groups before fitting leaves no direct M6+ evidence on the calibration panel. It also leaves P58 and P137 mathematically identical. The main experiment measures what these estimators actually do with zero high examples. It cannot identify the incremental effect of the new floor. An additional [full regional run](https://github.com/AyushGupta05/Earthquake/blob/ccc7630480f9b68c603ae71e636b1059df78b650/research/2026-12-20/docs/protocol-142.md) was specified before any scores to see how much this changes with complete regional coverage.

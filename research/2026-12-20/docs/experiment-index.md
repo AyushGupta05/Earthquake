@@ -167,8 +167,11 @@ The first and second columns link to the local plans and the implementations or 
 
 [P136](trim-theory.md) and [P144](protocol-144.md) investigate how much paired forecast disagreement must be removed to obtain dominance across thresholds and deadlines. [P137](trim-vote.md) uses the resulting statistic as a floor in the original decision. [P138–P143](usgs-data.md) define a chronological USGS test, an expanded test panel and a full-data sensitivity. The first P67 full-width comparison is in [GEOFON](full-geofon.md).
 
+[P145](exchange.md) estimates risk differences by substituting normalized errors across sequences and charges for dependence between the original and substituted estimates. [P146](protocol-146.md) restricts the selectors to three neural predictions. [Three networks](three-networks.md) brings together the five historical and smaller retraining comparisons and Japan's chronological test.
+
 ## Status of the fixed tests
 
 The protocol files state what had already been seen at each choice. They are local records, not independently timestamped public registrations. The earlier project already examined historical aggregate results on all five catalogues. Treat all these data as development evidence, even for methods specified before some reconstructions finished. Keep the original tests and the most informative later results side by side. Many rules were explored. A narrow interval for a selected result is not evidence of independent replication.
 
 The files named **freeze** under results record selected design and code hashes. [Verification](../experiments/check_freezes.py) checks either the original files or their preserved initial versions plus [documented changes](../results/audit/corrections.json). The validation catches drift relative to those local records. It cannot prove when a choice was made.
+[P147](exchange-numeric.md) tests the quality of the estimated gains and selected actions on 28 nonseismic problems. [USGS results](usgs-results.md) compare P137, P145 and the three-network procedures when no high calibration label survives the sequence separation.

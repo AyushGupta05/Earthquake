@@ -25,6 +25,12 @@ The two midpoints both miss the simultaneous check at 5 s in Italy. The upper en
 
 All four pass against the historical prefix replay of the original mixture too. On that replay the homogeneous median uses rounded histogram exports. In the P69 pipeline the individual histograms are retained in float32 for aggregation. The two readings differ slightly. For (u+v)/2 the joint count against the simple heterogeneous triplet pool is 9/15, against v it is 3/15 and against the larger P58 it is **0/15**. The results support a smaller candidate and do not establish a general advantage over the larger method.
 
+## All five retraining pilots
+
+For the original 15 comparisons against the three mixtures, P93 passed 14, the protected variant 13 and the two midpoints all 15. The corrected midpoint reduced ordinary and high-label MAE by 3.22% and 25.03% on average. All 15 passed with equal event weights and after deletion of any one sequence. Eleven passed the descriptive family check. In addition to the Chile misses below, the protected version raised overall MAE by .000683 in [Taiwan at 5 seconds](../results/five/pilot/cwa_ledger.csv).
+
+The subsequent [five-network comparison](protocol-99.md) used three free members and one from each distance-supervised family. Against the original three mixtures, its corrected forecast passed all 15 historical tests and all 15 retraining pilots. Average overall / high reductions were 2.21% / 18.41% historically and 3.74% / 30.83% in the pilots. Against the corrected midpoint the corresponding joint wins were 8 and 9. Its [five-free counterpart](../results/matched/pilot/cwa_ledger.csv) passed all 15 in the pilots, with average improvements of 2.93% / 21.54%. The [three-member study](three-networks.md) therefore uses both simple pooling of the same inputs and correction with other inputs as controls.
+
 ## First two retraining pilots
 
 The midpoint results were consulted during development. Both midpoints pass all six point comparisons against the three-member free mixture in GEOFON and Chile, all six against the 15-free control and all six against the ordinary 15-member heterogeneous pool. P93 itself misses the original comparison at 1 s in Chile. The following numbers are absolute MAE differences on that single set of records.
@@ -37,7 +43,7 @@ The midpoint results were consulted during development. Both midpoints pass all 
 | P93 | +.001599 | −.404340 |
 | P93 protected | +.000134 | −.407369 |
 
-The correction is useful as an empirical test of what the missing seeds contribute. Equal averaging has long been studied in forecast combinations, including [the forecast combination puzzle](https://www.sciencedirect.com/science/article/pii/S0169207016000327). Its use here would be a control in a methods paper. A clean five-network budget claim needs a matched five-member probability pool and a homogeneous five-network ensemble.
+The correction is useful as an empirical test of what the missing seeds contribute. Equal averaging has long been studied in forecast combinations, including [the forecast combination puzzle](https://www.sciencedirect.com/science/article/pii/S0169207016000327). Its use here would be a control in a methods paper. The later P99 comparisons above added a matched five-member probability pool and a homogeneous five-network ensemble.
 
 ## Reproduction
 
