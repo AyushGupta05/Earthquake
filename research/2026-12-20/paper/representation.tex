@@ -1,0 +1,73 @@
+\appsect{Reweighting a single distribution}\label{sec:one}
+Let $D\subset\R$ be compact with endpoints $A<B$. Let $\class\subseteq D^n$ be a nonempty compact set of possible forecasts at $n$ inputs. For $A<s\le B$ and $1\le\lambda\le L$ define
+\[
+ w_{s,\lambda}(y)=1+(\lambda-1)\ind\{y\ge s\},\qquad
+ R_{s,\lambda}(x)=\E\big[w_{s,\lambda}(Y)\abs{x_I-Y}\big].
+\]
+We allow a separate distribution $Q_i$ at each input, chosen after seeing the joint law of $(I,Y)$. A \emph{representation} supplies a minimizer of $R_{s,\lambda}$ in $\class$ for each query, with its $i$th coordinate a median of $w_{s,\lambda}Q_i$. The distributions must stay fixed. Median ties can be resolved separately for every query. Clipping to $[A,B]$ preserves a representation. This definition allows miscalibrated distributions and atoms at unseen labels.
+
+\begin{theorem}[Universal representation]\label{th:one}
+Suppose $D$ contains at least three points, $\class$ contains every constant in $D$, and $L>1$. Consider a requirement that holds for every finitely supported joint law on $\{1,\ldots,n\}\times D$ and the entire price interval $[1,L]$.
+
+\emph{One law per cutoff.} Distributions $Q_{i,s}$ suffice at every cutoff if and only if $\class$ is closed under coordinatewise minimum and maximum.
+
+\emph{One law for all cutoffs.} Distributions $Q_i$ suffice simultaneously if and only if a fixed partition exists such that $\class$ consists of \emph{all} rules constant within each block.
+\end{theorem}
+Thus agreement within predefined groups is compatible with a single distribution. Even a one-way order can be incompatible. The result holds however close the price ceiling is to one. Section~\ref{app:proof} proves necessity by exposing linear optima in a box, then testing pairs of coordinates. Sufficiency uses the true label law conditional on each block. Appendix~\ref{app:noconstants} removes the constant assumption for simultaneous representation. Only fixed coordinates and an exceptional binary component on equally spaced triples can be added.
+
+\sub{An obstruction with three prices}
+Consider queries $(S,a),(T,b),(T,c)$ with $S<T$, $1<a<b<c$, giving actions $v,w,u$ at one input. If they come from one distribution, then
+\begin{equation}\label{eq:witness}
+ (a-1)(c+1)>(a+1)(b-1),\quad v<S,\quad w\ge S
+ \quad\Longrightarrow\quad u\ge T .
+\end{equation}
+Indeed $p=Q(Y<S)\ge a/(1+a)$ at the first price. The second requires $p\le1-p+(b-1)Q(Y\ge T)$. The implied tail mass exceeds $1/(1+c)$, forcing the third action. A positive $\min\{S-v,w-S,T-u\}$ then lower bounds the maximum change necessary to restore feasibility.
+
+\sub{A sharp two-input example}
+Require $0\le x_1\le x_2\le2$. The tables give unnormalized masses, and the unique optimal decisions and costs at three prices. The last column normalizes each risk by its own total weight.
+\begin{center}\small
+\begin{tabular}{c rrr}
+\toprule
+Input & $Y=0$ & $Y=1$ & $Y=2$\\ \midrule
+1 & 1 & 2 & 0\\
+2 & 6 & 0 & 1\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{r r c c}
+\toprule
+Cutoff & Price & Minimizer & Risk\\ \midrule
+$1/2$ & 2 & $(0,0)$ & $8/13$\\
+2 & 7 & $(1,2)$ & $13/16$\\
+2 & 18 & $(1,2)$ & $13/27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The initial slopes $-3,4$ force $(0,0)$ under the order. At the other prices the separate medians satisfy it. At input 1 the desired actions $0,1,1$ contradict \eqref{eq:witness}. For every ordered procedure using one distribution per input the largest excess risk exceeds $1/32$. This is the sharp infimum, even with arbitrary tie breaking (Appendix~\ref{app:proof}).
+
+\appsect{Menus of cutoffs and prices}\label{sec:menu}
+The example depends on changing the cutoff. At a single cutoff an entire nondecreasing response curve can be encoded by one law. The relevant resource is the number of distributions at one input when the system first reads the cutoff, chooses a distribution, and only then receives the price. Routing may differ by input.
+
+\begin{theorem}[Number of distributions]\label{th:many}
+Assume one can select optimal actions nondecreasing in price for each cutoff. For $K$ cutoffs and prices in $[1,L]$, $K$ distributions per input suffice. For every $K\ge2$ and $L>1$, a two-input convex compact class on $[0,1]$ containing all constants and closed under componentwise minima and maxima can require all $K$ at one input on just a finite menu. This remains true for uniform action error strictly less than $1/(2K)$.
+\end{theorem}
+The price spacings may be very small, so this last statement concerns action error. The construction in Appendix~\ref{app:many} gives the same objective at every cutoff, an ordered staircase of optima and a contradiction between any two cutoffs. The upper bound is constructive. Choose upper mass $p$ so that $(1-p)/p$ separates the prices with actions below the cutoff from those above or at it. The desired actions are quantiles at increasing levels on either side of $1-p$. A monotone extension gives a quantile map for the full curve, including ties at the crossing.
+
+\sub{A complete test on observed decisions}
+Suppose a query $(s,a)$ permits any answer in $[l,u]$. Write $p_s=F(s^-)$ for the unknown CDF just before $s$, $M=w_{s,a}Q$ and $Z=a-(a-1)p_s$. A median intersects the allowed interval if and only if $M(Y<l)\le Z/2$ and $M(Y>u)\le Z/2$. Subtract a common slack $r$ from both right sides, and put
+\[
+ A_a(p)=\tfrac12[a-(a-1)p],\qquad B_a(p)=\tfrac12+\tfrac{a-1}{2a}p.
+\]
+Expansion gives the following restrictions, with $p=p_s$.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+CDF bound & Lower side of cutoff & Upper side of cutoff\\\midrule
+$F(l^-)$ at most & $A_a(p)-r$ if $l\le s$ & $B_a(p)-r/a$ if $l>s$\\
+$F(u)$ at least & $A_a(p)+r$ if $u<s$ & $B_a(p)+r/a$ if $u\ge s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Impose $F(s^-)=p_s$ and the outer bounds $0,1$. Put each left limit just before its closed value in the sorted list of CDF positions. Require each lower bound to be at most every upper bound at that position or later. Maximize $r$. This is a linear program with $K+1$ variables, even for many different decisions. A nonnegative optimum is necessary and sufficient. The running maximum of past lower bounds supplies a monotone CDF at all listed positions. Place intervening mass on the corresponding atoms or in the open gaps. This constructs a representing law on the line. The calculation depends only on the weak order of positions for a fixed menu.
+
+\sub{What a conflict means}
+A negative optimum rules out every fixed distribution at that input, allowing ties. A feasible answer may exploit a flat median interval and need not give a calibrated distribution or preserve joint constraints after perturbation. A system allowed to solve a new constrained problem at every price has more freedom. The test assesses a particular decision interface. It cannot establish that raising a forecast will lower its expected error.

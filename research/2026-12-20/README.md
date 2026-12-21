@@ -12,6 +12,10 @@ For a method that protects each large observation, see [the largest feasible upw
 
 [Removing the scale knots entirely](docs/continuum.md) leads to a proposed largest-class theorem. The stable rules that keep their decision when both endpoints shrink toward it form the largest class containing the fixed averages with a universally greatest feasible correction. This has a cost. On historical predictions, protecting every threshold left only a 0.17% average reduction on high labels at fifteen networks. [Protecting half-unit ranges while varying event weights](docs/continuum-results.md) gave 10.63% with zero high-label harm. The robust guarantee concerns the calibration law.
 
+The [hindsight test](docs/constant-control.md) lets a single constant step use the test labels to match each rule's high-label saving. The fifteen-network interval rule beat that control in five of fifteen historical cells and five of the first nine retraining cells. A [relative allowance](docs/allowance-results.md) regained much of the accuracy lost by protecting every threshold, with no wins over that constant. [A projection identity](docs/rank-curve.md) explains when redistributing movement among ordered groups can improve an entire curve of constant steps on a known population. The [precision correction](docs/precision-106.md) documents small numerical violations of all-threshold protection.
+
+A self-contained [working manuscript](paper/research.tex) gives the representation results and their limitations. Compile it inside the paper directory with a standard LaTeX distribution and the included source files.
+
 For the machine learning question, [when can one distribution serve every tail price?](docs/posterior.md) gives a proposed characterization. [A full-menu test](docs/menu-law.md) finds rare but measurable conflicts. [Using them to correct individual forecasts](docs/menu-results.md) failed the joint objective. The [secondary specialist comparison](docs/menu-results.md#correction-to-a-secondary-comparison) now uses one designated network in both calibration and evaluation.
 
 The [extended representation result](docs/compact-prices.md) removes the constant-rule assumption and includes exact arithmetic checks on 66,572 finite cases. A separate [mixture solver](docs/mixture.md) has a provable optimization gap. Its [residual application](docs/mixture-results.md) failed to generalize despite improving every calibration fit. The [GEOFON ablations](docs/ablation.md) include 150 additional fits.
@@ -66,7 +70,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget
 do
     python -m "experiments.$module" || exit 1
 done

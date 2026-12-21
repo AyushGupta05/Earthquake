@@ -14,6 +14,7 @@ from experiments.scale_rule import _geometry
 
 
 SOURCE = Path(__file__).with_suffix(".cpp")
+CLOCK = SOURCE.with_name("expiry.hpp")
 LIB = Path(".cache/continuum"+(".dylib" if sys.platform == "darwin" else ".so"))
 INTS = np.ctypeslib.ndpointer(dtype=np.int32, ndim=1, flags="C_CONTIGUOUS")
 POLICIES = ("row", "endpoints", "all")
@@ -29,7 +30,7 @@ def build():
 
 @lru_cache(None)
 def native():
-    if not LIB.is_file() or LIB.stat().st_mtime < SOURCE.stat().st_mtime:
+    if not LIB.is_file() or LIB.stat().st_mtime < max(f.stat().st_mtime for f in (SOURCE, CLOCK)):
         raise RuntimeError("Build first using python -m experiments.continuum")
     lib = ct.CDLL(str(LIB.resolve()))
     lib.continuous_fit.argtypes = [ct.c_int]*3+[ct.c_double]*2+[VEC]*5+[INTS, VEC, VEC, INTS]

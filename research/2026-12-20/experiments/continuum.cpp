@@ -4,10 +4,12 @@
 #include <cstdint>
 #include <limits>
 #include <numeric>
+#include "expiry.hpp"
 #include <vector>
 
 namespace {
 using Real = long double;
+using threshold_time::Position;
 struct Row {
     Real r, u, d, y, w;
     int group;
@@ -48,25 +50,24 @@ extern "C" int continuous_fit(int n, int m, int kind, double slope, double eps,
         });
         std::vector<int> live;
         std::vector<Real> totals(m);
-        Real base = 0, frac = 1;
+        Position base;
+        Real frac = 1;
         int i = 0, count = 0, events = 0, trims = 0, peak = 0;
         const int length = int(rows.size());
-        auto until = [&](const Row& a) -> Real {
-            if (frac == 1) return a.u;
-            Real c = frac + s*(a.r-base);
-            return std::clamp(a.r + a.d*c/(1-s*a.d), a.r, a.u);
+        auto until = [&](const Row& a) {
+            return threshold_time::ends(a.r, a.u, a.d, base, frac, s);
         };
-        Real previous = -std::numeric_limits<Real>::infinity();
+        Position previous = -std::numeric_limits<Real>::infinity();
         while (i < length || !live.empty()) {
-            Real z = i < length ? rows[i].r : std::numeric_limits<Real>::infinity();
+            Position z = i < length ? rows[i].r : std::numeric_limits<Real>::infinity();
             for (int j: live) {
                 const Row& a = rows[j];
                 z = std::min(z, until(a));
-                if (a.y > previous && a.y < a.u) z = std::min(z, a.y);
+                if (a.y > previous && a.y < a.u) z = std::min(z, Position(a.y));
             }
             // Revisit the same point if a newly shortened exit rounds onto it.
             z = std::max(z, previous);
-            if (!std::isfinite(z) || ++events > 4LL*length+2) return -4;
+            if (!std::isfinite(z.high) || ++events > 4LL*length+2) return -4;
             while (i < length && rows[i].r <= z) live.push_back(i++);
             // The left side of z has already been certified. Work immediately to the right.
             auto ended = [&](int j) { return until(rows[j]) <= z; };
@@ -100,9 +101,9 @@ extern "C" int continuous_fit(int n, int m, int kind, double slope, double eps,
             if (changed) {
                 base = z;
                 frac = cut;
-                if (count && at[count-1] == double(z)) --count;
+                if (count && at[count-1] == double(z.high)) --count;
                 if (count >= n || frac < 0 || frac > 1) return -7;
-                at[count] = double(z);
+                at[count] = double(z.high);
                 value[count++] = double(frac);
             }
             previous = z;

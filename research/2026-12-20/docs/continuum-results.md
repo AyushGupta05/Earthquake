@@ -58,7 +58,7 @@ The five-network P98 changed Chile 1 s by +.000071 overall and −.468928 on hig
 
 [Joint tests and coefficients](../results/scale_coverage/) · [All-scale sensitivity and decision counts](../results/continuum/) · [Independent check](../tests/test_continuum_check.py)
 
-No primary P101 calibration check on the original five catalogues had a positive threshold charge above \(10^{-11}\) of the original weight. In the five-member zero-contamination control, STEAD fold 4 at 5 s had one such interval of width \(1.73\cdot10^{-18}\). We record microscopic intervals separately. The integrated check includes them. Across the primary, locked and control designs in these historical runs the largest integrated positive excess was below \(2\cdot10^{-16}\). The independently integrated signed cost reproduced the empirical overall loss change to within \(10^{-10}\) on every held-out comparison.
+After the [P106 numerical correction](precision-106.md), primary P101 calibration checks on the original five catalogues found positive threshold charges above \(10^{-11}\) of the original weight on 35 intervals for five networks and 22 for fifteen. The sum of affected widths on any one such fit was below \(2.67\cdot10^{-15}\). This corrects the earlier report of no violations on the primary fits. The integrated check includes them. Across the primary, locked and control designs in these historical runs the largest integrated positive excess was below \(2\cdot10^{-16}\). The independently integrated signed cost reproduced the empirical overall loss change to within \(10^{-10}\) on every held-out comparison.
 
 After P95, for each required budget run the following from the study directory.
 

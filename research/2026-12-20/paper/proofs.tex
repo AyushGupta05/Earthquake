@@ -1,0 +1,157 @@
+\appsect{Proof of universal representation}\label{app:proof}
+For sufficiency in the simultaneous case copy the conditional label distribution on each block to every input in it. On null blocks use a point mass in $D$. A median in $D$ is available at every price since the true support is finite. This minimizes the sum separately on each block. For necessity assume the stated property with the given choice of allowed distributions. We may clip each representing law to $[A,B]$, since doing so keeps price memberships and takes medians to medians.
+
+\sub{Step 1. Closure under minima and maxima, even with separate laws per cutoff}
+Take $a,b\in\class$, put $l=a\wedge b$, $h=a\vee b$ coordinatewise and $K=\class\cap[l,h]$. Suppose vectors $\alpha>\beta$ strictly in every coordinate have unique linear minimizers $x,z$ on $K$, respectively. We claim $x\le z$.
+
+Let $d_i=\alpha_i-\beta_i$. At input $i$ put masses $d_i+\epsilon\alpha_i,d_i$ at $A,B$ and masses $\sqrt{\epsilon}$ at each of $l_i,h_i$. Take $\epsilon$ small enough to keep all masses positive and $1+\epsilon\le L$. Merge coincidences and ignore a common normalization. Under ordinary loss the cost on the box has slope $\epsilon\alpha_i$ in each nonconstant coordinate. Under multiplier $1+\epsilon$ at any cutoff the slope is $\epsilon\beta_i+O(\epsilon^{3/2})$. Indeed the endpoint masses give exactly $\epsilon\beta_i$, and the two smaller masses have canceling unweighted slopes on this interval.
+
+Outside the coordinate interval the two smaller masses increase cost at rate at least $2\sqrt{\epsilon}$ per unit of outward motion. All opposing slopes have order $\epsilon$. Clipping to the box reduces cost by at least $\sqrt{\epsilon}$ times the distance in the sum norm for small $\epsilon$. The oscillation on the box is $O(\epsilon)$. Comparison with any element of $K$ therefore forces every minimizer in $\class$ to approach the box. Its clipped objective is no larger than that of any element of $K$. Divide differences by $\epsilon$ and take a convergent subsequence. By compactness the limit lies in $K$ and by the slope calculation it minimizes the corresponding linear objective. Uniqueness forces convergence to $x$ or $z$. This reasoning does not require the clipped points to lie in $\class$.
+
+If $x_i>z_i$, choose a cutoff $s$ strictly between them. For small $\epsilon$, the ordinary selected median exceeds $s$, so at least half the mass of $Q_i$ is at or above $s$. Reweighting by $1+\epsilon$ gives that set strictly more than half the mass. This precludes the required median below $s$ and proves the claim.
+
+A generic strictly positive $\alpha$ has a unique minimizer on $K$. Indeed the support function of a compact set is Lipschitz and differentiable almost everywhere, and every maximizing point is a subgradient. Pick $\beta<\alpha$ positive where $a$ uses an active lower endpoint and negative where it uses an upper one. It has unique minimizer $a$. Repeat for $b$ with the same $\alpha$. Its minimizer is below both and belongs to the box, so $l\in\class$. Conversely, fix a generic strictly negative $\beta$ and vary $\alpha>\beta$ to expose $a$ and $b$ in turn. This gives $h\in\class$.
+
+Step 1 used only the ordinary and one raised price at a common cutoff. Appendix~\ref{app:many} proves the converse for separate laws. Steps 2--4 require the same law across cutoffs.
+
+\clearpage
+\sub{Step 2. A strict separation gives the extreme separation}
+Suppose $x_i<x_j$ for some member. Put $\mu=(L+1)/2$, $\eta=(L-1)/4$. Place masses $\mu+\eta,1$ at $A,B$ at input $i$, and $\mu-\eta,1$ there at input $j$, with no mass elsewhere. For any cutoff, up to an additive constant and a positive factor the risk is
+\[
+ (\mu+\eta-\lambda)x_i+(\mu-\eta-\lambda)x_j .
+\]
+Both coordinates must equal $A$ at price 1 and $B$ at price $L$. Near $\mu$ every minimizing pair has a strictly positive gap by compactness. The value function is concave and differentiable except at countably many prices. Its derivative identifies the sum of the two coordinates at differentiability points, and the objective value then identifies their difference. Thus the minimizing pair is unique there.
+
+For either representing law let $p=Q\{B\}$. The endpoint decisions force $1/(1+L)\le p\le1/2$. At cutoff $B$, every price above $\lambda_*=(1-p)/p$ forces median $B$. If there is interior mass, take a lower cutoff that also prices some positive interior mass $m$. At this cutoff $B$ can be a median only if
+\[
+ \lambda p\ge1-p+(\lambda-1)m .
+\]
+This fails at $\lambda_*>1$. If $\lambda_*=L$ it contradicts the required final optimum. Otherwise the inequality fails just above $\lambda_*$ on an open interval. Choose a price there with a unique minimizing pair. Both cutoffs have the same true objective, yet only one can yield the required $B$. If $\lambda_*=1$, half the mass is at $B$ and at least half must already be at $A$. Thus both laws are supported at the endpoints. Near $\mu$ avoid their two possible ties. The strict separation now forces the attainable pair $(A,B)$.
+
+\sub{Step 3. One-way order cannot occur}
+Suppose $x_i\le x_j$ always, with a strict inequality attainable. Take an interior $M\in D$. Steps 1 and 2 give $(M,B)$ by taking the maximum with the constant $M$. Choose
+\[
+ 1<a<L,\qquad a<b<1+(L+1)(a-1)/(a+1).
+\]
+This interval is nonempty since $a<L$. Choose $H$ large and $R$ such that $a(2+H)-1<R<bH$. Put masses $1,2$ at $A,M$ at input $i$, and $R,H$ at $A,B$ at input $j$. Take $A<S<M$. The slopes at $(A,A)$ under $(S,a)$ are $1-2a<0$ and $R-aH>0$ with positive sum. Every nonzero ordered displacement has positive inner product with them. Convexity makes $(A,A)$ the unique optimal pair. At $(B,b)$ and $(B,L)$ the individual medians give the unique optimal pair $(M,B)$. This violates \eqref{eq:witness} at input $i$. Every separated pair must therefore admit both directions.
+
+\sub{Step 4. Recovering the class}
+Group inputs that agree in every member. For each block and each other block obtain a member taking $B$ on the first and $A$ on the other. Minimize pointwise over the other blocks to obtain $B$ on the first and $A$ elsewhere. Clip each indicator of this form from above by the desired block value and take the pointwise maximum over blocks. This gives any blockwise labeling. For one block the constants suffice. \hfill$\square$
+
+\sub{Sharpness of the example in Section~\ref{sec:one}}
+Write $v,w,u$ for decisions at the first input. If $v\ge1/2$, the slope bound gives excess risk at least $1/26$. If $w<1/2$ the second excess is strictly greater than $1/32$. Otherwise, with $v<1/2$ and $w\ge1/2$, \eqref{eq:witness} forces $u\ge2$, giving excess at least $3/27$. For the reverse limit place masses $0.525,0.465,0.01$ on $0,z,2$ at input 1 with $0<z<1/2$, and masses $0.75,0.25$ at $0,2$ at input 2. The median pairs are $(0,0),(z,2),(z,2)$. Letting $z$ increase to $1/2$ proves the infimum.
+\appsect{Ordered selections and the number of laws}\label{app:many}
+\sub{Sufficiency with a separate law per cutoff}
+For a fixed cutoff $s$ let $t=\min(D\cap[s,B])$. Write $P,R$ for the objectives at prices $\lambda<\lambda'$ and $k=\lambda'/\lambda>1$. Let $a,b$ be their respective minimizers. On the inversions $a_i>b_i$, split the motion from $b_i$ to $a_i$ at $c_i=[t]_{b_i}^{a_i}$. Call the sums of changes for the lower and upper parts $P_-,P_+$ and $R_-,R_+$.
+
+All four vectors that use the constant $t$ clipped on inversions or switch the inverted coordinates entirely, leaving other coordinates unchanged, are feasible. For clipping use $a\wedge(b\vee t)$ and $b\vee(a\wedge t)$. For switching use $a\wedge b$ and $a\vee b$. Thus $P_+\le0$ and $P_-+P_+\le0$ by optimality of $a$, and $R_-+R_+\ge0$ by optimality of $b$. On lower portions raising the prediction helps every priced label, giving $R_-\le P_-$. On upper portions raising it hurts every unpriced label, giving $R_+\le kP_+$. Consequently
+\[
+ 0\le R_-+R_+\le P_-+kP_+\le P_-+P_+\le0 .
+\]
+The switched vectors remain optimal at their respective prices. For one price, additive separability gives closure of its minimizers under both operations. By compactness and finitely many coordinates they have a least member. Taking the least minimizer at each price now gives a nondecreasing selection. This proof works also with input-specific interval constraints if clipping the constant and switching on inversions remain feasible.
+
+\sub{A quantile construction for the full price interval}
+Fix an input, and let $x(\lambda)\in D$ be its nondecreasing selected action. When both sides of the cutoff occur, put $c=\sup\{\lambda:x(\lambda)<s\}$. Use $c>L$ if all actions are below and $0<c<1$ if all are at least $s$. Set $p=1/(1+c)$ and $v=1-p$. Assign levels
+\begin{equation}\label{eq:level}
+ u(\lambda)=
+ \begin{cases}
+ [1+(\lambda-1)p]/2 & x(\lambda)<s,\\
+ 1-[1+(\lambda-1)p]/(2\lambda) & x(\lambda)\ge s.
+ \end{cases}
+\end{equation}
+The levels are strictly increasing. When the crossing price is present, both formulas give $v$ there. The lower formula lies below $v$ before the crossing and the upper lies above $v$ afterwards.
+
+Extend the assignment $G(u(\lambda))=x(\lambda)$ to a nondecreasing map on $(0,1)$ with $G(z)<s$ for $z<v$ and $G(z)\ge s$ for $z>v$. Below $v$ take the supremum of assigned values at or to the left, defaulting to $A$. It stays strictly below $s$ because any later assigned lower value bounds it, and if the whole path is lower there is a final lower value. When both sides occur the lower levels approach $v$ or include the crossing as their only member. Above $v$ take the same supremum with floor $t$. At $v$ use the prescribed value if present, otherwise any compatible value. Compactness keeps the range in $D$.
+
+Push the uniform law forward by $G$. Its upper mass is $p$. At each displayed level the assigned value has CDF bracketing that level, allowing either side of a jump. Expanding the weighted median inequalities on the corresponding side of $s$ yields exactly \eqref{eq:level}. This proves sufficiency for one law per cutoff and the upper bound of Theorem~\ref{th:many}. For finite ordered lists, extend the list by a nondecreasing step function first.
+
+\clearpage
+\sub{A convex example requiring every distribution}
+Use $s_j=j/K$ and $m_j=(j-1/2)/K$ for $1\le j\le K$. Put
+\[
+ a=(1+L)/2,\quad R=(a+1)/(a-1),\quad
+ \delta_j=\frac{L-a}{(4R)^{K+1-j}},\quad
+ b_j=a+\delta_j,\quad c_j=a+2R\delta_j .
+\]
+These give $a<b_1<c_1<\cdots<b_K<c_K<L$. In particular $(a-1)(c_j+1)>(a+1)(b_j-1)$. Set $c_0=a$ and choose $d_j$ strictly between $c_{j-1}$ and $b_j$, and $d_{K+1}$ strictly between $c_K$ and $L$.
+
+Let $H$ be continuous piecewise linear with knots $0,m_1,\ldots,m_K,1$, slope $1/d_j$ on segment $j$ from the left and $H(1)=1$. It is increasing and concave, with $H(x)\ge x$. Then
+\[
+ \class=\{(x_1,x_2)\in[0,1]^2:x_2\le H(x_1)\}
+\]
+is convex, compact, closed under both lattice operations and contains every constant. Give the two inputs equal mass, with true labels zero and one respectively. Every cutoff gives the same optimization, maximizing $\lambda x_2-x_1$. On the upper boundary the objective has slope $\lambda/d_j-1$ on segment $j$. These signs give the unique first coordinates $0$ at $a$, and $m_j$ at both $b_j$ and $c_j$.
+
+If any one distribution at the first input serves $s_i<s_j$, query $(s_i,a),(s_j,b_j),(s_j,c_j)$. The required triple is $0,m_j,m_j$. By \eqref{eq:witness}, at least one answer must change by at least
+\[
+ \min(s_i,m_j-s_i,s_j-m_j)\ge1/(2K).
+\]
+Thus all $K$ distributions are necessary even if every cutoff offers the same price list. \hfill$\square$
+\sub{Illustration for three cutoffs}
+The figure shows the first-coordinate impossibility. For any two chosen cutoffs, take the lower cutoff at the low price and the higher cutoff at both of its designated prices. The low-price action lies at zero. The two higher-price actions coincide between the cutoffs. Even moving these numbers by less than $1/6$ leaves the contradiction intact.
+
+\begin{center}
+\begin{tikzpicture}[x=9.5cm,y=.75cm,font=\sffamily\small]
+\foreach \j in {1,2,3} {
+\draw[linecolor,thick] (\j/3,0)--(\j/3,3.55);
+\node[muted,above] at (\j/3,3.6) {$s_{\j}$};
+\draw[muted] (0,\j)--(1.05,\j);
+\draw[sea,line width=1.7pt] (0,\j)--({(\j-.5)/3},\j);
+\fill[rust] (0,\j) circle (2.6pt);
+\fill[sea] ({(\j-.5)/3},\j) circle (2.6pt);
+\node[above,sea] at ({(\j-.5)/3},\j) {$m_{\j}$};
+\node[anchor=east] at (-.025,\j){Cutoff $\j$};}
+\draw[ink] (0,0)--(1.05,0);
+\node[below] at (0,0){0};
+\node[below] at (1,0){1};
+\end{tikzpicture}
+\end{center}
+\note{\strong{Figure 2.} Rust denotes the action at $a$ and green the common action at $b_j,c_j$ when the cutoff is $s_j$. This uses the same true joint law for all three rows. The obstruction arises even when the objective is identical as a function of price across cutoffs.}
+
+\appsect{Representations of the combination rule}\label{app:fusion}
+We prove Theorem~\ref{th:fusion}, using its numbering for the five descriptions.
+
+\sub{From generators to fractions}
+Every fixed convex average has a constant fraction within a given orientation. For the clipped constant, an output below the constant has fraction one, and one above it has fraction zero. This proves the ordering of fractions for each generator. For a maximum of two rules, choose the rule achieving the larger output on the second interval. Its first output cannot exceed the first maximum. Its fraction there is no greater than that of the maximum and no smaller than the fraction on the second interval. For a minimum, use the rule achieving the first output. Uniform limits preserve the condition since strictly different limiting outputs are eventually strictly ordered. Hence 1 implies 3.
+
+\sub{From fractions to cuts}
+Within one orientation define $c(t)=\sup\{x:t_x\ge t\}$ over positive gaps with empty supremum $A$. For an output $x$, all levels at or below its fraction have $c(t)\ge x$. All levels above it have $c(t)\le x$ by property 3. This proves \eqref{eq:cuts}, including fraction zero. Hence 3 implies 4.
+
+\sub{From cuts to finite expressions}
+In \eqref{eq:cuts} the set of $t$ with $l+td\le c(t)$ is an initial segment. Its length is the output fraction. Indeed, left of its endpoint the cut is at least the limiting interpolated value there, and right of it the cut is at most that value. This follows by approaching the endpoint from the corresponding side and using monotonicity. Empty and full segments give the forced endpoints. For the grid in Section~\ref{sec:fit}, use $c((t_{j-1}+t_j)/2)$ at $t_j$. Terms with midpoint above the true fraction contribute at most the true output. Other terms overshoot it by at most $d$ times half the largest mesh width. For the lower bound take the last grid step whose midpoint is strictly below the true fraction, or the starting value if no such step exists. Its endpoint lies no farther than half a mesh width below that fraction.
+
+Each finite rule uses minima and maxima of fixed blends and clipped constants. For different orientations extend their expressions to both orders as internal rules $U,V$. Then use
+\[
+ \min\{\max(a,\min(b,U)),\ \max(b,\min(a,V))\}.
+\]
+For $a\le b$ this selects $U$, and for $b\le a$ it selects $V$. The uniform error vanishes as the mesh shrinks since $d\le B-A$. This gives 4 implies 1 and the approximation estimate in Section~\ref{sec:fit} by summing the Lipschitz loss bounds.
+
+\sub{The shrinkage condition}
+Internality, monotonicity and nonexpansion hold for the generators, and persist under minima, maxima and uniform limits. Under property 3, shrinking a pair toward its output $x$ to a positive width cannot increase its output. An increase would force its fraction to increase too. A decrease gives the opposite contradiction. At zero width the answer is forced. Hence 1 implies 2. Conversely shrink two intervals with outputs $x_1<x_2$ to the same positive width $w$. Under 2 the outputs persist. The second pair is a translate of the first by $x_2-x_1-w(t_{x_2}-t_{x_1})$. If $t_{x_2}>t_{x_1}$ this is smaller than the output difference. A nonpositive translation contradicts monotonicity and a positive one contradicts nonexpansion. This proves 2 implies 3.
+
+\sub{Convex potentials}
+The first-order condition in \eqref{eq:prox} is $(m-x)/r=1-2t_x\in\partial\phi(x)$. Convexity orders these subgradients and the Lipschitz bound gives internality. Conversely under 3 the required pairs $(x,s)$, $s=1-2t_x$, are monotone with $|s|\le1$. Integrate $g(z)=\sup\{s:x<z\}$, using $-1$ for the empty set, from zero to the argument. This produces a finite convex 1-Lipschitz potential. For each pair the left derivative at $x$ is at most $s$ and the right derivative is at least $s$. Strong convexity of the proximal objective makes $x$ its unique minimizer. Thus 3 and 5 are equivalent. \hfill$\square$
+
+\appsect{Cluster complexity and a conditional bound}\label{app:complex}
+Split the supremum into a sum over the two orientations. For an orientation $s$, independently draw one row in each active cluster with probabilities proportional to $w_i b_i^* d_i$. Replace each cluster's contribution by the loss difference at this row divided by $w_i b_i^*d_i$ and multiplied by $D_{g,s}$. For fixed signs and rule the expectation over these draws is the original sum. Taking the supremum after these draws only increases its expectation. Zero widths and zero weights can be dropped.
+
+The normalized loss at the drawn row is 1-Lipschitz in the output fraction. By scalar Rademacher contraction for a one-sided supremum, we can upper bound the signed complexity by replacing this loss by the fraction itself, keeping weights $D_{g,s}$. Terms independent of the rule have zero expectation. For completeness, condition on all but one sign, with the remaining terms denoted by $A_f$. Averaging the last sign yields half the supremum over $f,h$ of
+\[
+ A_f+A_h+D_{g,s}\big(\ell(t_f)-\ell(t_h)\big).
+\]
+Bound the difference by $|t_f-t_h|$, then exchange $f,h$ as needed to recover the signed average for the identity map. Iterate over signs. The convex hull does not enlarge this linear supremum.
+
+The output fraction has the integral form $\int_0^1\ind\{l_i+td_i\le c(t)\}\,dt$. Move the supremum inside the integral. At any fixed $t$, sorting by $l_i+td_i$ makes the selected rows a prefix, with ties only restricting the possibilities. Write $S_j$ for partial sums of the signed cluster masses in that order. At the first passage above $v>0$, the remaining independent sum is nonnegative with probability at least $1/2$. Hence
+\[
+ \Pr\{\max_j S_j>v\}\le2\Pr\{S_{\rm last}>v\},\qquad
+ \E\max_{j\ge0} S_j\le\E|S_{\rm last}|\le\lVert D_s\rVert_2.
+\]
+Integrate over $t$ and add the two orientations to obtain Theorem~\ref{th:complex}. With all labels above their intervals and prices at their caps, independently choosing all-low or all-high within each orientation gives at least half the sum of expected absolute signed totals. Each is bounded below by a constant times its Euclidean norm, for example by interpolating first and fourth moments using $\E S^4\le3(\E S^2)^2$. This proves the asserted order. \hfill$\square$
+
+\sub{Conditional guarantee}
+Suppose now that endpoint pairs, cluster assignments, weights, caps and internal comparator are fixed and labels are independent across clusters. Prices use fixed functions of labels within the same cluster. With probability at least $1-\delta$, simultaneously for all rules in the convex hull,
+\[
+ \sum_i\E Z_i(f)\le\sum_i Z_i(f)
+ +2\big(\lVert D_+\rVert_2+\lVert D_-\rVert_2\big)
+ +\sqrt{2\log(1/\delta)}\,\lVert D\rVert_2 .
+\]
+Use independent ghost clusters and symmetrize to bound the expected supremum of the centered excess by twice the previous complexity. Changing a cluster changes that supremum by at most $2D_g$ since the comparator is internal. Bounded differences gives the last term. This is an unnormalized fixed-design statement. Using a high-label indicator as price gives a sign test for the numerator of the corresponding risk difference when the shared expected denominator is positive. It does not justify selecting the price, tuning the endpoints or learning a network on the same labels.

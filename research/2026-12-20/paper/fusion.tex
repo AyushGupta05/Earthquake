@@ -1,0 +1,72 @@
+\appsect{Learning a decision between forecasts}\label{sec:fusion}
+We now turn to a class where price-specific decisions can be fit directly. At input $i$ two forecasters supply $a_i,b_i\in[A,B]$. We seek a rule $F$ between the two reports, monotone in each and unable to amplify a common error bound. It should include two simple strategies. One takes a fixed fraction of the disagreement. The other clips a constant magnitude into the interval. The two strategies behave differently when the disagreement varies across inputs.
+
+For one pair write $l=\min(a,b)$, $h=\max(a,b)$, $d=h-l$, $m=(l+h)/2$, $r=d/2$. An internal rule lies in $[l,h]$. Its output $x$ has fraction $t_x=(x-l)/d$ when $d>0$. Treat the two orientations $a<b$ and $a>b$ separately. Ties force $x=a=b$.
+
+\begin{theorem}[A shared convex potential]\label{th:fusion}
+On $[A,B]^2$ the following descriptions are equivalent.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item The smallest uniformly closed class containing all fixed convex averages and all clipped constants, closed under pointwise minimum and maximum.
+\item Internal, coordinatewise nondecreasing rules that are 1-Lipschitz in the maximum norm and satisfy, for $x=F(a,b)$ and $0\le q\le1$,
+\[
+ F(x+q(a-x),x+q(b-x))=x .
+\]
+\item Internal rules for which $x_1<x_2$ implies $t_{x_1}\ge t_{x_2}$ within each orientation.
+\item Within each orientation, for a nonincreasing $c:(0,1]\to[A,B]$,
+\begin{equation}\label{eq:cuts}
+ F(a,b)=\max\big\{l,\ \sup_{0<t\le1}\min(l+td,c(t))\big\}.
+\end{equation}
+\item Within each orientation, for a finite convex 1-Lipschitz function $\phi$ on the line,
+\begin{equation}\label{eq:prox}
+ F(a,b)=\arg\min_x\big\{\tfrac12(x-m)^2+r\phi(x)\big\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+One potential per orientation spans every disagreement width. The midpoint changes the location of a proximal step. The width sets its scale. The second condition preserves a decision when both endpoints move the same fraction toward it. Stability alone does not imply this. The stable rule $l+\min(d,1)/2$ moves from $0.5$ on $[0,4]$ to $0.75$ after shrinking halfway about $0.5$.
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.48cm, font=\footnotesize\sffamily]
+\foreach \i in {2,...,9} {
+\draw[linecolor] (\i,.6)--(\i,3.35);
+\node[muted,below] at (\i,.6){\i};}
+\foreach \i/\lo/\hi/\out/\fracval in {3/2/5/4/0.67,2/4/6/5/0.50,1/5/9/6/0.25}{
+\draw[sea,line width=2.5pt] (\lo,\i)--(\hi,\i);
+\fill[rust] (\out,\i) circle (3.3pt);
+\node[anchor=west] at (9.5,\i){Fraction \fracval};}
+\end{tikzpicture}
+\end{center}
+\note{\strong{Figure 1.} With fractions $1/2,1$ and cuts $6,4$, the output is $\max\{l,\min(m,6),\min(h,4)\}$. The selected fraction decreases as the output increases. See Appendix~\ref{app:fusion} for the equivalence proof.}
+
+\appsect{Exact calibration and statistical cost}\label{sec:fit}
+Choose fractions $0=t_0<\cdots<t_J=1$. For each orientation let $z_{ij}=l_i+t_jd_i$ and replace the supremum in \eqref{eq:cuts} by a maximum over positive grid levels with nonincreasing cuts $c_j$. For each record $i$, $L_i(x)$ is a nonnegative weighted sum of absolute deviations from fixed values, such as the observed label and a prior prediction. Denote clipping into an interval by $[\,\cdot\,]_{l}^{h}$.
+
+\sub{A dynamic program}
+For the $j$th step define
+\[
+ H_j(c)=\sum_i\big(L_i(z_{i,j-1})-L_i([c]_{z_{i,j-1}}^{z_{ij}})\big).
+\]
+In a single row, fully used steps precede at most one partly used step. All remaining steps are idle. The total saving over always choosing $l_i$ is therefore $\sum_j H_j(c_j)$. All step endpoints, labels, prior targets and domain bounds form a common knot set. An optimum exists at knots because the objective is linear in each cell, and a vertex of the cell under the order constraint uses knots, possibly shared by a tied block. In increasing knot order use
+\[
+ V_0(c)=0,\qquad V_j(c)=H_j(c)+\max_{c'\ge c}V_{j-1}(c').
+\]
+Accumulate slope changes and integrate to obtain each $H_j$. A suffix maximum per stage, followed by backtracking, gives the exact real-label optimum on this grid in $O(nJ\log(nJ)+nJ^2)$ time with $O(nJ^2)$ storage for $n$ rows and bounded targets per row. Consistently choosing the smallest maximizing arguments yields the least solution. Taking the largest yields the greatest. For a loss with Lipschitz constants $k_i$, the gap to the continuous optimum is at most $\sum_i k_i d_i\max_j(t_j-t_{j-1})/2$.
+
+\sub{What keeps a fine grid from being too expensive statistically?}
+Fix a bank of endpoints, clusters $g$, nonnegative weights $w_i$, prices $0\le p_i\le b_i^*$ and an internal comparator $f_0$. Define
+\begin{align*}
+ Z_i(f)&=w_i p_i\big(\abs{f_i-Y_i}-\abs{f_{0i}-Y_i}\big),\\
+ D_{g,s}&=\sum_{\substack{i\in g\\\mathrm{orientation}\ s}}w_i b_i^* d_i,\qquad D_g=D_{g,+}+D_{g,-}.
+\end{align*}
+Write $D_s$ and $D$ for the resulting cluster vectors. One sign $\epsilon_g$ is drawn independently and uniformly from $\{-1,1\}$ per cluster.
+
+\begin{theorem}[Cluster complexity]\label{th:complex}
+For the class of Theorem~\ref{th:fusion} and its convex hull,
+\[
+ \E_{\epsilon}\sup_f\sum_g\epsilon_g\sum_{i\in g}Z_i(f)
+ \ \le\ \lVert D_+\rVert_2+\lVert D_-\rVert_2
+ \ \le\ \sqrt2\lVert D\rVert_2 .
+\]
+The dependence on the cluster masses is sharp up to constants in the worst case.
+\end{theorem}
+The bound depends on disagreement and its concentration across clusters, with no factor for the number of cutoffs. Its proof reduces the signed sum to a maximal partial sum at each fraction (Appendix~\ref{app:complex}). It does not certify the catalogue results. Several steps producing the endpoints themselves learn from calibration labels, and a few large sequences dominate the high-label subset.

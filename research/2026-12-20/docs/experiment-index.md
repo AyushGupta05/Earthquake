@@ -117,6 +117,13 @@ The first and second columns link to the local plans and the implementations or 
 | [P99](protocol-99.md) | [Matched five-member controls and single replacements](../results/matched/) | 3 or 5 |
 | [P100](protocol-100.md) | [All scales and largest-class characterization](continuum.md) | No new training |
 | [P101](protocol-101.md) | [All-threshold test and observed collapse](continuum-results.md) | 5 or 15 |
+| [P102](protocol-102.md) | [Allowance relative to missed outcomes and sensitivity](miss-budget.md) | Theory |
+| [P103](protocol-103.md) | [How much error can a miss allowance recover?](allowance-results.md) | 5 or 15 |
+| [P104](protocol-104.md) | [Hindsight constant with equal or better high-label error](constant-control.md) | Matched |
+| [P105](protocol-105.md) | [Test against that oracle outside seismology](allowance-results.md#does-the-method-need-an-earthquake-signal) | 5 or 9 forests |
+| [P106](protocol-106.md) | [Floating-point diagnostics and corrections](precision-106.md) | Recheck |
+| [P107](protocol-107.md) | [The entire curve of flat fractions and its area](rank-curve.md) | Theory |
+| [P108](protocol-108.md) | [Transfer the ordering to held-out earthquakes](protocol-108.md) | 5 or 15 |
 
 ## Additional analyses
 

@@ -1,0 +1,27 @@
+\thispagestyle{empty}
+{\sffamily\bfseries\small\color{sea}WORKING PAPER \hfill 21 DECEMBER 2026}\par
+{\color{sea}\hrule height 1.2pt}
+\vspace{13pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont
+When can a single distribution\\serve every tail price?\par}
+\vspace{3pt}
+{\sffamily\large\color{muted}Constrained regression with an application to earthquake magnitude estimation\par}
+\vspace{9pt}
+\strong{Abstract}\quad
+A forecaster may be asked to put extra weight on large outcomes without losing accuracy on ordinary cases. We study absolute error when the same decision rule must obey restrictions across inputs. We characterize when one predictive distribution at each input can supply optimal decisions for every upper-tail weight by reweighting and taking a median. For compact classes containing all constants on a common range, this works for every data law exactly when the only restrictions tie predictions within fixed groups of inputs. If the law can depend on the cutoff, precisely the classes closed under pointwise minima and maxima qualify. For $K$ cutoffs, even a two-input convex class can require $K$ distributions. A linear program tests observed menus while allowing all median ties.
+
+We use these results to study how to combine two conflicting forecasts. A stable class of combinations has a shared convex potential across disagreement widths and an exact calibration algorithm on a grid of fractions. On five historical earthquake catalogues a three-network rule reduced both overall and large-event mean absolute error at 1, 3 and 5 seconds against a three-network baseline. Average relative reductions were 1.73\% and 18.82\%. A simple interpolation gave 1.70\% and 18.42\%. These are development results. The small difference between the two rules and the rarity of distributional conflicts limit what the empirical study establishes.
+
+\sect{The decision after a partial observation}
+A station records the first second of a seismic signal. A free magnitude model reports a small event, while a model trained to separate distance and magnitude places more probability at high magnitudes. The user asks for a more accurate point report on large events. Raising every estimate can help on that subset and hurt the rest. The forecaster must decide \emph{where} to move, \emph{how far}, and \emph{how to charge for an error on a large event}.
+
+Let $I$ be the input, $Y$ the outcome, $r$ a reference and $f$ a proposed rule. For a label threshold $T$ our empirical requirement is
+\[
+ \Delta=\E[\abs{f(I)-Y}-\abs{r(I)-Y}]\le0,\qquad
+ \Delta_T=\E[\abs{f(I)-Y}-\abs{r(I)-Y}\mid Y\ge T]<0 .
+\]
+We check this conjunction separately in each catalogue at each deadline. The high-label criterion differs from the average of the largest absolute residuals. Evaluation only on selected extremes can reward distorted forecasts \cite{lerch}. We therefore retain all-record costs, individual harms and threshold crossings. If the reference is the unique median conditional on \emph{all} information available to the correction, any nontrivial change strictly raises population MAE. Improvement must exploit an imperfect estimate, an imperfect decision or extra information.
+
+Consider a price multiplying the cost of observations at or above $s$ by $\lambda\ge1$. With unrestricted actions, a median of the reweighted conditional distribution is optimal \cite{gneiting}. What happens if the actions must respect a shape constraint or share a model across inputs? We separate the existence of optimal decisions ordered by price from their implementation by one distribution. We then fit constrained combinations and measure how often this distinction is visible on real forecasts.
+
+\note{Research draft for review. The numerical study uses previously explored catalogues. Neither the empirical results nor the names of the methods imply operational warning performance.}

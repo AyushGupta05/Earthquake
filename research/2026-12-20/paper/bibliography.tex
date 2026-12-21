@@ -1,0 +1,31 @@
+\appsect{Related work and implications}
+\sub{Why an exact representation?}
+Existing theory studies consistent scores for a given functional and optimal isotonic fits for whole classes of scores \cite{gneiting,jordan,henzi}. With a variable price on high labels, the desired functional changes. Topkis's lattice approach \cite{topkis} informs the exchange of inversions at two prices. Our question additionally asks which feasible classes permit \emph{one distribution} at each input for all the desired choices. Theorem~\ref{th:one} separates the relevant closure conditions.
+
+Omniprediction \cite{hu,gopalan,bateni} asks whether one forecast can compete with a class for many downstream losses, with postprocessing and approximation allowed. Decision-sufficient approximation \cite{plummer} studies how to preserve a specified decision when approximating a posterior. Here we insist on the exact optimum inside a prescribed class, using only price multiplication and medians. The predictive law can be chosen from scratch. A solver that revisits the joint law and the feasibility constraints at each price can always escape the obstruction. This distinction limits the scope of the lower bound and gives it a concrete implementation meaning.
+
+\sub{Combining forecasts}
+Proximal maps, monotone subgradients and isotonic optimization are classical \cite{moreau,rock,bach}. The contribution under investigation is the characterization of a single rule across unequal interval widths, its minimality given two elementary generators, and a complexity bound in units of clustered disagreement. In the waveform example, estimating magnitude from partial records builds on work on real-time seismic inference \cite{team,zhang}. Our experiment holds the sensing setup fixed and examines decisions after estimating a distribution. It says little about entire warning systems.
+
+\sub{What remains open}
+The universal obstruction is mathematically sharp for exact decisions, yet rare in these menus. Its severity under small excess-risk tolerance beyond our two-input example is open. A valuable test would hold the model bank and price family fixed on an unseen region and compare the best shared distribution against direct constrained fitting. The evidence so far does not justify a claim that the extra fitted layer is the main reason for improved high-magnitude accuracy.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength\itemsep{1pt}
+\bibitem{gneiting} T. Gneiting. \href{https://arxiv.org/abs/0912.0902}{Making and evaluating point forecasts}. JASA, 2011.
+\bibitem{lerch} S. Lerch, T. L. Thorarinsdottir, F. Ravazzolo and T. Gneiting. \href{https://arxiv.org/abs/1512.09244}{Forecaster's dilemma}. Statistical Science, 2017.
+\bibitem{jordan} A. I. Jordan, A. M\"uhlemann and J. F. Ziegel. \href{https://arxiv.org/abs/1904.04761}{Optimal solutions to the isotonic regression problem}. arXiv 1904.04761.
+\bibitem{henzi} A. Henzi, J. F. Ziegel and T. Gneiting. \href{https://doi.org/10.1111/rssb.12450}{Isotonic distributional regression}. JRSS B, 2021.
+\bibitem{topkis} D. M. Topkis. \href{https://doi.org/10.1287/opre.26.2.305}{Minimizing a submodular function on a lattice}. Operations Research, 1978.
+\bibitem{hu} L. Hu et al. \href{https://proceedings.mlr.press/v202/hu23b.html}{Omnipredictors for constrained optimization}. ICML, 2023.
+\bibitem{gopalan} P. Gopalan et al. \href{https://proceedings.mlr.press/v247/gopalan24b.html}{Omnipredictors for regression and the approximate rank of convex functions}. COLT, 2024.
+\bibitem{bateni} M. H. Bateni et al. \href{https://arxiv.org/abs/2611.30625}{Omniprediction with the minimum number of linear scores}. Preprint, 2026.
+\bibitem{plummer} S. Plummer. \href{https://arxiv.org/abs/2610.11038}{Decision-sufficient posterior approximation}. Preprint, 2026.
+\bibitem{moreau} J.-J. Moreau. \href{https://www.numdam.org/article/BSMF_1965__93__273_0.pdf}{Proximit\'e et dualit\'e dans un espace hilbertien}. Bull. Soc. Math. France, 1965.
+\bibitem{rock} R. T. Rockafellar. \href{https://doi.org/10.2140/pjm.1966.17.497}{Characterization of the subdifferentials of convex functions}. Pacific J. Math., 1966.
+\bibitem{bach} F. Bach. \href{https://proceedings.neurips.cc/paper_files/paper/2018/file/6ea9ab1baa0efb9e19094440c317e21b-Paper.pdf}{Efficient algorithms for non-convex isotonic regression through submodular optimization}. NeurIPS, 2018.
+\bibitem{team} J. M\"unchmeyer et al. \href{https://arxiv.org/abs/2101.02010}{Earthquake magnitude and location estimation from real time seismic waveforms with a transformer network}. arXiv 2101.02010.
+\bibitem{zhang} J. Zhang et al. \href{https://doi.org/10.1038/s44304-026-00242-3}{Attention-based learning for early earthquake magnitude estimation from strong-motion records}. npj Natural Hazards, 2026.
+\end{thebibliography}
+\endgroup

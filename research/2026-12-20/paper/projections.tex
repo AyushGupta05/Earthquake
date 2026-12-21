@@ -1,0 +1,38 @@
+\appsect{What if constants are unavailable?}\label{app:noconstants}
+We extend the simultaneous part of Theorem~\ref{th:one}. This matters to a forecast constrained to an interval, since the admissible interval may depend on the input.
+
+\begin{theorem}[All compact classes]\label{th:all}
+Let $D,\class,L$ be as in Section~\ref{sec:one}, without any required constants. If $D$ has at least three points, simultaneous representation for every law is possible exactly for a product of fixed coordinates and independent full blocks. Each full block takes an arbitrary common value in $D$. If $D$ has exactly three equally spaced points, an independent component consisting of any sublattice of the binary cube $\{A,B\}^m$ is allowed as well. For $D=\{A,B\}$ the criterion is simply lattice closure.
+\end{theorem}
+
+\sub{Two median constraints}
+Step 1 of Appendix~\ref{app:proof} uses no constants. Thus the class is closed under minima and maxima and attains all coordinate minima and maxima simultaneously. Clip an input's representing distribution $Q$ to $[A,B]$. A median $v$ under any price $\lambda$ requires
+\[
+ Q([v,B])\ge 1/(1+\lambda).
+\]
+Indeed the upper mass can be multiplied by at most $\lambda$ and the remaining mass by at least one. If the median is strictly below its own cutoff $s$, the priced upper mass is at most the unpriced lower mass, so $Q([s,B])\le1/(1+\lambda)$. Hence a report below its cutoff at price $L$ precludes any report at or above that cutoff at a smaller price, even with a different cutoff.
+
+If at each $s\in(u,v]$ the unique optimal coordinate switches from $u$ to $v$ at $\mu\in(1,L)$, apply both constraints with prices tending to $\mu$ from the two sides. Then $Q([s,B])=1/(1+\mu)$ throughout $(u,v]$, so $Q((u,v))=0$.
+
+\sub{A varying coordinate has the full range}
+Give just this input labels $A,B$ in mass ratio $\mu:1$. Its unique optimal coordinate switches from its minimum $u$ to its maximum $v$ at $\mu$ at every cutoff. Put $p=1/(1+\mu)$. The preceding argument places mass $p$ on $[v,B]$ and $\mu p$ on $[A,u]$. At cutoff $B$, a median $v$ just above price $\mu$ requires all the upper mass to be at $B$. Any positive mass in $[v,B)$ would make the upper side strictly too small as the price tends to $\mu$. At each cutoff at or below $u$ any positively priced lower mass would likewise prevent $v$ just above $\mu$. Taking cutoffs down to $A$ forces all lower mass to be at $A$. The resulting unique medians on the two sides are $A,B$. Hence $u=A,v=B$.
+
+\sub{Gaps in the coordinate projection}
+Suppose a gap $(a,b)$ has feasible endpoints and contains a label $M\in D$. If $M$ lies below the midpoint, use masses $m,1$ at $M,b$ with $1<\mu=m(a+b-2M)/(b-a)<L$. At cutoff $M$ both labels are priced, and $a$ wins at price $L$. At cutoff $b$, the winner is $b$ for prices strictly between $\mu$ and $L$. This violates the two median constraints. If $M$ is above the midpoint, take masses $m,1$ at $a,M$ with $1<\mu=m(b-a)/(2M-a-b)<L$. At cutoff $b$ neither label is priced and $a$ wins at $L$. At cutoff $M$, $b$ wins between $\mu$ and $L$, again impossible. All missing labels must therefore be midpoints.
+
+\clearpage
+\sub{A missing midpoint rules out any third action}
+Let $M=(a+b)/2$. Suppose $c>b$ is feasible. Use masses $\mu,\eta,1$ at $a,M,c$, where $1<\mu<L$ and $\eta>0$ is small enough that $\mu/(1-\eta)<L$. For every cutoff in $(a,b]$, the optimal coordinate changes from $a$ to $b$ at $\mu$, since $M$ contributes equally at these actions. Hence $Q((a,b))=0$. Between $b$ and $c$ the risk slope changes sign at $\mu+\eta$ for cutoff $b$ and at $\mu/(1-\eta)$ for cutoff $M$. The latter price is larger. On the open interval between these prices the required answers are $c,b$ under identical reweightings of $Q$. For both to be medians, the weighted masses on either side of any nonatom in $(b,c)$ must agree throughout an open price interval. The lower side has a strictly positive unpriced part from the switch at $\mu$ and the upper side has none. This is impossible.
+
+If $c<a$ use masses $\mu,\eta,1$ at $c,M,b$ with $1+\eta<\mu<L$. The switch from $a$ to $b$ is still at $\mu$. The earlier switch from $c$ to $a$ occurs at $\mu/(1+\eta)$ when $M$ is priced and at $\mu-\eta$ otherwise. The former is smaller. Ties throughout this open price interval at a nonatom in $(c,a)$ are impossible because only the upper side has a strictly positive priced contribution. Thus a varying coordinate that omits any label can take only $A,B$, and the only other label is the midpoint.
+
+\sub{Interactions and reconstruction}
+For two varying coordinates Step 2 of Appendix~\ref{app:proof} applies since the extreme pairs are available by lattice closure. Suppose $x_i\le x_j$ always, with a strict inequality possible. If $i$ takes an interior value $M$, joining with $(A,B)$ gives $(M,B)$ and Step 3 rules this out. If only $j$ takes an interior value, it must be the midpoint, and $(A,M),(B,B)$ are available. Give input $i$ label $B$ with unit mass and $j$ label $M$ with mass $R$, $2<R<2L$. At cutoff $M$ price $L$ gives uniquely $(A,M)$. At cutoff $B$ a price between $R/2$ and $L$ gives $(B,B)$. The two median constraints at $i$ preclude this. Only binary coordinates can have a strict one-way order.
+
+Identify coordinates always equal. For each varying block $i$ meet rules with $B$ on $i$ and $A$ on each block not forced to be above $i$, taking the all-high rule for an empty meet. This gives $B$ exactly on the varying successors of $i$, including itself. For a full block there are no other successors, so meet with any rule taking its desired value. Join these rules, starting at the all-low member, together with successor indicators for any binary upper set. This recovers the entire stated product. Fixed coordinates keep their original values.
+
+\sub{Sufficiency}
+Use point masses for fixed coordinates and the pooled conditional law on each full block. On the binary part middle-label losses are constant across the two actions. Up to constants the risk has coefficients proportional to $P(I=i,Y=A)-\lambda P(I=i,Y=B)$ on indicators for $B$. These decrease in $\lambda$ independently of the cutoff. Exchanging inverted coordinates by taking a meet and a join cannot increase the sum of two optimal costs and therefore preserves both. Least minimizers exist by lattice closure and additivity and increase with price. Each coordinate switches at most once. Endpoint masses in ratio equal to the switch price implement this path with either choice at the switch. A constant selection uses a point mass. \hfill$\square$
+
+\sub{Implication for the rule in Section~\ref{sec:fusion}}
+On a finite design its evaluation vectors form a compact sublattice, by uniform equicontinuity and Theorem~\ref{th:fusion}. Clipped constants give the full individual intervals. With $D=[A,B]$, even one nontrivial proper interval precludes universal simultaneous representation. Yet the proof in Appendix~\ref{app:many} supplies a law at each fixed cutoff. Neither implication predicts the frequency of incompatible menus in a particular experiment.
