@@ -22,7 +22,7 @@ In [Japan's five rotating folds](docs/japan.md), P58 passed all three deadlines,
 
 The [proxy diagnostic](docs/trim-vote.md) developed after seeing Japan put more weight on the tilted forecast and passed there. The endpoint alone still did better, and the diagnostic left **all 60** earlier calibration decisions examined in that report unchanged. The [USGS time split](docs/usgs-data.md) brings a separate obstacle. After removing sequences shared with later periods the primary calibration sample had no M6+ observations. The additional uncapped training run has two high calibration sequences.
 
-[Predictable weighting](docs/predictable-results.md) improved estimates of the benefit to rare cases in small calibration sets, yet simpler choices remained competitive. [Comparing every pair](docs/paired-oracle.md) relaxes a key assumption about stations with a common label. Its [exact examples](docs/paired-checks.md) show both a gain over a single learned weight and sensitivity to a wrong model. [Reassigning whole labels](docs/protocol-159.md) is a new proposal that preserves observed magnitudes and their frequencies.
+[Predictable weighting](docs/predictable-results.md) improved estimates of the benefit to rare cases in small calibration sets, yet simpler choices remained competitive. [Comparing every pair](docs/paired-oracle.md) relaxes a key assumption about stations with a common label. Its [exact examples](docs/paired-checks.md) show both a gain over a single learned weight and sensitivity to a wrong model. [Reassigning whole labels](docs/assignment.md) preserves observed magnitudes and their frequencies. [Exact calculations](docs/assignment-checks.md) show how a false assumption about relative probabilities can raise the error even when the method predicts a gain.
 
 ## Five-catalogue result
 
@@ -114,7 +114,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment
 do
     python -m "experiments.$module" || exit 1
 done
