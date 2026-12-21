@@ -123,6 +123,7 @@ $$
 To see this, split at $U_{i-1}<u_{i-1}/2$. For the lower tail use $E e^{-s\Delta U}\le \exp[(e^{-s}-1)E\Delta U]$ at $s=\log 2$.
 
 On a rejection replace the projected contribution by $Y_i$. This can add at most its second moment, multiplied by the rejection probability, because the rejection is determined before i. The conditional means agree and the subtracted squared terms are nonnegative. Now $E\|Y_i\|^2\le2a^2(u_i-u_{i-1})$. For a positive decreasing function f, $\sum_i f(u_{i-1})(u_i-u_{i-1})\le \int_0^{u_n}f(s)\,ds+f(0)$ since all increments are at most one. The extra risk is consequently bounded by $a^2[22+4\log(1+\bar u)]/n^2$. Adding the bounds proves Theorem 1.
+
 ## 4. What if the mean agreement assumption fails?
 
 **Theorem 2.** Without any assumption on mean agreement, for every data path,
@@ -186,3 +187,24 @@ The calculation needs no dense edge-by-edge matrix. For each pair, add its contr
 There are two separate learning problems, one for average gains and one for high gains. The learner applies a high indicator to **the observation**, not the forecast. The probability of reaching the cutoff enters when integrating under the supplied law. If the assumed distribution is poor for the rare cases, a small conditional variance estimate is not evidence that borrowing from it is helpful. The method above uses observed cumulative errors to limit large corrections in any direction.
 
 The analysis treats the true target of each fixed candidate as given. It permits dependence inside groups but requires independence across groups and mean agreement within each of them for the oracle comparison. Calibration weights depending on unknown outcomes, shared fitted models across folds, adaptive selection after trying many rules and refitting before evaluation all matter. The individual test predictions use one prefix. A statement about the quality of an estimated comparison does not establish the quality of the chosen action under drift.
+
+## 6. Where prior research comes closest
+
+The estimation problem sits between variance reduction with a valid auxiliary source and adaptation when that source has unknown bias. I searched for versions with learned control variates, misspecification, auxiliary predictions, sequential least squares, matrix-valued risk, constrained adaptation and paired ranking. The [earlier comparison](predictable.md#7-relationship-to-existing-work) covers the conditional case. The following work limits the claims about this extension.
+
+| Closest work | Implication for the claim |
+|---|---|
+| [Henderson and Simon](https://people.orie.cornell.edu/shane/pubs/HendersonSimon.pdf), [Leluc, Portier and Segers](https://arxiv.org/abs/1906.10920) | Learning a variance-reducing coefficient by regression already has extensive precedent. Here the control is a vector of differences with zero mean only on a specified collection of laws. The analysis also has to account for loss of that property. |
+| [Gaillard et al.](https://proceedings.mlr.press/v98/gaillard19a.html) | Online least squares and logarithmic regret are established. The temporal distinction here is important. Reading the current residual before setting its coefficient can introduce bias. A regret bound alone need not protect estimation under misspecification. |
+| [Jiang, Lim, Yao and Ye](https://arxiv.org/abs/0811.1067) | Estimating consistent scores by projection of pairwise comparisons is HodgeRank. We use its complete-graph form. The projection and the inconsistency residual are established constructions. |
+| [PPI++](https://arxiv.org/abs/2311.01453) and [prediction-powered adaptive shrinkage](https://proceedings.mlr.press/v267/li25ak.html) | Predictions can improve precision, and the amount of borrowing can be learned. Our statistical experiment supplies paired measured and predicted gains, without a second sample of unlabeled features. Misspecification can bias the target directly. |
+| [Chen, Zhang and Ye](https://arxiv.org/abs/2109.10522) | Anchored thresholding for combining observational and randomized estimators is a particularly close functional alternative. It adapts to unknown bias and has rate results. A sensible test is whether learning a separate control for each action gains enough over a threshold on the final difference. |
+| [Armstrong, Kline and Sun](https://arxiv.org/abs/2305.14265) and [Yao and Yin](https://arxiv.org/abs/2612.21641) | Their efficiency–robustness questions and minimax comparisons substantially overlap the motivation. The present target is a finite additive allowance at agreement with a best fixed blend, followed by the sharp price away from agreement under an aggregate second-moment condition. |
+| [Howard et al.](https://arxiv.org/abs/1808.03204) and [Martinez-Taboada and Ramdas](https://arxiv.org/abs/2409.06060) | Time-uniform exponential inequalities and empirical Bernstein bounds for a vector are prior work. The new use proposed here is to bound the **expected cumulative cost of withholding corrections**, while allowing later corrections on the same path. |
+| [Brown and Low](https://doi.org/10.1214/aos/1032181166), [Duchi and Ruan](https://proceedings.mlr.press/v130/duchi21a.html) | The local risk constraint and change of measure borrow from constrained-risk theory. Even the logarithmic rate has close analogues in adaptive estimation. |
+
+The candidate contribution is the joint statement in Theorems 1 and 2. It combines a finite-sample, unbiased comparison with all fixed coordinate blends under agreement of group means, a deterministic deviation bound, and sharp adaptation to unknown effective sample size under arbitrary departures from agreement. It would be weak to claim priority for least squares, controls, betting, a projection, or a claim of universality in earthquake early warning. The reading is targeted. It cannot exclude an equivalent recent result.
+
+## 7. Checks
+
+[Exact and numerical results](paired-checks.md) include a shared-label case, a misspecified prior, comparisons with a single reference and a dynamic calculation of the risk for sparse signs. The three [experiment protocols](protocol-156.md) were committed [before this study's evaluations](https://github.com/AyushGupta05/Earthquake/commit/41bffc2eb56df726980b669cc903c84eb2fc68e4). These are development studies on familiar populations.
