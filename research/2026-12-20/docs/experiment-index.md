@@ -132,7 +132,8 @@ The first and second columns link to the local plans and the implementations or 
 | [P114](protocol-114.md) | [Calibrate on one set of sequences and correct the other](../experiments/ray_split.py) | 5 or 15 |
 | [P115](protocol-115.md) | [Protected rules in earlier and later California](../experiments/protected_transfer.py) | 15 |
 | [P116](protocol-116.md) | [Design corrections to reduce the risk of a harmful split](balanced.md) | Theory and enumeration |
-| [P117](protocol-117.md) | [Pool predictions and audit a single event split](../experiments/balanced_split.py) | 5 or 15 |
+| [P117](protocol-117.md) | [Pool predictions and audit a single event split](balance-results.md) | 5 or 15 |
+| [P118](protocol-118.md) | [Test all convex averages with a free offset in each fold](blend-results.md) | Hindsight comparison |
 
 ## Additional analyses
 
