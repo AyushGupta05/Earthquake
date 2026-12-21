@@ -1,0 +1,15 @@
+# P68. One cut per pair for ordered risks
+
+20 December 2026 at 23:36 UTC. I have seen P36/64/65 on the development data, including the alternate orders and all scalar results. I have seen the early California geometry diagnostic. No 2019–23 magnitude comparisons have been inspected for the California methods. P68 is a theory and mechanism experiment. It does not change the scalar selections.
+
+### Claim to test
+
+Let different prices weight the label by positive functions ordered by likelihood ratio. Under absolute loss, two forecasts crossed on a set can be pooled there using one common **cut**. At an intermediate weight select the global minimum of the loss of the clipped cut over the crossings. Both endpoints and every requested price on their respective sides should be protected on that law. The weight order is also necessary if this must be possible for every law. When the ratios are step functions on K common bands it should suffice to test K+1 cuts at the band boundaries, including the two extremes. No smaller number of law-dependent messages works in general for one pair. The earthquake policy with one threshold T needs three possible messages. The gate uses a single portion of the real line and cannot create a new value except the cut.
+
+Test the continuous or finite claims on synthetic problems including nonconstant ratios within a band, multiplicative and threshold costs, arbitrary crossing directions and counterexamples. Separate the argument for zero low-label weight at the largest price. Keep the earlier depth and gate-order tests. Verify results using literal weighted absolute losses and the previous independent envelope evaluator.
+
+### Empirical experiment
+
+Use the P24 open bank and unchanged design law. Visit pairs by decreasing gap and as a second test in P65 minimum depth. Consider a clipped value on each inversion using cuts at minus infinity, T and plus infinity. Use the midpoint price as before. Take the first minimum, except that if this price is 1 drop the first option to avoid lowering a forecast below T on behalf of a pure high-label objective. Keep unsupported gates. Report crossings before and after, risk changes at both endpoints and the number of held-out sequence folds protecting all these costs at their fixed training prices. Use the previously fixed product and doubled mean emphasis selectors for scalar comparison with the mixture and P36. Test all five historical catalogues, strict prefixes, the Chile trigger, the retrained GEOFON data and the corrected California data when available. Report every material change including ties, losses and effect sizes. An optional finer common grid includes T and further cuts at half-magnitude spacing. This tests expressiveness, without using test losses to tune grid values.
+
+The single-station and private-cache interfaces for P67 are recorded here too. These add inference, integrity checks and transport instructions only. They do not change the training algorithm, the roles or the statistical comparisons frozen under P67.

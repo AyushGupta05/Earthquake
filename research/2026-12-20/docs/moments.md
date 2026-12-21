@@ -24,7 +24,7 @@ At fixed movement weights assume only \(p_g\ge q_g\) and \(H_g(x_j)\ge b_{gj}\) 
 
 \[
  L(s)=q s+\operatorname{LCM}\!\left[
-    \left(x_j,\max_{k\le j}\{0,b_k-q x_k\}\right)_{j=0}^K\right](s),
+    \left(x_j,\max_{k\le j}\{0,b_k-q x_k\}\right)_{j=0}^K\right]\!(s),
 \]
 where LCM is the least concave majorant, joining its vertices by straight lines.
 

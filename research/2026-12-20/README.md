@@ -13,6 +13,14 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 The large-label cutoffs are M7 for GEOFON, M6 for northern Chile, M5 for INSTANCE, STEAD and CWA. Large-label error is the average absolute error conditional on the **recorded label** reaching this cutoff. The upper tail of absolute residuals is a separate statistic. The point criterion is strictly lower large-label MAE and nonincreasing overall MAE. A pooled average over datasets cannot satisfy a failed cell.
 
+## Second deposit
+
+The [one-cut comparison](docs/clipped-order.md) replaces two binary choices with one three-state choice per crossing pair for a single tail threshold. It gives a characterization for more general label weights and a tight bound for a single pair. On historical waveforms its selected scalar passed all 15 point comparisons with the original mixture, averaging −2.47% overall and −30.91% for high labels. It did not maintain the stronger simultaneous guarantee for all prices on most held-out sequence folds. The effect of replacing the earlier repair on the average scalar scores was very small.
+
+The [station graph variant](docs/protocol-66.md) passed the historical 15-cell test against the free mixture, the equal pool, eqdgr and a boosted residual, with −2.86% overall and −21.15% on high labels relative to mix. It was designed after observing related failures. On the separate within-fold calibration check with pooled fallback it passed 15/15 against mix and 9/15 against all four together. See e.g. [CWA](results/ledger_cwa_connections.csv) and [separate calibration](results/ledger_cwa_connections_held.csv).
+
+The [fresh-run guide](docs/fresh.md) describes the private data inputs and the independent training and calibration runs. [P69](docs/protocol-69.md) tests three different likelihoods using only three networks. The first California split is excluded from confirmation because [origin metadata](results/ceed_split_repair.csv) put parts of 13 of 14 corrected high-label sequences in different folds. Its early numerical results are diagnostic. The corrected weights were still being fitted when the second deposit was prepared.
+
 ## Results and reproduction
 
 Every compact result file contains a row named P58 at each deadline. Negative deltas indicate improvement. The original archived inference and a strict test-input replay are separate. The latter recomputes the prefix supplied to fixed networks. It does not undo preprocessing during training.
@@ -30,7 +38,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates
 do
     python -m "experiments.$module" || exit 1
 done
