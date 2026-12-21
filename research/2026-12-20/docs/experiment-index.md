@@ -134,6 +134,13 @@ The first and second columns link to the local plans and the implementations or 
 | [P116](protocol-116.md) | [Design corrections to reduce the risk of a harmful split](balanced.md) | Theory and enumeration |
 | [P117](protocol-117.md) | [Pool predictions and audit a single event split](balance-results.md) | 5 or 15 |
 | [P118](protocol-118.md) | [Test all convex averages with a free offset in each fold](blend-results.md) | Hindsight comparison |
+| [P119](protocol-119.md) | [Uncertain inputs and the exact gap for integral pairings](robust-pairs.md) | Theory and numerical checks |
+| [P120](protocol-120.md) | [Test every increasing recalibration of a single score](monotone.md) | Hindsight comparison |
+| [P121](protocol-121.md) | [How much of each individual gain can be retained?](retained.md) | Theory and numerical checks |
+| [P122](protocol-122.md) | [Learn a stable protected adjustment from the training data](retained-results.md) | 5 or 15 |
+| [P123](protocol-123.md) | [Check the individual guarantee after a region or year change](retained-results.md#transfer-across-time-and-region) | 15 |
+| [P124](protocol-124.md) | [Test the same principle in both tails of 28 other regressions](retained-results.md#different-tasks) | Forests |
+| [P125](protocol-125.md) | [Can a different constant in each fold explain the gain?](fold-fractions.md) | Hindsight comparison |
 
 ## Additional analyses
 

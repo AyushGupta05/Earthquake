@@ -6,6 +6,10 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What to try first
 
+Two comparisons help separate predictive information from postprocessing. [P120](docs/monotone.md) gave an increasing function of one score all the test labels. The pooled median could be recalibrated to improve on both P58 errors in every historical comparison, but failed in 11 of 12 smaller retraining comparisons. Limiting its slope to one ruled it out in 12 of 15 historical comparisons as well. [P119](docs/robust-pairs.md) examines how uncertain scores affect that calculation.
+
+For individual protection, [P121](docs/retained.md) gives every large event a known fraction of its available improvement. [P122](docs/retained-results.md) passed all 15 historical comparisons at both network budgets with zero new protected crossings or large-label harms. A simple half step was more reliable than the learned curve on the first four five-model pilots. [A stronger control](docs/fold-fractions.md) also removed most apparent advantages of fitting the curve. The protection transfers to southern California, where the ordinary MAE still increased.
+
 The [corrected northern California check](docs/california.md) has now been run separately. The protected P2 rule reduced average high-label MAE by 26.39% and overall MAE by 0.80%. P58 reduced them by 44.00% and 3.38% and also beat the same fifteen networks pooled at each deadline. Only 14 sequences support the high-label estimates. P58 increased 41 individual high-label errors across the three deadlines. The [separate 2024–25 test](docs/california.md#later-year-stress-test) passed against the original mixture in both regions. There were just four M5+ events. In the south it lost overall to the equal pool at all three deadlines.
 
 A [randomized audit](docs/ray-results.md) identified a limit on what can be certified from some earthquake sequences about the others. A fixed upward step of at most .25 toward P58, stopping at the high cutoff, gained 11.96% on high labels and 1.43% overall in historical replay without harming a single high label. It increased the number of false threshold crossings. In the [four California transfer panels](docs/california.md#transferring-the-protected-corrections) the same step passed only five of twelve comparisons.
@@ -80,7 +84,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core
 do
     python -m "experiments.$module" || exit 1
 done
