@@ -51,3 +51,26 @@ Reproduce with the saved benchmark inputs and the commands below. The 247,520 ov
 python -m experiments.restart_core
 python -m experiments.restart_numeric
 ~~~
+## Earthquake estimates with 15 networks
+
+Against three ordinary mixture networks, P172 passed both point comparisons at all **15/15** smaller retraining tests, with every pass retained under equal-event weighting and after deleting each sequence individually. Nine passed the simultaneous descriptive check and 12 the worst-error band comparison. It also won all 15 point comparisons with each of the equal heterogeneous probability pool and 15 ordinary mixtures.
+
+| Smaller training run | Overall MAE change | High MAE change | Simultaneous passes |
+|---|---:|---:|---:|
+| [GEOFON](../results/restart_risk/pilot/geofon_ledger.csv) | −2.99% | −23.40% | 1/3 |
+| [Chile](../results/restart_risk/pilot/chile_ledger.csv) | −3.62% | −64.68% | 2/3 |
+| [INSTANCE](../results/restart_risk/pilot/instance_ledger.csv) | −4.54% | −42.77% | 3/3 |
+| [STEAD](../results/restart_risk/pilot/stead_ledger.csv) | −7.55% | −49.42% | 3/3 |
+| [CWA](../results/restart_risk/pilot/cwa_ledger.csv) | −2.88% | −10.18% | 0/3 |
+| Equal weight for each of the 15 tests | −4.32% | −38.09% | 9/15 |
+| Pooled records | −4.36% | −12.53% | — |
+
+Among the 260,583 high record–deadline combinations, 64,403 had greater absolute error. There were 33,434 new true cutoff crossings and 43,634 new false ones. In a direct comparison with [P153](predictable-results.md), P172 had **no joint wins**, five joint losses and ten tradeoffs. Against integration alone it had three wins, zero losses and twelve tradeoffs. Removing the hard guard left the same observed overall and high errors in every cell. These data support the larger forecast procedure, with little evidence that the restart mechanism helped.
+
+The [chronological Japanese comparison](../results/restart_risk/time/knet_ledger.csv) gave −21.35% overall and −29.48% high, and [rotating the roles](../results/restart_risk/rotate/knet_ledger.csv) gave −12.72% and −25.36%. The [USGS capped comparison](../results/restart_risk/primary/mlaapde_ledger.csv) gave −2.98% and −7.11%, and the [uncapped fit](../results/restart_risk/uncapped/mlaapde_ledger.csv) gave −1.64% and −9.83%. [Full GEOFON](../results/restart_risk/full/geofon_ledger.csv) gave −2.66% and −22.02% with no simultaneous passes. [Corrected California](../results/verified/restart_risk/archive/ceed_local_ledger.csv) gave −3.36% and −49.78% with 44 high record–deadline harms and 797 new false vs 373 true crossings. All six additional evaluations passed the three point tests against the original baseline. These evaluations share design choices and are not independent replications.
+
+Run the [P174 study](protocol-174.md) with the same inputs as P155.
+
+~~~sh
+python -m experiments.restart_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
+~~~

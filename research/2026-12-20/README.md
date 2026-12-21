@@ -132,7 +132,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core restart_core
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core restart_core resolvent_native
 do
     python -m "experiments.$module" || exit 1
 done

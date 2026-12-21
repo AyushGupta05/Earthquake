@@ -207,3 +207,21 @@ python -m experiments.restart_numeric
 python -m experiments.restart_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
 ~~~
 [P175–179](leave-results.md) test data-dependent weights computed without the current group. [P180](ctr-transfer.md) transfers those rules to 25 additional tasks. [P181](power-bounds.md) gives proposed sharp inequalities for every real normalization power from one half upwards. [P182](power-recovery.md) addresses the price of recovering from a wrong model. Its [numerical checks](power-trials.md) include costly failures at small sample sizes. [P183](switch.md) asks how much evidence of error should be required before switching entirely to the measurements.
+### Running the two evidence comparisons
+
+Prepare the existing P174/P179 inputs including the fitted histograms and model control scores. Build the native kernels listed in the [main guide](../README.md). P188 reads P184's aggregate scores for independent agreement tests. The control check for the original 28 datasets restores integer group totals from their 12-digit CSV averages before comparing mean group counts. The first evaluation stopped on the published decimal 198.333333333 for 595 groups in three draws. The [change record](../results/audit/corrections.json) preserves this check and the original files.
+
+~~~sh
+shasum -a 256 -c results/current-188.sha256
+for study in ird ctr
+do
+    python -m experiments.switch_numeric "$study" --program switch
+    python -m experiments.switch_numeric "$study" --program resolvent
+done
+for program in switch resolvent
+do
+    python -m experiments.switch_audit geofon chile instance stead cwa --scale pilot --program "$program" --study "$STUDY"
+done
+~~~
+
+The native implementation uses bounded odds in [1/16,16]. It multiplies prefixes and suffixes separately with base-two rescaling, and includes a complete-panel diagnostic requiring an extra polynomial degree. Each integral is capped at a hundred million. The code checks that even the smallest nonzero coefficient gives a clipped response for a capped integral. In the control averaging after clipping this applies to each response inside the average. No uncapped evidence values are inferred from these. The [independent implementation](../experiments/resolvent.py) uses log sums and allows zero factors.

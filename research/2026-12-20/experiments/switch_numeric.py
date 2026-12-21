@@ -1,4 +1,4 @@
-"""P184. Evidence thresholds on each of the two fixed regression studies."""
+"""P184 and P188. Evidence thresholds in the two fixed regression studies."""
 import argparse
 from pathlib import Path
 from time import monotonic
@@ -13,7 +13,7 @@ from experiments.frontier import wmed
 from experiments.ird_fit import selected,signature
 from experiments.ird_split import indices, read, split, REPEATS
 from experiments.lattice_rule import RATIOS
-from experiments.switch_gains import Panel, METHODS
+from experiments.switch_policy import PROGRAMS, ORIGINAL
 from experiments import ctr_sources, ctr_eval
 from experiments.ctr_transfer import same
 from experiments.leave_numeric import diagnostics
@@ -26,7 +26,7 @@ CHECK = {'P145', 'P145_crossed', 'P145_half', 'P145_single', 'P145_observed',
          'P153_constant', 'P172', 'P177_product', 'P177', 'P177_quarter', 'P177_half'}
 
 
-def trial(prob,sign,cut,y,train,cal,test,group,samples,seed,fold):
+def trial(prob,sign,cut,y,train,cal,test,group,samples,seed,fold,program=ORIGINAL):
     oriented = sign*y
     lo,hi = oriented[train].min(),oriented[train].max()
     cutoff = np.quantile(oriented[train],cut)
@@ -44,7 +44,7 @@ def trial(prob,sign,cut,y,train,cal,test,group,samples,seed,fold):
 
     f,q = menu(cal)
     width = ((f.quantile(.9)-f.quantile(.1))/2.563).clip(.04,1.25)
-    design = Panel.from_bins(f,q,yy[cal],t)
+    design = program.design.from_bins(f,q,yy[cal],t)
     post = design.prior.expected
     _,predict = menu(test)
     for budget,rep,i in samples:
@@ -61,14 +61,14 @@ def trial(prob,sign,cut,y,train,cal,test,group,samples,seed,fold):
                     replicate=rep,n=len(test),n_high=high[test].sum(),
                     cal=len(sel),cal_groups=count,cal_high=high[sel].sum(),
                     ordinary=state["ordinary"],high=state["high"],single=state["single"])
-        results = list(measure({**gains,**extra},yy[test],high[test],predict))
+        results = list(measure({**gains,**extra},yy[test],high[test],predict,program))
         yield [dict(**info,**row) for row in results],[dict(**info,**v) for v in report]
 
 
-def measure(est,y,high,q):
+def measure(est,y,high,q,program=ORIGINAL):
     """Ordered-pair MSE includes the diagonal. Check decisions in prediction space."""
     truth = base.observed(y,high,q)
-    primary = base.readout(q,q[:,0],base.select(est[PRIMARY]))
+    primary = base.readout(q,q[:,0],base.select(est[program.primary]))
     for item in base.assess(est,y,high,q):
         name = item["method"]
         pair = (np.nan,np.nan)
@@ -84,7 +84,7 @@ def measure(est,y,high,q):
                    fraction=np.mean(np.abs(primary-other)>1.e-9))
 
 
-def run(row,root):
+def run(row,root,program=ORIGINAL):
     frame = read(root,row.dataset)
     x,y = frame.iloc[:,1:].to_numpy("f4"),frame.iloc[:,0].to_numpy(float)
     scores,logs = [],[]
@@ -104,11 +104,11 @@ def run(row,root):
             samples = list(base.panels(group[va],seed,j))
             for sign in (1,-1):
                 for cut in base.TARGETS:
-                    for a,b in trial(prob,sign,cut,y,tr,va,te,group,samples,seed,j):
+                    for a,b in trial(prob,sign,cut,y,tr,va,te,group,samples,seed,j,program):
                         scores.extend({**meta,**item} for item in a)
                         logs.extend({**meta,**item} for item in b)
     z = pd.DataFrame(scores)
-    n = 9+len(METHODS)-2
+    n = 9+len(program.methods)-2
     counts = z.groupby(["budget","method","seed","cut","direction"])
     if (len(counts)!=3*n*2*2*2 or len(z)!=n*17*2*2*2*5
             or any(len(v)!=5*(1 if k[0]=="full" else 8)
@@ -140,15 +140,21 @@ def historical(study, root):
 def aligned(frame, prev):
     if set(prev.method) & set(frame.method) != CHECK:
         raise ValueError("Missing or extra controls")
-    # The stored 28-task summaries used 12 significant digits.
-    same(frame.drop(columns="changed"), prev, CHECK)
+    # Stored CSV group means used 12 significant digits. The number of groups
+    # summed over all draws is an integer. Recover it before comparing means.
+    total = prev.cal_groups*prev.draws
+    if not np.isfinite(total).all() or (prev.draws <= 0).any():
+        raise ValueError("Invalid archived group counts")
+    groups = total.round()/prev.draws
+    np.testing.assert_allclose(groups, prev.cal_groups, rtol=5.1e-12, atol=0.)
+    same(frame.drop(columns="changed"), prev.assign(cal_groups=groups), CHECK)
 
 
-def differences(data):
+def differences(data, program=ORIGINAL):
     """Head-to-head decisions, and net differences with both directions required."""
     out = []
     for key, block in data.groupby(base.CONDITIONS):
-        p = block[block.method == PRIMARY].set_index(base.TASK).sort_index()
+        p = block[block.method == program.primary].set_index(base.TASK).sort_index()
         for name, g in block.groupby("method"):
             b = g.set_index(base.TASK).sort_index()
             pd.testing.assert_index_equal(p.index, b.index)
@@ -169,13 +175,13 @@ def differences(data):
     return pd.DataFrame(out)
 
 
-def deletion(primary):
+def deletion(primary, program=ORIGINAL):
     rows = []
     for metric in ("pairs_high", "mae", "tail_mae"):
         x = primary.pivot(index=base.TASK, columns="method", values=metric)
         if not (x.groupby(level="dataset").size() == 2).all():
             raise ValueError("An orientation is missing")
-        diff = x.drop(columns=list(base.FIXED)).rsub(x[PRIMARY], axis=0)
+        diff = x.drop(columns=list(base.FIXED)).rsub(x[program.primary], axis=0)
         if not np.isfinite(diff.to_numpy()).all():
             raise ValueError("Incomplete primary comparisons")
         for method, group in diff.groupby(level="dataset").mean().items():
@@ -186,14 +192,31 @@ def deletion(primary):
     return pd.DataFrame(rows)
 
 
-def evaluate(study, root, dest):
+def previous_scores(study, data, program):
+    """P188 reuses P184 gains. Only the primary for the movement column changes."""
+    for past in program.previous:
+        root = Path("results")/(past.folder+"_numeric")/study
+        rows = []
+        for cut in (95, 99):
+            for size in ("32", "128", "full"):
+                for side in ("high", "low"):
+                    path = root/f"tasks_{cut}_{size}_{side}.csv"
+                    rows.append(pd.read_csv(path, dtype={"budget":str}))
+        frame = pd.concat(rows, ignore_index=True)
+        common = (set(past.methods) & set(program.methods))-CHECK-{"direct","model"}
+        if (set(frame.method) & set(data.method)) != common or not common:
+            raise ValueError("Changed product controls")
+        same(data.drop(columns="changed"), frame.drop(columns="changed"), common)
+
+
+def evaluate(study, root, dest, program=ORIGINAL):
     tasks = ctr_sources.roster(root) if study == "ctr" else selected(root)
     if len(tasks) != (25 if study == "ctr" else 28):
         raise ValueError("Unexpected roster")
     t0 = monotonic()
     buf, checks, moves = [], [], []
     for row in tasks:
-        frame, info = run(row, root)
+        frame, info = run(row, root, program)
         buf.append(aggregate(frame))
         checks.append(info)
         for label, g in (("all", frame), ("absent", frame[frame.cal_high == 0])):
@@ -204,14 +227,15 @@ def evaluate(study, root, dest):
     data = pd.concat(buf, ignore_index=True)
     primary = ctr_eval.validate(data, tasks)
     aligned(data, historical(study, root))
+    previous_scores(study, data, program)
     dest.mkdir(parents=True, exist_ok=True)
 
     def save(name, frame):
         frame.to_csv(dest/(name+".csv"), index=False, float_format="%.15g")
 
-    save("deletion", deletion(primary))
+    save("deletion", deletion(primary, program))
     save("diagnostics", diagnostics(pd.concat(checks, ignore_index=True)))
-    save("contrasts", differences(data))
+    save("contrasts", differences(data, program))
     means = ctr_eval.summarize(data).query("subset == 'all'")
     move = pd.concat(moves, ignore_index=True)
     keys = base.CONDITIONS+["method"]
@@ -228,9 +252,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", choices=("ctr", "ird"))
     parser.add_argument("--root", type=Path)
-    parser.add_argument("--dest", type=Path, default=Path("results/switch_numeric"))
+    parser.add_argument("--dest", type=Path)
+    parser.add_argument("--program", choices=tuple(PROGRAMS), default="switch")
     args = parser.parse_args()
+    program = PROGRAMS[args.program]
+    dest = args.dest or Path('results')/(program.folder+'_numeric')
     default = ctr_sources.ROOT if args.study == "ctr" else Path(".cache/ird")
     torch.set_num_threads(1)
     with threadpool_limits(1):
-        evaluate(args.study, args.root or default, args.dest/args.study)
+        evaluate(args.study, args.root or default, dest/args.study, program)

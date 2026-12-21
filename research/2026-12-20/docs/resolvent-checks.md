@@ -10,7 +10,7 @@ On the binary example, sum the squared estimator at each possible number of succ
 
 All [45 solutions](../results/resolvent_checks/optimizer.csv), for one through 63 other measurements and five probabilities, agreed **exactly**, both in the weights and the attained price. The covariance price equaled the sum of mean squared weight and sensitivity to replacing a group. The best function of the product was strictly worse in all 40 tests with at least two others. In [64 separate floating-point trials](../results/resolvent_checks/threshold.csv) up to 4,095 others, the maximum absolute difference between the target fraction and direct variance at the theoretical threshold was below $1.02\times10^{-13}$ before the numerical adjustment.
 
-For 31 others and a quarter budget, the level falls from 11.77043 to 10.14675, a **13.8% reduction in the required product**. That is a single-test inequality. It is neither a prediction error reduction nor a guarantee at the same level for a mixture of tests.
+For 31 others and a quarter budget, the level falls from 11.77043 to 10.14675, a **13.8% reduction in the required product**. That is a single-test inequality. The corresponding prediction errors and thresholds for mixtures of tests require separate analysis.
 
 ## Several outcomes and tests
 

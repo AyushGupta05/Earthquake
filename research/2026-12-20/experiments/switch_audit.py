@@ -1,4 +1,4 @@
-"""P185. Earthquake comparisons using calibrated evidence thresholds."""
+"""P185 and P189. Earthquake comparisons using calibrated evidence thresholds."""
 from __future__ import annotations
 
 import argparse
@@ -20,7 +20,7 @@ from experiments.exchange_audit import references
 from experiments.exchange_policy import MAIN, CHECKS, NAMES, view
 from experiments.ledger import record
 from experiments.menu_policy import gain_audit
-from experiments.switch_policy import fit, NEW
+from experiments.switch_policy import fit, ORIGINAL, PROGRAMS
 from experiments.knet_score import context
 from experiments.mla_complete import EXTRA, MODEL
 from experiments.mla_score import views
@@ -28,7 +28,7 @@ from experiments.paired_profiles import comparisons
 from experiments.replay import DURATIONS, THRESHOLDS, median
 
 
-def predict(tag,role,panel,test,signals,y,seq,j,refs,te,batch=8192):
+def predict(tag,role,panel,test,signals,y,seq,j,refs,te,batch=8192, program=ORIGINAL):
     """The fit receives no test outcome or test sequence identifier."""
     t = CUTOFF[tag]
     n = len(role.panel)
@@ -40,8 +40,8 @@ def predict(tag,role,panel,test,signals,y,seq,j,refs,te,batch=8192):
         b = audit.prepare(tag,bank,signals,ix,j,sl)
         return b,view(b,t,signals[0][ix[sl]],signals[1][ix[sl],j])
 
-    op,logs,checks = fit(*features(panel,role.panel,slice(None)),y,role.weights,seq,t)
-    points = {k:np.empty(len(role.test)) for k in NEW}
+    op,logs,checks = fit(*features(panel,role.panel,slice(None)),y,role.weights,seq,t,program)
+    points = {k:np.empty(len(role.test)) for k in program.names}
     q = np.empty((len(role.test),len(NAMES)))
     error = 0.
     for i in range(0,len(role.test),batch):
@@ -53,18 +53,18 @@ def predict(tag,role,panel,test,signals,y,seq,j,refs,te,batch=8192):
         for k in a:
             np.testing.assert_allclose(a[k][0],single[k][0],atol=1.e-9,rtol=0.)
             error = max(error,abs(a[k][0]-single[k][0]))
-            if k in NEW:
+            if k in program.names:
                 points[k][sl] = a[k]
             else:
                 np.testing.assert_allclose(a[k],refs[k][te[sl],j],atol=1.e-9,rtol=0.)
     return op,points,q,logs,checks,error
 
 
-def forecast(tag,scale,refs,y,seq,signals,folds,masks):
+def forecast(tag,scale,refs,y,seq,signals,folds,masks,program=ORIGINAL):
     n = len(refs["mix"])
     seen = np.zeros(n,int)
     logs,checks,risks = [],[],[]
-    estimates = {k:np.full((n,3),np.nan) for k in NEW}
+    estimates = {k:np.full((n,3),np.nan) for k in program.names}
     start = monotonic()
     for role,te,panel,test in folds:
         ix = role.panel
@@ -76,7 +76,7 @@ def forecast(tag,scale,refs,y,seq,signals,folds,masks):
         for j,seconds in enumerate(DURATIONS):
             meta = dict(fold=role.testfold,seconds=seconds)
             op,points,q,entries,cert,err = predict(tag,role,panel,test,signals,y[ix],
-                                                    seq[ix],j,refs,te)
+                                                    seq[ix],j,refs,te,program=program)
             for k in estimates:
                 estimates[k][te,j] = points[k]
             # Only measure the trial errors after all forecasts in the
@@ -102,17 +102,17 @@ def write(folder,tag,name,rows):
     pd.DataFrame(rows).to_csv(folder/f"{tag}_{name}.csv",index=False,float_format="%.17g")
 
 
-def compare(tag,scale,dest,ctx,refs,out,risks):
+def compare(tag,scale,dest,ctx,refs,out,risks,program=ORIGINAL):
     folder = dest/scale
-    report(tag,scale,ctx,refs,out,{k:15 for k in out},folder,NEW[:1])
+    report(tag,scale,ctx,refs,out,{k:15 for k in out},folder,program.names[:1])
     lines = []
-    for method in NEW[1:]:
+    for method in program.names[1:]:
         for j,d in enumerate(DURATIONS):
             row = record(tag,method,d,out[method][:,j],refs["mix"][:,j],ctx)
             row.update(scale=scale,models=15,historical=scale=="archive" and tag!="ceed_local")
             lines.append(row)
     write(folder,tag,"other",lines)
-    direct = pd.DataFrame(comparisons(tag,ctx,out,NEW[:1],NEW[1:]))
+    direct = pd.DataFrame(comparisons(tag,ctx,out,program.names[:1],program.names[1:]))
     direct.insert(1,"scale",scale)
     write(folder,tag,"direct",direct)
     selected = risks[risks.scale==scale]
@@ -131,46 +131,47 @@ def compare(tag,scale,dest,ctx,refs,out,risks):
             np.testing.assert_allclose(means,expected,atol=1.e-10,rtol=0.)
 
 
-def measure(root,dest,tag,scale,ctx,refs,y,seq,signals,folds,subsets=None):
+def measure(root,dest,tag,scale,ctx,refs,y,seq,signals,folds,subsets=None,*,program=ORIGINAL):
     with np.load(root/"exchange"/scale/tag/"predictions.npz") as z:
         refs = {**refs,**{name:z[name] for name in MAIN}}
-    if set(NEW)&refs.keys():
+    if set(program.names)&refs.keys():
         raise ValueError("A menu method was used as a reference")
     if subsets is None:
         masks = {scale:np.ones(len(refs["mix"]),bool)}
     else:
         masks = {k:mask for k,_,mask in subsets}
-    out,logs,stats,risks = forecast(tag,scale,refs,y,seq,signals,folds,masks)
-    store = root/"switch_risk"/scale/tag
+    out,logs,stats,risks = forecast(tag,scale,refs,y,seq,signals,folds,masks,program)
+    store = root/(program.folder+"_risk")/scale/tag
     store.mkdir(exist_ok=True,parents=True)
     # When earlier runs exist, require the same test decisions as those runs.
     for source, label in (("predictable_risk", "P153"), ("restart_risk", "P172"),
-                          ("leave_risk", "P177")):
+                          ("leave_risk", "P177"),
+                          *((p.folder+"_risk", p.primary) for p in program.previous)):
         path = root/source/scale/tag/"predictions.npz"
         if path.exists():
             with np.load(path) as z:
                 np.testing.assert_allclose(out[label], z[label], atol=1.e-9, rtol=0.)
-    save(store, "predictions", P184=out["P184"])
+    save(store, "predictions", **{program.primary:out[program.primary]})
     write(dest/scale,tag,"decisions",logs)
     write(dest/scale,tag,"checks",stats)
     if subsets is None:
-        compare(tag,scale,dest,ctx,refs,out,risks)
+        compare(tag,scale,dest,ctx,refs,out,risks,program)
         return
     for name,data,mask in subsets:
         one = context(data,np.zeros(mask.sum(),int),us.T)
         compare(tag,name,dest,one,{k:v[mask] for k,v in refs.items()},
-                {k:v[mask] for k,v in out.items()},risks)
+                {k:v[mask] for k,v in out.items()},risks,program)
 
 
-def evaluate(root,study,tag,scale,dest):
+def evaluate(root,study,tag,scale,dest,program=ORIGINAL):
     feed = (audit.japan(root/tag,study,scale) if tag==audit.TAG
             else audit.source(root,tag,scale))
     ctx,base,*data = feed
     refs = references(root,tag,scale,base)
-    measure(root,dest,tag,scale,ctx,refs,*data)
+    measure(root,dest,tag,scale,ctx,refs,*data,program=program)
 
 
-def usgs(study,uncapped,dest):
+def usgs(study,uncapped,dest,program=ORIGINAL):
     root,pins = (MODEL,EXTRA) if uncapped else (us.ROOT,us.PUBLIC)
     scale = "uncapped" if uncapped else "capped"
     uid,meta,role = us.check(root,study,pins)
@@ -190,7 +191,7 @@ def usgs(study,uncapped,dest):
                                   "ordinary","free15","P137",*CHECKS)}
     test = {k:v[rows] for k,v in meta.items()}
     measure(root.parent,dest,us.TAG,scale,None,refs,meta["mag"],meta["cluster"],local,
-            parts,list(views(test,uncapped)))
+            parts,list(views(test,uncapped)),program=program)
 
 
 if __name__=="__main__":
@@ -200,8 +201,11 @@ if __name__=="__main__":
                                       "capped","uncapped"),required=True)
     p.add_argument("--study",type=Path)
     p.add_argument("--root",type=Path,default=Path(".cache"))
-    p.add_argument("--dest",type=Path,default=Path("results/switch_risk"))
+    p.add_argument("--dest",type=Path)
+    p.add_argument("--program",choices=tuple(PROGRAMS),default="switch")
     args = p.parse_args()
+    program = PROGRAMS[args.program]
+    dest = args.dest or Path("results")/(program.folder+"_risk")
     torch.set_num_threads(1)
     with threadpool_limits(1):
         for name in args.tags:
@@ -209,14 +213,14 @@ if __name__=="__main__":
                 if args.scale not in ("capped","uncapped") or args.study is None:
                     p.error("Use --study and --scale capped or uncapped")
                 with mla.register():
-                    usgs(args.study,args.scale=="uncapped",args.dest)
+                    usgs(args.study,args.scale=="uncapped",dest,program)
             elif name==audit.TAG:
                 if args.scale not in audit.SPLITS or args.study is None:
                     p.error("Use --study and --scale time or rotate")
                 with audit.register(audit.T):
-                    evaluate(args.root,args.study,name,args.scale,args.dest)
+                    evaluate(args.root,args.study,name,args.scale,dest,program)
             else:
                 if (args.scale not in ("archive","pilot","full") or
                         (name=="ceed_local" and args.scale!="archive")):
                     p.error("No such catalogue/split combination")
-                evaluate(args.root,args.study,name,args.scale,args.dest)
+                evaluate(args.root,args.study,name,args.scale,dest,program)

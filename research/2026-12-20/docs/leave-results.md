@@ -57,3 +57,18 @@ python -m experiments.leave_audit geofon chile instance stead cwa --scale pilot 
 ~~~
 
 The subsequent [25-source transfer](ctr-transfer.md) uses the same forest banks as [the first test on those sources](ctr-results.md). It is exploratory.
+## All five smaller earthquake tests
+
+The [P179 comparison](protocol-179.md) passed all 15 cells against three mixtures, the 15 ordinary networks and the heterogeneous pool. The three-mixture comparison passed all 15 under equal-event weighting and individual sequence deletion, nine under the simultaneous descriptive check and 12 in the 95–99% worst-error band. Mean MAE fell 4.04% overall and 38.08% on high observations. Pooling the recordings gives 4.28% and 12.62%. There were 63,343 increases in individual high errors, 43,916 new false crossings and 33,743 new true ones, counting deadlines separately.
+
+The same method lost both errors six times and won both zero times against P153 on this menu. It also lost eight times and won zero times against the evidence product P175. Direct comparisons against the [sequential P172 rule](restart-results.md) gave one win and three losses.
+
+| Pilot | Overall / high MAE change vs original | High pair MSE, observed | Integrated | P172 | P177 | P175 |
+|---|---:|---:|---:|---:|---:|---:|
+| [GEOFON](../results/leave_risk/pilot/geofon_gains.csv) | −1.96% / −24.19% | 7.754 | 9.575 | 8.603 | 9.372 | 7.230 |
+| [Chile](../results/leave_risk/pilot/chile_gains.csv) | −3.63% / −63.64% | .0367 | .0191 | .0191 | .0191 | .0221 |
+| [INSTANCE](../results/leave_risk/pilot/instance_gains.csv) | −4.54% / −42.71% | 60.179 | 58.577 | 58.789 | 58.713 | 59.186 |
+| [STEAD](../results/leave_risk/pilot/stead_gains.csv) | −7.16% / −49.65% | .0147 | .1899 | .1434 | .1826 | .0626 |
+| [CWA](../results/leave_risk/pilot/cwa_gains.csv) | −2.93% / −10.22% | 4.280 | 23.866 | 23.010 | 24.422 | 11.459 |
+
+High pair MSE uses the test discrepancy of every ordered menu comparison, averaged over five folds and three times, in squared magnitude units multiplied by a million. The numerator uses the high indicator and the denominator includes all observations. Base rates differ widely. The direct estimator does especially well in STEAD and CWA. For CWA the squared discrepancy of P177 exceeds that of direct measurement by a factor of 5.7 despite passing all three forecast comparisons against the original mixtures. This is a concrete warning about the gap between a covariance result at correct model means and performance after selection.

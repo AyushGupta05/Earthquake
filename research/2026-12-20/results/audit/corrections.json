@@ -258,5 +258,21 @@
   "experiments/edge_checks.py": {
     "updated": "1a408c52a02312902516dd65d8916c15ed959438f1b5bb2903f04ac070b666c7",
     "explanation": "Compute long weighted sums with explicit contractions after warnings in Accelerate matrix products. Check finite results and rerun with runtime warnings treated as errors."
+  },
+  "experiments/leave_gains.py": {
+    "updated": "c15f69005e4d74ac47aaebf26f07b024ff41799b43d38964fb02ca0df92026dc",
+    "explanation": "P188 exposes the local test factors before multiplying. P178 and P184 use the original product by default."
+  },
+  "experiments/switch_numeric.py": {
+    "updated": "c80d9fce196566b3d6d01d603287debd706c129fec5fcd18beab1cafd17691ca",
+    "explanation": "The first P184 run on 28 tasks stopped at the cross-check because published mean calibration group counts are rounded to 12 significant digits. Recover the integer sum over draws, verify the decimal and compare as before. The scores and tolerances on them are unchanged. Add a P188 comparison using the same splits, evaluation and original P184 controls."
+  },
+  "experiments/switch_policy.py": {
+    "updated": "04b09ba4edd3b4182099cc00a51ae6b6948d9298ce77d577315457e7709b0310",
+    "explanation": "Reused for P189 with an explicit bank argument. P185 remains the default with the same names and functions."
+  },
+  "experiments/switch_audit.py": {
+    "updated": "c2dd92470da77660d1aacb4771bc921bba05af08945a4e214027097be5b0f65a",
+    "explanation": "Add P189 as a separate experiment, store and compare predictions by study, retain P185 as the default with its original labels and outputs."
   }
 }

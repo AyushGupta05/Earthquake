@@ -51,3 +51,13 @@ On Japan the [uncorrected ABE pool](../results/reduced/time/knet_seeds.csv) had 
 ## Does replacing residuals add anything at the same budget?
 
 The [reduced P145 selector](protocol-146.md) uses the same ABE 012 inputs. On [historical GEOFON](../results/reduced/archive/geofon_ledger.csv) it reduced overall and M7+ errors by 6.25% and 20.75% averaged over the three times. It beat P58, P66 and their tilted endpoint on both endpoints three times each. The [GEOFON pilot](../results/reduced/pilot/geofon_ledger.csv) gave 5.54% and 29.21%. There, P58 and its tilted endpoint each lost both to it at only one deadline. [Japan time](../results/reduced/time/knet_ledger.csv) and the [USGS test](usgs-results.md) both passed against the original three mixtures at all three times. A residual regressor without borrowing also passed on both. The proposed estimator's value relative to simpler supervised controls is still an open question.
+## Completed reduced comparison
+
+Replacing residuals with just three networks missed the strict project criterion. P145_3 passed **14/15** smaller tests and **11/15** historical tests. All 30 improved high MAE against the original three mixtures. The misses were all on ordinary MAE. It rose .000544 for [Chile at 1 second](../results/reduced/pilot/chile_ledger.csv), .000475 for [historical INSTANCE at 1 second](../results/reduced/archive/instance_ledger.csv) and .003881, .001957 and .000619 across [historical Taiwan](../results/reduced/archive/cwa_ledger.csv). It also rose .001701 for [fully retrained GEOFON at 1 second](../results/reduced/full/geofon_ledger.csv).
+
+| Test | Equal cell overall / high | Pooled record overall / high | Simultaneous passes | Direct wins / losses vs ABE 012 |
+|---|---:|---:|---:|---:|
+| Smaller | −4.45% / −37.69% | −4.05% / −12.90% | 7/15 | 9 / 1 |
+| Historical | −1.68% / −30.79% | −0.19% / −11.09% | 9/15 | 3 / 0 |
+
+The direct counts compare both errors with the original ABE 012 using the same three networks. The remaining cells made tradeoffs. The larger reduction in record-weighted high error in the smaller study comes with 67,832 increases in individual high errors over the three deadlines. The [chronological Japan](../results/reduced/time/knet_ledger.csv), [rotated Japan](../results/reduced/rotate/knet_ledger.csv), [capped USGS](../results/reduced/primary/mlaapde_ledger.csv) and [uncapped USGS](../results/reduced/uncapped/mlaapde_ledger.csv) comparisons passed all three point tests vs three ordinary mixtures, with mean high MAE changes of −33.25%, −27.99%, −8.70% and −13.88% respectively. These comparisons do not undo the five misses on the original catalogues.

@@ -50,8 +50,8 @@ def normalized_comparisons(f, q, y, t, design):
     return observed, supplied.clip(0., mass[:, :, None])
 
 
-def evidence_data(observed, supplied, mass, labels, w, expected_mass):
-    """Logs of the products over all the independent groups other than i."""
+def evidence_data(observed, supplied, mass, labels, w, expected_mass, *, local=False):
+    """Omitted log products as in P178, or individual group factors for P188."""
     count = group_sum(w, labels)
     relative = w/count[labels]
     # Each vector element is one choice of candidate, sign and odds.
@@ -66,20 +66,20 @@ def evidence_data(observed, supplied, mass, labels, w, expected_mass):
                 model = expected_mass[:, None]-supplied
             f = ((1.+a*z)/(1.+a*model))*relative[:, None]
             avg = np.add.reduceat(f[sort], start, axis=0)
-            result.append(log_products(avg))
+            result.append(avg if local else log_products(avg))
     return result
 
 
-def mask_data(u, p, above, tail, labels, w, high):
+def mask_data(u, p, above, tail, labels, w, high, *, local=False):
     active = above.astype(float) if high else np.ones(len(w))
     mass = tail if high else np.ones(len(w))
-    result = evidence_data(u*active[:, None], p, active, labels, w, mass)
+    result = evidence_data(u*active[:, None], p, active, labels, w, mass, local=local)
     if high:
         a = ODDS-1.
         f = (1.+active[:, None]*a)/(1.+mass[:, None]*a)
         count = group_sum(w, labels)
         group = group_sum(f*w[:, None], labels)/count[:, None]
-        result.append(log_products(group))
+        result.append(group if local else log_products(group))
     return np.column_stack(result)
 
 
