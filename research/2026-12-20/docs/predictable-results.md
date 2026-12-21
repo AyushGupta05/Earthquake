@@ -57,6 +57,29 @@ On **[INSTANCE](../results/predictable_risk/pilot/instance_ledger.csv)** high MA
 
 The main caveat is **conflicting predictions for the same event**. If stations disagree, they cannot all give the true law of their common label conditional on every station. [A new estimator](paired-oracle.md) asks only for agreement in the mean of each measured contrast. That condition can still fail under model error or location shift.
 
+## Complete smaller retraining comparison
+
+P153 met both point targets against the three-mixture reference in **15/15** comparisons. It did so against the equal pool, the distance-supervised estimator, the ordinary comparison and fifteen ordinary mixtures in all 15. The comparison to [P145](exchange-results.md) was five joint wins and two joint losses. Against P145 with all substitutions removed, it was two wins and two losses. Other outcomes include ties and tradeoffs. Archive and later-year tests are separate.
+
+| Deadline | Overall MAE, equal datasets | High MAE, equal datasets | Overall MAE, pooled records | High MAE, pooled records |
+|---|---:|---:|---:|---:|
+| 1 s | −3.42% | −31.77% | −3.22% | −11.62% |
+| 3 s | −5.19% | −40.07% | −4.65% | −13.41% |
+| 5 s | −6.48% | −44.00% | −5.71% | −14.26% |
+| All deadlines | **−5.03%** | **−38.61%** | **−4.47%** | **−12.96%** |
+
+Each deadline includes 3,882,597 test recordings, with 86,861 high. The pooled changes are ratios of summed errors. Taiwan contributes 82,763 high recordings. The per-deadline table averages the five individual percentage changes in the two equal-dataset columns. The bottom pooled row pools over deadlines too.
+
+* On [STEAD](../results/predictable_risk/pilot/stead_ledger.csv) high MAE fell 43.62%, 53.48% and 56.87% and overall MAE fell 5.02%, 6.63% and 8.17%. All three passed the simultaneous limits.
+* On [Taiwan CWA](../results/predictable_risk/pilot/cwa_ledger.csv) high MAE fell 9.72%, 10.71% and 11.07% and overall MAE fell 2.31%, 2.92% and 3.35%. Only the five-second estimate passed those limits.
+* Across all five, 15/15 passed under equal event weighting and removal of any one sequence, 9/15 passed the simultaneous descriptive limits and 14/15 the separate worst-residual band. Over all recording–deadline pairs, 198,093 high errors improved and 62,490 worsened. There were 44,635 additional false crossings and 34,353 additional true crossings of the catalogue cutoffs. Repeated views of one earthquake are not independent trials.
+
+### What did the new part add?
+
+Compare with the corrected histogram alone. P153 changed the recorded constituent pair or interpolation weight by more than numerical tolerance in 58 of 75 fold–deadline fits. It won both point criteria in nine of 15 comparisons and lost both in none. The histogram alone also passed 15/15 against the reference, averaging 4.69% less overall and 36.31% less high error. The plug-in rule of [P154](protocol-154.md) passed all 15 as well, averaging 4.86% less overall and 39.55% less high error. P153 had two wins and two losses against it. The proposed estimator is not a universal winner.
+
+High-label weights on the measured discrepancy averaged only .0102 on STEAD and .0476 on CWA across calibration blocks and deadlines. On the 75 outer test folds, mean squared error for high pair differences was 18.38 for P153, 18.45 for the corrected histogram, 17.54 for P145 and 14.45 for observed gains, in millionths of squared magnitude. Ordinary pair differences gave 1,861, 1,832, 2,535 and 2,531 in the same units. The observed high comparison was **better** on average, unlike the small numerical panels. Fold-to-fold changes in the refitted candidates and small high counts matter. Do not credit the gain estimation theory for all of the predictive improvement.
+
 ## Reproduction
 
 After [setting up the common numerical benchmark](benchmark.md), the [P145 inputs](exchange-results.md) and the [earlier models](yardstick.md), run the following commands. Individual prediction tables and repeated per-draw arrays stay local. Summary files include the orientation-level values, direct comparisons, leave-one-dataset-out and weighting diagnostics.
