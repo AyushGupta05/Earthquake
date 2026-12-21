@@ -202,3 +202,4 @@ python -m experiments.restart_core
 python -m experiments.restart_numeric
 python -m experiments.restart_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
 ~~~
+[P175–179](leave-results.md) test data-dependent weights computed without the current group. [P180](protocol-180.md) transfers those rules to 25 additional tasks. [P181](power-bounds.md) gives proposed sharp inequalities for every real normalization power from one half upwards. [P182](protocol-182.md) asks whether we can keep those rates and still recover when the model is wrong.

@@ -105,3 +105,20 @@ The [plug-in control](../results/predictable_risk/time/knet_other.csv) gave larg
 
 The capped USGS calibration period contained zero M6+ cases. Among the new M6 crossings, two at each deadline, **all six were false** in the primary evaluation. The [expanded evaluation](../results/predictable_risk/enlarged/mlaapde_alerts.csv) added 34 false and four true above the same threshold across deadlines. Lower high MAE alone is insufficient evidence of reliable alerts.
 The [corrected California catalogue](../results/verified/predictable_risk/archive/ceed_local_ledger.csv) has 196 M5+ recordings of 21 earthquakes. P153 reduced overall MAE by 2.64%, 3.33% and 4.07% and M5+ MAE by 44.91%, 53.99% and 51.53%. All three passed against the equal pool as well as the original three mixtures and passed the simultaneous descriptive limits against the mixtures. The worst-residual band failed at one second. There were 825 additional false crossings and 43 individual increases in high-label error across deadlines. Against the same mixtures, using the [corrected histogram alone](../results/verified/predictable_risk/archive/ceed_local_other.csv) reduced average overall and high MAE by 3.34% and 50.23% vs 3.34% and 50.14% for P153. This is the within-catalogue comparison, separate from the future and transfer tests.
+## Earlier fits and the larger chronological study
+
+The [historical replay](../results/predictable_risk/archive) passed 15 of 15 against the original three mixtures, including at equal high-event weights and after deleting any individual sequence. Twelve passed the simultaneous descriptive limits. The worst-error band passed twelve as well, failing at all three deadlines in Italy. Against equal pooling the joint count was **six of fifteen**. These fits can have training overlap with the later decision calibration. They supplement the separate smaller retrainings.
+
+| Historical comparison | Overall MAE change | High MAE change | Simultaneous passes |
+|---|---:|---:|---:|
+| [GEOFON](../results/predictable_risk/archive/geofon_ledger.csv) | −3.65% | −13.26% | 3 |
+| [Chile](../results/predictable_risk/archive/chile_ledger.csv) | −3.62% | −49.03% | 3 |
+| [INSTANCE](../results/predictable_risk/archive/instance_ledger.csv) | −1.98% | −39.95% | 1 |
+| [STEAD](../results/predictable_risk/archive/stead_ledger.csv) | −2.29% | −35.51% | 3 |
+| [CWA](../results/predictable_risk/archive/cwa_ledger.csv) | −.99% | −7.62% | 2 |
+| Equal comparison weights | −2.51% | −29.07% | 12 |
+| Pooled records | −1.72% | −9.04% | — |
+
+P153 reduced 177,985 individual high-magnitude errors and increased 82,597 over all deadlines. It introduced 36,644 false and 25,111 true threshold crossings. The variant with a fixed quarter **budget** achieved −2.96% overall and −29.99% high on average, beat the primary estimate in four cells and lost in zero with two ties. The plug-in estimate gave −2.92% and −29.61%. The same menu with direct integration achieved −2.52% and −28.74% and passed 15/15. The extra mechanism has little supporting evidence from these data.
+
+In the [full USGS time split](../results/predictable_risk/uncapped/mlaapde_ledger.csv), P153 gave −1.11% / −4.57%, −1.84% / −9.83% and −1.97% / −13.64% at 1, 3 and 5 seconds. It improved both errors against equal pooling throughout and passed two simultaneous descriptive checks vs the original mixture. It passed no direct joint comparison against P137 or P145. Across deadlines it added 128 false and 18 true M6 crossings. The [plug-in method](../results/predictable_risk/uncapped/mlaapde_other.csv) gave −1.66% / −12.34% on average.
