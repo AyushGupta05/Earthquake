@@ -274,5 +274,13 @@
   "experiments/switch_audit.py": {
     "updated": "c2dd92470da77660d1aacb4771bc921bba05af08945a4e214027097be5b0f65a",
     "explanation": "Add P189 as a separate experiment, store and compare predictions by study, retain P185 as the default with its original labels and outputs."
+  },
+  "experiments/strata_solver.py": {
+    "updated": "142ca641e5dd3ccdcc622a61aa3e7d458266a6e9a20bf95f8c0cb2899b698634",
+    "explanation": "Retry the identical outer program with HiGHS presolve off when both reduced solves fail. The first solar_flare pass of P194 reported infeasibility despite an exact zero-gain feasible point. Both solvers succeeded without the reduction. Earlier successful solves keep their algorithm, tolerances and objective."
+  },
+  "tests/test_strata.py": {
+    "updated": "e3169d44892b6f5392634293808eba5661a9c9fafdca16373912955f1625578d",
+    "explanation": "Check recovery from failure of both algorithms during presolve and fail closed if all attempts fail."
   }
 }
