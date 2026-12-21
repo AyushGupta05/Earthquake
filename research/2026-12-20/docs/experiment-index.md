@@ -2,6 +2,8 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+[P186](resolvent.md) uses all the factors of a test product and derives an exact threshold. [P187](resolvent-computation.md) analyzes the cost. The [checks](resolvent-checks.md) include a rational optimizer. [P188](protocol-188.md) and [P189](protocol-189.md) define the downstream comparisons.
+
 [P183's derivation](switch.md) and [numerical checks](switch-checks.md) concern how much evidence of model error should trigger a full switch to measured comparisons. [P184](protocol-184.md) and [P185](protocol-185.md) test the resulting rules on regression and earthquake data.
 
 The latest tests distinguish gains on [a larger USGS sample](usgs-results.md#separate-fit-on-all-eligible-records), [estimation on 28 tasks](restart-results.md) and [a new 25-task comparison](ctr-results.md). Read the last one for a prespecified failure against a simpler baseline. The proposed covariance results are collected in [the leave-one-out calculation](leave-out.md), [evidence products](evidence-products.md) and [a rule based on measured energy](leave-guard.md).
