@@ -1,0 +1,7 @@
+# P179. Use all other groups to decide whether to trust each label
+
+21 December 2026, 21:08 UTC. Same knowledge as [P178](protocol-178.md). The last uncapped USGS model is training. No scores from that run have been read. This is a new exploratory comparison.
+
+Use the exact [P174](protocol-174.md) earthquake procedure on the primary 41-forecast menu with the methods of [P178](protocol-178.md). Use the same three disjoint inner blocks, preserve outer splits, calibration-only fitting, out-of-block model correction, point decision and weighting and final refit. Use each method separately on each calibration block. Combine gain estimates with the existing block masses. Use P177 at one quarter as the primary, compare every variant specified in P178 using the corrected histogram, and repeat P177, P175 at one quarter and direct integration with the uncorrected heterogeneous mixture. Diagnostics requiring calibrated probability comparisons may be invalid in groups sharing a label.
+
+Keep the original strict criterion against the three ordinary mixture networks at 1, 3 and 5 seconds after P arrival in each of five catalogues with separately retrained smaller networks. Keep the historical, full-size, chronological, regional, pooled, equal training budget and non-mean checks of P174. A claim of incremental benefit from estimation should be supported by a direct comparison against the same menu with measured or integrated gain estimates. No operational claims.
