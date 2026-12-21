@@ -58,4 +58,67 @@ The rows follow the local anonymous event order. Entries are changes in each eve
 
 The [single-record replay](../results/knet/time/single.csv) agreed with the P58 batch output on all 96 sampled comparisons. A second computation from the stored predictions and local release metadata reproduced 3,504 numeric checks including all 480 per-event means within 5 × 10⁻¹⁶. The [training manifest](../results/knet/time/network.csv) and [fingerprints](../results/knet/time/replay.csv) identify the run.
 
-This chronological result remains the primary Japanese result. The separate blocked analysis uses the same network of stations and includes the same events. It will not provide a second independent replication. Future changes informed by these scores must be labeled exploratory on both splits.
+This chronological result remains the primary Japanese result. The separate blocked analysis uses the same network of stations and includes the same events. The two studies are correlated. Future changes informed by these scores must be labeled exploratory on both splits.
+## Secondary five-fold rotation
+
+**This version passed the three point comparisons.** The [135 fits](../results/knet/rotate/network.csv) give one held-out prediction per deadline for each of 21,141 Japanese records. Every training run separates the training, calibration and evaluation sequences. Across folds, training can include years later than the evaluation earthquake. The primary chronological failure remains.
+
+[Ledger](../results/knet/rotate/ledger.csv) · [Direct controls](../results/knet/rotate/controls.csv) · [Events](../results/knet/rotate/events.csv) · [Paired differences](../results/knet/rotate/paired.csv) · [Decisions](../results/knet/rotate/decision.csv)
+
+| Time | All MAE, mix → P58 | M6+ MAE, mix → P58 | All reduction | High reduction |
+|---|---:|---:|---:|---:|
+| 1 s | .35946 → .33407 | 1.27887 → 1.22394 | 7.06% | 4.30% |
+| 3 s | .32277 → .28919 | .76357 → .66698 | 10.40% | 12.65% |
+| 5 s | .32840 → .29177 | .76847 → .63654 | 11.15% | 17.17% |
+
+There are 1,062 M6+ records from 37 earthquakes in 23 sequences. The improvements persisted at all three deadlines when giving events equal weight, deleting any one sequence or testing the worst-residual band. The paired simultaneous limits passed at 3 and 5 seconds. Of 111 high event–deadline pairs, 24 had larger MAE. The same P58 predictions reduced M5+ and M7+ MAE at all three deadlines. Only seven sequences support M7+. None of the M7+ simultaneous comparisons passed.
+
+P58 also beat the equally pooled forecast and 15 ordinary mixtures on both errors at all three times. The half step and the tilted endpoint beat P58 in all three. The tilt had the largest high-label gain among these controls. The following reductions average the three percentages equally. Crossing counts compare every record at every deadline with the three mixtures.
+
+| Rule | All MAE reduction | M6+ reduction | New false crossings | New correct crossings |
+|---|---:|---:|---:|---:|
+| Equal pool | 4.54% | −1.93% | 10 | 68 |
+| P58 | 9.54% | 11.37% | 92 | 289 |
+| P66 | 9.85% | 11.72% | 92 | 288 |
+| Fixed half | 11.06% | 18.60% | 179 | 519 |
+| Tilt alone | 12.53% | 27.17% | 728 | 1,041 |
+| P122 | 4.73% | 11.31% | 0 | 0 |
+| P127, 15 networks | 5.13% | 18.42% | 0 | 0 |
+| [P133, supervised](../results/yardstick/rotate/knet_ledger.csv) | 15.89% | 25.70% | 289 | 793 |
+| [P135](../results/pair_vote/rotate/knet_ledger.csv) | 9.51% | 11.05% | 90 | 280 |
+| [P137](../results/trim_vote/rotate/knet_ledger.csv) | 10.15% | 13.55% | 113 | 334 |
+
+P122 and P127 with 15 networks did not increase any individual M6+ error. The latter did not pass equal-event weighting at any deadline. P58 increased 1,017 of 3,186 high recording–deadline errors. P58 removed 151 correct and 127 false crossings. The tilt removed six correct and 28 false ones. The high-MAE gains therefore do not demonstrate a safer alert system.
+
+### The same earthquakes give opposite answers
+
+As an additional diagnostic, keep exactly the 4,916 test rows of the chronological study, including its 305 high recordings. Compare each version with its own separately trained three mixtures. The comparison was made after seeing the two score tables.
+
+| Training and calibration | P58 M6+ MAE change, 1 s | 3 s | 5 s | Overall MAE, averaged over times | M6+ MAE, averaged over times |
+|---|---:|---:|---:|---:|---:|
+| Earlier years only | +5.36% | +10.48% | +8.16% | .3432 | 1.1753 |
+| Rotating sequence folds | −2.40% | −7.72% | −12.16% | .3153 | .8150 |
+
+The sign difference persists on identical test records. In the chronological model P58 assigned .000998 weight to the tilt. In rotation, the three test folds containing high recordings from that period used fractions .0738, .2073 and .2885. Differences in the training data also affected the base models. Mean high MAE of the three mixtures fell from 1.0919 to .8716 on these same rows. This diagnostic cannot isolate the effect of changing the weighting rule, the training sequences or their chronology.
+
+The replay checked 4,800 aggregate and event measurements independently against the unrounded predictions. The largest discrepancy was under 5 × 10⁻¹⁶. To reproduce the matched-record calculation from the private prediction cache, use the code below after the two published runs.
+
+~~~python
+import numpy as np
+
+a = np.load(".cache/knet/time/forecasts.npz")
+b = np.load(".cache/knet/rotate/forecasts.npz")
+ix = np.searchsorted(b["rows"], a["rows"])
+np.testing.assert_array_equal(b["rows"][ix], a["rows"])
+y = np.load(".cache/knet/data/meta.npz")["mag"][a["rows"]].astype(float)
+for z, rows in [(a, slice(None)), (b, ix)]:
+    ref = abs(z["mix"][rows] - y[:, None])
+    loss = abs(z["P58"][rows] - y[:, None])
+    high = y >= 6
+    print(100 * (loss[high].mean(0) / ref[high].mean(0) - 1))
+    print(loss.mean(), loss[high].mean())
+~~~
+### Estimating gains by borrowing residuals
+
+[P145](exchange.md) was defined after viewing the time split and before the rotating scores. In the [rotating test](../results/exchange/rotate/knet_ledger.csv) it reduced M6+ MAE by 16.28%, 32.86% and 40.94% with overall reductions of 8.14%, 14.06% and 16.28%. The gains passed equal-event weighting, single-sequence deletions and the precomputed uncertainty checks for this comparison. The corresponding observed-only rule averaged 27.23% high and 14.48% ordinary reductions compared to 30.03% and 12.83% for P145. The simpler [P133](../results/yardstick/rotate/knet_ledger.csv) remains competitive. P145 introduced 884 false and 1,100 correct M6 crossings, removed 62 false and 17 correct crossings, and increased the error of 786 high recordings summed over deadlines. These numbers count repeated decisions for the same events.
+At three networks [the designated P145 variant](../results/reduced/rotate/knet_ledger.csv) reduced overall MAE by 11.83% and M6+ MAE by 27.99% averaged across deadlines. Its observed-only control reduced them by 13.50% and 27.88%. The [six assignments](../results/reduced/rotate/knet_seeds.csv) all passed against the three mixtures and their own pooled distribution at each deadline. None improved both errors against their own tilted action.

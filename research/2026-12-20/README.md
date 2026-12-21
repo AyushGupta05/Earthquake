@@ -10,11 +10,15 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 The [mathematical result](docs/block-guard.md) concerns the cost of adapting to dependence. It gives a finite guarantee under independence and a proposed matching leading constant for bounded rare gains. The [first attempt](docs/pairing-guard.md) and its replacement both have serious finite-sample failures. This result concerns estimating gains, without a guarantee of lower forecast error.
 
+[Estimating the full covariance of the comparisons](docs/menu-covariance.md) gives a proposed simultaneous guarantee for any fixed linear contrast. [Its first measurements](docs/gain-results.md) improved high-gain estimation on small samples but missed the GEOFON pilot at 1 and 3 seconds.
+
 ## What happened on later earthquakes?
 
 **[The USGS time test passed](docs/usgs-results.md)** at each deadline. With zero M6+ calibration examples, P137, P58 and P66 coincided and reduced high error by 4.00% and overall error by 2.28%. A simpler tilted endpoint improved both by more. The [three-network test of residual borrowing](docs/protocol-146.md) reduced the two by 8.70% and 3.45%, with a larger sample showing 7.92% and 3.58%. This secondary comparison was specified before scoring. Only eight sequences support the primary high comparison. All six M6 calls by that three-network method at 5 seconds in the primary sample were false. These are estimates of magnitude, with no evidence of reliable warning decisions.
 
 **[Japan's chronological test failed at all three deadlines](docs/japan.md).** P58 reduced ordinary MAE by 10.75% on average and raised M6+ MAE by 8.00%. The rule assigned 0.10% weight to a tilted forecast that would have reduced both errors, by 21.09% and 34.85%. Those controls were fixed before training. The test includes ten large events from seven sequences. The [study of repeated evidence](docs/pairing-results.md) also failed to fix this. A simpler residual regressor and a fixed half step are serious alternatives.
+
+In [Japan's five rotating folds](docs/japan.md), P58 passed all three deadlines, even when evaluated on exactly the chronological test records with the new fits. P145 reduced M6+ MAE by 30.03% on average across the full rotating test, with 884 new false crossings over the three deadlines. The test design changes the conclusion.
 
 The [proxy diagnostic](docs/trim-vote.md) developed after seeing Japan put more weight on the tilted forecast and passed there. The endpoint alone still did better, and the diagnostic left **all 60** earlier calibration decisions examined in that report unchanged. The [USGS time split](docs/usgs-data.md) brings a separate obstacle. After removing sequences shared with later periods the primary calibration sample had no M6+ observations. The additional uncapped training run has two high calibration sequences.
 
