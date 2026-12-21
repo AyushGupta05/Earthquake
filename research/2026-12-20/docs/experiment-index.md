@@ -190,3 +190,4 @@ python -m experiments.ctr_eval pair
 python -m experiments.ctr_eval simulated
 python -m experiments.ctr_eval report
 ~~~
+[P170](protocol-170.md) asks whether the observed size of the gains themselves can give a covariance reduction adjusted for unknown rarity. [P171](protocol-171.md) asks which distributions have the same expected differences in absolute error over a finite menu. [P172](protocol-172.md) uses the largest variance compatible with those means. [P173](protocol-173.md) and [P174](protocol-174.md) specify the general regression and earthquake tests.

@@ -40,3 +40,21 @@ P156 beat the observed rule on the high estimate in 50 directions and lost in si
 The entries are high pair MSE in the same units. The [rejection counts](../results/edge_numeric/precision.csv) explain why a theoretical protection need not help at a practical budget. No proposed P156 correction was rejected at 32 or 128 groups. With full calibration only about .003% of high corrections were rejected at either cutoff. The corresponding ordinary rates were 4.80% and 3.37%. At 32 groups and the 95th percentile the coefficient on the integrated correction averaged .657 high and .964 overall. Deleting the stop altogether made no difference there. The theoretical price of misspecification remains an important practical limitation.
 
 Reproduce with `python -m experiments.edge_numeric` and `python -m experiments.edge_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"` using the [common setup](benchmark.md).
+## All five smaller retraining studies
+
+For the [P158 pilots](../results/edge_risk/pilot), P156 met both point goals in **15/15** comparisons. All 15 also passed against the equal pool, fifteen ordinary mixture fits, the ordinary control and the distance-supervised equivariant estimator. The table gives percentage changes vs three mixtures.
+
+| Time | Mean overall | Mean high | Pooled overall | Pooled high |
+|---|---:|---:|---:|---:|
+| 1 second | −3.19 | −29.14 | −2.93 | −10.59 |
+| 3 seconds | −4.81 | −38.21 | −4.31 | −12.75 |
+| 5 seconds | −6.01 | −40.91 | −5.40 | −13.63 |
+| All | **−4.67** | **−36.09** | **−4.15** | **−12.17** |
+
+Equal-event weighting and a deletion of any single sequence each preserved the two gains in all 15. The simultaneous upper limits passed for 12. The failures were Chile at one second and Taiwan at one and three. The separate worst-residual check failed in INSTANCE at three and five seconds. Across recordings and deadlines, 195,883 high errors improved, 64,700 worsened, 32,621 new true crossings and 41,546 new false crossings were recorded. Observations within an event and across deadlines can repeat.
+
+**The largest contribution came from the supplied distribution.** Integrating the corrected histogram directly passed all 15 with reductions of 4.69% overall and 36.31% high. P156 changed a selected pair or its interpolation weight in 42 of the 75 fold-and-deadline fits relative to that control. It won both objectives against it in zero of 15 comparisons and lost both in five. A change to the uncorrected histogram was much more damaging. With the same estimator that version passed only nine vs the original mixtures. P156 using the corrected histogram beat it on both objectives in every case.
+
+Relative to learning a single coefficient, P156 changed 36 of 75 choices but won both metrics once and lost both once. Relative to the reference-based version, it changed 37 and had one win and two losses. The guard rejected no updates and switching it off left the results identical. These comparisons use the **paired difference** columns, since independently printed MAE columns can differ in the last decimal even at equality.
+
+Across the 75 outer folds, mean high pair MSE in millionths of squared magnitude was 15.60 for P156, 15.69 for the scalar control, 15.70 for reference-relative learning, 14.94 for fixed half, 18.45 for the corrected distribution, 17.54 for P145 and 14.45 for direct observation. Corresponding ordinary pair MSEs for P156, the distribution and observation were 1,969, 1,832 and 2,531. More accurate comparison of high gains does not by itself select a better predictor.

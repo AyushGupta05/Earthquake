@@ -1,0 +1,7 @@
+# P173. Test the variance supplied by a menu on the original 28 tasks
+
+21 December 2026, 20:34 UTC. Same knowledge as [P172](protocol-172.md). This is an exploratory test on familiar datasets. Leave P168 unchanged and do not use its results to choose the rule.
+
+Use the [P157](protocol-157.md) roles, tasks, forest fits, assumptions, cutoffs, actions, absolute errors, grouping, samples, weighting, calibration draws, orders, units and readout, with the [P172](protocol-172.md) estimator and controls. No label or donor resampling inside a group. Compare with P145, posterior and direct observation, the 320-tree controls, P153 and its quarter budget and the fixed controls. Compare earlier values from P156, P159 and P164 separately. Check all shared measurements against saved values.
+
+The primary measurement is the ordered-pair high gain MSE at the nominal budget of 32 calibration groups, 95th percentile in each direction, against direct measurement. Also compare to integrated gains and to the same estimator using the coarse group variance bound. Attribute any gain from the new variance characterization to the paired comparison against the identical rule with the simpler variance. Report estimates relative to the reference, actual joint error passes, direct wins and losses, both repetitions, decision changes, variance ratios, guard overrides, order sensitivity, high-absent calibration, other sample sizes and 99th percentiles, and leave-one-dataset-out comparisons following P157. An improvement in measuring differences does not imply better decisions.
