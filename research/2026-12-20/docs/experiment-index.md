@@ -107,6 +107,11 @@ The first and second columns link to the local plans and the implementations or 
 | [P89](protocol-89.md) | [Minimax mixtures and sharp relative compression](mixture.md) | theory |
 | [P90](protocol-90.md) | [Can fitted residual corrections beat a fixed quarter step?](mixture-results.md) | 3 or 15 |
 | [P91](protocol-91.md) | [No constant rules assumed, with integer certificates](compact-prices.md) | theory |
+| [P92](protocol-92.md) | [Can a smaller step rescue the result?](mixture-results.md) | diagnostic |
+| [P93](protocol-93.md) | [Two triplets with one shared member](five-results.md) | 5 |
+| [P94](protocol-94.md) | [Greatest upward rule protecting every scale interval](scale.md) | theory |
+| [P95](protocol-95.md) | [Test interval protection at three budgets](scale-results.md) | 3, 5 or 15 |
+| [P96](protocol-96.md) | [Transfer to 28 numeric datasets](scale-transfer.md) | 5 or 9 forests |
 
 ## Additional analyses
 
