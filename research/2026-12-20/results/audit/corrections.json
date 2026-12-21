@@ -158,5 +158,9 @@
   "tests/test_connectivity.py": {
     "updated": "69ae32effff848e1b4d75d01e5dfe4c7d11cf6f907d21f9659eb2cd46fb8ab76",
     "explanation": "Use an explicit contraction for the independent covariance check to avoid spurious Apple Accelerate floating point warnings."
+  },
+  "experiments/stopping_users.py": {
+    "updated": "3f1e74324a0b77cfe95b1ad975be7678558d5b6846009a1d64e47f93e1bd21d3",
+    "explanation": "Apple Accelerate emitted floating-point warnings for the reference hindsight statistic during the first strict audit. Use the same explicit summation as the optimizer bound. The stopping policies and their input losses are unchanged."
   }
 }

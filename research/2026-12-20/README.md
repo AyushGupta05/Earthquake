@@ -21,6 +21,12 @@ The [station graph variant](docs/protocol-66.md) passed the historical 15-cell t
 
 The [fresh-run guide](docs/fresh.md) describes the private data inputs and the independent training and calibration runs. [P69](docs/protocol-69.md) tests three different likelihoods using only three networks. The first California split is excluded from confirmation because [origin metadata](results/ceed_split_repair.csv) put parts of 13 of 14 corrected high-label sequences in different folds. Its early numerical results are diagnostic. The corrected weights were still being fitted when the second deposit was prepared.
 
+## Choosing when to report
+
+The [reporting-time analysis](docs/reporting-time.md) asks whether a user could erase the gain by reporting early for some signals and waiting for others. On the strict historical replay, P58 still improved both endpoints on each dataset under every monotone stopping rule in the five specified score families, also with events weighted equally. The narrowest record-weighted high margin is 0.00316 magnitude units in Taiwan. A user with hindsight can reverse the overall gains everywhere. The [new minimax fit](docs/protocol-71.md) itself passed all 15 fixed tests, but the fixed-deadline training control also passed and had a larger average tail gain.
+
+The first two [three-network comparisons](results/three/archive) with P69, on GEOFON and Chile, improved both errors against the historical three-free predictor for all six assignments of seeds. At 1 s the direct three-family pool missed at least one endpoint in both catalogues for every assignment. The three-network corrected rule also missed overall non-increase against that pool in Chile at 1 s by 0.000007. Single-record CPU replay disclosed sensitivity of a learned split to floating-point noise in the estimated tail probability. The [P72 protocol](docs/protocol-72.md) specifies a separate refit. The original comparisons remain in the tables.
+
 ## Results and reproduction
 
 Every compact result file contains a row named P58 at each deadline. Negative deltas indicate improvement. The original archived inference and a strict test-input replay are separate. The latter recomputes the prefix supplied to fixed networks. It does not undo preprocessing during training.

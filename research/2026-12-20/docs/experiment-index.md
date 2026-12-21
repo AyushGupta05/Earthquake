@@ -68,6 +68,26 @@ The first and second columns link to the local plans and the implementations or 
 | [P43](protocol-43.md) | Distil [within-event movements](../experiments/site_diffusion.py) into a station correction | 15 or 3 |
 | [P44](protocol-44.md) | Find the [first adverse revision radius](../experiments/joint_stress.py) for each frozen decision | audit |
 | [P45](protocol-45.md) | Separate [station and waveform corrections](../experiments/site_steps.py) at two inference budgets | 15 or 3 |
+| [P46](protocol-46.md) | [Revision tests on numeric tasks](../experiments/revision_benchmark.py) | transfer |
+| [P47](protocol-47.md) | Favor inputs enriched for large earthquakes when interpolating between two forecasts | 15 |
+| [P48](protocol-48.md) | [Independent earthquake calibration](../experiments/disjoint_audit.py) with a different learner | trees |
+| [P49](protocol-49.md) | Estimate a [shared movement fraction](useful-vote.md) from useful distance on training labels | 15 |
+| [P50](protocol-50.md) | Delete training sequences and test feasibility of a common interpolation fraction | audit |
+| [P51](protocol-51.md) and [P52](protocol-52.md) | [Transfer](../experiments/transport_predict.py) to two older California panels | 15 |
+| [P53](protocol-53.md) and [P54](protocol-54.md) | Recover [true source locations](../experiments/ceed_origins.py), repair the California grouping and check the other catalogues | audit |
+| [P55](protocol-55.md) | Measure alarm, coverage and error changes on the original five | audit |
+| [P56](protocol-56.md) and [P57](protocol-57.md) | Simplify P49 and [hold out sequences](../experiments/vote_split.py) for the final coefficient | 15 |
+| [P58](protocol-58.md) | [Compact two-endpoint estimator](../experiments/compact.py) for one station | 15 |
+| [P59](protocol-59.md), [P61](protocol-61.md) and [P62](protocol-62.md) | [Chronological transfer](../experiments/forward_predict.py) to the official 2024–25 California release | 15 and controls |
+| [P60](protocol-60.md) and [P63](protocol-63.md) | Hold out whole sequences for **all** decision fitting, using a specified fallback on unsupported folds | 15 |
+| [P64](protocol-64.md) and [P65](protocol-65.md) | Determine [optimal parallel depth](parallel.md) of the repair | theory |
+| [P66](protocol-66.md) | Weight the specialist by [event–station connectivity](../experiments/connectivity.py) | 15 |
+| [P67](protocol-67.md) | [Retrain](fresh.md) with separate training, calibration and evaluation sequences, including matched controls | 3 or 15 |
+| [P68](protocol-68.md) | [One clipped cutoff per pair](clipped-order.md) and a lower bound for a finite alphabet | theory and 15 |
+| [P69](protocol-69.md) | [Three different likelihoods](../experiments/triplet.py), matching the network count of the free reference | 3 |
+| [P70](protocol-70.md) | Evaluate all [monotone reporting rules](reporting-time.md) with shared scores | audit |
+| [P71](protocol-71.md) | [Optimize against adaptive reporting](../experiments/time_game.py) with a computable upper bound | 3 or 15 |
+| [P72](protocol-72.md) | [Integrate the upper probability directly](../experiments/survival_tree.py) and test numerical sensitivity of the trees | 3 or 15 |
 
 ## Additional analyses
 
