@@ -14,6 +14,8 @@ The [mathematical result](docs/block-guard.md) concerns the cost of adapting to 
 
 [Estimating the full covariance of the comparisons](docs/menu-covariance.md) gives a proposed simultaneous guarantee for any fixed linear contrast. [Its measurements](docs/gain-results.md) improved high-gain estimation on small samples and passed 15/15 on the earlier networks but only 9/15 on the smaller retrained networks.
 
+**[A proposed bound for correcting a wrong model](docs/restart.md)** uses the size of the actual measurements to decide when to resume an update. The [second result](docs/menu-geometry.md) identifies cutoff probabilities from expected absolute-error differences with as few as three distinct forecasts. Both concern estimating comparisons under stated assumptions. Their use in choosing forecasts is an empirical question.
+
 ## What happened on later earthquakes?
 
 **[The USGS time test passed](docs/usgs-results.md)** at each deadline. With zero M6+ calibration examples, P137, P58 and P66 coincided and reduced high error by 4.00% and overall error by 2.28%. A simpler tilted endpoint improved both by more. The [three-network test of residual borrowing](docs/protocol-146.md) reduced the two by 8.70% and 3.45%, with a larger sample showing 7.92% and 3.58%. This secondary comparison was specified before scoring. Only eight sequences support the primary high comparison. All six M6 calls by that three-network method at 5 seconds in the primary sample were false. These are estimates of magnitude, with no evidence of reliable warning decisions.
@@ -122,7 +124,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core restart_core
 do
     python -m "experiments.$module" || exit 1
 done

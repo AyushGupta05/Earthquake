@@ -181,6 +181,8 @@ The files named **freeze** under results record selected design and code hashes.
 [P156–158](paired-oracle.md) give a weaker assumption where different stations can have different beliefs about the same label. [Small systems](paired-checks.md) isolate the effect of the assumptions and failures under drift. [P159](protocol-159.md), [P160](protocol-160.md) and [P161](protocol-161.md) propose averaging assignments of recorded labels and testing a separate fallback when there are none above the cutoff.
 [P156 empirical tests](paired-results.md) compare paired smoothing, observation and model averaging. [The full reassignment study](assignment-results.md) finds an incorrect prediction of improvement on 28 familiar problems. [P162–163](origin.md) protect the starting estimate along an assignment path. [P164–166](excess.md) exploit a known conditional mean, with [finite checks](excess-checks.md) and [P167](stratified-quantiles.md) on stratification.
 
+[Testing the simulation correction](excess-results.md) improved the primary regression comparison but missed the one-second Chile earthquake criterion.
+
 [P168](protocol-168.md) and [P169](protocol-169.md) define an independent set of 25 regression problems. The [source roles](../results/ctr_sources.csv) and [input summaries](../results/ctr_index.csv) give the pinned versions. After the environment and native code setup in the project guide, run the following in order.
 
 ~~~sh
@@ -191,3 +193,10 @@ python -m experiments.ctr_eval simulated
 python -m experiments.ctr_eval report
 ~~~
 [P170](protocol-170.md) asks whether the observed size of the gains themselves can give a covariance reduction adjusted for unknown rarity. [P171](protocol-171.md) asks which distributions have the same expected differences in absolute error over a finite menu. [P172](protocol-172.md) uses the largest variance compatible with those means. [P173](protocol-173.md) and [P174](protocol-174.md) specify the general regression and earthquake tests.
+The [statistical argument](restart.md) uses random ordering to cover each direction of a possibly singular covariance matrix without knowing the second moment of the measurements. The [identification argument](menu-geometry.md) uses only a fixed list of loss differences and their means. Use the following commands after the [standard setup](benchmark.md) and the P145 fit.
+
+~~~sh
+python -m experiments.restart_core
+python -m experiments.restart_numeric
+python -m experiments.restart_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
+~~~
