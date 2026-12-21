@@ -82,7 +82,8 @@ The [P77 experiment](protocol-77.md) fit the pooled and specialist medians on a 
 | Primary experiment | Both errors pass vs mix | vs pooled median | vs compact rule |
 |---|---:|---:|---:|
 | Five historical sets, 15 networks | 10/15 | 1/15 | 0/15 |
-| Same sets except Taiwan, three networks | 8/12 | 1/12 | 0/12 |
+| Five historical sets, three networks | 8/15 | 1/15 | 0/15 |
+| GEOFON disjoint pilot, three networks | 0/3 | 0/3 | 0/3 |
 | GEOFON disjoint pilot, 15 networks | 1/3 | 0/3 | 0/3 |
 
 On the 15-network historical replay, mean relative changes were −2.02% overall and −8.24% on high labels. With the second input changed to free, 13/15 cells passed against mix, 3/15 against the pool and zero against P58. At the three-network budget, the primary rule increased overall error in every GEOFON cell despite reducing high-label error. This is a poor substitute for the compact rule. It also illustrates why preserving the design objective, a small grid approximation bound and accurate price search do not imply transfer. Results are in [strict replay](../results/field/prefix), [three networks](../results/field/three-prefix) and [pilot](../results/field/pilot).

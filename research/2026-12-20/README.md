@@ -4,7 +4,13 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
-## Main observations at this checkpoint
+## What to try first
+
+For the three-network setting, start with the [deadline study](docs/interval-results.md). One model per likelihood with a conservative adjustment at 1 s improved both MAEs in all 15 historical comparisons with the original baseline and all 15 with the same three models pooled. The simple schedule averaged −1.70% overall and −18.42% for large labels against the original baseline. A [learned combination](docs/interval-rule.md) gave −1.73% and −18.82%. Nearby choices reached the same number of wins. There is no clear evidence yet that learning this last step is necessary. [Decision counts](docs/boundaries.md) give the costs and outcomes when preserving thresholds.
+
+The [budget comparison](docs/fresh-results.md#correction-to-the-fourth-deposit) corrects two threshold names in the fourth deposit. The earlier counts referred to each catalogue's large-label cutoff. M4 results are tabulated separately.
+
+## Main observations at the first checkpoint
 
 * The [compact rule](experiments/compact.py) reduced all-record and large-earthquake MAE in all 15 development comparisons against the original three-network mixture. The equal-weight average of cell-specific changes was −2.77% and −20.62%, respectively. The comparison also passed against the equal pool of the 15 component networks and the prior eqdgr model, each separately. Some absolute margins against the pool are below 0.0001 magnitude units. These point results do not establish joint statistical superiority.
 * The compact rule **uses 15 networks**. It combines a correction learned from stations that observed the same training events with a decision from at most two reweighted posterior medians. See [P58](docs/protocol-58.md), the earlier [comparison of model disagreements](docs/useful-vote.md), [station agreement](docs/site-contraction.md) and [P60](docs/protocol-60.md) for the version with calibration independent of neural training. [P63](docs/protocol-63.md) explains two unsupported Italian folds.
@@ -29,7 +35,7 @@ The first two [three-network comparisons](results/three/archive) with P69, on GE
 
 ## Independent calibration and stronger controls
 
-The [new training and budget comparisons](docs/fresh-results.md) show why it matters which reference is used. On GEOFON with fresh small models, P58 improved both errors at all three deadlines against 15 ordinary mixtures trained with the same budget. Across the first four three-network archive tests P69 passed 12/12 against the historical mixture. It passed 9/12 against its own uncorrected pool. Three misses were at 1 s. [Refitting the unstable split](docs/stability.md) reduced numerical discrepancies and left those three misses in place. The [cluster evidence calculation](docs/report-evidence.md) is too weak to certify improvement for all reporting rules.
+The [new training and budget comparisons](docs/fresh-results.md) show why it matters which reference is used. On GEOFON with fresh small models, P58 improved both errors at all three deadlines against 15 ordinary mixtures trained with the same budget. Across the five three-network archive tests P69 passed 15/15 against the historical mixture. It passed 11/15 against its own uncorrected pool. Four misses were at 1 s. [Refitting the unstable split](docs/stability.md) reduced some numerical discrepancies. The [cluster evidence calculation](docs/report-evidence.md) is too weak to certify improvement for all reporting rules.
 
 Two further results concern the mathematical problem behind the correction. The [finite comparison study](docs/communication.md) measures the information required to repair a crossed forecast pair. The [class characterization](docs/class-order.md) asks when such a repair can be done inside a restricted set of rules. A [stable grid combiner](docs/grid-fields.md) derived from these ideas passed only 10/15 historical comparisons against the mixture and 1/15 against the equal pool. Retain that failure when assessing the empirical value of the theory.
 

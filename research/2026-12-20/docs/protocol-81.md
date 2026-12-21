@@ -1,0 +1,15 @@
+# P81. Does the learned interval rule help outside earthquake prediction?
+
+21 December 2026 at 02:18 UTC. I have seen all P79 strict 15-network results, the first four P79 three-network results, P69 Taiwan, and the earlier studies on this panel of numeric tasks. This is a transfer and mechanism check with fixed choices. The previous non-seismic results are development data.
+
+Retain all 28 [datasets, splits and forest predictions](benchmark.md). Evaluate each direction separately with the upper 5% threshold chosen on the training labels after orienting them. Scale the outer edges of the existing 101 bins to [0,10], so the original training minimum and maximum are bin centers. Keep labels outside the range when scoring. Repeated identical float32 inputs are one group for the sensitivity calculation. Use only the disjoint calibration panel to fit decisions. Each fold is left out from both fitting steps for its predictions.
+
+Three banks use the following endpoints.
+
+* The primary pair combines the reference forest median and the median of the five-family pooled distribution tilted by a factor of three above the outcome threshold. They use five forests in total since the reference forest belongs to the pool.
+* The ordinary pair uses the unweighted pooled median as second endpoint. This separates learning the combination from supplying an explicit high-label forecast.
+* The tilted pair combines the unweighted pooled median and its tilted version. This tests whether a monotone upward-only input is enough.
+
+The prior fraction is always 1/2. Compare the P79 shared-potential rule, P80 with a concentration budget, independent extrema, the one-cut restriction, a fitted constant, equal average, a separately fitted scalar for each orientation, isotonic squared-error regression of the labels on the midpoint clipped into the interval, the P77 full integer grid and the raw endpoints. Include the single reference, ordinary and tilted pool and same-size homogeneous forest bank in every table. Use the same priced and prior-augmented loss when optimizing the L1 alternatives with the same inputs. Report the test risk of this objective and its unpenalized priced component. Include an unpriced, unpenalized rule. No advanced claim should depend on winning only the prior-augmented test objective.
+
+Report record-pooled differences over both repeats separately for each direction, as well as both-repeat sensitivity. Include the point test on the two errors vs the original reference, same-size pool and homogeneous bank. For comparing the class with the simpler alternatives emphasize held-out changes to the two raw errors, and win/loss counts by dataset and family in the priced objective. Include the worst 5% and 1% absolute residuals, number of worsened tail cases and extra crossings of the high threshold for the main reference. Keep units normalized by within-training label range for cross-task averaging. Include identical or inactive fits. Do not treat repeated folds as independent tests.

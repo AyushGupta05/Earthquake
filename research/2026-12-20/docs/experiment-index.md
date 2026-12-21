@@ -93,6 +93,12 @@ The first and second columns link to the local plans and the implementations or 
 | [P75](protocol-75.md) | [Worst reporting policy](report-evidence.md) with independent clusters and evidence bounds | inference |
 | [P76](protocol-76.md) | [Characterize classes](class-order.md) allowing ordered optimal forecasts, [enumerate witnesses](../experiments/class_audit.py) | theory |
 | [P77](protocol-77.md) | [Combine two estimates](grid-fields.md) using a common rounding threshold and exact cuts | 3 or 15 |
+| [P78](protocol-78.md) | [Schedule](interval-results.md) from conservative to full by time | 3 or 15 |
+| [P79](protocol-79.md) | [Convex potential](interval-rule.md) for forecasts with different widths | 3 or 15 |
+| [P80](protocol-80.md) | [Limit the width](interval-results.md) by training sequence concentration | 3 or 15 |
+| [P81](protocol-81.md) | [Two directions of 28 regression tasks](interval-results.md#beyond-seismology) | 5 forests |
+| [P82](protocol-82.md) | [Learn with a deadline constraint](interval-results.md) | 3 or 15 |
+| [P83](protocol-83.md) | [Protect thresholds or every high label](boundaries.md) | 3, 5 or 15 |
 
 ## Additional analyses
 
