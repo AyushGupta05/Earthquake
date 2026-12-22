@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[How should we train when the cost of a large miss is uncertain?](docs/price-design.md)** We propose a sharp bound for a price chosen after training, with [a convex formulation](docs/price-coordinates.md) for the whole ordered family. [Independent tests](docs/price-checks.md) include 1,024 checks against action-level optimization and 256 menus of prices. The result weights the high-label error by how often it occurs. [Normalizing the two classes separately](docs/protocol-227.md) presents a harder problem.
+
 **[Can one robust rule work at every price on new signals?](docs/path-learning.md)** We derive a proposed statistical bound that does not depend on how many ranks or prices are used. [A counterexample](docs/rank-learning.md) separates estimation of the optimal value from the risk of the issued decision. At the largest size in the [one-price test](docs/rank-population.md), every empirical optimizer lost to doing nothing in all 64 draws. A [960-sample comparison](docs/path-population.md) shows the limitations of the proposed remedy. [Convex aggregation](docs/price-aggregation.md) also proved more effective on the validation objective than on new signals.
 
 **[The revised earthquake rule](docs/bridge-results.md)** passed all 15 smaller and all 15 historical comparisons against the original three mixtures. It failed its added-value test against [P153](docs/predictable-results.md). The revised objective relied on an estimate of initial gain exceeding the model's maximum on 59 of 75 smaller fits. [Tests on 53 other datasets](docs/bridge-transfer.md) also favored P153. The historical tests are exploratory.

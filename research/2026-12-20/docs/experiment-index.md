@@ -2,6 +2,8 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+[P225](price-coordinates.md) uses probabilities indexed by physical cutoffs to represent a family of ordered forecasts. [P226](price-design.md) chooses an averaging distribution for the sharpest worst-price guarantee. Run [the checks](price-checks.md) with `python -m experiments.design_checks`. [P227](protocol-227.md) changes the score to weight each class independently of its prevalence.
+
 [P216](universal-rank.md) computes a surrogate distribution per signal for all price choices. See the [universality limits](universal-limits.md) and [direct checks](universal-checks.md). [P211](rank-learning.md) and [P218](rank-population.md) separate estimation of the value from transfer of the decision. [P221](path-learning.md) learns a complete price path. [P222 and P223](path-population.md) test its transfer to known populations. [P224](price-aggregation.md) optimizes over a convex combination of rules.
 
 ~~~sh
