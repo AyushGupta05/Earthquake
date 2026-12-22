@@ -8,6 +8,15 @@ import pandas as pd
 from experiments.decision import CUTOFF
 from experiments.metrics import metadata
 from experiments.replay import DURATIONS
+from experiments.screen import HEADS
+
+
+def forecast_paths(root, tag):
+    """Only neural head outputs use the local idx/pmf record schema."""
+    if tag.endswith("_local"):
+        for head in sorted(HEADS):
+            yield from sorted((root/tag/head).glob("f?_s*.npz"))
+    yield from sorted((root/(tag.split("_")[0]+"_ordered")).glob("f?_s*.npz"))
 
 
 def inspect(p, batch=16384):
@@ -53,12 +62,7 @@ def audit(tag,root,dest,action_scope="none"):
         raise ValueError("Need the complete original panel")
     for path in identities:
         add(np.load(path,mmap_mode="r"),path.stem.split("_")[0],"ensemble",np.arange(len(y)))
-    paths=[]
-    if tag.endswith("_local"):
-        paths+=sorted((root/tag).glob("*/f?_s*.npz"))
-    path=root/(source+"_ordered")
-    if path.exists():
-        paths+=sorted(path.glob("f?_s*.npz"))
+    paths = list(forecast_paths(root, tag))
     for p in paths:
         with np.load(p) as z:
             f=int(p.stem[1])

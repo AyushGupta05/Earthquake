@@ -50,6 +50,45 @@ class BoundaryTest(unittest.TestCase):
         result = exportable(p,torch.zeros(52),torch.ones(52))
         self.assertTrue(torch.equal(result,p))
 class GridTest(unittest.TestCase):
+    def test_full_grid_lookup_with_price_cache(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import numpy as np
+        import pandas as pd
+        from experiments.grid import HEADS, audit
+        y = np.array([3., 6.])
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            z = root/"ceed_local"
+            (z/"prices").mkdir(parents=True)
+            np.savez(z/"prices"/"f0_s1.npz", ix=np.arange(2))
+            prob = np.full((2, 3, 101), 1./101, dtype="f4")
+            for h in HEADS:
+                np.save(z/(h+"_identity.npy"), prob)
+            (z/"mix").mkdir()
+            np.savez(z/"mix"/"f0_s219.npz", idx=np.arange(2), pmf=prob)
+            with patch("experiments.grid.metadata",
+                       return_value=(y, np.zeros(2, int), None, None)):
+                audit("ceed_local", root, root)
+            table = pd.read_csv(root/"grid_ceed_local.csv")
+            self.assertEqual(len(table), 3*(len(HEADS)+1))
+
+    def test_only_neural_seed_exports(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from experiments.grid import forecast_paths
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            names = ["mix", "eqgr", "mixgr", "eqdgr", "mixdgr", "prices", "disjoint"]
+            paths = [root/"ceed_local"/h/"f1_s219.npz" for h in names]
+            static = root/"ceed_ordered"/"f1_s219.npz"
+            for p in paths+[static]:
+                p.parent.mkdir(parents=True)
+                p.touch()
+            self.assertCountEqual(forecast_paths(root, "ceed_local"), paths[:5]+[static])
+            self.assertEqual(list(forecast_paths(root, "ceed")), [static])
+
     def test_boundary_screen_and_errors(self):
         import numpy as np
         from experiments.grid import inspect

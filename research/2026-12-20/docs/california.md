@@ -28,7 +28,21 @@ P2 is the original protected candidate here. [P39](protocol-39.md) separately na
 
 A second [calibration test](protocol-60.md) used only sequences withheld from each neural fit. The fitted calibration rule for each third of a held-out fold used the other two thirds, with the same original network weights. [P60](../results/verified/ledger_ceed_local_calonly.csv) passed at all three deadlines, averaging −3.26% overall and −40.21% on high labels. The training and evaluation histories overlap across fold fits. Treat this as a sensitivity analysis.
 
-The extended homogeneous ensemble is being fitted separately. Its training uses the implementation fingerprint of the corrected 75 networks. An attempted restart with the later [flat-CDF guard](grid.md) correctly stopped before any additional fit because the implementation digest had changed. Restoring the guard used for those 75 networks reproduced the required digest. Do not substitute an implementation by editing its fingerprint.
+The extended homogeneous ensemble is complete. Its training used the implementation fingerprint of the corrected 75 networks. An attempted restart with the later [flat-CDF guard](grid.md) correctly stopped before any additional fit because the implementation digest had changed. Restoring the guard used for those 75 networks reproduced the required digest. Do not substitute an implementation by editing its fingerprint.
+
+### Independent amplitude response model
+
+All 15 additional [P7](protocol-07.md) networks, three seeds for each corrected fold, are now complete. The [static amplitude response model](response.md) and the ordinary reference are trained on the earlier, smaller local schedule. P7 averages the three-mixture report with the response distribution's median after tripling the weight of M5 and larger. This is an additional controlled comparison on the corrected 2019–23 data.
+
+| P7 | 1 s | 3 s | 5 s |
+|---|---:|---:|---:|
+| All / M5+ MAE | .28578 / .85917 | .21389 / .72845 | .19323 / .73794 |
+| Change vs three mixtures | −.00152 / −.17457 | −.00210 / −.19553 | −.00272 / −.18568 |
+| Change vs fifteen ordinary mixtures | +.00174 / −.17491 | +.00069 / −.20176 | +.00016 / −.19927 |
+
+Across the three deadlines P7 reduced overall error by .96% and M5+ error by 19.38% on average against the original three. All three passed the residual-band comparison and the two later estimates passed the simultaneous limits. The [same records scored against fifteen independent ordinary fits](../results/verified/ordered_ceed_local.csv) show a consistent overall penalty. The [full ledger](../results/verified/ledger_ceed_local.csv) includes the other comparisons. The sample contains 196 high records from 21 events in 14 sequences. P7 added 48 false and 123 true threshold crossings across the three deadlines.
+
+The [grid audit](../results/verified/grid_ceed_local.csv) screened six ensembles and 150 individual network exports. It found 119 forecasts with all probability on boundary bins, including repeated occurrences across calibration panels. Excluding the 50 distinct records involved, none high, [preserved all P7 comparison signs against the three mixtures](../results/verified/grid_sensitivity_ceed_local_full.csv). The file search now uses the five neural head directories plus the ordered model directory. A prior broad search stopped at an unrelated decision cache sharing the seed filename convention. No neural weights or calibration outputs were changed to resolve this.
 
 ## Earlier-year stress test, diagnostic version
 
