@@ -2,7 +2,7 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P253](shortfall-library.md) studies an optimized reference under mixing and a range of upper tail sizes. See the [one-reference inverse](shortfall-inverse.md), [worst-case query error](shortfall-complexity.md) and [checks](tail-query-checks.md). [P254](protocol-254.md) asks whether an oracle could recover P248's gains with a simpler blend.
+[P253](shortfall-library.md) studies an optimized reference under mixing and a range of upper tail sizes. See the [one-reference inverse](shortfall-inverse.md), [worst-case query error](shortfall-complexity.md) and [checks](tail-query-checks.md). [P254](hindsight.md) checks whether an oracle could recover P248's gains with a simpler blend and measures shortfall against optimized references.
 
 [P251](grid-run.md) is the shortest route from the prepared inputs or saved network states to P248. [P252](protocol-252.md) fixes a separate earlier USGS cohort for the same method. The [earlier-period guide](earlier.md) reports all three primary passes on 55,588 recordings, the loss in worst residuals against equal pooling and the reproduction steps.
 
