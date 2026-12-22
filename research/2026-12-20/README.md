@@ -6,6 +6,12 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[The P248 result](docs/grid-results.md)** reduces all-record MAE and high-magnitude MAE at all three deadlines in every catalogue, against both the three ordinary networks and an equal pool of 15 networks. The result holds in two development panels that reuse the same recordings. A rounded quarter step alone matches the pass count. [Reproduce P248](docs/grid-run.md) or read the [earlier-period test](docs/earlier.md).
+
+**[Which improvement is fragile?](docs/event-interval.md)** If each earthquake’s magnitude could move by ±.10 with all stations agreeing on the new value, the high-magnitude gain held in all 15 smaller and all 15 historical comparisons against both references. The historical all-record gain could disappear with as little as .00286 on one comparison. At half the observed catalogue step both criteria held in 15/15 smaller and 11/15 historical comparisons. GEOFON has no common detected step and stays fixed in that particular check.
+
+**[A second meaning of tail](docs/interval-tail-results.md)** The worst 1–5% of absolute residuals can deteriorate even when both MAEs improve. We give a [finite algorithm for uncertain labels](docs/interval-tail.md) and a proposed [classification of when one label per observation suffices](docs/label-spectra.md).
+
 **[Can a selector recover the gains?](docs/hull-results.md)** Even with the true magnitude on each recording, a selector confined to the range of five family medians could not match P248 on high MAE in 8 of 15 smaller fits or at any deadline on full GEOFON. Clipping P248 to this range raised high MAE on all 15 smaller fits.
 
 **[Could ordinary averaging explain it?](docs/hindsight.md)** Even choosing weights with the test labels, no convex blend of four baseline reports matched P248 on both MAEs in any of 15 smaller comparisons or three earlier USGS comparisons. Adding the correction's own simpler reports let a blend beat both MAEs in 8/15 smaller comparisons. The [tail audit](docs/shortfall-library.md) reduced 494,994 candidate scenarios to 508 with error at most .001 before optimization tolerance.
