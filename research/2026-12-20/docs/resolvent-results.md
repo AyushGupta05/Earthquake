@@ -63,3 +63,7 @@ All six additional studies passed their three point tests against their own thre
 | [California, corrected development roles](../results/verified/resolvent_risk/archive/ceed_local_ledger.csv) | −3.39% | −48.72% | 3/3 | 762 | 371 |
 
 The later Japan comparison includes only seven high sequences. California here uses rotations on the development period. Its later-year comparisons remain a different question. No independent confirmation or operational improvement follows from these summaries.
+
+### Historical weights
+
+The [historical replay](../results/resolvent_risk/archive) gave 15/15 point passes against three mixtures and seven against the equal pool. Equal event weights and every one-sequence deletion retained the 15 point directions. Ten simultaneous limits and twelve residual bands passed. Mean changes against three mixtures were −3.04% overall and −30.55% high, or −1.71% and −9.75% with pooled records. There were 80,511 increased high errors over the three deadlines, 40,504 new false crossings and 27,461 new true crossings. P188 won both errors against P184 twice, lost once, and tied both once. It won three and lost none against P153. These historical fits may reuse decision calibration examples during neural training.

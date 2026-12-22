@@ -8,7 +8,13 @@ The original study and its checkpoints are read-only inputs. This folder contain
 python -m experiments.coarse_checks
 python -m experiments.interval_transfer
 python -m experiments.interval_checks
+python -m experiments.order_witness
+python -m experiments.coarse_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
+python -m experiments.coarse_numeric ird
+python -m experiments.coarse_numeric ctr
 ~~~
+
+The [stronger converse](point-converse.md) uses only deterministic forecasts. The earthquake and regression commands require the fitted input probabilities and preceding controls. For the latter, add `--reuse` to aggregate completed task shards.
 
 [P191](three-benchmarks.md) changes the final decision using separate comparisons on small and large events. [P192](protocol-192.md) specifies the [numerical checks](strata-checks.md), [P193](protocol-193.md) the earthquake comparisons and [P194](protocol-194.md) the external regression tests.
 

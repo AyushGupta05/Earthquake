@@ -43,3 +43,22 @@ Each row averages percent changes from three original mixtures at 1, 3 and 5 sec
 | [USGS, uncapped](../results/cycle_risk/uncapped/mlaapde_ledger.csv) | −1.64% | −8.49% | 0/3 | 0 |
 
 The [GEOFON contrasts](../results/cycle_risk/pilot/geofon_direct.csv) show higher high-label MAE than P153 at each deadline. There the dense control reduced high error further but paid an overall penalty relative to P197. All three USGS high errors were higher than those of P153. These checks cannot establish an early warning benefit.
+
+### Complete comparison
+
+**Zero test outcomes changed against the shared optimizer across all the earthquake panels below.** None of the 204 primary fits used distinct pair distributions to the reporting tolerance. This count includes 75 smaller fits, 75 historical fits and 54 in the remaining six studies. The smaller GEOFON row above is included in the 75. The USGS subpanels reuse fitted decisions.
+
+| Study | Point passes | Simultaneous checks | Overall MAE | High MAE |
+|---|---:|---:|---:|---:|
+| [All five smaller retrainings](../results/cycle_risk/pilot) | 15/15 | 10 | −5.15% | −38.29% |
+| [Historical weights](../results/cycle_risk/archive) | 15/15 | 13 | −2.75% | −29.71% |
+| [Full GEOFON](../results/cycle_risk/full/geofon_ledger.csv) | 3/3 | 3 | −5.10% | −20.39% |
+| [Later Japan](../results/cycle_risk/time/knet_ledger.csv) | 3/3 | 2 | −21.22% | −27.38% |
+| [Rotating Japan](../results/cycle_risk/rotate/knet_ledger.csv) | 3/3 | 3 | −13.15% | −24.50% |
+| [USGS, restricted](../results/cycle_risk/primary/mlaapde_ledger.csv) | 3/3 | 1 | −2.96% | −8.45% |
+| [USGS, uncapped](../results/cycle_risk/uncapped/mlaapde_ledger.csv) | 3/3 | 2 | −1.64% | −8.49% |
+| [Corrected California](../results/verified/cycle_risk/archive/ceed_local_ledger.csv) | 3/3 | 3 | −3.35% | −49.87% |
+
+These are equal-cell means vs three mixtures. All 15 smaller comparisons also passed against the equal pool and against the homogeneous 15 models. In the historical replay only seven passed against the pool. Both 15-cell evaluations kept all point passes after equal event weighting and every one-sequence deletion. The respective residual-band counts were 14 and 12. Smaller comparisons pooled over recordings improved by 4.59% and 12.98%, historical by 1.73% and 9.38%. There were 62,211 increased high errors, 38,568 new false and 32,529 new true crossings with the smaller models. Historical models had 81,135 increased high errors, 35,309 new false and 24,785 new true crossings.
+
+Against P153 the midpoint rule improved both errors three times and lost twice in the smaller comparison. Historical weights gave seven wins and no joint loss, but training can overlap decision calibration there. Against the dense control the rule won three and lost five, then won two and lost five. The pilot gain in overall error against P153 comes with a slightly smaller mean percentage reduction on high labels. There is no basis here for crediting the extra decomposition.

@@ -2,7 +2,7 @@
 
 [P202 setup](coarse.md) · [P204 proposal](protocol-204.md) · [LP](../experiments/conditional_cuts.py) · [Faster fit](interval-sweep.md)
 
-An earthquake of magnitude 5.3 is above 5.2 and below 5.4. Robust binary classifiers for those two decisions might each imagine a different hostile set of labels. Can we combine their guarantees exactly? We obtain a proposed **if and only if** condition and a way to recover one deterministic magnitude, even if the binary decisions are out of order. The proof includes lotteries over the reference estimates. Restricting to just one comparator action on each signal weakens the necessity question.
+An earthquake of magnitude 5.3 is above 5.2 and below 5.4. Robust binary classifiers for those two decisions might each imagine a different hostile set of labels. Can we combine their guarantees exactly? We obtain a proposed **if and only if** condition and a way to recover one deterministic magnitude, even if the binary decisions are out of order. The proof includes lotteries over the reference estimates. [A subsequent result](point-converse.md) establishes necessity using a single point forecast per signal and extends it to changing sets.
 
 ## One label interval
 

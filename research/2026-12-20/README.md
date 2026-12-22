@@ -6,7 +6,7 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
-**[How much should we trust the numbers inside a magnitude range?](docs/coarse.md)** The new method takes probabilities for broad ranges and sorts past forecasts to choose a point inside the selected one. [A proposed characterization](docs/conditional-cuts.md) gives a condition for solving a robust magnitude problem through separate binary comparisons. [A faster algorithm](docs/interval-sweep.md) allows labels to vary within a range. The finite checks include 200 original-loss optimization comparisons. The [earthquake](docs/protocol-206.md) and [53-task](docs/protocol-207.md) tests are separate development studies.
+**[How much should we trust the numbers inside a magnitude range?](docs/coarse.md)** The new method takes probabilities for broad ranges and sorts past forecasts to choose a point inside the selected one. [A proposed characterization](docs/conditional-cuts.md) gives a condition for solving a robust magnitude problem through separate binary comparisons. [A faster algorithm](docs/interval-sweep.md) allows labels to vary within a range. The finite checks include 200 original-loss optimization comparisons. In the [earthquake study](docs/coarse-results.md) both MAEs fell in all 15 smaller tests, but halving the bin width improved both errors in all 15. The [53-task comparison](docs/protocol-207.md) is separate. The [stronger characterization](docs/point-converse.md) needs only one deterministic reference forecast and gives a construction for measuring the loss.
 
 **[When can two ways of averaging certify a better forecast?](docs/pair-averages.md)** One deployed average can use different pairs of models to explain its ordinary and high-label gains. We derive a maximum-cycle-mean algorithm and a proposed sharp bound on the advantage of different pairings. [Independent numerical checks](docs/cycle-checks.md) agree on 90 small optimization problems. [Sparse risks](docs/sparse-risk.md) asks how much information is missing. [Across 53 other regression tasks](docs/cycle-results.md), separate pairings were used in only 74 of 36,040 fits. They failed both panels’ primary tests.
 
@@ -140,7 +140,7 @@ For the code in this directory use Python 3.10 and the [tested environment](requ
 ~~~sh
 python -m experiments.check_freezes
 python -m experiments.optimal_depth
-for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core restart_core resolvent_native
+for module in online_scan coverage_curve landmark_cut price_core student_core profile_stops uncross revision_core station_trees gate_layers cut_gates stop_policy field_core continuum miss_budget monotone_core edge_oracle assignment excess_core restart_core resolvent_native pair_cycles midpoint interval_transfer
 do
     python -m "experiments.$module" || exit 1
 done

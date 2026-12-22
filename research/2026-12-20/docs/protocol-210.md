@@ -1,0 +1,7 @@
+# P210. Test the common-rank calculation before prediction
+
+22 December 2026 at 01:53 UTC. [P209](protocol-209.md) proposes distinct physical values for the same latent rank, with one ordered CDF band over the rank probabilities. This is a development check before using the method to forecast magnitudes.
+
+1. Compare a bound-constrained isotonic solver with a linear program over **original scalar decisions**. Expand a finite CDF band into intervals of possible rank indices indexed by a uniform quantile. Each interval gives an independent restriction on the adversary. Use direct absolute losses against every allowed rank and a private movement penalty. Compare to the value directly attained by the fitted forecasts against that ambiguity set and to the value of the independently optimized ranks.
+2. Test ties in anchors, private fraction, signal score, probability bands and ordinal label values. Include empty signal-specific gaps, values outside the median class, zero and full private fractions, forced and changing bands and crossed maps. Verify an independent point decision and a batched decision agree. Check linear scores by finite differences on continuous designs and examine an explicit failure when rank order is dropped.
+3. Verify with generated problems, unit tests and retained summary tables. Report numerical tolerance, time, memory scaling and failures. Preserve any corrections. Separate compatibility of the proposed model with a real test population and the mathematical optimization problem.
