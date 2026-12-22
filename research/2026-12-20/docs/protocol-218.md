@@ -1,0 +1,5 @@
+# P218. Stress test of the population decision rate
+
+22 December 2026 at 02:32 UTC. Follow-up to [P211](protocol-211.md). The issue is whether solving the fitted game exactly necessarily transfers the best guaranteed improvement to new signals, even when the rank model is taken as given. The example is chosen analytically.
+
+Take m steps and m+1 possible ranks. For j from 1 through m, both types have a step map from 0 to 1 at j. Give the type with reference 1 five times the probability of the type with reference 0. Signed prices are $-j/(2m)\pm1/(8m)$ in that order. Choose 6m independent observations from these 2m types. Compare every empirical optimum, allowing arbitrary extensions to absent types, to a distribution-free procedure based on an independently built tree of rank intervals, incremental prediction and averaging. Check exact optima against the original game on small examples. Use both expectations and probabilities, calculate a bound by literal probability sums, and check the smallest two-type lower bound. Vary n on fixed-size games as well as growing examples. Do not use this artificial case as a surrogate for new earthquake labels.
