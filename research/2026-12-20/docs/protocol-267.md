@@ -1,0 +1,11 @@
+# P267 · Can weighted squared-error regressions support changing the cost of high errors?
+
+[The tree comparison](tree-reference.md) suggested studying what can be learned from changes in the regression target itself. The candidate uses the ordinary conditional mean, one conditional mean with a fixed upper-class weight multiplier at each possible boundary and a single extra mean upweighting the lower class at the decision cutoff. The [derivation](threshold-means.md) states what the targets can identify and the effect of numerical errors.
+
+This phase tests mathematical claims. It includes constructions and distributions already seen in development. It involves no measured seismic outcomes. Empirical forecasting needs a separate protocol, with appropriate distributional and decision baselines.
+
+* Check all 3,003 probability vectors with masses in tenths on six specified support points, including ties and atoms exactly at the cutoff. Use the exact population reports.
+* For nine sizes of irregular grids from 2 to 257 points, draw 64 laws of four different concentrations per grid. Use four training multipliers and independently perturb every reported number with uniform noise of half width 0, $10^{-8}$, .0001, .03 or .3. Seed 267. Compare with a separate explicit matrix of weighted outcomes.
+* Evaluate additional high-class prices 0, .125, 1, 4, 16 and 64. Check the stop-loss error, the prevalence error multiplied by the expected distance to the cutoff, and decision regret computed by direct sums over every action. Measure excess above the proposed bounds and the fraction of the regret bound used. The bound is dimension-free with respect to maximum prediction error. It need not be tight in constant or independent of the training and decision weights.
+* Run the paired impossibility example at 40 separations and the dyadic construction at 40 grid sizes. Test the near equality of the first set of reports, distinguishability by the opposing query, a two-law lower bound on regret, and the log growth of the ratio of transport distance to error.
+* Keep all comparison tables. Do not take a successful numerical check for proof of originality, empirical calibration or improvement over a seismic model.

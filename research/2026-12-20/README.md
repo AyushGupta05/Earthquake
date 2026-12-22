@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[A proposed reduction to weighted regressions](docs/threshold-means.md)** studies a whole curve of means trained with different cutoffs. It can identify the law and still be unstable for decisions about large earthquakes. One extra regression with the weights reversed at the target cutoff yields a linear regret bound for cost-sensitive MAE. [87,138 numerical decisions](docs/threshold-checks.md) tested the bounds. The [earthquake comparison](docs/protocol-269.md) is a separate test against [shared-input point regressions](docs/protocol-268.md).
+
 **[A stronger benchmark](docs/tree-reference.md)** changes the interpretation of the neural results. The fitted step below beats each of three boosted tree models in 9/15 smaller comparisons and all three together in only 6/15. GEOFON and Chile still have better overall error with plain trees. Taiwan and GEOFON have better high error with weighted trees. [Testing 23 variants](docs/radial-line.md) also showed that a simpler fit using the recorded labels keeps the same 30 wins against the neural references.
 
 **[The P248 result](docs/grid-results.md)** reduces all-record MAE and high-magnitude MAE at all three deadlines in every catalogue, against both the three ordinary networks and an equal pool of 15 networks. The result holds in two development panels that reuse the same recordings. A rounded quarter step alone matches the pass count. [Reproduce P248](docs/grid-run.md) or read the [earlier-period test](docs/earlier.md).
