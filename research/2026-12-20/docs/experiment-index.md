@@ -2,6 +2,10 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+[P245](class-results.md) introduces separate protections for smaller and larger earthquakes. [P246](pool-results.md) uses the stronger equal-pool reference instead. [P247](sequence-radius.md) gives the exact sequence reweighting limits and both reference comparisons. Run these after [P243](projected-results.md) using the same input files.
+
+[P244](common-mixture-results.md) measures the price of using a fixed predictive mixture over a menu of costs. See [the algorithm](common-mixture.md) for the small obstruction argument and the [general bound](mixture-price.md).
+
 [P240](paired-shortfall.md) studies paired shortfall across a continuum of tail masses and possible population mixtures. The [checks](shortfall-checks.md) compare independent linear programs. [P241](shortfall-results.md) protects the band of residuals on calibration while targeting high-magnitude error in the original comparison. Run `python -m experiments.shortfall_replay geofon chile instance stead cwa --scale pilot --study "$STUDY"` after P235, then repeat with archive. [P243](protocol-243.md) allows different retained fractions within one fit.
 
 [P238](regret-symmetric.md) gives a sharp example for symmetric norms. [P239](regret-geometry.md) studies the exact cost of ordering for a given norm. [P242](mixture-price.md) asks how much model regret may be lost when every user must get a quantile of the same mixture of the original laws.

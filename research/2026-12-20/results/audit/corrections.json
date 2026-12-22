@@ -298,5 +298,17 @@
   "tests/test_refit_grid.py": {
     "updated": "3fe3be277193381873788888834982b983967417b5553374b0850ae16f8c01da",
     "explanation": "Require the P228 replay's loaded names to include both matched controls."
+  },
+  "experiments/common_mixture.py": {
+    "updated": "995e7500d552a4694fdf65feb2b075fda6e2c41860ce61e09bd35bae21ebddcb",
+    "explanation": "HiGHS returned unknown status on pilot and full GEOFON before scoring those panels. Replace plain feasibility with equivalent minimum signed violation. Require an explicit primal or dual witness. Rerun all P244 calculations. A pilot Chile menu had near-parallel slopes. Restrict impossible repeated ties exactly by high or low support under a strict two-tier price schedule, and use the same threshold for feasibility and tie recovery. Restart all panels. Apply the same no-repeated-tie rule to the returned solution. A synthetic tiny high probability of 1e-12 exposed ambiguity in reading the bounds even after the support correction."
+  },
+  "tests/test_common_mixture.py": {
+    "updated": "eb97b1ae5adb1f559380811bb810a4b5ee1cb2c9c7ba290cf5b9060d5948e81a",
+    "explanation": "Check contradictory signed linear constraints and an equality with a feasible solution. Add the repeated-tie example with tiny positive high probability and its exact-zero control. Check the returned and equal-prior factors, as well as feasibility."
+  },
+  "docs/common-mixture.md": {
+    "updated": "10fed0b6f1ca4fe4fde98b75e03aedcd785216cf0755737e6b859aebe3070c95",
+    "explanation": "Prove the support condition used after the arithmetic issue in Chile."
   }
 }
