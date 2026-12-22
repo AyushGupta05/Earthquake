@@ -2,6 +2,14 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+[P202](coarse.md) uses signal ordering to decide what part of an existing forecast to keep. [P204](conditional-cuts.md) treats uncertain dependence between signal and true label. The [fast solver](interval-sweep.md) is checked against linear programs. The [seismic](protocol-206.md) and [regression](protocol-207.md) comparisons test its predictions.
+
+~~~sh
+python -m experiments.coarse_checks
+python -m experiments.interval_transfer
+python -m experiments.interval_checks
+~~~
+
 [P191](three-benchmarks.md) changes the final decision using separate comparisons on small and large events. [P192](protocol-192.md) specifies the [numerical checks](strata-checks.md), [P193](protocol-193.md) the earthquake comparisons and [P194](protocol-194.md) the external regression tests.
 
 [P190](fast-recovery.md) examines how to combine a nearly optimal switch with recovery from a severely biased model. Its [numerical checks](fast-checks.md) include a failure for the unmodified response.
