@@ -2,7 +2,9 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P261](transport-fit.md) uses one unknown label per event when choosing the weights and offsets of a station forecast. [P262](protocol-262.md) asks whether those weights can improve the comparison at all.
+[P263](radial.md) calculates relative conditional MAE under a central probability constraint. [Numerical checks](radial-checks.md) include an example where averaging conditional differences gets the sign wrong. [P264](radial-fit.md) tests fitted steps from the rounded starting point. [P265](protocol-265.md) tests the simpler rule's ingredients.
+
+[P261](transport-fit.md) uses one unknown label per event when choosing the weights and offsets of a station forecast. [P262](descent-results.md) asks whether those weights can improve the comparison at all.
 
 [P259](event-transport.md) relates paired excess loss under one common label to a convex-order projection and ordered matching. [Numerical comparisons](transport-checks.md) use independent coupling and flow solvers. [P260](transport-inputs.md) reconstructs the earlier calibration decisions for learning with this loss.
 

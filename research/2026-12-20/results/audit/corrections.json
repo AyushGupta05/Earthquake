@@ -330,5 +330,13 @@
   "tests/test_transport_descent.py": {
     "updated": "84c9d8173dc7764c31ad5d3dfb3e89f8a9db370ea6cbd4082f656ad0b27b4b6b",
     "explanation": "Include a regression case with a large constraint multiplier."
+  },
+  "experiments/radial_fit.py": {
+    "updated": "1b8749bfed404717a3e090a527b71fadca68d30855b6fdd669e7c0a19898853f",
+    "explanation": "Before scoring any held-out result the original solver stalled at a binding constraint in historical INSTANCE fold 1 at three seconds and on smaller CWA. On INSTANCE the measured constraint was 1.52e-13 versus a solver acceptance threshold of 1e-13. Move slightly toward the known anchor within the existing objective gap budget and add cutting planes there. Check both constraints again. No tolerance or objective was changed. All assignments rerun."
+  },
+  "tests/test_radial_fit.py": {
+    "updated": "a5360eb21f8a67fe43aad21ddf1ce3808cf9407daaab895bb8ae12224f3b3503",
+    "explanation": "Exercise the small binding-constraint overshoot and require a feasible shortened step."
   }
 }
