@@ -1,0 +1,7 @@
+# P271 · Coherence of a reported probability and expected excesses
+
+The [threshold experiment](protocol-269.md) has reached GEOFON. The initial inverse gave negative estimated high risk for at least one candidate on about 29% of those reports. The same problem occurred with the direct probability controls. The other four catalogues have not been scored at this stage. The joint adjustment and numerical examples were developed together. This record is retrospective.
+
+Use the observed conditional mean and support endpoints as anchors. Bound and convexify the estimated stop-loss curve using its lower convex hull. Starting from that convex reference, couple it to the separately estimated inclusive high probability by minimizing maximum absolute change of the curve or absolute change of probability scaled by the reference's expected distance to the cutoff. Require a single distribution for every action. Allow a limiting low atom approaching the cutoff from below. Report the smallest possible adjustment, and both extremal consistent curves at this optimum.
+
+Verify the proposed formula with independent linear programs in probability masses, including a split atom at the threshold. Include ordinary distributions, exactly pinned endpoints, point masses at the threshold, varying grids and unstructured noise. Compare all values of both bounds, the scaled probability, distance and preliminary lower hull. Keep the subsequent earthquake evaluation separate.

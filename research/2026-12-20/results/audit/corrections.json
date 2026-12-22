@@ -338,5 +338,17 @@
   "tests/test_radial_fit.py": {
     "updated": "a5360eb21f8a67fe43aad21ddf1ce3808cf9407daaab895bb8ae12224f3b3503",
     "explanation": "Exercise the small binding-constraint overshoot and require a feasible shortened step."
+  },
+  "experiments/repair_panel.py": {
+    "updated": "03df8193685b87c620fe073b3b23efd61f3df5940a65419c7729f69ffa161c8b",
+    "explanation": "P272 initially referenced the wrong module for the output directory. Set the directory directly after the unit test and first run stopped at import, before fitting or scoring."
+  },
+  "experiments/distance_checks.py": {
+    "updated": "ae48579789d33debf7eae7807d4ac3613549af29392edfeead64320f71c3486c",
+    "explanation": "Use cumulative weights to select the weighted median, retaining direct loss verification. The first atomic run rounded the losses at the two sides of zero to ties for some extremely small separations, changing the recorded sign of the decision. Add explicit location checks for those examples."
+  },
+  "tests/test_distance_checks.py": {
+    "updated": "e8abd35db23a1f95b93d0f836d7c2e0ecd373f159ceb4f538527e20557472f2b",
+    "explanation": "Check the side of zero of the issued action for both transfer directions."
   }
 }
