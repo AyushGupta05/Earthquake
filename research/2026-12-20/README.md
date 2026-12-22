@@ -6,7 +6,11 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
-**[Learning how far to change the forecast](docs/refit-results.md)** produced 5.41% lower all-record MAE and 42.03% lower high MAE on average in the smaller retraining. One-second Chile missed the overall target. A simpler half-strength correction passed all 15. The geometric price grid gave smaller held-out price gaps than the adaptive method on average. The [next comparison](docs/protocol-235.md) considers the cost of selecting the wrong distribution.
+**[Two ways to correct a magnitude distribution](docs/regret-results.md)** lowered all-record and high-magnitude MAE in every smaller retraining comparison. Average changes were −5.43% and −41.17%, or −4.91% and −13.88% when pooling absolute errors. The historical checkpoints also passed 15/15 against the mixture and only 7/15 against equal pooling. A fixed three-quarter correction proved especially competitive. Minimizing the larger regret did not explain the improvements over previous methods.
+
+**[Can raising the price of a large miss lower the forecast?](docs/regret-order.md)** We propose a classification of when the decision is ordered, including the normalization and the norm. Averaging the two largest regrets can lead to [substantial reversals](docs/reversal-results.md). There is a [sharp proposed 8/7 cost bound](docs/regret-repair.md) for repairing this menu. The [independent checks](docs/repair-results.md) cover linear programs and 23,011 affected menus from actual models.
+
+**[Learning how far to change the forecast](docs/refit-results.md)** produced 5.41% lower all-record MAE and 42.03% lower high MAE on average in the smaller retraining. One-second Chile missed the overall target. A simpler half-strength correction passed all 15. The geometric price grid gave smaller held-out price gaps than the adaptive method on average. [P235](docs/regret-results.md) considers the cost of selecting the wrong distribution.
 
 **[Where should we spend two more fits?](docs/sequential-checks.md)** We propose a solution of the symmetric two-query case raised by Günter Rote. Query at 34.31% of the interval or its reflection, then use the answer to place the second query. With exact value and supporting slope feedback this reduces worst-case error by 22.28% against the best fixed pair. The [proof](docs/report-sequential.md) is separate from a check of 8.61 million candidate replies.
 

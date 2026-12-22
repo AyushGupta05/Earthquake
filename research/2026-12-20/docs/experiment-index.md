@@ -2,7 +2,9 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P234](protocol-234.md) asks when the robust report increases with the cost of missing a large event. [P235](protocol-235.md) fits the competing models and equalizes their regrets. After P233 run `python -m experiments.regret_replay geofon chile instance stead cwa --scale pilot --study "$STUDY"` and repeat with archive.
+[P237](regret-repair.md) studies the cost of issuing reports in the same order as their relative price on large outcomes. [Independent programs](repair-results.md) reproduce the comparisons and measure the price of sorting and running maxima. [P236](regret-reversals.md) gives movement limits and a line-segment theorem. The [sample and code](reversal-results.md) test heads before correction.
+
+[P234](regret-order.md) asks when the robust report increases with the cost of missing a large event. See the [converse](regret-converse.md), [single proxy](regret-proxy.md) and [independent checks](regret-checks.md). [P235](regret-results.md) fits the competing models and equalizes their regrets. After P233 run `python -m experiments.regret_replay geofon chile instance stead cwa --scale pilot --study "$STUDY"` and repeat with archive.
 
 [P233](refit-results.md) estimates the size of the ordinary distribution correction on separate sequences and uses a second batch of prices. Run `python -m experiments.budget_replay geofon chile instance stead cwa --scale pilot --study "$STUDY"` after P228, then repeat with archive. See the [calibration and grid code](../experiments/refit_grid.py). [P232](report-sequential.md) studies sequential partitioning. The [enumeration](sequential-checks.md) runs with `python -m experiments.two_query_checks --trials 1024 --divisions 128`.
 
