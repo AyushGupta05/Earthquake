@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## Decision study
 
+[What a distribution forecast can certify](docs/constrained-checks.md) gives the new theory results and numerical checks. The [near-threshold analysis](docs/constrained-margin.md) and [certificate theorem](docs/constrained-gain.md) separate choosing a good action from proving improvement over a named baseline.
+
 [Reproduction instructions](docs/decision-run.md) are available for the new CPU benchmark. [The frozen comparison](docs/decision-protocol.md) evaluates [two existing methods](docs/shortlist.md) against [published alternatives](docs/competitor-audit.md). Four [new time splits](docs/shift-data.md) test whether improvements extend to other rare regression targets. Earlier results on these five earthquake catalogues and on the two tabular panels are exploratory.
 
 **[Full-size Chile](docs/full-chile.md)** passed all three P248 comparisons against the original mixture. Against the same 15 networks pooled equally, overall MAE rose by .000022 at one second. The rounded quarter step passed by just .000012. A [numerical audit](docs/protocol-275.md) checks whether replay one station at a time changes the comparison.
