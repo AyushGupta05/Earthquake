@@ -2,7 +2,7 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P251](grid-run.md) is the shortest route from the prepared inputs or saved network states to P248. [P252](protocol-252.md) fixes a separate earlier USGS cohort for the same method. See the [earlier-period guide](earlier.md) for reproduction.
+[P251](grid-run.md) is the shortest route from the prepared inputs or saved network states to P248. [P252](protocol-252.md) fixes a separate earlier USGS cohort for the same method. The [earlier-period guide](earlier.md) reports all three primary passes on 55,588 recordings, the loss in worst residuals against equal pooling and the reproduction steps.
 
 [P248](grid-results.md) starts from a rounded quarter step toward the proposed correction, then uses both types of protection. [P249](paired-learning.md) gives statistical bounds for changes in extreme error and [numerical checks](paired-learning-checks.md). [P250](grid-transfer.md) evaluates the method on 53 tabular datasets.
 
