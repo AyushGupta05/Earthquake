@@ -1,0 +1,15 @@
+# P255. Does the correction do more than move beyond all five family medians?
+
+22 December 2026 at 10:56 UTC. I know [P254](hindsight.md), the earlier [P58 hindsight results](blend-results.md), all P248 historical and smaller results, and full GEOFON. Full Chile is still training. The previous P254 test gave four points a single set of weights across all five folds. This is a deliberate extension with more freedom. The same records have been reused.
+
+## Predictions
+
+For each of the original five catalogues at 1, 3 and 5 seconds use the three-seed medians of all five head families in the original 15-network pool, plus the pooled median. Match the exact deadline processing for both the smaller training and the historical replay. In particular, rerun archival heads from strict prefixes and verify the stored mixture and pooled probabilities and the equivariant distance-supervised median. Do not substitute outputs from the original full-window processing. Keep only private point features, checks and fingerprints. Include full GEOFON and full Chile when available.
+
+## Questions
+
+1. Can the test labels find a convex blend of these six points with separate coefficients for each outer fold, which matches P248 on MAE across all records and on MAE at or above the original threshold? Use the [P118 comparison](protocol-118.md) in magnitude units with and without an unrestricted additive shift per fold. On fresh panels add the 15 ordinary mixture median and the ordinary fitted correction from P67 as a further challenger. Use that stronger bank plus P248 with the exact identity as an initialization for the positive control. Recheck both sides of the numerical interval including saved supporting cuts.
+2. Drop the common coefficients altogether. Even if each **individual row** can use its true magnitude to choose any point between the lowest and highest of the five family medians, can the oracle reach both P248 errors? Also compute the minimum common expansion in magnitude units of these closed intervals allowing the two errors simultaneously. This covers arbitrary mixtures of the five distributions followed by a lower median. Use the mathematically interpolated median and report any effect of rounding or ties. Also test the additional point from 15 ordinary mixtures where available.
+3. For P248, how often do the issued forecasts lie above or below the original median range? Give the error changes obtained by clipping P248 back inside the range. Assess whether any pilot success against these controls persists at full scale. A row-wise oracle still has no access to true labels at deployment. Treat the comparisons as limits on an explanation, never as a lower bound on what a retrained model can accomplish.
+
+No optimization uses the scoring results for fitting any of the neural networks or P248. Use the original chronology and thresholds for all phases. Archive and smaller models differ on training inputs, calibration separation and training budget. No inference about a single cause of differences follows.

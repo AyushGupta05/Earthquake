@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[Can a selector recover the gains?](docs/hull-results.md)** Even with the true magnitude on each recording, a selector confined to the range of five family medians could not match P248 on high MAE in 8 of 15 smaller fits or at any deadline on full GEOFON. Clipping P248 to this range raised high MAE on all 15 smaller fits.
+
 **[Could ordinary averaging explain it?](docs/hindsight.md)** Even choosing weights with the test labels, no convex blend of four baseline reports matched P248 on both MAEs in any of 15 smaller comparisons or three earlier USGS comparisons. Adding the correction's own simpler reports let a blend beat both MAEs in 8/15 smaller comparisons. The [tail audit](docs/shortfall-library.md) reduced 494,994 candidate scenarios to 508 with error at most .001 before optimization tolerance.
 
 **[How hard should we make the comparison?](docs/shortfall-library.md)** Suppose a reference can pick its best model after seeing the mix of populations and the fraction of errors being tested. We propose a finite way to find the largest gap against this reference, an [inverse characterization for a single fixed reference](docs/shortfall-inverse.md) and [sharp query costs](docs/shortfall-complexity.md). [Numerical checks](docs/tail-query-checks.md) cover 2,048 comparisons and 234 extremal settings. The [earthquake comparison](docs/hindsight.md) is a hindsight diagnostic.
