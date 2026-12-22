@@ -2,6 +2,8 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
+[P248](grid-results.md) starts from a rounded quarter step toward the proposed correction, then uses both types of protection. [P249](paired-learning.md) gives statistical bounds for changes in extreme error and [numerical checks](paired-learning-checks.md). [P250](grid-transfer.md) evaluates the method on 53 tabular datasets.
+
 [P245](class-results.md) introduces separate protections for smaller and larger earthquakes. [P246](pool-results.md) uses the stronger equal-pool reference instead. [P247](sequence-radius.md) gives the exact sequence reweighting limits and both reference comparisons. Run these after [P243](projected-results.md) using the same input files.
 
 [P244](common-mixture-results.md) measures the price of using a fixed predictive mixture over a menu of costs. See [the algorithm](common-mixture.md) for the small obstruction argument and the [general bound](mixture-price.md).

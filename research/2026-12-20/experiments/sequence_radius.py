@@ -17,7 +17,9 @@ from experiments.replay import DURATIONS, THRESHOLDS
 from experiments.scale_audit import forecasts
 
 
-BANKS = {"P245": "class_projection", "P246": "pool_projection"}
+BANKS = {"P245": "class_projection", "P246": "pool_projection",
+         "P248": "grid_projection", "P248_quarter": "grid_projection",
+         "P248_continuous": "grid_projection"}
 ROOT = Path(".cache")
 DEST = Path("results/sequence_radius")
 FRACTIONS = (0., .125, .25, .5, .75, 1.)
@@ -150,7 +152,7 @@ def main():
     p.add_argument("tags", nargs="+", choices=(*THRESHOLDS, "ceed_local", jp.TAG, us.TAG))
     p.add_argument("--scale", required=True)
     p.add_argument("--study", type=Path, required=True)
-    p.add_argument("--methods", nargs="+", choices=list(BANKS), default=list(BANKS))
+    p.add_argument("--methods", nargs="+", choices=list(BANKS), default=["P245", "P246"])
     args = p.parse_args()
     for tag in args.tags:
         with (mla.register() if tag == us.TAG else
