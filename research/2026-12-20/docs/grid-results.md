@@ -124,6 +124,8 @@ Capped USGS had no high labels to calibrate on, and the projection retained only
 
 ## Reproduce
 
+Use the [direct route](grid-run.md) to train the waveform networks and evaluate P248 and its three most important controls. The following longer route is for reconstructing the original ablations and comparisons.
+
 After [P246](pool-results.md#reproduce), use the same arguments and working directories for the commands below. The first makes the forecasts. The second reads them back, verifies both original comparison endpoints and computes the full ledgers against the pool. The following commands cover the main panels.
 
 ~~~sh
