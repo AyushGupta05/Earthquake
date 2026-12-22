@@ -2,7 +2,7 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P257](event-interval.md) checks when moving one shared label per earthquake reverses either MAE. [P256](interval-tail-results.md) evaluates a separate upper-tail criterion with interval labels. Its [sweep and converse](interval-tail.md) lead to [P258](label-spectra.md) on comparing spectral risks under randomized labels.
+[P257](event-interval.md) checks when moving one shared label per earthquake reverses either MAE. [P256](interval-tail-results.md) evaluates a separate upper-tail criterion with interval labels. Its [sweep and converse](interval-tail.md) lead to [P258](label-spectra.md) on comparing spectral risks under randomized labels. See the [sharp gap and algorithm](label-gap.md) and [numerical checks](label-checks.md).
 
 [P255](hull-results.md) asks which gains required moving beyond every family median, with test-label access for the challenger and separate checks for offsets and fold-specific weights.
 
