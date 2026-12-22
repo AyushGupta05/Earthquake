@@ -2,13 +2,17 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P216](universal-rank.md) computes a surrogate distribution per signal for all price choices. See the [universality limits](universal-limits.md) and [direct checks](universal-checks.md). The [population problem](protocol-211.md) and [proposed stress test](protocol-218.md) ask about transfer to new signals.
+[P216](universal-rank.md) computes a surrogate distribution per signal for all price choices. See the [universality limits](universal-limits.md) and [direct checks](universal-checks.md). [P211](rank-learning.md) and [P218](rank-population.md) separate estimation of the value from transfer of the decision. [P221](path-learning.md) learns a complete price path. [P222 and P223](path-population.md) test its transfer to known populations. [P224](price-aggregation.md) optimizes over a convex combination of rules.
 
 ~~~sh
 python -m experiments.universal_checks
+python -m experiments.rank_population
+python -m experiments.path_population
+python -m experiments.aggregate_checks
+python -m experiments.aggregate_population
 ~~~
 
-[P209](rank-game.md) models uncertainty in the probabilities of ranks that correspond to different physical magnitudes across signals. [P212](physical-transfer.md) solves the common physical case with exact application on the fitting panel. [P214](rank-results.md) and [P215](rank-transfer.md) measure issued decisions on observed outcomes. [P219](protocol-219.md) and [P220](protocol-220.md) propose measuring the ordinary median move separately.
+[P209](rank-game.md) models uncertainty in the probabilities of ranks that correspond to different physical magnitudes across signals. [P212](physical-transfer.md) solves the common physical case with exact application on the fitting panel. [P214](rank-results.md) and [P215](rank-transfer.md) measure issued decisions on observed outcomes. [P219](bridge-results.md) and [P220](bridge-transfer.md) measure the change to the ordinary median separately. The bridge commands require the preceding rank results.
 
 ~~~sh
 python -m experiments.rank_checks
@@ -18,6 +22,10 @@ python -m experiments.rank_replay geofon chile instance stead cwa --scale pilot 
 python -m experiments.rank_replay geofon chile instance stead cwa --scale archive --study "$STUDY"
 python -m experiments.rank_numeric ird
 python -m experiments.rank_numeric ctr
+python -m experiments.bridge_replay geofon chile instance stead cwa --scale pilot --study "$STUDY"
+python -m experiments.bridge_replay geofon chile instance stead cwa --scale archive --study "$STUDY"
+python -m experiments.bridge_numeric ird
+python -m experiments.bridge_numeric ctr
 ~~~
 
 [P202](coarse.md) uses signal ordering to decide what part of an existing forecast to keep. [P204](conditional-cuts.md) treats uncertain dependence between signal and true label. The [fast solver](interval-sweep.md) is checked against linear programs. The [seismic](protocol-206.md) and [regression](coarse-transfer.md) comparisons test its predictions.

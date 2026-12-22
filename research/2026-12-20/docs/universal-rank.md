@@ -6,7 +6,7 @@ A magnitude estimate has to be one number. A change in the weight given to large
 
 Here is a proposed reduction for a class of decision problems. Given a finite table of signals, we construct **one discrete distribution per signal**. Taking its weighted median maximizes the guaranteed improvement over a reference at every positive class price. The same construction lower-bounds improvement for every point rule. The bound can be loose away from the optimal path, even at the reference. These distributions are computational devices. They can differ from every admissible model of the true labels.
 
-The qualification about the finite table matters. [New signals](protocol-211.md), errors in the class probabilities, and the credibility of the uncertainty model are separate issues. In particular, observing a pooled histogram of ranks does not establish the necessary conditional assumptions.
+The qualification about the finite table matters. [New signals](path-learning.md), errors in the class probabilities, and the credibility of the uncertainty model are separate issues. In particular, observing a pooled histogram of ranks does not establish the necessary conditional assumptions.
 
 ## Statement
 

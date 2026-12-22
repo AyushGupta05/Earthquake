@@ -1,0 +1,7 @@
+# P223. Choose between simple and coupled rules before labels arrive
+
+22 December 2026 at 03:13 UTC. The [one-price learner](rank-population.md) was unattractive at small sizes. P221 and P222 have been specified. There are no test results from either yet.
+
+The question is whether independent samples of the **inputs to the game**, without their true labels, can distinguish which rule will transfer to a new signal at every possible price. For any ordered atoms, consider the difference between the original upper gain for a prefix and the pure-rank gain at the candidate atoms as proposed in [P221](protocol-221.md). Evaluate its maximum on a fresh sample. Compare its use with ordinary held-out performance under one specified price. Look for an oracle bound without a factor for the number of windows, ranks, signals or prices. Explore a convex combination of a small number of rules.
+
+In the synthetic tests compare the P221 learner, exact empirical fit, ordinary median/reference and a coarsened-predictor control. Use the last third of the data for a held-out decision on the maximum discrepancy, comparing to the empirical fit on the entire data as well as the shortened sample. Report the missing costs of splitting. Check whether a rule selected to reduce this upper bound helps actual worst priced regret against the true population objective. Keep this separate from estimated calibration with labels.
