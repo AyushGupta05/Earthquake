@@ -314,5 +314,13 @@
   "experiments/sequence_radius.py": {
     "updated": "da3d7657fe66663dd9329a5f69c11f3cec288e5cfe773da0ef18b5058c870ad5",
     "explanation": "P248 adds three named prediction banks to --methods for the same saved-decision comparisons. P247 defaults and all calculations are unchanged."
+  },
+  "experiments/transport_fit.py": {
+    "updated": "88191a262698fa4f637741810d0ce7ecd645538f23b7d213ae33ac4909139482",
+    "explanation": "A 9.03e-9 excess above an active overall constraint on the historical INSTANCE no-offset calibration at fold 4 and 3 s reversed the numerical bound. Scale the LP, compute a lower bound from normalized supporting-plane weights and the explicit design minimum, interpolate with the feasible incumbent when necessary and limit accepted slack to 1e-13. Recompute all P261 tables from the same frozen task. The first pass had reached GEOFON and some pilot scores."
+  },
+  "tests/test_transport_fit.py": {
+    "updated": "6c054a7882bf0d36e7677490c40236b51a19b4578915a0184c0199ffcfbe917e",
+    "explanation": "Add an analytic regression case with a steep trade-off after the original numerical bound failed."
   }
 }
