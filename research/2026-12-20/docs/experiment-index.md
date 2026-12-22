@@ -2,7 +2,15 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P202](coarse.md) uses signal ordering to decide what part of an existing forecast to keep. [P204](conditional-cuts.md) treats uncertain dependence between signal and true label. The [fast solver](interval-sweep.md) is checked against linear programs. The [seismic](protocol-206.md) and [regression](protocol-207.md) comparisons test its predictions.
+[P209](rank-game.md) models uncertainty in the probabilities of ranks that correspond to different physical magnitudes across signals. [P212](physical-transfer.md) solves the common physical case with exact application on the fitting panel. See [P214](protocol-214.md) and [P215](protocol-215.md) for proposed predictive comparisons.
+
+~~~sh
+python -m experiments.rank_checks
+python -m experiments.interval_transfer
+python -m experiments.physical_checks
+~~~
+
+[P202](coarse.md) uses signal ordering to decide what part of an existing forecast to keep. [P204](conditional-cuts.md) treats uncertain dependence between signal and true label. The [fast solver](interval-sweep.md) is checked against linear programs. The [seismic](protocol-206.md) and [regression](coarse-transfer.md) comparisons test its predictions.
 
 ~~~sh
 python -m experiments.coarse_checks
