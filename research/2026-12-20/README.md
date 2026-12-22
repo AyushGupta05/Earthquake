@@ -10,6 +10,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 **[Can the rule go further?](docs/transport-fit.md)** The planned P261 version without offsets cut high MAE by 41.79% on the smaller retraining and 21.45% on historical models on average against the three mixtures. It also improved overall MAE in every comparison against those networks, but passed against the equal pool in only 10 historical cells. Allowing offsets improved high MAE further on average while losing more overall comparisons.
 
+**[When is improvement possible?](docs/descent-results.md)** When INSTANCE labels could each move by ±.05, the entire six-report family lost room for a material robust correction in all five historical calibration folds at 1 second. With the test labels and separate weights per fold, a direction existed at every deadline. This is a diagnostic of the fit and constraints.
+
 **[Which improvement is fragile?](docs/event-interval.md)** If each earthquake’s magnitude could move by ±.10 with all stations agreeing on the new value, the high-magnitude gain held in all 15 smaller and all 15 historical comparisons against both references. The historical all-record gain could disappear with as little as .00286 on one comparison. At half the observed catalogue step both criteria held in 15/15 smaller and 11/15 historical comparisons. GEOFON has no common detected step and stays fixed in that particular check.
 
 **[Learning with one label per earthquake](docs/event-transport.md)** A change can improve MAE for every possible shared magnitude even when separate uncertain station labels say it may hurt. We show when these two approaches differ and [test the formula](docs/transport-checks.md) against independent optimization problems.

@@ -322,5 +322,13 @@
   "tests/test_transport_fit.py": {
     "updated": "6c054a7882bf0d36e7677490c40236b51a19b4578915a0184c0199ffcfbe917e",
     "explanation": "Add an analytic regression case with a steep trade-off after the original numerical bound failed."
+  },
+  "experiments/transport_descent.py": {
+    "updated": "9c4c72383146f1c949510f7b40f37afa049818795e648f393a3b2881c979225b",
+    "explanation": "During the first historical INSTANCE radius search the independent dual at radius .0480656623840332 missed the primal optimum by 1.34e-6. Scale the dual objective by 65536 to reduce sensitivity to tiny reduced costs with large multipliers. Recompute bounds from the nonnegative weights in the original units and keep the original gap test. Rerun all comparisons."
+  },
+  "tests/test_transport_descent.py": {
+    "updated": "84c9d8173dc7764c31ad5d3dfb3e89f8a9db370ea6cbd4082f656ad0b27b4b6b",
+    "explanation": "Include a regression case with a large constraint multiplier."
   }
 }
