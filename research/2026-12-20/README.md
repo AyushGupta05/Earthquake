@@ -6,7 +6,9 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
-**[Can one forecast match different benchmarks on ordinary and large earthquakes?](docs/three-benchmarks.md)** A new proposal compares with one expert mixture below the cutoff and another above it. Only their predictions enter the final choice at a station. Three inequalities describe how much of the two gains one can certify against those benchmarks. The [earthquake protocol](docs/protocol-193.md) tests this on exactly the earlier P153 estimates. Performance is an open question.
+**[When can two ways of averaging certify a better forecast?](docs/pair-averages.md)** One deployed average can use different pairs of models to explain its ordinary and high-label gains. We derive a maximum-cycle-mean algorithm and a proposed sharp bound on the advantage of different pairings. [Independent numerical checks](docs/cycle-checks.md) agree on 90 small optimization problems. [Sparse risks](docs/sparse-risk.md) asks how much information is missing. [Across 53 other regression tasks](docs/cycle-results.md), separate pairings were used in only 74 of 36,040 fits. They failed both panels’ primary tests.
+
+**[The three-benchmark method](docs/strata-results.md)** left all 15 smaller earthquake results unchanged and increased mean ordinary error slightly in two other panels of regression problems. [A price condition](docs/strata-collapse.md) shows why some apparently larger decision classes cannot improve on a simple average.
 
 **[Why the earliest possible switch can be dangerous](docs/fast-recovery.md)** shows that an exact optimum under a correct model can force severe error when every measurement contradicts it. A small reserve for checking the model and a change to how intermediate evidence is combined achieve two proposed asymptotic bounds. The [finite checks](docs/fast-checks.md) show cases where measuring directly is still much more accurate.
 

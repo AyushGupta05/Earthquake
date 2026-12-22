@@ -250,3 +250,15 @@ python -m experiments.strata_numeric ctr
 python -m experiments.binary_switch
 python -m experiments.strata_collapse
 ~~~
+
+After the P191 runs above, the [midpoint checks](cycle-checks.md) and [forecast comparisons](cycle-results.md) use the same fitted candidates. The two numeric panels read their corresponding saved estimates for consistency checks.
+
+~~~sh
+python -m experiments.pair_cycles
+python -m experiments.midpoint
+python -m experiments.cycle_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
+python -m experiments.cycle_numeric ird
+python -m experiments.cycle_numeric ctr
+~~~
+
+[P201](protocol-201.md) asks what is possible for several distinct sets of loss weights.

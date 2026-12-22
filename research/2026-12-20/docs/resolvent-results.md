@@ -37,3 +37,29 @@ The primary high weights averaged .296 and .346, with full switches at rates of 
 High MAE here uses high records alone. Both orders slightly worsen mean all-record MAE against P184 on both panels, while reducing mean high MAE. P188 won both goals against P184 in three directions and lost both in 18 on the first panel. It won four and lost 14 on the second. Against a fixed quarter, mean ordinary and high errors **both** increased on both panels. The 36,040 calibration problems include secondary regimes. They are not independent replications of the research idea.
 
 The [fair-sign study](binary-checks.md) gives a separate reason to distinguish a per-test response from a mandatory switch on the aggregate. It does not predict which rule will perform better on these tasks.
+
+## Earthquake forecasts
+
+[Five smaller retrainings](../results/resolvent_risk/pilot) passed all 15 point comparisons against three mixtures. P188 also passed all 15 against equal heterogeneous pooling, fifteen ordinary mixtures and the supervised control. Relative to three mixtures, both event-weighted comparisons and all single-sequence deletions retained the point direction in all 15, while eight simultaneous descriptive checks and 13 residual-band checks passed. Among high record-by-deadline comparisons 68,413 errors increased. The changes included 38,651 new false and 31,510 new true threshold crossings.
+
+| Reference | Joint wins | Joint losses | Ties | Mean relative change overall / high | Pooled change overall / high |
+|---|---:|---:|---:|---:|---:|
+| Original three-mixture estimate | 15 | 0 | 0 | −4.843% / −38.871% | −5.051% / −12.746% |
+| Predictable weighting P153 | 4 | 1 | 0 | +0.198% / +0.729% | −0.613% / +0.252% |
+| Product-only P184 | 4 | 1 | 1 | −0.009% / +2.028% | −0.121% / +0.161% |
+| Clip each integrated test first | 8 | 1 | 0 | −0.269% / −0.863% | −1.012% / −0.871% |
+
+Remaining cells involve tradeoffs. The arithmetic mean of **relative** changes uses a different denominator in each cell, so dividing two already averaged values can reverse the direction. Here the primary beat the clipping control in both means but failed the joint test against P184 and P153. The clipping order that helped high-pair estimation in small regression samples did worse on this forecast comparison.
+
+All six additional studies passed their three point tests against their own three-mixture reference. These are secondary comparisons, with thresholds specific to each source. The last two columns sum changes across deadlines. Crossings are changes of a magnitude estimate after a known arrival.
+
+| Evaluation | Mean overall change | Mean high change | Simultaneous passes | New false | New true |
+|---|---:|---:|---:|---:|---:|
+| [Later Japan](../results/resolvent_risk/time/knet_ledger.csv) | −25.68% | −38.11% | 1/3 | 156 | 507 |
+| [Rotating Japan](../results/resolvent_risk/rotate/knet_ledger.csv) | −12.86% | −27.77% | 3/3 | 709 | 1,010 |
+| [Full GEOFON](../results/resolvent_risk/full/geofon_ledger.csv) | −1.47% | −24.57% | 0/3 | 420 | 271 |
+| [Restricted USGS](../results/resolvent_risk/primary/mlaapde_ledger.csv) | −2.98% | −6.74% | 1/3 | 4 | 0 |
+| [Uncapped USGS](../results/resolvent_risk/uncapped/mlaapde_ledger.csv) | −1.65% | −11.11% | 2/3 | 148 | 26 |
+| [California, corrected development roles](../results/verified/resolvent_risk/archive/ceed_local_ledger.csv) | −3.39% | −48.72% | 3/3 | 762 | 371 |
+
+The later Japan comparison includes only seven high sequences. California here uses rotations on the development period. Its later-year comparisons remain a different question. No independent confirmation or operational improvement follows from these summaries.
