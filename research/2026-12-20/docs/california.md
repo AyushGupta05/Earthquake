@@ -115,3 +115,41 @@ Run the table commands only after completing the corresponding transfer predicti
 The fixed .25 step **raised** overall MAE by .006646, .006438 and .010719 in the later southern years, despite reducing high MAE by .19134, .18696 and .20082. Across both regions and periods it added 212 false and 237 true M5 crossings. Locking the thresholds removed the new crossings and left the joint count unchanged. P101 passed more cells but every improvement in M5+ MAE was below .002. A tiny improvement from nearly unchanged forecasts has a different practical meaning from P58's changes.
 
 These are comparisons on the same source fits and target observations. They are useful for rejecting overly broad transfer claims. They do not give independent validations of successive choices.
+
+## All five corrected source fits
+
+[Repeated-training audit](../experiments/temporal_audit.py) · [All comparisons](../results/temporal/repeated.csv) · [M5 cells](../results/temporal/repeated_m5.csv) · [M4 cells](../results/temporal/repeated_m4.csv)
+
+Completed on 22 December. Each of the five 2019–23 fits makes forecasts for the **same** observations in both regions and periods. Within each of the 12 cells we average the five errors for each rule before taking a relative difference. The percentages here weight the 12 cells equally. They describe choosing one of five fits uniformly at random. Averaging the five forecasts before scoring would be a different experiment. A fit passes if all-record MAE does not increase and M5+ MAE decreases strictly. Values in parentheses give the number of cells in which **all five** passed.
+
+| Rule versus three ordinary mixtures | Overall | M5+ | Cells passing on average (all five) | Fits passing of 60 | Fits improving M5+ |
+|---|---:|---:|---:|---:|---:|
+| P49 | −1.58% | −35.42% | 11 (9) | 55 | 60 |
+| P58 | −1.78% | −35.83% | 12 (10) | 57 | 60 |
+| P58, ordinary endpoint | −2.13% | −13.66% | 12 (9) | 55 | 57 |
+| P58, halfway to tilted median | −1.96% | −29.42% | 12 (11) | 58 | 60 |
+| P58, full tilt | −1.60% | −38.71% | 11 (8) | 53 | 60 |
+| P78 | −2.00% | −31.58% | 12 (10) | 57 | 60 |
+| P82 | −1.96% | −33.05% | 12 (10) | 57 | 60 |
+| Midpoint of P82's feasible interval | −2.02% | −26.98% | 12 (11) | 58 | 60 |
+| Protect every high label, P95 | +.38% | −14.32% | 5 (4) | 25 | 59 |
+| P122 | +.41% | −22.33% | 5 (4) | 25 | 59 |
+| P127 with six members | −.05% | −15.94% | 7 (5) | 35 | 58 |
+| P127 with fifteen members | +1.70% | −24.69% | 5 (2) | 22 | 59 |
+| Equal pool | −2.24% | −6.67% | 9 (5) | 39 | 39 |
+
+All three P58 misses against the ordinary reference were in Southern California at 5 s. Two in 2014–18 raised overall MAE by at most .003877 and one in 2024–25 by .000503. Averaging event-weighted errors instead of the original design-weighted errors leaves 11/12 favorable. The exception is 1 s in the later southern period. At M4+ only 46/60 fits meet the two targets. The result depends on what counts as a large earthquake.
+
+| P58 at M5+ versus | Overall | M5+ | Cells passing on average (all five) | Fits passing | Fits improving M5+ |
+|---|---:|---:|---:|---:|---:|
+| Fifteen ordinary mixtures | −.52% | −37.24% | 8 (7) | 44 | 60 |
+| Equal heterogeneous pool | **+.47%** | −32.55% | 3 (3) | 26 | 60 |
+| Equivariant distance head | −.95% | −25.00% | 7 (6) | 35 | 59 |
+
+The strongest warning for a new model is the cost versus the pool. Even the ordinary endpoint lost .11% overall against the pool and improved high MAE 7.79%. Increasing the strength of a correction cannot solve this on its own. The fixed half step is competitive for the joint goal against the original reference. The methods designed to avoid any harm to individual high labels often increase ordinary errors when moved to the south. None of these 60 comparisons add earthquakes to the sample.
+
+The [earlier](../results/temporal/transfer/verified/) and [later](../results/temporal/forward/verified/) tables preserve model hashes, replay checks, fold results for the designated primary and the controls on the full populations. For the earlier years P49 in fold 0 remains the question in P51. The additional P58 comparisons there are secondary. The same rule applies to the extra source fits in the later years. See also the source protocols for [restricted forecasts](protocol-84.md), [protected steps](protocol-115.md), [retained gains](protocol-123.md) and [grouped training](protocol-128.md). To rebuild the three summaries from published tables run the following command from the study directory.
+
+~~~sh
+python -m experiments.temporal_audit
+~~~
