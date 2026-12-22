@@ -4,6 +4,14 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
+## Decision study
+
+[The final evaluation plan](docs/decision-window.md) limits the remaining work to at most two existing methods. Four [new time splits](docs/shift-data.md) test whether improvements extend to other rare regression targets. Earlier results on these five earthquake catalogues and on the two tabular panels are exploratory.
+
+**[Full-size Chile](docs/full-chile.md)** passed all three P248 comparisons against the original mixture. Against the same 15 networks pooled equally, overall MAE rose by .000022 at one second. The rounded quarter step passed by just .000012. A [numerical audit](docs/protocol-275.md) checks whether replay one station at a time changes the comparison.
+
+**[Recovering the distribution from weighted means](docs/mean-profile.md)** beat the two neural references in all 15 smaller comparisons. It beat all five references in seven. A simpler integrated probability model did so in nine. The [repair](docs/mean-repair.md) eliminated negative loss estimates and improved both MAEs relative to the original inverse in just one cell.
+
 ## What looks most promising?
 
 **[Which extra regression helps at a cutoff?](docs/distance-score.md)** We propose conditions under which one continuous response added to a standard distribution score protects cost-sensitive median decisions. Absolute distance from the cutoff gives a square-root regret bound, squared distance a fourth-root bound and signed magnitude can fail completely. [Numerical checks](docs/distance-checks.md) and [a 12-loss earthquake comparison](docs/protocol-274.md) address different parts of the claim.
