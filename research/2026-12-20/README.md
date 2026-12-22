@@ -10,6 +10,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 **[Which improvement is fragile?](docs/event-interval.md)** If each earthquake’s magnitude could move by ±.10 with all stations agreeing on the new value, the high-magnitude gain held in all 15 smaller and all 15 historical comparisons against both references. The historical all-record gain could disappear with as little as .00286 on one comparison. At half the observed catalogue step both criteria held in 15/15 smaller and 11/15 historical comparisons. GEOFON has no common detected step and stays fixed in that particular check.
 
+**[Learning with one label per earthquake](docs/event-transport.md)** A change can improve MAE for every possible shared magnitude even when separate uncertain station labels say it may hurt. We show when these two approaches differ and [test the formula](docs/transport-checks.md) against independent optimization problems.
+
 **[A second meaning of tail](docs/interval-tail-results.md)** The worst 1–5% of absolute residuals can deteriorate even when both MAEs improve. We give a [finite algorithm for uncertain labels](docs/interval-tail.md) and a proposed [classification of when one label per observation suffices](docs/label-spectra.md). The [sharp bound](docs/label-gap.md) and [checks](docs/label-checks.md) cover both success cases and explicit reversals.
 
 **[Can a selector recover the gains?](docs/hull-results.md)** Even with the true magnitude on each recording, a selector confined to the range of five family medians could not match P248 on high MAE in 8 of 15 smaller fits or at any deadline on full GEOFON. Clipping P248 to this range raised high MAE on all 15 smaller fits.
