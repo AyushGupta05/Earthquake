@@ -2,7 +2,7 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P263](radial.md) calculates relative conditional MAE under a central probability constraint. [Numerical checks](radial-checks.md) include an example where averaging conditional differences gets the sign wrong. [P264](radial-fit.md) tests fitted steps from the rounded starting point. [P265](protocol-265.md) tests the simpler rule's ingredients.
+[P263](radial.md) calculates relative conditional MAE under a central probability constraint. [Numerical checks](radial-checks.md) include an example where averaging conditional differences gets the sign wrong. [P264](radial-fit.md) tests fitted steps from the rounded starting point. [P265](radial-line.md) tests the simpler rule's ingredients. [P266](tree-reference.md) repeats the comparison against three boosted tree models on the same smaller splits.
 
 [P261](transport-fit.md) uses one unknown label per event when choosing the weights and offsets of a station forecast. [P262](descent-results.md) asks whether those weights can improve the comparison at all.
 

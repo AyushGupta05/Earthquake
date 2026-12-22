@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[A stronger benchmark](docs/tree-reference.md)** changes the interpretation of the neural results. The fitted step below beats each of three boosted tree models in 9/15 smaller comparisons and all three together in only 6/15. GEOFON and Chile still have better overall error with plain trees. Taiwan and GEOFON have better high error with weighted trees. [Testing 23 variants](docs/radial-line.md) also showed that a simpler fit using the recorded labels keeps the same 30 wins against the neural references.
+
 **[The P248 result](docs/grid-results.md)** reduces all-record MAE and high-magnitude MAE at all three deadlines in every catalogue, against both the three ordinary networks and an equal pool of 15 networks. The result holds in two development panels that reuse the same recordings. A rounded quarter step alone matches the pass count. [Reproduce P248](docs/grid-run.md) or read the [earlier-period test](docs/earlier.md).
 
 **[A simpler fitted step](docs/radial-fit.md)** also passed all 30 comparisons against both references. Using the [conditional loss for uncertain labels](docs/radial.md) to choose just one coefficient reduced high MAE against the original three networks by 39.60% on the smaller retraining and 17.93% historically, while overall MAE fell 5.24% and 3.15%. This was a planned control. The primary fit passed only 13/15 historically. The single step rarely improved on P248 on both errors directly.
