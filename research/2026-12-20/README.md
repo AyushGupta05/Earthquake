@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[How hard should we make the comparison?](docs/shortfall-library.md)** Suppose a reference can pick its best model after seeing the mix of populations and the fraction of errors being tested. We propose a finite way to find the largest gap against this reference, an [inverse characterization for a single fixed reference](docs/shortfall-inverse.md) and [sharp query costs](docs/shortfall-complexity.md). [Numerical checks](docs/tail-query-checks.md) cover 2,048 comparisons and 234 extremal settings. The [earthquake comparison](docs/protocol-254.md) is a hindsight diagnostic.
+
 **[Test on previously unused USGS earthquakes](docs/earlier.md)** With the plan and scoring code published first, P248 passed all three deadlines against both references on 55,588 recordings from 2014–15. It beat a rounded quarter step on both errors at all three deadlines. Against the original three mixtures, average MAE fell 2.58% overall and 11.33% for M6+, and against the pool 2.62% and 6.10%. This test runs backward in time and includes 34 high-magnitude sequences. The mean of the worst 1% of residuals rose against the pool. At 5 seconds there was just one true M6+ crossing and 28 false crossings.
 
 The [direct reproduction guide](docs/grid-run.md) starts at the prepared input files or the trained networks. All 11,647,791 estimates in the smaller run and 93,060 full GEOFON estimates agreed exactly when using the saved network probabilities. On 1,200 raw pilot waveform checks one estimate differed by .01. Only 5 of 15 pilot comparisons beat the ordinary median from the same corrected distribution on both errors.
