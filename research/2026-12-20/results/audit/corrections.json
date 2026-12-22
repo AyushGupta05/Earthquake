@@ -282,5 +282,13 @@
   "tests/test_strata.py": {
     "updated": "e3169d44892b6f5392634293808eba5661a9c9fafdca16373912955f1625578d",
     "explanation": "Check recovery from failure of both algorithms during presolve and fail closed if all attempts fail."
+  },
+  "experiments/report_grid.py": {
+    "updated": "5a6716a89cd9710962788eeb68c21dae279fbdbf21e282511b923d4345f1d118",
+    "explanation": "The 2048-trial run stopped on duplicate prices at an endpoint tie (trial 309), then a near-tie (553). Use both endpoint gaps and subdivide wide intervals when the residual bound is at machine precision. Keep the conservative previous bound. Reran the original draw stream from the beginning."
+  },
+  "tests/test_report_grid.py": {
+    "updated": "98c2220bd4159bf5bbf33f983c4d30c41fa3b2d50e5f3f456e2b29efb5730156",
+    "explanation": "Add reversal, exact-tie and near-tie regression checks from the original batch run."
   }
 }

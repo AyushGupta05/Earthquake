@@ -2,7 +2,9 @@
 
 The original study and its checkpoints are read-only inputs. This folder contains the new decisions, auxiliary networks, matched controls, analyses and reproducing code. The protocol numbers mark development order. They include controls, sensitivity studies and failed hypotheses.
 
-[P228](protocol-228.md) fits a histogram update using losses of decisions under two candidate distributions. See the [learner](../experiments/secant.py) and [replay](../experiments/secant_replay.py).
+[P229](coverage-design.md) studies the simultaneous loss of choosing one decision from a library. [P230](report-grid.md) proposes optimal fixed fitting costs. [P231](report-batches.md) derives an optimal conditional last batch and a proposed asymptotic minimax constant for two batches. See the [checks and prior work](report-results.md). Run `python -m experiments.report_checks --trials 2048`.
+
+[P228](protocol-228.md) fits a histogram update using losses of decisions under two candidate distributions. See the [learner](../experiments/secant.py) and [replay](../experiments/secant_replay.py). The [derivation](secant.md) allows misspecification. In [tests](secant-results.md) a simpler control gave lower overall MAE in all 15 smaller comparisons.
 
 [P225](price-coordinates.md) uses probabilities indexed by physical cutoffs to represent a family of ordered forecasts. [P226](price-design.md) chooses an averaging distribution for the sharpest worst-price guarantee. Run [the checks](price-checks.md) with `python -m experiments.design_checks`. [P227](class-design.md) gives each class its own conditional MAE. The [continuous optimum](class-proof.md) uses a correction near both endpoints.
 
