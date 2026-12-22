@@ -6,6 +6,10 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## What looks most promising?
 
+**[Learning how far to change the forecast](docs/refit-results.md)** produced 5.41% lower all-record MAE and 42.03% lower high MAE on average in the smaller retraining. One-second Chile missed the overall target. A simpler half-strength correction passed all 15. The geometric price grid gave smaller held-out price gaps than the adaptive method on average. The [next comparison](docs/protocol-235.md) considers the cost of selecting the wrong distribution.
+
+**[Where should we spend two more fits?](docs/sequential-checks.md)** We propose a solution of the symmetric two-query case raised by Günter Rote. Query at 34.31% of the interval or its reflection, then use the answer to place the second query. With exact value and supporting slope feedback this reduces worst-case error by 22.28% against the best fixed pair. The [proof](docs/report-sequential.md) is separate from a check of 8.61 million candidate replies.
+
 **[Which trade-offs deserve another training run?](docs/report-batches.md)** For two normalized errors, we propose an optimal way to spend one remaining batch of fits given earlier exact answers. Two batches can achieve worst-case loss of order one over the squared budget. [Fixing all weights in advance](docs/report-grid.md) gives only inverse budget. A [related bound](docs/coverage-design.md) connects average regret to matching both metrics of a single comparator. [Independent tests and prior work](docs/report-results.md) include 4,096 adversarial linear programs. This theory assumes an optimization oracle with known risks.
 
 **[Can we estimate a distribution from just two losses?](docs/secant-results.md)** P228 lowered mean and high error against the original mixture in all 15 small retraining comparisons. It won none against P153. Training the same [loss contrast](docs/secant.md) only at ordinary cost improved overall MAE against P228 in every smaller comparison.
