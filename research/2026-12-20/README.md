@@ -6,11 +6,13 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## Decision study
 
-[The final evaluation plan](docs/decision-window.md) limits the remaining work to at most two existing methods. Four [new time splits](docs/shift-data.md) test whether improvements extend to other rare regression targets. Earlier results on these five earthquake catalogues and on the two tabular panels are exploratory.
+[The frozen comparison](docs/decision-protocol.md) evaluates [two existing methods](docs/shortlist.md) against [published alternatives](docs/competitor-audit.md). Four [new time splits](docs/shift-data.md) test whether improvements extend to other rare regression targets. Earlier results on these five earthquake catalogues and on the two tabular panels are exploratory.
 
 **[Full-size Chile](docs/full-chile.md)** passed all three P248 comparisons against the original mixture. Against the same 15 networks pooled equally, overall MAE rose by .000022 at one second. The rounded quarter step passed by just .000012. A [numerical audit](docs/protocol-275.md) checks whether replay one station at a time changes the comparison.
 
 **[Recovering the distribution from weighted means](docs/mean-profile.md)** beat the two neural references in all 15 smaller comparisons. It beat all five references in seven. A simpler integrated probability model did so in nine. The [repair](docs/mean-repair.md) eliminated negative loss estimates and improved both MAEs relative to the original inverse in just one cell.
+
+**[A sharp population question](docs/constrained-regret.md)** asks how close a decision can get to optimal rare-target MAE under exact overall nonincrease. Our proposed rates separate the effects of prevalence, distribution shift and how much the reference can still improve. [The 12-loss study](docs/distance-results.md) reduced both errors against the two neural references in all 15 smaller cells with every loss. The distance loss beat plain CRPS directly in only four.
 
 ## What looks most promising?
 
