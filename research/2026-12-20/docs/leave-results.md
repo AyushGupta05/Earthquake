@@ -72,3 +72,7 @@ The same method lost both errors six times and won both zero times against P153 
 | [CWA](../results/leave_risk/pilot/cwa_gains.csv) | −2.93% / −10.22% | 4.280 | 23.866 | 23.010 | 24.422 | 11.459 |
 
 High pair MSE uses the test discrepancy of every ordered menu comparison, averaged over five folds and three times, in squared magnitude units multiplied by a million. The numerator uses the high indicator and the denominator includes all observations. Base rates differ widely. The direct estimator does especially well in STEAD and CWA. For CWA the squared discrepancy of P177 exceeds that of direct measurement by a factor of 5.7 despite passing all three forecast comparisons against the original mixtures. This is a concrete warning about the gap between a covariance result at correct model means and performance after selection.
+
+## Historical controls
+
+In the [five historical catalogues](../results/leave_risk/archive), P177 met both point targets in 15/15 comparisons against the three-mixture reference. The equal-cell average reductions were 2.51% overall and 28.81% high. Pooling recordings gave 1.72% and 8.94%. All 15 retained the direction under equal-event weighting and single-sequence deletion. 13/15 passed the simultaneous descriptive check, 12/15 passed the residual-band check and 82,966 high record-by-deadline errors increased. Only 6/15 comparisons passed against equal pooling. There was no joint win against P153, and one joint loss. The remaining comparisons traded one measure for the other.

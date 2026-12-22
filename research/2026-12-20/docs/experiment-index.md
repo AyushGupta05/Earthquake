@@ -239,3 +239,14 @@ python -m experiments.strata_audit geofon chile instance stead cwa --scale pilot
 python -m experiments.strata_numeric ird
 python -m experiments.strata_numeric ctr
 ~~~
+
+## Pairings and restrictions on what can change
+
+* [P188–P189](resolvent-results.md) tested a theoretically faster full switch and a different order of clipping. [The P195 obstruction](binary-switch.md) and its [small quadratic programs](binary-checks.md) address arbitrary mixtures.
+* [P191–P194 results](strata-results.md) show how rarely the new decision moved. [P196](strata-collapse.md) identifies a sharp condition under which the previous objective value cannot be improved.
+* [P197](pair-averages.md) uses two distinct decompositions of one predicted magnitude. [Sparse-risk analysis](sparse-risk.md) separates the cost of a Jensen bound from information in the measured absolute losses. Checks are specified for [small examples](protocol-198.md), [earthquakes](protocol-199.md) and [other regression tasks](protocol-200.md).
+
+~~~sh
+python -m experiments.binary_switch
+python -m experiments.strata_collapse
+~~~

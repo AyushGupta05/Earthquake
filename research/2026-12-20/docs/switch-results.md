@@ -35,3 +35,19 @@ The floor changed at least one decision in 51.2% and 49.7% of draws. Average abs
 The answer reverses against the fixed quarter at larger budgets. At 128 groups P184's high-pair errors were 3.275 vs 4.219 and 5.649 vs 6.842. On the full calibration fold they were 2.735 vs 4.043 and 3.909 vs 6.410. At the 99th percentile with 32 groups one difference went each way. At the primary cutoff in draws without any high calibration labels, P184 and the fixed quarter scored 3.770 vs 3.921 and 6.582 vs 6.020.
 
 These differences motivate checking whether a rule can adapt to the number and quality of independent confirmations. Minimizing the amount of evidence needed for a switch solves a precise mathematical problem. Its empirical value still depends on how the tests and the variance budget are chosen.
+
+## Earthquakes
+
+[The separate earthquake study](protocol-185.md) met the original 15 point criteria on the five smaller retrainings. Against the three-mixture reference, the equal-cell reductions were 4.83% overall and 39.72% high. The pooled-record reductions were 4.94% and 12.89%. The same 15 point comparisons passed against the equal heterogeneous pool, fifteen ordinary mixtures and the supervised baseline labeled ordinary. Equal events and deleting any one sequence retained the primary direction against three mixtures in all 15. Eight simultaneous descriptive limits and 14 checks of the residual band passed. There were 64,999 increased high errors out of 260,583 high record-by-deadline outcomes, with 40,414 additional false and 32,781 additional true threshold crossings.
+
+| Catalogue | Overall MAE change | High MAE change | Simultaneous passes |
+|---|---:|---:|---:|
+| Chile | −4.73% | −64.55% | 2/3 |
+| CWA | −3.05% | −10.39% | 1/3 |
+| GEOFON | −2.61% | −27.17% | 0/3 |
+| INSTANCE | −5.45% | −43.27% | 2/3 |
+| STEAD | −8.33% | −53.20% | 3/3 |
+
+**The switching rule did not earn a preference over its controls.** Against predictable weighting P153, P184 won both goals in four cells and lost both in two. In the other nine the goals conflicted. Averaging the 15 relative changes gave +0.20% overall and −1.32% high. Pooling recordings gave −0.49% overall and +0.09% high. Compared with the same switching rule with its floor set to zero, there were no joint wins, five joint losses and two ties. The floor gave slightly worse means on both measures, under either aggregation. A theoretical advantage in how quickly a weight can switch need not translate to better forecasts.
+
+[Smaller retrainings](../results/switch_risk/pilot) · [Uncapped USGS](../results/switch_risk/uncapped/mlaapde_ledger.csv) · [Implementation](../experiments/switch_audit.py). The uncapped USGS comparison passed all three point criteria against the original reference, with reductions of 1.64% and 9.83%. The same nominal results were available with earlier procedures.

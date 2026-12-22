@@ -74,3 +74,7 @@ Run the [P174 study](protocol-174.md) with the same inputs as P155.
 ~~~sh
 python -m experiments.restart_audit geofon chile instance stead cwa --scale pilot --study "$STUDY"
 ~~~
+
+## Historical controls
+
+In the [five historical catalogues](../results/restart_risk/archive), P172 met both point targets in 15/15 comparisons against the three-mixture reference. The equal-cell average reductions were 2.53% overall and 28.73% high. Pooling recordings gave 1.74% and 8.79%. All 15 retained the direction under equal-event weighting and single-sequence deletion. 11/15 passed the simultaneous descriptive check, 12/15 passed the residual-band check and 83,518 high record-by-deadline errors increased. Only 6/15 comparisons passed against equal pooling. There was no joint win against P153, and one joint loss. The remaining comparisons traded one measure for the other.
