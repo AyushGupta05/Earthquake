@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## Decision study
 
+[How the baseline affects a certificate](docs/constrained-baseline.md) gives an observable condition under which the gain can be estimated even when many outcomes lie near the cutoff. The [larger-fit comparison](docs/decision-scale.md) uses exactly the same two procedures and remains separate from the primary test.
+
 **[The four chronological tests](docs/decision-shift-results.md) rule out a general no-worsening claim.** Both candidates improved high-target MAE on all four against ordinary CatBoost given the same training labels. Both increased overall MAE on three. Against the simpler pooled forest, the projection passed four tasks and the distance-score procedure passed two. The [frozen criteria](docs/decision-protocol.md) also require the added components to help. They passed one task and zero respectively.
 
 [What a distribution forecast can certify](docs/constrained-checks.md) gives the new theory results and numerical checks. The [near-threshold analysis](docs/constrained-margin.md) and [certificate theorem](docs/constrained-gain.md) separate choosing a good action from proving improvement over a named baseline.

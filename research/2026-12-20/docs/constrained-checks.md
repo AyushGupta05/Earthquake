@@ -15,6 +15,10 @@ Consider two possible populations that give a forecaster the same information. I
 
 These results are candidates for a theory contribution. Achieving any particular tolerance on one score need not cost the same number of data points as on another. The experiments do not supply the unknown excess score or establish those population assumptions.
 
+## A condition on the reference
+
+[The observable-baseline analysis](constrained-baseline.md) bounds the improvement of one forecast relative to another using their actual difference in distances from the cutoff. If the reference stays sufficiently close to the threshold wherever the forecast concentrates there, positive gains can become estimable even without a condition on outcome mass. Unknown prevalence has a separate cost. The new note adds 135 paired examples to the 1,320 settings below.
+
 ## Independent finite calculations
 
 The [finite-law solver](../experiments/constrained_regret.py) creates an action variable at every conditional outcome knot. A randomized action on adjacent knots interpolates each absolute loss exactly. For arbitrary mixtures, taking the mean action weakly improves every expected absolute loss by convexity. Thus the linear program over knot mixtures recovers the true optimum over the continuous action space. For each pair of truths a first program solves the high optimum in each world separately. A second program imposes both ordinary constraints and minimizes the larger regret. No formula for the optimal action or for the slopes of these particular examples is used by the solver.
