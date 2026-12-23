@@ -6,6 +6,8 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 ## Decision study
 
+**[The four chronological tests](docs/decision-shift-results.md) rule out a general no-worsening claim.** Both candidates improved high-target MAE on all four against ordinary CatBoost given the same training labels. Both increased overall MAE on three. Against the simpler pooled forest, the projection passed four tasks and the distance-score procedure passed two. The [frozen criteria](docs/decision-protocol.md) also require the added components to help. They passed one task and zero respectively.
+
 [What a distribution forecast can certify](docs/constrained-checks.md) gives the new theory results and numerical checks. The [near-threshold analysis](docs/constrained-margin.md) and [certificate theorem](docs/constrained-gain.md) separate choosing a good action from proving improvement over a named baseline.
 
 [Reproduction instructions](docs/decision-run.md) are available for the new CPU benchmark. [The frozen comparison](docs/decision-protocol.md) evaluates [two existing methods](docs/shortlist.md) against [published alternatives](docs/competitor-audit.md). Four [new time splits](docs/shift-data.md) test whether improvements extend to other rare regression targets. Earlier results on these five earthquake catalogues and on the two tabular panels are exploratory.
