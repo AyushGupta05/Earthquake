@@ -4,7 +4,7 @@
 
 An earthquake with recorded magnitude just above the evaluation threshold is high. A nearly identical magnitude just below it is not. A distributional forecast can confuse the two for very little cost in an integrated score. The issue becomes consequential when the two records would justify different reporting decisions, or when the user asks whether a particular baseline can be improved.
 
-Consider two possible populations that give a forecaster the same information. If a change would improve one but violate the overall MAE constraint in the other, that forecaster cannot promise the change is acceptable. The first theorem bounds how much optimal high-target accuracy a decision maker can then lose. The third asks how much available improvement must be left uncertified. Both study issued point predictions under an **exact population MAE constraint**.
+Consider two possible populations that give a forecaster the same information. If a change would improve one but violate the overall MAE constraint in the other, that forecaster cannot promise the change is acceptable. The [working paper](../artifacts/decision.pdf) bounds how much high-target accuracy a decision maker can lose and how much real improvement must go uncertified. Both study issued point predictions under an **exact population MAE constraint**.
 
 ## Main distinctions
 
@@ -13,7 +13,7 @@ Consider two possible populations that give a forecaster the same information. I
 * An explicit probability term at the threshold changes both conclusions. With a bound on full relative entropy, the rare-target contribution to the rate has inverse square-root dependence on prevalence. A bound on mean squared threshold-probability error gives inverse prevalence. The source distribution, the target prevalence and the bound on the forecast divergence are assumed known to the procedure.
 * If a population has little mass near the threshold, CRPS alone becomes more informative. Under a linear bound on near-threshold mass, the small-error powers for CRPS, CRPS plus distance, CRPS plus cutoff Brier and full relative entropy are $1/3$, $2/5$, $1/2$ and $1/2$ at fixed positive prevalence and ordinary improvement room.
 
-These results are candidates for a theory contribution. Achieving any particular tolerance on one score need not cost the same number of data points as on another. The experiments do not supply the unknown excess score or establish those population assumptions.
+These results are candidates for a theory contribution. Achieving any particular tolerance on one score need not cost the same number of data points as on another. The [independent validation calculation](constrained-validation.md) shows how to bound the unknown score error on a known finite input distribution when independent observations at the same input are possible. The experiments do not establish those assumptions or supply such a bound.
 
 ## A condition on the reference
 
@@ -37,6 +37,10 @@ Settings share constructions. They are numerical checks of symbolic statements, 
 
 For example, at $\pi=1/32$ and $z=10^{-8}$ in the unrestricted distance construction the same forecast is compatible with zero gain or a gain of one full normalized unit. A claim of any positive gain would therefore be invalid in one world. The certificate withheld a positive claim in all 480 such paired settings. A second check used a deliberately easy problem with a perfect supplied forecast, a unit attainable gain, and an error allowance that varies even though the forecast is exact. It certified a positive amount in 45 of 60 cases. Under the linear margin and the same numerical $\pi,z$, the conservative certified amounts were 0.553 for CRPS and the distance supplement, 0.985 for the Brier supplement, and 0.998 for relative entropy. These are illustrations of the bounds on a constructed problem. They do not rank trained methods.
 
+### What the exact solver changed
+
+The [rational solver](constrained-exact.md) independently optimized the same 135 examples in the reference analysis. They contribute once to the **1,455 constructed settings**. With the specified median tie rule it issued positive lower bounds in 21 of 30 prevalence-interval examples, compared with 27 for the linear program. All six discrepancies admit two exactly optimal reports with different penalties at the cutoff. Neither solver overstated the true gain in either world. A separate set of 72 small randomized optimization checks is part of the unit tests. Full precision fractions are retained in [the ledger](../results/constrained/exact.csv).
+
 ## Boundaries of the comparison
 
 These theorems use ordinary probability laws on an interval. A tagged numerical grid can contain two separate copies of the same value at the cutoff. CRPS on that geometric grid alone cannot distinguish the copies, including at zero discrepancy. On real-valued laws with an inclusive threshold, zero CRPS discrepancy identifies the distribution. The statements about zero tolerance concern the latter model.
@@ -50,6 +54,8 @@ The sharp statements concern an information problem, without a convergence theor
 ~~~sh
 python -m experiments.constrained_checks
 python -m experiments.constrained_certificate
+python -m experiments.constrained_baseline
+python -m experiments.constrained_exact_check
 python -m unittest discover -s tests -p 'test_constrained_*.py' -q
 ~~~
 

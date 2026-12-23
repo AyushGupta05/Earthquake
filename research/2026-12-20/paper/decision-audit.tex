@@ -1,0 +1,42 @@
+\pagepart{What would it take to supply the score budget?}
+Raw test scores include irreducible noise. Upper-bounding an \emph{excess} score is a different problem. With a finite known design we can use pairs that share an input. This section studies the cost of auditing a fixed forecast. Its result is separate from testing a fixed pair of decisions on held-out losses.
+
+\begin{proposition}[An independent validation sample]\label{prop:budget}
+Take $n\ge2$ independent source pairs $(X_i,Y_i)$ from $\mu P$, independent of $Q$. The conditional law is unchanged at deployment. Let $\nu\ll\mu$, $\rho_x=\nu_x/\mu_x$ (zero when $\nu_x=0$), $M=\max\rho_x$, $R_*=\sum_x\rho_x^2$, and $Z=\E_\nu D_d(P_x,Q_x)$. Both input laws are known. Define a function and scalar in $L^2[-1,1]\oplus\R$ by
+\[
+ \psi_x(y)=\left(t\mapsto\mathbf 1_{\{y\le t\}}-F_{Q_x}(t),\quad
+                    w(y)(|y|-r_{Q_x})\right).
+\]
+Write $\psi_i=\psi_{X_i}(Y_i)$ and define the pair average
+\[
+ U_n=\frac{1}{n(n-1)}\sum_{i\ne j}
+ \mathbf 1_{\{X_i=X_j\}}\frac{\nu_{X_i}}{\mu_{X_i}^2}
+ \langle\psi_i,\psi_j\rangle .
+\]
+Set $u=\max(U_n,0)$, $A=72M/(\alpha n)$ and $B=648R_*/(\alpha n(n-1))$, for $0<\alpha<1$. With probability at least $1-\alpha$,
+\[
+                  Z\le\widehat z=\min\{6,\ u+A/2+\sqrt{A^2/4+Au+B}\}.
+\]
+For fixed confidence, when $P=Q$ the upper bound is at most of order $\min(1,M\sqrt N/n)$ with high probability, where $N$ counts deployment inputs. This order is necessary for honest upper bounds in the worst design, even with known prevalence $1/8$.
+\end{proposition}
+
+\sub{From validation to action.} Supply $\widehat z$ directly to Section 5. It already bounds deployment error. The population argument is uniform given that event, including for the action chosen using $\widehat z$. A known upper bound of one on prevalence suffices to certify the sign whenever $\pi>0$. If the desired claim concerns only a predetermined pair of reports, direct paired evaluation can be much easier.
+
+\begin{center}
+\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrl@{}}
+\toprule
+Validation rows & Score bound & High gain bound & Decision\\\midrule
+1,000 & 1.457799 & 0 & Retain reference\\
+10,000 & .145779 & 0 & Retain reference\\
+100,000 & .014578 & .0681 & Issue proposal\\
+1,000,000 & .001458 & 1.3891 & Issue proposal\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-7pt}
+\figlab{Table 2.}{A deliberately favorable example. Inputs have masses $1/8,7/8$ under both designs with labels $1,-1$ respectively, $Q=P$ and reference $(-1,1)$. Prevalence is known, $\alpha=.05$ and $U_n=0$ for every sample. A correct report gains two. Displayed upper bounds round up and gain bounds round down.}
+
+\sub{Scope.} Even here the generic procedure can be conservative. The table illustrates the method and gives no universal sample-size recommendation. The lower bound concerns validation of the discrepancy itself. It does not apply automatically to other ways of certifying a change. The empirical studies have continuous features, unknown deployment inputs and dependent records. Grouping nearby waveforms would change the conditional law. We issue no statistical guarantee for the learned corrections.
+
+\mini{Appendix G gives the proof. The \repo{experiments/constrained_validation.py}{exact implementation} uses counts and ordered outcome knots. The \repo{docs/constrained-validation.md}{validation note} includes a runnable example.}

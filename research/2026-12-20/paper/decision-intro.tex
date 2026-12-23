@@ -1,0 +1,47 @@
+\thispagestyle{plain}
+\tagline{WORKING PAPER \hfill MACHINE LEARNING \quad / \quad 23 DECEMBER 2026}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{19}{22}\selectfont\raggedright\color{ink}
+When can a forecast improve rare-target MAE\\without increasing overall error?\par}
+\vspace{2pt}
+{\sffamily\large\color{muted}Optimal decisions, certifiable gains and a single-station earthquake study\par}
+\vspace{4pt}
+{\color{linecolor}\tfracbar}
+\brief{Abstract}
+Consider a regression system whose replacement must improve mean absolute error (MAE) on a prespecified high-target group while preserving overall MAE. Given a bound on the excess score of a conditional forecast, we ask how close a feasible decision can come to the best one under the true law. We derive matching worst-case orders in prevalence, forecast error and the room for improvement left by the baseline. A weighted regression on distance to the cutoff, added to the continuous ranked probability score, can make this regret vanish while leaving the size of the gain unidentifiable. We quantify how an observable condition on the baseline closes that gap and give a finite algorithm with a checkable optimality condition. For a finite known input design we bound the score error from independent validation pairs and show a matching obstruction at a perfect forecast.
+
+Two existing procedures were tested against fixed baselines on five earthquake catalogues and four previously unused chronological tasks. Each reduced high-target MAE on all four chronological tasks relative to an ordinary boosted tree. Each increased overall MAE on three. These findings rule out the proposed general empirical claim. The theory requires information about population forecast error that these experiments do not provide.
+
+\sect{Why the reference matters}
+Let high mean $Y\ge0$ after translation. Consider two inputs of equal probability. Only the labels $-\eta$ and zero can occur, for small $\eta>0$. At either input a forecast assigns probability $\pi$ to the outcome zero. Two possible truths agree on prevalence $\pi$ but put the high cases at opposite inputs. The reference reports $-1$ at the first input and zero at the second. Reporting zero everywhere is feasible for both truths and is optimal on high targets.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\name/\aa/\bb/\gain/\tone in {0/I/$2\pi$/$0$/1/sea,7.85/II/$0$/$2\pi$/0/rust}{
+ \begin{scope}[xshift=\x cm]
+  \path[fill=haze,rounded corners=3pt] (0,0) rectangle (7.35,2.45);
+  \node[anchor=west,font=\sffamily\bfseries\small,text=ink] at (.23,2.08){Population \name};
+  \node[anchor=east,font=\sffamily\bfseries\small,text=\tone] at (7.08,2.08){High MAE gain \gain};
+  \draw[linecolor] (.3,1.78)--(7.05,1.78);
+  \foreach \y/\inputname/\prob/\base in {1.02/A/\aa/$-1$,.43/B/\bb/$0$}{
+   \node[anchor=west,text=ink] at (.25,\y){Input \inputname};
+   \node[text=\tone] at (2.9,\y){\prob};
+   \node[text=ink] at (4.64,\y){\base};
+   \node[text=ink] at (6.35,\y){$0$};
+  }
+  \node[font=\sffamily\scriptsize,text=muted] at (2.9,1.48){High probability};
+  \node[font=\sffamily\scriptsize,text=muted] at (4.64,1.48){Reference};
+  \node[font=\sffamily\scriptsize,text=muted] at (6.35,1.48){Action};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+\figlab{Figure 1.}{One optimal decision, two incompatible gains. The forecast and all inputs available to the decision maker are identical. The excess CRPS, with or without the distance supplement, can approach zero as $\eta$ shrinks.}
+
+The common decision loses nothing relative to an oracle. Its high-target gain over the reference is one in population I and zero in population II. A valid lower bound must therefore be zero, even in population I. This distinction motivates studying a decision and a certificate separately.
+
+\mini{Reproducibility \quad \repo{docs/decision-protocol.md}{Protocol}\quad$\cdot$\quad
+\repo{docs/constrained-exact.md}{Exact computation}\quad$\cdot$\quad
+\repo{docs/decision-report.md}{Results and limitations}\quad$\cdot$\quad
+\repo{docs/decision-related.md}{Priority assessment}}

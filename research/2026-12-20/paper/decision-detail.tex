@@ -1,0 +1,132 @@
+\pagepart{Data sources, splits and support for high targets}
+
+\sub{Prediction time.} Each observation is an earthquake recording at one station. Use the part of the signal available by the specified deadline after the recorded P arrival, independently resampled where needed. True distance may supervise a network during training. It is unavailable as a predictor. Pick quality, the retrospective screen for duplicates and processing by the archive are part of this design. For example, the Chile pick uses offline onset and signal-quality checks. A warning system would also need to detect an event and estimate an arrival time in a stream containing noise.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Source & Cutoff & Records & High & Events & Sequences & At cutoff\\
+\midrule
+\source{https://github.com/seisbench/seisbench/blob/main/seisbench/data/geofon.py}{GEOFON} & 7 & 31,020 & 562 & 50 & 46 & 0\\
+\source{https://doi.org/10.1093/gji/ggab139}{Northern Chile} & 6 & 505,666 & 103 & 12 & 8 & 0\\
+\source{https://essd.copernicus.org/articles/13/5509/2021/}{INSTANCE} & 5 & 1,159,249 & 1,757 & 31 & 11 & 453\\
+\source{https://github.com/smousavi05/STEAD}{STEAD} & 5 & 996,894 & 1,676 & 718 & 456 & 438\\
+\source{https://seisbench.readthedocs.io/en/main/_modules/seisbench/data/cwa.html}{Taiwan CWA} & 5 & 1,189,768 & 82,763 & 317 & 103 & 835\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-7pt}
+\figlab{Table 5.}{Counts at each deadline. Events and sequences count distinct groups with at least one high recording. The last column counts recordings with exactly the cutoff label. Source links identify the catalogues. The \repo{results/fresh/inputs.json}{input ledger} and \repo{docs/protocol-67.md}{split protocol} specify the study subsets.}
+
+\sub{Separate roles.} For test fold $k$ take the next fold cyclically with at least five eligible sequences for calibration. Use the remaining folds for training. Exclude from both learning roles any recording flagged at any deadline for zero signal or cross-fold duplication, including possible common origins within five seconds and 50 km. The flags can use test input information. Fit the station transform inside the training sample. Draw at most 24,000 calibration observations with stratification and inverse sampling weights. Keep every original test observation. Dropping the 2,479 flagged test rows, including 101 high, changed none of the 120 primary pilot pass decisions.
+
+\sub{Ties.} High membership is inclusive. Replacing the high group by strictly larger magnitudes in a diagnostic reversed one of 120 pilot high-loss signs. B relative to its CRPS control at five seconds on STEAD moved from $-.004241$ to $+.005506$. Three of five empirical distributions have a point mass at the boundary. The margin assumption in the theory deserves scrutiny in any application with rounded labels.
+
+\brief{Chronological data from the UCI Machine Learning Repository}
+The three periods below are fitting, calibration and evaluation. The fitting percentile uses linear interpolation. We learn imputation and category vocabularies from fitting data only. Evaluation responses remain in original units.
+
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item \source{https://doi.org/10.24432/C5JS49}{Beijing} uses 2010--12, 2013 and 2014. Omit missing labels. Cutoff 411, with 12 of 53 test blocks supporting the high loss.
+\item \source{https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume}{Metro} uses data through 2015, 2016 and 2017 onward. Retain the first row at each timestamp. Cutoff 6,729.2, with 61 of 92 high-support blocks.
+\item \source{https://doi.org/10.24432/C5NS3V}{News} uses the first 60\%, next 20\% and last 20\% of publication days. Exposure time differs by date. Cutoff 31,500, with high labels in all 21 blocks.
+\item \source{https://doi.org/10.24432/C5WC95}{Turbine} uses 2011--12, 2013 and 2014--15. Exclude the other emission label. Cutoff 9.652546, with 49 of 87 high-support blocks.
+\end{itemize}
+
+\mini{Use seven-day blocks within each period, or 168 consecutive observations within year for Turbine. The \repo{docs/shift-data.md}{split specification} records source hashes and all predictor exclusions. Several predictors are contemporaneous with the response. Chronological transfer alone cannot establish covariate shift.}
+
+\pagepart{Matched controls and uncertainty}
+
+\sub{Comparisons answer different questions.} Against the first reference, adding supervision, representations and postprocessing can all help. The equal pool uses the same forecast bank as the two candidates. The expanded tree uses the same two sets of supervised observations. Residual models use the same 50 summaries as B. Direct ablations change the specified component. We do not treat these comparisons as equivalent.
+
+\sub{Ordinary regression.} Fit the named CatBoost on the initial data and the weighted calibration panel combined, normalizing weights in the panel to mean one. Use MAE, 512 trees, depth eight, learning rate .05, leaf penalty three, seed 4201 and one CPU thread. Additional models vary the objective, use only initial labels or predict the residual from the midpoint of pool and plain booster. Relative to the last MAE model, A passed three pilot cells and B four. Against the initial-only MAE tree the counts were five and eight.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Neural training loss & Raw predictors & 50 summaries\\
+\midrule
+Ordinary MAE & 4 / 7 / 9 & 0 / 2 / 8\\
+Ordinary squared error & 4 / 9 / 7 & 1 / 7 / 8\\
+Label distribution smoothing & 0 / 15 / 0 & 1 / 15 / 1\\
+Feature distribution smoothing & 3 / 4 / 5 & 0 / 1 / 5\\
+Both smoothing methods & 0 / 9 / 0 & 2 / 7 / 2\\
+Balanced MSE, batch Monte Carlo & 0 / 15 / 0 & 0 / 15 / 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-7pt}
+\figlab{Table 6.}{Pilot cells out of 15 against expanded CatBoost. Entries count joint passes / lower high MAE / nonincreasing overall MAE. Each output is the average of three seeds. All comparisons use the original test assignments. The \repo{docs/decision-protocol.md}{frozen design} specifies smoothing, bins, batch loss and sampling weights.}
+
+\sub{Learning conditions.} Use two width-64 SiLU layers and a linear output for 24 epochs with AdamW, learning rate .003, batches of 256 and gradient clipping at five. Match initialization and shuffling within each seed. The raw model learns on fitting data. The residual model uses calibration labels. In the public tasks the same controls have tabular inputs. A separate residual correction with zero targets outside the high group reduced pilot high error and increased overall error in every cell. It tests one mechanism in TailMender. Full comparisons to TailMender and TC-DRO remain open.
+
+\sub{Calibration selection.} Compare the incumbent pool to a fixed menu of simple forecasts and tilted medians. Empirical selection passed eleven pilot cells relative to the pool. The Bonferroni and Pareto Testing adaptations kept the pool in 68 and 66 of 75 selections. They passed five and six cells respectively. Both had nonincreasing overall error in all 15. The conditional Hoeffding calculation requires independent blocks and fixed weights on the calibration design. It confers no deployment guarantee here.
+
+\sub{Waveform checks.} Relative to local adaptations of \source{https://arxiv.org/abs/1911.05975}{MagNet}, \source{https://github.com/LolitaZJ/AMAG}{AMAG} and \source{https://github.com/srivastavaresearchgroup/CREIME}{CREIME}, A passed 13, 15 and 11 cells. B passed 15, 15 and 12. These models share the waveform horizon and test folds. Differences in station information, supervision and parameter budgets preclude ranking the original published systems.
+
+\sub{Uncertainty.} Delete one whole sequence or time block at a time. Require at least two high-support blocks. We report descriptive jackknife $t$ intervals and one-sided upper limits using a family budget of .05 over 30 earthquake or eight chronological contrasts per fixed pair. This calculation conditions on the predictions. It cannot cover method search, overlapping training roles or future shift.
+
+\pagepart{The two larger fits}
+
+This supplement revisits the same held-out recordings at greater training scale. GEOFON and Chile were the two catalogues with all 75 primary networks available. Both original P248 results were known. We \source{https://github.com/AyushGupta05/Earthquake/commit/d3beded02fd4b5ad4c2fb20900557c37630771b4}{fixed this check} before scoring the larger B procedure and the new Chile tree comparisons. Its purpose is to find failures of scale transfer. No outcome here could overturn the primary verdict.
+
+\begin{center}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Catalogue & s & Mixture & Pool & Tree & A & B\\
+\midrule
+GEOFON & 1 & \pair{.5563}{1.6085} & \pair{.5543}{1.5539} & \pair{.4921}{1.5183} & \pair{.5317}{1.3407} & \pair{.5629}{1.3457} \\
+ & 3 & \pair{.4951}{1.4111} & \pair{.4895}{1.3463} & \pair{.4200}{1.1969} & \pair{.4687}{1.1056} & \pair{.4746}{1.0693} \\
+ & 5 & \pair{.4663}{1.2952} & \pair{.4606}{1.2374} & \pair{.3910}{1.0024} & \pair{.4389}{.9775} & \pair{.4378}{.8612} \\\addlinespace[2pt]
+Chile & 1 & \pair{.2042}{1.3963} & \pair{.1991}{1.3929} & \pair{.2320}{1.5000} & \pair{.1991}{1.2357} & \pair{.1987}{1.3665} \\
+ & 3 & \pair{.1608}{.9405} & \pair{.1551}{.7069} & \pair{.1984}{1.0045} & \pair{.1549}{.6135} & \pair{.1556}{.6793} \\
+ & 5 & \pair{.1442}{.9604} & \pair{.1376}{.6581} & \pair{.1907}{1.1997} & \pair{.1373}{.4752} & \pair{.1378}{.6709} \\\addlinespace[2pt]
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-7pt}
+\figlab{Table 7.}{Overall MAE / high MAE for larger fits. The references are defined as in Table 3. Printed ties can conceal a loss. In Chile at one second, A minus pool was $+.00002174572$ overall. The two reports round to the same value here. See the \repo{docs/decision-scale-results.md}{full contrasts} for all deadlines.}
+
+\sub{GEOFON.} The pilot budget covered all eligible training examples. Increasing network width and training from eight to ten epochs improved the neural references. All raw CatBoost predictions stayed identical across the 15 fold and deadline combinations. Both procedures reduced high error against the expanded tree at every deadline and lost on overall MAE each time. B also lost to both neural references on overall MAE at one second.
+
+\sub{Chile.} The larger training runs used 252,869 to 315,974 examples per fold, full network width and ten epochs. Both procedures passed at all deadlines against the tree, after missing every pilot comparison against it. Neural models and trees respond differently to these changes. Their individual effects cannot be identified here. Against the pool, both methods lost at least one deadline. B increased both errors at five seconds.
+
+\sub{What survived deletion?} A passed five of six cells against the pool, four after deleting each sequence in turn. B passed three, two after deletion. Against all three references simultaneously A passed twice and B once. Only A at three seconds in Chile survived all deletions. Neither procedure satisfied the simultaneous upper limits for both metrics against all three references in any cell.
+
+\sub{Attribution at scale.} A improved on the quarter step at all GEOFON deadlines and at five seconds in Chile. The last gain reversed under deletion. B used some weight on the new distribution in five of 15 GEOFON choices and one of 15 Chile choices. In Chile at three and five seconds the reports exactly matched both the point-only selector and the CRPS version. B passed against its CRPS control only once in the six cells.
+
+\sub{Coverage.} The original three-network mixture and the 15-network pool are complete in both catalogues. A separate control would require 60 additional ordinary networks per catalogue to expand the mixture itself. This bank is incomplete for Chile, leaving 27 outputs there and 28 for GEOFON. No larger fit was evaluated for INSTANCE, STEAD or Taiwan. The reserved Chile test partition remained closed.
+
+\mini{One GEOFON assignment reproduced all 26 shared pilot outputs exactly. Fourteen of 48 primary paired outcomes changed with scale. See the \repo{results/decision/scale_sources.json}{network identities}, \repo{results/decision/scale_pilot.json}{pilot replay} and \repo{docs/decision-scale.md}{supplementary plan}.}
+
+\pagepart{Numerical stability and audit trail}
+
+\sub{A station receives one prefix.} We replayed every assigned calibration and test prefix individually on one CPU thread with the same network states, including repeated calibration roles. Across the three deadlines this gives 186,114 prefixes in GEOFON and 1,876,998 in Chile. All 1,023 chunks were checked against their source and role fingerprints. The first record in each chunk exactly matched the original station entry point. This exercise concerns A and its existing controls. It does not provide a corresponding full refit of B.
+
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Implementation & All records & High records & Nonzero signals\\
+\midrule
+Original batch & $+.00002175$ & $-.15723$ & $-.00005384$\\
+Single, fixed correction & $+.00001954$ & $-.15723$ & $-.00005607$\\
+Single, refitted correction & $+.00000983$ & $-.15175$ & $-.00009707$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-7pt}
+\figlab{Table 8.}{Larger Chile fit at one second. Changes in MAE for A relative to the equal pool with the corresponding inputs. The last column repeats the overall calculation excluding 36 all-zero waveforms. Every primary comparison retains them.}
+
+\sub{One feature amplified small numerical changes.} Holding fitted corrections fixed, the original mixture moved by at most $.00000811$ in Chile. For A, 184,327 of 1,516,998 test reports moved by more than $.001$, with a maximum of $.097604$. At least one first differing tree split involved a cutoff probability on 433,086 prefixes. Omitting that coordinate in a prespecified diagnostic reduced A's count above $.001$ to 34. Relearning the original correction on the new inputs instead produced individual changes as large as 1.7082. This combines changes in calibration inputs, tree fitting and coefficient choice.
+
+\sub{The 36 recordings.} A direct scan for all-zero samples in the raw input bank agreed with the existing flags. All 36 labels were below six. They account for most of the reversal obtained by removing all 100 flagged Chile records. Even among nonzero signals, deleting one sequence could turn each improvement in the last column into a loss. Changing the cohort after observing a failure would invalidate the original question.
+
+\sub{How much did conclusions move?} Of the 288 larger-fit comparisons in each implementation, one changed its paired decision across the three versions. This occurred for the direct-integration control in Chile at one second. No implementation rescued A's original one-second comparison. A separate calculation matched the paired decisions across all 864 comparisons. Numerical stability of a mean can conceal instability of the individual reports.
+
+\brief{What a reader can verify}
+The \repo{docs/decision-release.md}{reproduction guide} separates data-free aggregate checks from training. The \repo{experiments/decision_public.py}{public checker} reads 1,920 score rows and 9,281 pairwise comparisons. Across the pilot, chronological, shuffled and larger panels, a second scorer used the stored individual reports to check both MAEs and eight primary contrasts per cell. A second CPU fit on the four UCI tasks matched every one of 600 prediction-array hashes and all 49 regenerated result files on the same machine.
+
+\mini{The \repo{docs/station-stability.md}{station audit} includes the zero-signal calculation and links to the chunk checks. Public files contain aggregate diagnostics and source identifiers. Individual predictions, waveform archives and fitted weights are outside the release. These checks validate calculations and repeatability. Prospective safety and independent scientific replication remain open.}

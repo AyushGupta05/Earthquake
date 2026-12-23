@@ -4,15 +4,31 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
-## Decision study
+## Decision study · 23 December 2026
 
-[How the baseline affects a certificate](docs/constrained-baseline.md) gives an observable condition under which the gain can be estimated even when many outcomes lie near the cutoff. The [larger-fit comparison](docs/decision-scale.md) uses exactly the same two procedures and remains separate from the primary test.
+**[Read the working paper (PDF)](artifacts/decision.pdf)** · [Decision and evidence](docs/decision-report.md) · [Reproduction](docs/decision-release.md) · [Protocol](docs/decision-protocol.md) · [Prior work](docs/decision-related.md)
 
-**[The four chronological tests](docs/decision-shift-results.md) rule out a general no-worsening claim.** Both candidates improved high-target MAE on all four against ordinary CatBoost given the same training labels. Both increased overall MAE on three. Against the simpler pooled forest, the projection passed four tasks and the distance-score procedure passed two. The [frozen criteria](docs/decision-protocol.md) also require the added components to help. They passed one task and zero respectively.
+**Neither procedure qualifies for the proposed general claim.** With smaller waveform fits, both procedures lowered high-target MAE without increasing overall MAE against the three-network mixture and 15-network pool in all 15 earthquake cells. Against an ordinary CatBoost model given both fitting and calibration labels, each passed only four. Each lowered high-target MAE against that tree on all four new chronological tasks and increased overall MAE on three.
 
-[What a distribution forecast can certify](docs/constrained-checks.md) gives the new theory results and numerical checks. The [near-threshold analysis](docs/constrained-margin.md) and [certificate theorem](docs/constrained-gain.md) separate choosing a good action from proving improvement over a named baseline.
+| Evidence | Main finding |
+|---|---|
+| [Five catalogues × three deadlines](docs/decision-earth-results.md) | Each passed three of 15 cells against all three references after deleting each sequence in turn. All five catalogues had been used during development. |
+| [Four previously unused time splits](docs/decision-shift-results.md) | Only Beijing passed against all three references. The projection beat its simpler control once. The distance score did so zero times. |
+| [Larger fits](docs/decision-scale-results.md) | Both passed against the tree in Chile and neither did in GEOFON. Each lost at least one comparison to the neural pool. |
+| [One-station replay](docs/station-stability.md) | At one second in Chile, the projection missed the pool on overall MAE under all three implementations. The sign was sensitive to 36 silent recordings. |
 
-[Reproduction instructions](docs/decision-run.md) are available for the new CPU benchmark. [The frozen comparison](docs/decision-protocol.md) evaluates [two existing methods](docs/shortlist.md) against [published alternatives](docs/competitor-audit.md). Four [new time splits](docs/shift-data.md) test whether improvements extend to other rare regression targets. Earlier results on these five earthquake catalogues and on the two tabular panels are exploratory.
+The [theory](docs/constrained-checks.md) asks when a forecast can identify a good decision but leave its gain over the baseline uncertain. The [reference condition](docs/constrained-baseline.md), [exact solver](docs/constrained-exact.md) and [independent validation result](docs/constrained-validation.md) make the assumptions explicit. The empirical procedures have no verified population certificate.
+
+To check the published aggregates from this directory with Python 3.10 or later, run the two commands below. They require no ML packages or private datasets.
+
+~~~sh
+python -m experiments.check_freezes
+python -m experiments.decision_public
+~~~
+
+## Earlier exploratory studies
+
+The entries below follow the research as it developed. Earlier recommendations and proposed runs are historical. The [final decision](docs/decision-report.md) supersedes them.
 
 **[Full-size Chile](docs/full-chile.md)** passed all three P248 comparisons against the original mixture. Against the same 15 networks pooled equally, overall MAE rose by .000022 at one second. The rounded quarter step passed by just .000012. A [numerical audit](docs/protocol-275.md) checks whether replay one station at a time changes the comparison.
 
@@ -20,7 +36,7 @@ This directory extends the [original experiments](../../tailrisk/README.md) at c
 
 **[A sharp population question](docs/constrained-regret.md)** asks how close a decision can get to optimal rare-target MAE under exact overall nonincrease. Our proposed rates separate the effects of prevalence, distribution shift and how much the reference can still improve. [The 12-loss study](docs/distance-results.md) reduced both errors against the two neural references in all 15 smaller cells with every loss. The distance loss beat plain CRPS directly in only four.
 
-## What looks most promising?
+## Candidates considered during development
 
 **[Which extra regression helps at a cutoff?](docs/distance-score.md)** We propose conditions under which one continuous response added to a standard distribution score protects cost-sensitive median decisions. Absolute distance from the cutoff gives a square-root regret bound, squared distance a fourth-root bound and signed magnitude can fail completely. [Numerical checks](docs/distance-checks.md) and [a 12-loss earthquake comparison](docs/protocol-274.md) address different parts of the claim.
 

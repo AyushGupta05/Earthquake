@@ -1,0 +1,28 @@
+\pagepart{Validating a deployment score bound}
+\sub{Upper confidence bound.} Put $m_x'=\E_{P_x}\psi_x(Y)$ and $\theta=\sum_x\nu_x\|m_x'\|^2$. Each squared norm of an observation is bounded by $2+16=18$. For the expected residual,
+\[
+ Z\le\theta=\E_\nu[D_0(P_x,Q_x)+d_{P_x}^{\,2}(r_{P_x}-r_{Q_x})^2]\le4Z
+\]
+because $1\le d_{P_x}\le4$. Let $K_{ij}$ denote the summand in $U_n$. Then $\E K_{12}=\theta$. Its conditional expectation given the first observation is $\rho_x\langle\psi_x(y),m_x'\rangle$, whose second moment is at most $18M\theta$. Summing over equal inputs gives $\E K_{12}^2\le324R_*$.
+
+Disjoint pairs are independent. Each ordered pair has two copies including its reversal, and $4(n-2)$ pairs sharing just one index. Thus
+\[
+ \operatorname{Var}(U_n)=
+ \frac{2\operatorname{Var}(K_{12})+4(n-2)\operatorname{Var}(\E[K_{12}\mid X_1,Y_1])}{n(n-1)}
+ \le\frac{72 M\theta}{n}+\frac{648R_*}{n(n-1)}.
+\]
+Chebyshev gives $\theta\le u+\sqrt{A\theta+B}$ on the stated event. Solving this inequality for $\theta>u$ and using $Z\le6$ proves the bound. At $P=Q$ the mean vanishes, and $u=O(\sqrt{R_*}/n)$ with high probability at any fixed confidence. Since $M\le\sqrt{R_*}\le M\sqrt N$ the claimed order follows.
+
+\sub{Lower bound at a perfect forecast.} Fix even $N\ge2$ and $p=1/8$. Give each deployment input mass $1/N$ and source mass $1/(MN)$, with any leftover source mass at an extra input. The only labels are $\pm1$. Under the null every truth and forecast has high probability $p$. Pair adjacent deployment inputs. Choose an independent fair sign $\sigma_j$ for each pair. Fix the two true probabilities in that pair at $p+\sigma_j h,p-\sigma_j h$ for all draws, with
+\[
+             h^2=\min\{p^2,\ Mp(1-p)\sqrt N/(4n)\}.
+\]
+Keep the forecast and extra input unchanged. Every alternative has prevalence $p$ and $Z=2h^2$, since the distance term is zero. For independent signs $\sigma,\tau$, the null expectation of the product of their one-draw likelihood ratios equals
+\[
+             1+\frac{2h^2}{MNp(1-p)}\sum_{j=1}^{N/2}\sigma_j\tau_j.
+\]
+Raise to power $n$ and average over signs to obtain one plus the chi-squared divergence from the null of the mixture of the sample laws. The inequalities $1+x\le e^x$ and $\cosh t\le e^{t^2/2}$ bound the result by $\exp(n^2h^4/[M^2Np^2(1-p)^2])\le e^{1/16}$. Total variation is below $.13$. Under the mixture any uniformly valid upper bound must be at least $2h^2$ with probability $1-\alpha$ or more. Under the null the probability is at least $1-\alpha-.13$. At fixed $p$ this gives the stated obstruction. This completes Proposition~\ref{prop:budget}.
+
+\sub{Computation and precedent.} Within each input the sum over distinct indices equals the squared norm of the sum minus the sum of squared norms. Integrate over sorted forecast and observed knots. The \repo{tests/test_constrained_validation.py}{checks} include all 775 ordered samples of sizes two through four on a five-outcome source, a second computation of the inner products and a separate likelihood calculation.
+
+\source{https://doi.org/10.1109/TIT.2008.928987}{Paninski} and \source{https://arxiv.org/abs/1611.03579}{Diakonikolas et al.} establish the relevance of coincidences for large discrete alphabets. \source{https://proceedings.mlr.press/v124/jitkrittum20a.html}{Jitkrittum et al.} and \source{https://proceedings.mlr.press/v124/muandet20a.html}{Muandet et al.} study kernel tests for conditional models and moments. Here these ideas supply a budget for a specific constrained decision.
