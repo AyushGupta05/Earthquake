@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{122C3C}
+\definecolor{slate}{HTML}{496274}
+\definecolor{rulec}{HTML}{CAD7DF}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{jade}{HTML}{00766A}
+\definecolor{rust}{HTML}{A84424}
+\definecolor{paper}{HTML}{EDF5F4}
+\definecolor{paler}{HTML}{FCF1E9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Rare-target regression | Earthquake research decision},pdfauthor={Earthquake research project},pdfsubject={A bounded comparison of five earthquake catalogues and a conditional theory of transfer}}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{.3pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}EARTHQUAKE\quad\textcolor{slate}{/}\quad\textcolor{ink}{RESEARCH DECISION}}
+\fancyhead[R]{\sffamily\small\color{slate}26 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}RARE-TARGET REGRESSION\quad\textcolor{teal}{/}\quad DEVELOPMENT EVIDENCE}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\newcommand{\kicker}[1]{\par{\color{teal}\sffamily\bfseries\fontsize{10}{12}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}\fontsize{13}{15}\selectfont #1\par}\vspace{-3pt}}
+\newcommand{\smallnote}[1]{\par{\color{slate}\sffamily\fontsize{9.4}{11.6}\selectfont #1\par}}
+\newcommand{\source}[1]{\vfill{\color{slate}\sffamily\fontsize{9.1}{11.6}\selectfont #1\par}}
+\newcommand{\callout}[3]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\fontsize{10.8}{13.6}\selectfont\textbf{#2}\hspace{.5em}#3}}\par\endgroup}
+\newcommand{\doclink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/d711ee7b7d6fd22ff43a490ae2949217f941c3a5/research/2026-12-20/docs/#1.md}{#2}}
+\newcommand{\csvlink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/d711ee7b7d6fd22ff43a490ae2949217f941c3a5/research/2026-12-20/results/correction/#1.csv}{#2}}
+\newcommand{\ok}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\firstref}{\doclink{14-hour-research-plan}{Frozen protocol}}
+\newcommand{\empref}{\doclink{correction-results}{Detailed results}}
+\newcommand{\theoryref}{\doclink{correction-theory}{Full sample proof}}
+\newcommand{\scoperef}{\doclink{correction-scope}{Compatibility proof}}
+\newcommand{\commref}{\doclink{correction-communication}{Communication appendix}}
+\newcommand{\prref}{\href{https://github.com/AyushGupta05/Earthquake/pull/2}{Draft pull request}}
+\begin{document}
+\color{ink}
+\raggedbottom
+
+\kicker{01\quad / \quad DECISION}
+{\sffamily\bfseries\fontsize{25.5}{29.5}\selectfont Can we reduce error on large\\earthquakes without raising it overall?\par}
+\vspace{2pt}
+{\fontsize{13}{16}\selectfont
+We tested single-station magnitude estimates at 1, 3 and 5 seconds after the P-wave arrival. With all outcomes visible, a correction could lower tail error in all 15 cases without raising overall error. Nine could reach 5\%. We required ten and stopped before fitting.\par}
+
+\callout{paler}{\textcolor{rust}{THEORY ONLY}}{Stop work on this correction. Keep the conditional sample bound for independent review. The results do not support a NeurIPS or ICML submission.}
+
+\sub{Best possible tail reduction at the original overall-error limit}
+\smallnote{One pair of fractions per catalogue and deadline, chosen with all outcomes visible. The percentage compares with the lowest tail error among three references.}
+\begin{center}\vspace{-3pt}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,ink,font=\sffamily\bfseries] at (0,4.7) {GEOFON};
+\node[slate,font=\sffamily\small\bfseries] at (6.425000000000001,5.58) {1 second};
+\fill[rust!11] (4.65,4.282) rectangle ++(3.55,.836);
+\node[rust,font=\sffamily\large\bfseries] at (6.425000000000001,4.7) {2.32\%};
+\node[slate,font=\sffamily\small\bfseries] at (10.115,5.58) {3 seconds};
+\fill[rust!11] (8.34,4.282) rectangle ++(3.55,.836);
+\node[rust,font=\sffamily\large\bfseries] at (10.115,4.7) {2.31\%};
+\node[slate,font=\sffamily\small\bfseries] at (13.805000000000001,5.58) {5 seconds};
+\fill[rust!11] (12.030000000000001,4.282) rectangle ++(3.55,.836);
+\node[rust,font=\sffamily\large\bfseries] at (13.805000000000001,4.7) {3.60\%};
+\node[anchor=west,ink,font=\sffamily\bfseries] at (0,3.74) {Northern Chile};
+\fill[teal!12] (4.65,3.322) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (6.425000000000001,3.74) {11.72\%};
+\fill[teal!12] (8.34,3.322) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (10.115,3.74) {17.99\%};
+\fill[teal!25] (12.030000000000001,3.322) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (13.805000000000001,3.74) {37.68\%};
+\node[anchor=west,ink,font=\sffamily\bfseries] at (0,2.7800000000000002) {INSTANCE};
+\fill[teal!25] (4.65,2.362) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (6.425000000000001,2.7800000000000002) {35.62\%};
+\fill[teal!25] (8.34,2.362) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (10.115,2.7800000000000002) {43.77\%};
+\fill[teal!25] (12.030000000000001,2.362) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (13.805000000000001,2.7800000000000002) {49.20\%};
+\node[anchor=west,ink,font=\sffamily\bfseries] at (0,1.8200000000000003) {STEAD};
+\fill[teal!12] (4.65,1.4020000000000004) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (6.425000000000001,1.8200000000000003) {26.22\%};
+\fill[teal!25] (8.34,1.4020000000000004) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (10.115,1.8200000000000003) {48.14\%};
+\fill[teal!25] (12.030000000000001,1.4020000000000004) rectangle ++(3.55,.836);
+\node[teal,font=\sffamily\large\bfseries] at (13.805000000000001,1.8200000000000003) {50.08\%};
+\node[anchor=west,ink,font=\sffamily\bfseries] at (0,0.8600000000000003) {Taiwan CWA};
+\fill[rust!11] (4.65,0.44200000000000034) rectangle ++(3.55,.836);
+\node[rust,font=\sffamily\large\bfseries] at (6.425000000000001,0.8600000000000003) {4.55\%};
+\fill[rust!11] (8.34,0.44200000000000034) rectangle ++(3.55,.836);
+\node[rust,font=\sffamily\large\bfseries] at (10.115,0.8600000000000003) {4.58\%};
+\fill[rust!11] (12.030000000000001,0.44200000000000034) rectangle ++(3.55,.836);
+\node[rust,font=\sffamily\large\bfseries] at (13.805000000000001,0.8600000000000003) {4.71\%};
+\end{tikzpicture}\vspace{-10pt}
+\end{center}
+\smallnote{\ok{Teal} reaches the 5\% screen. \bad{Rust} misses it. The 5\% screen governed the research budget. Tail MAE averages absolute errors on truly high labels. Overall MAE averages them over every recording.}
+
+\sub{Three results to keep separate}
+\textbf{The existing model.} The full challenger B improved both errors against CatBoost in 4 of 15 cases. A small step toward B, identified after seeing outcomes, did so in 15 of 15 against CatBoost, 12 of 15 against all three references and zero at the 5\% threshold.
+
+\textbf{The hindsight calculation.} One fraction reached 5\% in eight cases. Two fractions added only Northern Chile at one second. None of the 15 optima retained both advantages after every single-sequence omission.
+
+\textbf{The theoretical result.} A structural assumption can make rare examples sufficient. Its necessary conditions fail on ten of the 15 historical distributions for the full forecast pair. The other five remain unverified.
+
+\source{\firstref\quad / \quad\empref\quad / \quad\scoperef\quad / \quad\prref}
+\newpage
+
+\kicker{02\quad / \quad EMPIRICAL LIMIT}
+\titleline{Where the extra freedom helped}
+Let $b$ be the expanded CatBoost forecast and $a$ the saved B forecast. The correction chooses two numbers in $[0,1]$, one for each direction of disagreement,
+\[
+\widehat y=b+s_+\max(a-b,0)+s_-\min(a-b,0).
+\]
+Requiring $s_+=s_-$ recovers a common fraction. For each case, minimize mean absolute error (MAE) on truly high labels subject to overall MAE no greater than the best reference. The references are CatBoost, the original neural mixture and the neural pool. The most demanding reference can differ across the two metrics.
+
+\sub{Absolute errors and changes in magnitude units}
+\smallnote{Both changes compare the two-fraction optimum to CatBoost. The last three columns give percentage tail gains for one and two fractions, then the extra overall MAE needed to achieve 5\% with two.}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\fontsize{9.3}{11.6}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{Overall}&\multicolumn{3}{c}{Tail}&\multicolumn{2}{c}{Gain (\%)}&Extra\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Catalogue & s & Best & $\Delta$ & Tree & Best & $\Delta$ & One & Two & MAE\\
+\midrule
+\textbf{GEOFON} & 1 & 0.49215 & 0 & 1.51833 & 1.48317 & -0.03516 & 0.88 & \textcolor{rust}{\textbf{2.32}} & 0.001553 \\
+ & 3 & 0.42002 & 0 & 1.19687 & 1.16918 & -0.02768 & 0.62 & \textcolor{rust}{\textbf{2.31}} & 0.001599 \\
+ & 5 & 0.39101 & 0 & 1.00244 & 0.96638 & -0.03606 & 1.12 & \textcolor{rust}{\textbf{3.60}} & 0.000483 \\
+\addlinespace[4.5pt]
+\textbf{N. Chile} & 1 & 0.23796 & 0 & 1.44313 & 1.27402 & -0.16910 & 4.21 & \textcolor{teal}{\textbf{11.72}} & 0 \\
+ & 3 & 0.20376 & 0 & 0.96554 & 0.79179 & -0.17374 & 9.38 & \textcolor{teal}{\textbf{17.99}} & 0 \\
+ & 5 & 0.19651 & 0 & 1.19895 & 0.74715 & -0.45180 & 35.84 & \textcolor{teal}{\textbf{37.68}} & 0 \\
+\addlinespace[4.5pt]
+\textbf{INSTANCE} & 1 & 0.37516 & -0.00365 & 1.25986 & 0.81112 & -0.44875 & 32.33 & \textcolor{teal}{\textbf{35.62}} & 0 \\
+ & 3 & 0.34313 & -0.01166 & 1.15932 & 0.65185 & -0.50747 & 41.38 & \textcolor{teal}{\textbf{43.77}} & 0 \\
+ & 5 & 0.32840 & -0.00500 & 0.99269 & 0.50429 & -0.48840 & 46.57 & \textcolor{teal}{\textbf{49.20}} & 0 \\
+\addlinespace[4.5pt]
+\textbf{STEAD} & 1 & 0.29315 & 0 & 0.83045 & 0.61267 & -0.21777 & 23.36 & \textcolor{teal}{\textbf{26.22}} & 0 \\
+ & 3 & 0.26879 & 0 & 0.80180 & 0.41583 & -0.38597 & 47.67 & \textcolor{teal}{\textbf{48.14}} & 0 \\
+ & 5 & 0.25064 & 0 & 0.78786 & 0.39330 & -0.39456 & 49.45 & \textcolor{teal}{\textbf{50.08}} & 0 \\
+\addlinespace[4.5pt]
+\textbf{Taiwan CWA} & 1 & 0.49823 & 0 & 0.95208 & 0.90880 & -0.04328 & 0.01 & \textcolor{rust}{\textbf{4.55}} & 0.000995 \\
+ & 3 & 0.42982 & 0 & 0.76324 & 0.72825 & -0.03499 & 0.24 & \textcolor{rust}{\textbf{4.58}} & 0.000851 \\
+ & 5 & 0.40745 & 0 & 0.71782 & 0.68399 & -0.03383 & 0.35 & \textcolor{rust}{\textbf{4.71}} & 0.000550 \\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+\sub{Why six cases stop short}
+CatBoost sets the lowest tail MAE in every case. The neural pool sets the overall cap on INSTANCE and CatBoost sets it elsewhere. Every optimum uses the entire allowance. For all six GEOFON and Taiwan comparisons, reaching 5\% requires higher overall error, by 0.12\% to 0.38\% relative to that cap. No such increase was allowed.
+
+\sub{How the numbers were checked}
+Absolute-error sums are convex and piecewise linear in the fractions. An exact calculation used the stored numbers as integer ratios. A separate verifier reconstructed both objectives and checked the slopes and constraint multipliers for global optimality. Small instances were also checked by an independent linear program.
+
+\smallnote{Direct conversion to floating point breached six caps by up to $1.13\times10^{-18}$ MAE. One fixed step of $2^{-24}$ toward the ordinary minimizer gave feasible witnesses for all 15 original and nine material passes. This precision check left the stop decision unchanged.}
+\source{\csvlink{ceiling}{Scores}\quad / \quad\csvlink{certificates}{Exact certificates}\quad / \quad\doclink{correction-verification}{Precision check}}
+\newpage
+
+\kicker{03\quad / \quad MATCHED COMPARISONS}
+\titleline{The controls and their limits}
+Each cell is overall MAE / tail MAE on exactly the same records, at the stated number of seconds after the P pick. A step of 0.05 moves 5\% of the way from CatBoost to B. It does not imply a 5\% reduction in error. Values are rounded for reading. All decisions used unrounded differences.
+
+\begingroup
+\setlength{\tabcolsep}{2pt}
+\fontsize{9.1}{11.4}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Catalogue & s & CatBoost & Mixture & Pool & B & Step of 0.05\\
+\midrule
+\textbf{GEOFON} & 1 & 0.4921 / 1.5183 & 0.5752 / 1.7174 & 0.5760 / 1.6698 & 0.5643 / 1.3508 & 0.4920 / 1.5095 \\
+ & 3 & 0.4200 / 1.1969 & 0.5108 / 1.5264 & 0.5107 / 1.4765 & 0.4767 / 1.0876 & 0.4200 / 1.1908 \\
+ & 5 & 0.3910 / 1.0024 & 0.4834 / 1.4317 & 0.4802 / 1.3666 & 0.4400 / 0.8955 & 0.3909 / 0.9962 \\
+\addlinespace[4.5pt]
+\textbf{N. Chile} & 1 & 0.2380 / 1.4431 & 0.2488 / 2.2679 & 0.2502 / 2.1032 & 0.2400 / 1.3717 & 0.2375 / 1.4395 \\
+ & 3 & 0.2038 / 0.9655 & 0.2207 / 2.1505 & 0.2184 / 1.7600 & 0.2072 / 0.8846 & 0.2032 / 0.9570 \\
+ & 5 & 0.1965 / 1.1990 & 0.2182 / 2.1362 & 0.2152 / 1.6937 & 0.2022 / 0.6454 & 0.1958 / 1.1677 \\
+\addlinespace[4.5pt]
+\textbf{INSTANCE} & 1 & 0.3788 / 1.2599 & 0.3772 / 1.7739 & 0.3752 / 1.6605 & 0.3712 / 0.8526 & 0.3771 / 1.2332 \\
+ & 3 & 0.3548 / 1.1593 & 0.3494 / 1.6143 & 0.3431 / 1.4998 & 0.3396 / 0.6796 & 0.3522 / 1.1316 \\
+ & 5 & 0.3334 / 0.9927 & 0.3371 / 1.5729 & 0.3284 / 1.4558 & 0.3200 / 0.5304 & 0.3307 / 0.9647 \\
+\addlinespace[4.5pt]
+\textbf{STEAD} & 1 & 0.2932 / 0.8304 & 0.3208 / 1.3757 & 0.3215 / 1.2553 & 0.2982 / 0.6093 & 0.2923 / 0.8156 \\
+ & 3 & 0.2688 / 0.8018 & 0.2838 / 1.2983 & 0.2792 / 1.1310 & 0.2693 / 0.4179 & 0.2672 / 0.7766 \\
+ & 5 & 0.2506 / 0.7879 & 0.2699 / 1.2920 & 0.2633 / 1.1069 & 0.2505 / 0.3983 & 0.2490 / 0.7639 \\
+\addlinespace[4.5pt]
+\textbf{Taiwan CWA} & 1 & 0.4982 / 0.9521 & 0.5112 / 1.0944 & 0.5116 / 1.0952 & 0.4967 / 0.9653 & 0.4968 / 0.9520 \\
+ & 3 & 0.4298 / 0.7632 & 0.4524 / 0.8731 & 0.4517 / 0.8912 & 0.4315 / 0.7704 & 0.4285 / 0.7627 \\
+ & 5 & 0.4074 / 0.7178 & 0.4339 / 0.8290 & 0.4341 / 0.8445 & 0.4105 / 0.7252 & 0.4061 / 0.7171 \\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+\sub{How many sequences contribute high labels?}
+\smallnote{High means the recorded magnitude reaches the threshold. Empty counts refer to calibration halves without any high observations in the primary partition. Group counts repeat across deadlines.}
+\begingroup
+\fontsize{9.3}{11.6}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Catalogue & Cutoff & Recordings & High rows & High groups & All groups & Empty\\
+\midrule
+\textbf{GEOFON} & 7 & 31,020 & 562 & 46 & 1,564 & 0 / 10 \\
+\textbf{N. Chile} & 6 & 505,666 & 103 & 8 & 7,774 & 5 / 10 \\
+\textbf{INSTANCE} & 5 & 1,159,249 & 1,757 & 11 & 19,460 & 3 / 8 \\
+\textbf{STEAD} & 5 & 996,894 & 1,676 & 456 & 145,128 & 0 / 10 \\
+\textbf{Taiwan CWA} & 5 & 1,189,768 & 82,763 & 103 & 700 & 0 / 10 \\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+\sub{A gain at the boundary is fragile}
+With coefficients fixed, all 15 tail gains kept their sign after each sequence omission. Overall MAE exceeded at least one remaining reference in 262,104 of 523,878 omissions. When the full signed sum is zero, deleting group $i$ leaves the negative of that group's contribution. Every omission can pass only if every contribution is zero.
+
+\callout{paler}{\textcolor{rust}{Threshold costs}}{On INSTANCE at five seconds, misses fell from 1,453 to 334 while false positives rose from 176 to 8,604. False positives increased in 13 of 15 cases. These are already detected earthquake recordings. Live alert performance remains unknown.}
+\source{\csvlink{verification}{Omission checks and threshold counts}\quad / \quad\empref}
+\newpage
+
+\kicker{04\quad / \quad APPLICATION CHECK}
+\titleline{Ten cases fall outside the theory}
+The proof that follows needs assumptions about how often large outcomes occur and how costly it is to switch predictors. Before attempting to estimate any group effects, we can check a necessary condition using the published errors alone.
+
+\sub{A necessary range}
+Write $O_b,O_f$ for the overall MAEs of CatBoost and full B. Let $T_b$ be CatBoost's tail MAE and $\pi$ the fraction of high observations. Allow every recording to switch. Provided $T_b>0$, both versions of the sample guarantee require
+\[
+-\frac{1914}{635}\ \le\ Z=\frac{O_f-O_b}{\pi T_b}\ \le\ \frac{53}{30}.
+\]
+The limits are approximately $-3.0142$ and $1.7667$. They apply regardless of group count, grouping, scale and source distribution. Restricting eligibility to a subset of the disagreements would change the comparison.
+
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Catalogue & $Z$ at 1 s & $Z$ at 3 s & $Z$ at 5 s & Result\\
+\midrule
+\textbf{GEOFON} & \bad{2.625} & \bad{2.613} & \bad{2.695} & Above in all three \\
+\textbf{N. Chile} & \bad{6.965} & \bad{17.366} & \bad{23.298} & Above in all three \\
+\textbf{INSTANCE} & \bad{-4.005} & \bad{-8.644} & \bad{-8.923} & Below in all three \\
+\textbf{STEAD} & \bad{3.634} & 0.405 & -0.139 & Above at 1 second \\
+\textbf{Taiwan CWA} & -0.024 & 0.032 & 0.061 & Undecided \\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\smallnote{\bad{Rust} falls outside the necessary range. Values use the aggregate score file. Repeating the comparison with every five-decimal control value allowed half a unit of rounding in its last digit leaves the same verdicts.}
+
+\sub{Why this follows}
+Use the notation on page 6. In the set of groups with source high mass $a_i>\eta$, let $v$ be its share of the $K$ groups and $\rho$ its share of all high source outcomes. The maximum possible $a_i$ is $5/2$. Consequently
+\[
+v\ge v_*=\frac{1-\eta}{5/2-\eta},\qquad
+\rho\ge 1-\eta(1-v)\ge\rho_*=\tfrac52 v_* .
+\]
+A full switch on this set saves at least $h\rho$ in tail MAE. It cannot save more than $T_b$. For a full switch everywhere, the cost bounds give
+\[
+-3\le\frac{O_f-O_b}{\pi h}\le3-(3+\gamma)v_*.
+\]
+Using $h/T_b\le1/\rho_*$ gives $[-3,53/30]$ in Class I and $[-1914/635,2177/1270]$ in Class II. Both endpoints of each interval are attainable in constructed examples.
+
+\callout{paler}{\textcolor{rust}{What failed}}{Seven cases show too much ordinary deterioration. At all three INSTANCE deadlines, B actually improves ordinary MAE more than the assumed absolute cost limit permits. This is a weakness of the assumption. The five remaining cases pass only a necessary check.}
+\source{\scoperef\quad / \quad\csvlink{ceiling}{Underlying scores}\quad / \quad\theoryref}
+\newpage
+
+\kicker{05\quad / \quad IDENTIFICATION}
+\titleline{When averages hide the right decision}
+This example uses invented populations. Both start by predicting zero. The high threshold is one. At four positive scores, a forecast can move upward by any amount between zero and one. The following diagram shows the probability of each score conditional on a high outcome.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab in {4/0.2,7/0.4,10/0.6,13/0.8}{
+\node[slate,font=\sffamily\small\bfseries] at (\x,2.46) {\lab};
+\fill[rulec!30] (\x-1.36,1.23) rectangle ++(2.72,.88);
+\fill[rulec!30] (\x-1.36,.19) rectangle ++(2.72,.88);
+}
+\node[anchor=east,ink,font=\sffamily\bfseries] at (2.25,1.67) {World A};
+\node[anchor=east,ink,font=\sffamily\bfseries] at (2.25,.63) {World B};
+\node[anchor=east,slate,font=\sffamily\small] at (2.25,2.46) {Score};
+\foreach \x in {4,13}{
+\fill[teal!24] (\x-1.36,1.23) rectangle ++(2.72,.88);
+\node[teal,font=\sffamily\bfseries] at (\x,1.67) {50\%};
+\node[slate,font=\sffamily] at (\x,.63) {0\%};}
+\foreach \x in {7,10}{
+\fill[teal!24] (\x-1.36,.19) rectangle ++(2.72,.88);
+\node[teal,font=\sffamily\bfseries] at (\x,.63) {50\%};
+\node[slate,font=\sffamily] at (\x,1.67) {0\%};}
+\end{tikzpicture}
+\end{center}
+
+Let the high frequency satisfy $0<p\le1/3$. Each positive score has probability $2p/3$. Its high outcomes are uniform on $[1,2]$. In addition, each score has probability mass $p/24$ on a uniform background $[-1,1]$. Fill the rest with negative outcomes uniform on $[-1,0]$. Remaining probability is at score zero with negative outcomes and no movement.
+
+\sub{Same error curves, opposite actions}
+The score marginals and label marginals agree. Even the outcome distribution in each half of the positive score range agrees. For every fixed blend $s$ times the score, both worlds have high MAE saving $s/2$ and ordinary increase $p(s/4+s^2/40)$.
+
+Move by one at the two scores containing high outcomes. In the correct world this saves one unit of high MAE and lowers overall MAE by $17p/24$. In the other world it saves nothing and raises overall MAE by $31p/24$. For any shared action, averaging its ordinary changes over both worlds forces a positive increase unless every movement is zero.
+
+\callout{paper}{\textcolor{teal}{Exact price}}{To save $0\le g\le1$ units of tail MAE in both worlds, the smallest possible worst ordinary increase is $p(g/2+g^2/12)$. At the 5\% target, $g=0.075$ and the increase is $243p/6400$. It remains positive for every $p>0$.}
+
+\sub{If only one of these two known worlds is real}
+An observed high identifies the world. Without one, the balance of inner and outer negative labels still carries information. A likelihood test with fair tie breaking has optimal worst-case error by symmetry. For $p=0.001$ it falls from 5.000825\% at 1,320 independent observations to 4.992903\% at 1,321. The latter is the first count below 5\%. The calculation was verified with integer arithmetic and a separate binomial mixture.
+\smallnote{This number concerns the two specified laws and a zero ordinary allowance. Multiple stations observing one earthquake are not independent draws from those laws.}
+\source{\doclink{direction-measurements}{Original two-law example}\quad / \quad\theoryref}
+\newpage
+
+\kicker{06\quad / \quad CONDITIONAL RESULT}
+\titleline{When rare examples can be sufficient}
+Freeze a baseline $b$, alternative $f$, and $K\ge2$ eligible groups determined by the prediction inputs. Use $q_i\in[0,1]$ to predict $(1-q_i)b+q_i f$ in group $i$. Keep $b$ in an optional group 0. Learn a single vector $q$ from independent observations at one source. It must work in each of $J$ future environments without target labels.
+
+\sub{What has to transfer}
+Let $H$ denote a truly high label, $p=P_{\rm src}(H)$ and $a_i=K P_{\rm src}(I=i\mid H)$, where $I$ is the group. Assume $0<p\le1/3$, $\sum_i a_i=K$ and $0\le a_i\le5/2$. Thus the group ranking reflects how many of the source's high outcomes occur in each group. No high source outcomes are outside the eligible groups.
+
+For each target let $\pi=P(H)>0$ and $h>0$ be a fixed common MAE unit. With $\ell_v=|Y-v(X)|$, define the cost of a full switch and its high saving in group $i$ by
+\[
+C_i=\frac{K}{\pi h}E[{\bf1}_{I=i}(\ell_f-\ell_b)],\qquad
+R_i=\frac{K}{h}E[{\bf1}_{I=i}(\ell_b-\ell_f)\mid H].
+\]
+Require $|C_i|,|R_i|\le3$. For each nonempty $S_t=\{i:a_i\ge t\}$ with $t>\eta$, every target must satisfy both aggregate margins
+\[
+\sum_{i\in S_t} C_i\le-\gamma|S_t|,\qquad
+\sum_{i\in S_t}R_i\ge\sum_{i\in S_t}a_i.
+\]
+Use either Class I with $(\eta,\gamma)=(0,1/12)$ or Class II with $(1/128,1/4)$. Ties stay together. One group's switch can be costly if the whole selected set does well. The assumptions require separate evidence. They cannot be learned from the source high counts alone.
+
+\sub{Worst-case sample size}
+For $0<g,\delta\le1/4$, demand a policy whose population overall MAE is no higher than $b$ and whose high MAE falls by at least $gh$ in every target, with probability at least $1-\delta$. Up to universal constant factors, the necessary and sufficient number of independent source observations is
+\[
+\boxed{\displaystyle n_*=\Theta\left(\frac{Kg+\log(1/\delta)+\min\{K,\log J\}}{p}\right).}
+\]
+The upper bound only uses the groups visited by high outcomes. The lower bound allows all observed features and continuous labels. It holds even when the targets have the same group and outcome marginals as the source and differ from it by at most $p/5$ in total variation.
+
+\callout{paper}{\textcolor{teal}{Scope}}{The comparison is against one baseline and the gain is absolute. A 5\% relative gain against the best of three reference methods at every deadline requires additional evidence.}
+\source{\theoryref\quad / \quad\scoperef}
+\newpage
+
+\kicker{07\quad / \quad WHY THE UPPER BOUND WORKS}
+\titleline{Count visits to groups in batches}
+For a specified gain $g$, confidence level $1-\delta$ and number of environments $J$, choose
+\[
+m=\lceil4Kg\rceil,\quad L=\min\{2J,2^K\},\quad
+B=\left\lceil\frac{31752\log((1+L)/\delta)}{m}\right\rceil,\quad M=mB.
+\]
+From $n\ge2M/p$ source observations take the first $M$ high outcomes. Return the baseline if too few arrive. Otherwise split the retained group IDs into $B$ batches of size $m$. Set $q_i$ to the fraction of batches in which group $i$ appears at least once.
+
+\sub{1\quad Why taking the first high observations works}
+Condition on the full pattern of high indicators. Given enough highs, the retained groups are independent with probabilities $a_i/K$, regardless of that pattern. The probability of insufficient highs is at most $e^{-M/4}$ by the binomial lower-tail bound.
+
+\sub{2\quad Why the aggregate margins are enough}
+The chance of seeing group $i$ at least once in a batch is $w_i=1-(1-a_i/K)^m$. It increases with $a_i$ and satisfies
+\[
+\frac{ma_i}{K+ma_i}\le w_i\le \frac{ma_i}{K}.
+\]
+On $a_i>\eta$, the weights are a nonnegative combination of indicators of the sets $S_t$. The expected number of groups hit above the cutoff is at least $2(1-\eta)m/7$, since $m\le K$ and $a_i\le5/2$. At most $\eta m$ hits in expectation are below or at the cutoff. Thus
+\[
+\sum_i w_iC_i\le -2\gamma(1-\eta)m/7+3\eta m\le -m/42 .
+\]
+Also $w_i\ge(m/K)(1-e^{-a_i})$ by concavity, and $xe^{-x}\le1/e$. The aggregate high saving is at least
+\[
+\sum_i w_iR_i\ge m(1-1/e)-(3+\eta)\eta m\ge m/2.
+\]
+
+\sub{3\quad Why one policy can cover several targets}
+Let $\Delta_i=B(q_i-w_i)$. For fixed $v\in[-3,3]^K$ the sum $v\cdot\Delta$ is centered. Replacing one high ID changes at most two group hits, so it changes the sum by at most six. Bounded differences gives a chance at most $e^{-M/31752}$ of exceeding $M/42$.
+
+Check the $2J$ vectors $C,-R$ or all $2^K$ corners of the box, whichever is fewer. The maximum over corners is $3\sum|\Delta_i|$. Counting insufficient highs, failure is at most $(1+L)e^{-M/31752}\le\delta$. Convexity of absolute loss bounds ordinary change above by $\pi h\sum q_iC_i/K$ and tail saving below by $h\sum q_iR_i/K$. The margins then give the claim.
+
+\smallnote{For 100 groups, one target, $g=0.075$, $\delta=0.05$ and $p=0.001$, the sufficient construction uses 130,020 highs or 260,040,000 source observations. Its conservative constants preclude a practical data recommendation.}
+\source{\theoryref\quad / \quad\href{https://web.stanford.edu/class/stats300b/Slides/06-concentration.pdf\#page=25}{Bounded differences}}
+\newpage
+
+\kicker{08\quad / \quad WHY LESS DATA CAN FAIL}
+\titleline{Three obstacles to a shared policy}
+\sub{A continuous family with hidden group assignments}
+Use a zero baseline and a unit challenger. Give each eligible group mass $8p/(3K)$. Assign high, background and negative components from page 5 with respective joint masses $pz_i/K$, $p/(6K)$ and $p(5/2-z_i)/K$. The vector $z$ has mean one and entries in $[0,5/2]$. Group zero takes the remaining negative mass. Write $u=K^{-1}\sum q_i$. Integrating the three components gives tail saving $G$ and ordinary increase $pD$ with
+\[
+G=K^{-1}\sum z_iq_i,\qquad
+D=\tfrac52u-2G+\tfrac1{12K}\sum q_i^2.
+\]
+Any success needs $u>0$ and $G\ge\max\{g,5u/4\}$. At the source place $(2,0)$ or $(0,2)$ by independent fair signs in $r=\lfloor K/2\rfloor$ pairs. An unpaired group gets one. For Class II replace each value $z$ by $\eta+(1-\eta)z$, so every eligible group can have high events.
+
+\sub{Gain and confidence}
+For a fixed action, $G-u$ is a sum of independent fair signs with squared coefficients summing to at most $u/K$. Exponential moments bound its success probability by
+\[
+\exp[-K\max\{g-u,u/4\}^2/(2u)]\le e^{-Kg/40}.
+\]
+The count of eligible rows is $N\sim\mathrm{Bin}(n,8p/3)$. Conditional on the group IDs and independent simulation coins, all outcomes can be generated using at most $N$ signs. A learner can therefore produce at most $2^N$ outputs under that conditioning. A union bound gives $1-\delta\le(1+8p/3)^n e^{-Kg/40}$. On $N=0$ complementary signs cannot both succeed, giving $\delta\ge(1-8p/3)^n/2$. Together these force order $(Kg+\log(1/\delta))/p$ observations.
+
+\sub{Many environments}
+Before sampling, a target may mask at most $r/10$ pairs. For a mask $F$, replace their two entries by zero and raise each unmasked active entry to $2r/(r-|F|)$ before applying the same smoothing. The aggregate source upper sets retain their total high mass. Each target obeys both margins and lies within total variation $p/5$ of the source.
+
+Set $s=\min\{\lfloor r/20\rfloor,\lfloor\log J/\log(20e)\rfloor\}$. For $s>0$, split the pairs into $20s$ nearly equal buckets. All unions of $s$ buckets need at most $(20e)^s\le J$ masks, each of size at most $r/10$. For $s=0$ use the empty mask. When $N\le s$ one mask covers all observed pairs. Complementing the unseen signs gives average gain at most $10u/9$, below $5u/4$ for a nonzero action. At least half fail.
+
+If $n\le3(s+1)/(32p)$ then $P(N\le s)\ge3/4$, so joint failure is at least $3/8$. The resulting $\min\{K,\log J\}/p$ term completes the lower order.
+\source{\theoryref\quad / \quad\doclink{correction-claims}{Bounds selected for verification}}
+\newpage
+
+\kicker{09\quad / \quad LIMITED ACCESS}
+\titleline{What can a data holder tell us?}
+A site might release approved development summaries while keeping paired outcomes inside a controlled environment. Returning one number can still require many labeled observations. Use the full family on page 8 with all mean-one vectors $z$ in $[0,5/2]^K$. The special restriction to binary pair signs is lifted.
+
+\sub{Exact expectations}
+A deterministic strategy may request expectations of known functions of the score and outcome. Each reply is affine in the hidden vector once its query is fixed. Finding any positive safe gain whenever one exists requires exactly $K-1$ such measurements.
+
+Follow the replies at the all-ones vector. With fewer than $K-1$ measurements, the answer rows and the sum constraint have a common nonzero null vector. Scale and orient it to have maximum absolute value one and one entry equal to $+1$. Adding it to the center leaves every adaptive reply unchanged. The center forces zero movement. The alternative has a group of value two where moving by one helps both metrics. Conversely, $K-1$ masses determine the last by subtraction.
+
+If the last group is known to maximize the high mass, one query suffices. Checking that promise over the full class again requires $K-1$. At two groups there is no saving.
+
+\sub{Finite messages}
+Suppose each individual world can save one unit of high MAE while lowering ordinary MAE by at least $p/16$. This is equivalent to at most $3K/4$ positive high masses. For $0<g\le1$ and $0\le\delta\le1/4$, the following orders describe two different channels. Public random coins are allowed. Write $d=\log(1/\delta)$, interpreted as infinity for zero failure.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.51\linewidth}p{.42\linewidth}@{}}
+\toprule
+\textbf{Information available} & \textbf{Worst-case requirement}\\
+\midrule
+Site sees the whole population and chooses the fixed-length message & $\Theta(1+Kg+\log_2(1+\min\{K,d\}))$ bits\\[6pt]
+Analyst selects an index and receives one reply about that group & $\Theta(\min\{K,Kg+d\})$ replies\\
+\bottomrule
+\end{tabular*}
+\end{center}
+With $g=1/K$ and no failures allowed, a knowledgeable encoder needs order $\log K$ bits. An analyst checking groups one at a time needs order $K$ replies. For fixed positive gain both costs are linear in $K$. The appendix proves the orders, including precision checks and the difference between arbitrary advice and local replies.
+
+\callout{paper}{\textcolor{teal}{Practical limit}}{The earthquake project already has paired forecasts and outcomes. Information limits on an outside analyst cannot explain the original 4/15 result. Neither channel offers a privacy guarantee.}
+\source{\commref\quad / \quad\href{https://docs.opensafely.org/outputs/requesting-file-release/}{OpenSAFELY output review}\quad / \quad\doclink{correction-priority}{Prior work}}
+\newpage
+
+\kicker{10\quad / \quad DECISION RECORD}
+\titleline{What ends here, and what could restart}
+\sub{The decision was made before the proof work}
+The protocol was frozen before computing the new scores. The 14-hour budget began at 15:12 IST on 26 December 2026. At 15:29 IST the best possible two-fraction result missed the 10-case threshold by one. This ended the empirical route. The separate proof check had a three-hour limit ending at 18:29 IST.
+
+\textbf{Skipped by design.} No new correction was trained. No fitted control search, additional partition scoring or new chronological transfer test followed the failure. Prior evaluations of online news, metro traffic, gas turbine emissions and Beijing air quality were reused only to check the existing evidence. All five earthquake catalogues were already development data.
+
+\textbf{No extension.} The original stop was 05:12 IST on 27 December. One further block of at most four hours required explicit approval and one decisive unresolved verification question under the frozen rules. There is no rolling renewal. No extension is recommended.
+
+\sub{Publication assessment}
+The sign-dependent blend is a two-input \href{https://ikojadin.perso.univ-pau.fr/kappalab/pub/GraKojMeyEJOR2007.pdf}{Choquet integral}. Absolute-loss fitting by \href{https://www.sciencedirect.com/science/article/pii/S0165011408003394}{linear programming} and risk control over candidate rules through \href{https://arxiv.org/abs/2210.07913}{Pareto Testing} have substantial precedent. The result provides no basis for treating the correction itself as new.
+
+The candidate theory contribution is the matching rate for a shared policy with fixed aggregate conditions and an explicit price for many unseen targets. It needs independent scrutiny against \href{https://www.jmlr.org/papers/v7/scott06a.html}{minimum-volume sets}, \href{https://arxiv.org/abs/2002.04747}{transfer rates} and \href{https://arxiv.org/abs/2210.12529}{multi-distribution learning}. The construction is mathematically narrow. It lacks a validated application and a settled priority claim.
+
+\sub{One possible future test, subject to a separate decision}
+Only reopen if an independently trained, frozen single-station waveform representation is available from the same time-limited input, with enough independent high-event sequences for an unseen evaluation. Compare one challenger against CatBoost given those same features and the two original references. Lock the data, groups, chronology and uncertainty checks first. Score once. Keep the original 15/15 requirement and at least ten 5\% reductions. If either fails or evidence is too sparse, close the direction without retuning.
+
+\callout{paper}{\textcolor{teal}{Verification}}{All 28 focused checks and all 1,556 local project tests passed. The audit verified 1,358 frozen entries, reconciled 1,920 scores and 9,281 comparisons, and rebuilt 1,455 saved scores. Automated review found no remaining actionable issue. Independent scientific review is still needed.}
+\source{\firstref\quad / \quad\doclink{correction-priority}{Prior-work review}\quad / \quad\empref\quad / \quad\theoryref\quad / \quad\prref}
+\end{document}
