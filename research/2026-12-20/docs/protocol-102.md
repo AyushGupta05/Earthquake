@@ -1,0 +1,7 @@
+# P102. An allowance measured in missed magnitude
+
+21 December 2026 at 05:53 UTC. The P101 exact comparison leaves very little gain in historical tests. P98 is much stronger in practice, but protects only selected scale changes on the fitted law. I have seen their results across the five original datasets and the three available 15-network retraining pilots. The single-swap P99 archive is available only on GEOFON and Chile.
+
+For each nondecreasing transformation of the response and nonnegative nondecreasing price on the response, allow the new absolute error to exceed the incumbent by at most a specified fraction of the incumbent's **underprediction** in that same unit, with the same weights and prices. Require this against the earlier event coverage family and label replacement model. Treat nonincrease of ordinary MAE as a separate constraint. The allowance has no operational significance.
+
+Characterize a path of rules indexed by this fraction. Determine whether one can issue the greatest feasible correction for all possible pairs simultaneously. Bound the number of distinct answers on the whole path for n observations. Try to find matching examples even under simple event weights. Test the solver on small instances using exact rational comparison, the previous zero-allowance solver and independent checks of the resulting margins. Investigate whether greater flexibility can resolve the loss of movement seen in P101. Keep the real-data protocol separate.

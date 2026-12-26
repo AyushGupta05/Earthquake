@@ -1,0 +1,19 @@
+# Exploratory extension fixed before the remaining catalogues
+
+Written 20 December 2026 at 12:14 UTC. The historical models on northern Chile and GEOFON and new, smaller GEOFON models informed this design. Historical reports for all five were known. Waveform retrieval for Italy, STEAD, Taiwan and northern California was incomplete. These are development choices. Protocols 01–04 and their results remain in place.
+
+## Motivation and selection history
+
+With the newly trained GEOFON networks, P2 and P3 increased 1 s MAE by about 0.00070. Their initial empirical slopes were positive. No positive scalar shrinkage could repair that cell. Simpler views, reduced movement, sign estimation and relative probability uncertainty were explored. Keep the screens in the results. The three development settings contain two evaluations of the same earthquake catalogue.
+
+**Control F.** Take the 47th percentile from the equal pool of mix, mixgr and mixdgr using all three seeds for each. Clip to the protected interval and the M3.95 margin in P2. This uses nine networks. It performed best by worst mean change among the first view comparisons, with small improvements on high labels.
+
+**P4.** Estimate a new probability \(c_*\) for \(Y\le r\) and keep both conditional shapes of the original equal pool. Fit the sign model on the original fold's in-sample training panel with its inverse inclusion weights. Do not use the test fold, its prevalence or its outcomes. Use the fixed logistic offset, eleven features and normalized ridge penalty of 0.02 in signs.py. Treat \(c_*\) as the nominal anchor. Put the density-ratio band \([0.88,1/0.88]\) on the conditional positive excess size only. Fit a new price as in protocol 02 with 0.25 expenditure and the same guard. Also report 0 and 0.10 and the simpler controls in anchor_audit.py. These variants improved the development high-label scores, but P4 increased extreme-error CVaR in several cells and raised false crossings of the higher magnitude threshold.
+
+The within-fold cross-calibration variant in sign_audit.py partitions the test sequences and requires additional labeled calibration data. It is a **separate diagnostic**, excluded from P4 and P5. Actual label access for P4 is confined to the training partition of the same underlying neural model. In-sample estimation can still overfit.
+
+**P5.** For a conservative change use F. Each further increment requires the two procedures P3 and P4 to agree it is justified. In symbols \(a_5=\max(a_F,\min(a_3,a_4))\). Both procedures see the same underlying forecasts. We make no statistical independence claim. The rule combines these decisions point by point. Its interval and alarm guarantees follow from membership in the same interval. It does **not** inherit either model-cost constraint. Also measure the version preserving the higher thresholds, either added rule alone with F, the lower of P3 and P4, the ordinary median of the three, and two reduced-movement alternatives. The development screen included these constructions or their components. The free control and P5 met both the stricter mean and continuous CVaR criteria in all nine development cells when inspected. Evaluation over those cells alone cannot establish generalization.
+
+## Scorecard
+
+Test F, P4 and P5 with the unrounded comparisons of protocols 01–02, separately reporting the 9 remaining historical comparisons. Report P5 and F on the additional CVaR criterion of protocol 04. Report California M5 separately. No change to the existing primary test or its archive reproduction checks. CVaR calculations refer to error magnitude. High-label MAE calculations refer to magnitude of the earthquake. Missing rare labels, a zero update or an increase of 0.00001 is never a strict joint win. A later method must be identified separately.

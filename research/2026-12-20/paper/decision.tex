@@ -1,0 +1,87 @@
+% A working paper. Compile with Tectonic or a recent TeX Live.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,top=24mm,inner=29mm,outer=29mm,bottom=25mm,headheight=13pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{9B4126}
+\definecolor{muted}{HTML}{475D69}
+\definecolor{mist}{HTML}{E8F3F0}
+\definecolor{linecolor}{HTML}{C9D9D9}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={When can a forecast improve rare-target MAE?},
+pdfsubject={Constrained regression and earthquake magnitude estimation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}Rare-target regression \quad / \quad Decision and gain}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}Working paper \quad 23 December 2026}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrule}{\color{linecolor}\hrule height .45pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.02}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheoremstyle{result}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\mae}{\mathrm{MAE}}
+\newcommand{\cvar}{\mathrm{CVaR}}
+\newcommand{\class}{\mathcal C}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\note}[1]{{\color{muted}\small #1\par}}
+\newcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\sub}[1]{\par\addvspace{5pt}\strong{#1}\quad\ignorespaces}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\sffamily\color{ink}#1}{#1}}}
+\newcommand{\appsect}[1]{\clearpage\sect{#1}}
+\newcommand{\smallurl}[2]{\href{#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/codex/earthquake-tail-study/research/2026-12-20/#1}{#2}}
+\definecolor{haze}{HTML}{F5F7F8}
+\definecolor{tile}{HTML}{FAEDE6}
+\newcommand{\J}{\mathbf 1_{\{Y\ge0\}}}
+\newcommand{\tfracbar}{\rule{\linewidth}{.35pt}}
+\newcommand{\pair}[2]{#1\kern.12em{\color{muted}/}\kern.12em#2}
+\newcommand{\brief}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1\par}}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{sea}#1\par}}
+\newcommand{\pagepart}[1]{\clearpage\sect{#1}}
+\newcommand{\mini}[1]{\vspace{3pt}\par{\small\color{muted}#1\par}}
+\newcommand{\figlab}[2]{\par\vspace{2pt}{\small\color{muted}\textbf{#1}\enspace #2\par}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\twoline}[2]{\shortstack{#1\\#2}}
+\newcommand{\CR}{\mathrm{CRPS}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\feas}{\mathcal F}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Act}{\mathcal A}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\HH}{H^{*}}
+\newcommand{\pp}{\mathrm{pp}}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{document}
+\input{decision-intro}
+\input{decision-theory}
+\input{decision-method}
+\input{decision-audit}
+\input{decision-evidence}
+\input{decision-sources}
+\input{decision-proofs}
+\input{decision-audit-proof}
+\input{decision-detail}
+\end{document}

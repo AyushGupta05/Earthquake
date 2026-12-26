@@ -1,0 +1,210 @@
+"""P173. Evaluate conditional covariance control at the same 28 numerical tasks."""
+import argparse
+from pathlib import Path
+from time import monotonic
+
+import numpy as np
+import pandas as pd
+from threadpoolctl import threadpool_limits
+import torch
+
+from experiments import exchange_numeric as base
+from experiments.frontier import wmed
+from experiments.ird_fit import selected,signature
+from experiments.ird_split import indices, read, split, REPEATS
+from experiments.lattice_rule import RATIOS
+from experiments.restart_gains import Panel, NAMES
+from experiments.projection import UniformBins
+from experiments.edge_numeric import aggregate, ADDED
+
+
+def trial(prob,sign,cut,y,train,cal,test,group,samples,seed,fold):
+    oriented = sign*y
+    lo,hi = oriented[train].min(),oriented[train].max()
+    cutoff = np.quantile(oriented[train],cut)
+    scale = (hi-lo)/10.
+    t,yy = (cutoff-lo)/scale,(oriented-lo)/scale
+    high = oriented>=cutoff
+    if np.any(high!=(yy>=t)):
+        raise ArithmeticError("Transformed cutoff broke a tie")
+
+    def menu(idx):
+        f = UniformBins(prob[1][idx,::sign],lower=-.05)
+        r,h = [UniformBins(prob[i][idx,::sign],lower=-.05).quantile(.5) for i in (0,2)]
+        p = f.quantile(.5)
+        return f,np.column_stack((r,p,h,(p+h)*.5,wmed(f,t,RATIOS)))
+
+    f,q = menu(cal)
+    width = ((f.quantile(.9)-f.quantile(.1))/2.563).clip(.04,1.25)
+    design = Panel.from_bins(f,q,yy[cal],t)
+    post = design.prior.expected
+    _,predict = menu(test)
+    for budget,rep,i in samples:
+        sel = cal[i]
+        seq = group[sel]
+        count = np.unique(seq).size
+        gains,state = base.estimates(yy[sel],seq,q[i],width[i],t,post[i])
+        draw,report = design.part(i).apply(q[i],yy[sel],t,seq,np.ones(len(sel)),
+                                          [154,seed,fold,count,rep])
+        for key,ref in (("direct","P145_observed"),("model","posterior")):
+            np.testing.assert_allclose(draw.pop(key),gains[ref],rtol=1.e-9,atol=1.e-10)
+        def alias(k):
+            if k.startswith("P153"):
+                return k
+            return "P172" if k=="main" else "P172_"+k
+        extra = {alias(k):z for k,z in draw.items()}
+        info = dict(cut=cut,direction="high" if sign>0 else "low",budget=budget,
+                    replicate=rep,n=len(test),n_high=high[test].sum(),
+                    cal=len(sel),cal_groups=count,cal_high=high[sel].sum(),
+                    ordinary=state["ordinary"],high=state["high"],single=state["single"])
+        results = list(measure({**gains,**extra},yy[test],high[test],predict))
+        yield [dict(**info,**row) for row in results],[dict(**info,**v) for v in report]
+
+
+def measure(est,y,high,q):
+    """Ordered-pair MSE includes the diagonal. Check decisions in prediction space."""
+    truth = base.observed(y,high,q)
+    primary = base.readout(q,q[:,0],base.select(est["P172"]))
+    for item in base.assess(est,y,high,q):
+        name = item["method"]
+        pair = (np.nan,np.nan)
+        if name in est:
+            pair = 2.*np.var((est[name]-truth)/10.,axis=1)
+            other = base.readout(q,q[:,0],base.select(est[name]))
+        else:
+            other = q[:,base.FIXED.index(name)]
+        changed = float(np.any(np.abs(primary-other)>1.e-9))
+        yield dict(**item,pairs=pair[0],pairs_high=pair[1],changed=changed)
+
+
+def run(row,root):
+    frame = read(root,row.dataset)
+    x,y = frame.iloc[:,1:].to_numpy("f4"),frame.iloc[:,0].to_numpy(float)
+    scores,logs = [],[]
+    for seed in REPEATS:
+        folds,group = split(x,seed)
+        for j in range(5):
+            tr,va,te = indices(folds,j)
+            path = root/"forecasts"/row.dataset/f"r{seed}_f{j}.npz"
+            with np.load(path) as z:
+                if (z["digest"].item()!=signature(x,y,tr,va,te,seed,j)
+                        or float(z["low"])!=y[tr].min() or float(z["high"])!=y[tr].max()):
+                    raise ValueError("Incompatible forecast input")
+                prob = [z[k] for k in base.FIXED]
+                if any(a.shape!=(len(x),101) for a in prob):
+                    raise ValueError("Wrong forest grid")
+            meta = dict(dataset=row.dataset,family=row.family,seed=seed,fold=j)
+            samples = list(base.panels(group[va],seed,j))
+            for sign in (1,-1):
+                for cut in base.TARGETS:
+                    for a,b in trial(prob,sign,cut,y,tr,va,te,group,samples,seed,j):
+                        scores.extend({**meta,**item} for item in a)
+                        logs.extend({**meta,**item} for item in b)
+    z = pd.DataFrame(scores)
+    n = 9+len(NAMES)-2
+    counts = z.groupby(["budget","method","seed","cut","direction"])
+    if (len(counts)!=3*n*2*2*2 or len(z)!=n*17*2*2*2*5
+            or any(len(v)!=5*(1 if k[0]=="full" else 8)
+                   or v.n.sum()!=row.rows*(1 if k[0]=="full" else 8)
+                   for k,v in counts)):
+        raise ValueError("Unbalanced task evaluation")
+    return z,pd.DataFrame(logs)
+
+
+def direct(z):
+    """Matched directions, requiring both conditional MAEs to be defined."""
+    rows = []
+    for key,v in z.groupby(base.CONDITIONS):
+        a = v[v.method=="P172"].set_index(base.TASK).sort_index()
+        for name,m in v.groupby("method"):
+            b = m.set_index(base.TASK).sort_index()
+            pd.testing.assert_index_equal(a.index,b.index)
+            valid = a.tail_mae.notna()&b.tail_mae.notna()
+            gain = (a.mae<=b.mae)&(a.tail_mae<b.tail_mae)
+            loss = (a.mae>=b.mae)&(a.tail_mae>b.tail_mae)
+            out = dict(**dict(zip(base.CONDITIONS,key)),reference=name,
+                       wins=gain.sum(),losses=loss.sum(),valid=valid.sum(),
+                       family_win=base.balanced(gain,valid),family_loss=base.balanced(loss,valid))
+            for metric in ("mae","tail_mae","mse","mse_high","pairs","pairs_high"):
+                delta = a[metric]-b[metric]
+                out.update({metric+"_n":delta.count(),metric+"_delta":delta.mean(),
+                            metric+"_win":(delta<0.).sum(),metric+"_loss":(delta>0.).sum()})
+            rows.append(out)
+    return pd.DataFrame(rows)
+
+
+def leave_out(totals):
+    """Drop both orientations together. Compare equally weighted task directions."""
+    rows = []
+    for key,v in totals[totals.calibration=="all"].groupby(["cut","budget"]):
+        for name in sorted(v.dataset.unique()):
+            z = v[v.dataset!=name].groupby("method")
+            summary = z[["mse","mse_high","mae","tail_mae","pass_both","pairs","pairs_high"]].mean()
+            for ref in ("P145","P145_observed","posterior","P153","P153_quarter",
+                        "P172_half","P172_plugin","P172_group","P172_record","P172_exact"):
+                delta = summary.loc["P172"]-summary.loc[ref]
+                rows.append(dict(cut=key[0],budget=key[1],omitted=name,reference=ref,
+                                 **{"d_"+k:x for k,x in delta.items()}))
+    return pd.DataFrame(rows)
+
+
+def diagnostics(logs):
+    """Report the ratio of summed bounds and the mean of defined panel ratios."""
+    rows = []
+    for label,data in (("all",logs),("singletons",logs[logs.cal==logs.cal_groups]),
+                       ("repeated",logs[logs.cal!=logs.cal_groups]),
+                       ("absent",logs[logs.cal_high==0])):
+        for (cut,size,end),z in data.groupby(["cut","budget","endpoint"]):
+            item = dict(cut=cut,budget=size,endpoint=end,subset=label,panels=len(z))
+            for key in z:
+                if key.startswith("v_") or key.endswith(("_measured","_paused",
+                        "_resumed","_distance")) or key in ("energy","order_mse"):
+                    item[key] = z[key].mean()
+            for name in ("group","record","exact"):
+                b = z["v_"+name]
+                positive = b>0.
+                item["ratio_"+name] = z.v_menu.sum()/b.sum() if positive.any() else np.nan
+                item["valid_"+name] = positive.sum()
+                item["mean_ratio_"+name] = (z.v_menu[positive]/b[positive]).mean()
+            rows.append(item)
+    return pd.DataFrame(rows)
+
+
+def main(root,dest):
+    torch.set_num_threads(1)
+    dest.mkdir(parents=True,exist_ok=True)
+    start = monotonic()
+    scores,logs = [],[]
+    with threadpool_limits(1):
+        tasks = selected(root)
+        if len(tasks)!=28:
+            raise ValueError("Expected 28 tasks")
+        for row in tasks:
+            s,d = run(row,root)
+            scores.append(s)
+            logs.append(d)
+            print(row.dataset,len(s),len(d),round(monotonic()-start,2),flush=True)
+    z = pd.concat(scores,ignore_index=True)
+    logs = pd.concat(logs,ignore_index=True)
+    z.to_csv(dest/"draws.csv",index=False,float_format="%.15g")
+    logs.to_csv(dest/"checks.csv",index=False,float_format="%.15g")
+    totals = aggregate(z)
+    for (cut,size),part in totals.groupby(["cut","budget"]):
+        part.to_csv(dest/f"tasks_{round(100*cut)}_{size}.csv",index=False,float_format="%.12g")
+    diagnostics(logs).to_csv(dest/"precision.csv",index=False,float_format="%.12g")
+    leave_out(totals).to_csv(dest/"leave.csv",index=False,float_format="%.12g")
+    group = base.CONDITIONS+["method"]
+    more = totals.groupby(group)[ADDED].mean().reset_index()
+    comparison = base.compare(totals).merge(more,on=group,validate="1:1")
+    comparison.to_csv(dest/"summary.csv",index=False,float_format="%.12g")
+    direct(totals).to_csv(dest/"direct.csv",index=False,float_format="%.12g")
+    print(comparison.query("cut==.95 and calibration=='all' and budget=='32'")[
+        ["method","passes","both","pairs","pairs_high","mae","tail_mae","changed"]].to_string(index=False))
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root",type=Path,default=Path(".cache/ird"))
+    parser.add_argument("--dest",type=Path,default=Path("results/restart_numeric"))
+    args = parser.parse_args()
+    main(args.root,args.dest)

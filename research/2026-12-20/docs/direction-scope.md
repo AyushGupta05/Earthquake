@@ -1,0 +1,18 @@
+# A retrospective test of what the old predictions can support
+
+26 December 2026. Prediction-freeze reference [e2bd377](https://github.com/AyushGupta05/Earthquake/commit/e2bd377fd842b9138ce8fa74fca402f148060de5). The [previous decision](decision-report.md) stands. All relevant test outcomes have been seen. This is an exploratory analysis to choose a future research question. It cannot convert any prior failure to a win.
+
+## Decision
+
+Should the next project estimate a global conditional forecast error, certify a limited class of changes directly, collect different information, or stop at a theory paper? Assess prior art, clarity of the scientific claim, what is identifiable, power for rare targets, assumptions under shift, and feasibility of falsification without new GPU training. Preserve the old definition of a pass, the three comparators and separate 1, 3 and 5 second deadlines. Retain all recordings. No access to a held-back test partition. No parameter chosen from this analysis can be presented as validated.
+
+## Diagnostic before any new model training
+
+1. For both saved candidates, start at the preselected expanded CatBoost MAE point in each old evaluation. Inspect the entire segment from that baseline to the candidate. Include all 15 earthquake cells, all four chronological tasks, the four shuffled diagnostics and the six available larger fits. Use fixed predictions without retraining. Compare each candidate separately. The diagnostic changes the starting point of the earlier [path analysis](rays.md). Scalar shrinkage, its convexity and its sign test are already in the project.
+2. Reconcile the mean paired absolute loss at the endpoint with the frozen contrast. Compute the right derivative at zero, treating forecast ties with the observed truth correctly. Evaluate both the original-frequency and high-label losses. Ask if any positive step could meet the two requirements versus the tree, even allowing hindsight choice within each cell. Compute the best high improvement under the overall constraint, the fractions where both pass, and what happens at a benchmark 5% high improvement. This last sensitivity is an illustrative effect size for study design. The original high criterion remains a strict reduction of any size.
+3. Repeat under the stricter requirement to meet the original three references simultaneously. The all-record cap is the smallest of their all-record errors. The high restriction is strict against the smallest high error. These two values can come from different references. The chosen action must satisfy both. Ask if the same positive fraction could meet every cell for a fixed candidate. Check whether the relevant conclusions at the origin are sensitive to omitting one sequence or time block. Quantify effective support and concentration of high labels. Keep sequence counts distinct from independent sample sizes.
+4. Distinguish geometric impossibility, an available but negligible improvement, and the cost of learning or certifying such an improvement from data. Do not use the retrospective best point as an estimate of prospective performance. Further design work may use constructed distributions with known ground truth and transparent power assumptions. The next independent evaluation needs its own protocol.
+
+## Checks
+
+Use a finite convex piecewise-linear calculation, cross-check with direct absolute losses, independently exercise ties, flat intervals and omitted blocks, and report numerical ambiguity. Model outputs, labels and individual evaluation records remain local. All study tables for this analysis are separate from the frozen results.

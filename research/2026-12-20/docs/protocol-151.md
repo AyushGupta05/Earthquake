@@ -1,0 +1,16 @@
+# P151. From a vector guarantee to measurable gain estimates
+
+21 December 2026, 17:28 UTC. This follows [P150](protocol-150.md) and [P147](protocol-147.md). The 28 regression datasets are familiar and the complete P147 comparison is known. This is a development experiment. It changes no earlier method.
+
+For a p-vector of gain contrasts, compute the permutation covariance K of the paired mean A conditional on the two lists. Let B be the product mean. Let W be half the sum of sample covariances of row and column averages divided by n. Use $\beta=3/4$, $\eta=1/(8\sqrt 2)$ and $s=(1-\sqrt{2/n}\eta)/(1+\sqrt{2/n}\eta)$. Maximize trace relative to $K+\beta^2 W$ over positive semidefinite matrices bounded by K and $\beta^2 W$. For the maximizing covariance Q compute the positive semidefinite map C supported on K with $CKC=Q$.
+
+In an orthonormal eigenbasis of K apply P149's test to each nonzero component, using budget $\eta/\sqrt p$ in the P149 convention. Let Y be the discrepancy A−B in rejected coordinates minus the corresponding vector obtained by independently permuting all donors once and recomputing the tests. Return $B+sC(A-B)+(I-sC)Y$. Use separate vectors for the ordinary and high gains. Drop the zero contrast of the reference. Also compare the following estimators.
+
+* Observed, product and their half step on exactly the same inputs.
+* Linear covariance rule $B+C(A-B)$ without the test. Include a diagonal version that treats each coordinate separately with the same β. Include Y alone as a correction to B.
+* The original P149 block decision on each coordinate separately, with its original shrinking budget and with unit budget.
+* All P147 controls, including P145 and the integrated posterior.
+
+Use the P147 predictor files, orientations, threshold ties, candidates, sampling, diagnostics and scoring unchanged. For the new estimators draw one representative per tied-predictor group with probability proportional to observation weight. Give that row the group's sum of weights normalized so recipient weights sum to the number of groups. Use equal donor probabilities. If every group is a singleton, use the ordered groups after a random permutation and a single draw. Otherwise average four gain tables using a systematic randomized sample within each group, with a uniform initial displacement per group and offsets of 0, 1/4, 1/2 and 3/4, wrapping at one. Use the input row order within groups. Randomize the group order and companion permutation independently in each draw. Initialize NumPy's default generator with [151, seed, fold, number of selected groups, replicate] for each sample. Reuse randomness across orientations and thresholds. Use P147's scoring on the full test rows.
+
+The primary measurement is squared discrepancy in high-gain estimates on the 95th percentile at 32 groups. Report the original-gain and high-gain discrepancies, mean absolute errors, the two-objective pass count, sensitivity to the 99th percentile and larger samples, separate performance when calibration has no high support and direct comparisons with the controls. Include the effects of dependence in the interpretation. A lower average discrepancy need not improve the chosen forecast. The product guarantee is a sampling statement for fixed functions, with no direct claim about performance on these 28 sets.

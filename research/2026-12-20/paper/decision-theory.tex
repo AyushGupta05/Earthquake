@@ -1,0 +1,74 @@
+\pagepart{Which information supports the decision?}
+The input space is finite, of arbitrary size. Source and deployment input probabilities are $\mu$ and $\nu$. At each input $x$, the outcome law $P_x$ on $[-1,1]$ is shared between populations. We know $Q_x$, a forecast of $P_x$, and a reference $b(x)\in[-1,1]$. Reports $a(x)\in[-1,1]$ can depend on the input alone. Translation places the high cutoff at zero. Write $J=\mathbf 1_{\{Y\ge0\}}$ and $\pi=\E_{\nu P}J>0$. The ordinary risk, high risk and oracle value are
+\[
+ A_P(a)=\E_{\nu P}|Y-a(X)|,\qquad H_P(a)=\frac{\E_{\nu P}J|Y-a(X)|}{\pi},\qquad
+ V_P=\min_{A_P(a)\le A_P(b)}H_P(a).
+\]
+The baseline's ordinary gap is $g_P=A_P(b)-\min_a A_P(a)$. Its attainable high gain is $G_P=H_P(b)-V_P$. All minima exist by compactness. Even a very accurate forecast may be of little use if $g_P$ is small. The decision cannot tolerate an ordinary loss increase of \emph{any} size.
+
+\sub{Information.} A procedure sees $(\mu,\nu,Q,b,M,\delta,\pi,g)$, with $M\ge1$ and $g_P\ge g$. The unknown law obeys
+\[
+ \nu(x)\le M\mu(x),\qquad \sum_x\mu(x)D(P_x,Q_x)\le\delta,\qquad z=M\delta.
+\]
+The implied deployment discrepancy is at most $z$. The shared conditional law is essential for this transfer. With changed conditionals the premise would have to hold for the deployment conditionals themselves. The empirical tests make no such assumption.
+
+\sub{Three criteria.} Each minimax value takes the infimum over procedures, then the supremum over all problems satisfying these conditions with the parameters fixed. In particular, the procedure must handle every truth consistent with the \emph{same} information.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \textbf{Decision.} Issue $a$ satisfying $A_P(a)\le A_P(b)$ for every compatible $P$. Minimize worst-case regret $H_P(a)-V_P$.
+\item \textbf{Certificate.} Issue a feasible $a$ and $L\ge0$ with $H_P(a)\le H_P(b)-L$ under every such $P$. Minimize worst-case missed gain $G_P-L$. Issuing $(b,0)$ always works.
+\item \textbf{Estimation.} Estimate $G_P$ with minimum worst-case absolute error, with no requirement to issue a prediction.
+\end{enumerate}
+
+\sub{Conditional scores.} For a law $R$, put $s_R=\E_R J$, $m_R=\E_R|Y|$, $w=1+3J$, $d_R=1+3s_R$ and $r_R=\E_R[w|Y|]/d_R$. Consider
+\begin{align*}
+ D_0(P,Q)&=\int_{-1}^{1}(F_P(t)-F_Q(t))^2\,dt,
+ &D_d(P,Q)&=D_0(P,Q)+d_P(r_P-r_Q)^2,\\
+ D_b(P,Q)&=D_0(P,Q)+(s_P-s_Q)^2,
+ &D_\ell(P,Q)&=\KL(P\Vert Q).
+\end{align*}
+These are excess conditional scores. The first is the continuous ranked probability score (CRPS) divergence. Adding the weighted squared error $w(|Y|-r_Q)^2$ yields $D_d$ after subtracting its value at the truth. Adding squared error for the high indicator yields $D_b$. Relative entropy is in nats. Each fixed positive supplement coefficient changes constants only.
+
+\mini{A score budget is a bound on the difference from the unknown true conditional score, averaged over inputs. Irreducible outcome variability is included in a raw test score. Models with the same number of training rows need not attain comparable budgets under different scores.}
+
+\pagepart{Sharp orders for constrained regret and missed gain}
+\begin{theorem}[Score transfer]\label{thm:rates}
+Let $0<\pi\le1/8$, $0<g\le1/16$ and $z>0$. Each minimax criterion in Section 2 is, up to universal positive factors,
+\[
+                 \min\{1,\ B+\sqrt z/g\}.
+\]
+Table 1 gives $B$. The certificate and estimation criteria have the same order. The first two columns allow arbitrary conditional laws. The last two add the marginal condition
+\[
+ \Pr_{\nu P}(|Y|\le r)\le C r^\alpha\quad(0<r<1),\qquad 0<\alpha\le1,\quad C\ge4^\alpha .
+\]
+No corresponding condition is required of $Q$. The lower bounds hold even when the forecast has the correct global high probability. At $z=0$ the three errors vanish. With $g_P=0$ they can all stay of constant order at arbitrarily small positive tolerances.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ &\multicolumn{2}{c}{\textbf{Unrestricted}}&\multicolumn{2}{c}{\textbf{Margin at the cutoff}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Forecast discrepancy & Decision & Certificate & Decision & Certificate\\
+\midrule
+CRPS & $1$ & $1$ & $R/\pi$ & $R/\pi$\\
+CRPS + distance & $z^{1/4}/\pi$ & $1$ & $\min(z^{1/4},T)/\pi$ & $\min(R,S)/\pi$\\
+CRPS + Brier & $\sqrt z/\pi$ & $\sqrt z/\pi$ & $\sqrt z/\pi$ & $\sqrt z/\pi$\\
+Relative entropy & $\sqrt{z/\pi}$ & $\sqrt{z/\pi}$ & $\sqrt{z/\pi}$ & $\sqrt{z/\pi}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-8pt}
+\[
+ R=C^{1/(2\alpha+1)}z^{\alpha/(2\alpha+1)},\quad
+ S=C^{(\alpha+2)/(3\alpha+2)}z^{2\alpha/(3\alpha+2)},\quad
+ T=C^{3/(\alpha+4)}z^{(\alpha+1)/(\alpha+4)} .
+\]
+\figlab{Table 1.}{The term $B$ measures the cost of conditioning on a rare group. Every entry also pays the common ordinary-feasibility term $\sqrt z/g$, before truncation at a constant. Proofs are in the appendix.}
+
+\sub{Interpretation.} For fixed positive prevalence and ordinary gap, the distance supplement gives vanishing decision regret even with atoms at the cutoff. Figure 1 shows why a guarantee of a positive gain can still fail. Under a linear margin, the small-error exponents for both problems are $1/3$, $2/5$, $1/2$ and $1/2$ in table order. With $0<\alpha<1$ the distance supplement has different exponents for decisions and certificates. The margin assumption excludes a point mass exactly at zero. Rounded earthquake magnitudes make this qualification material.
+
+\sub{What controls the rates?} At each input, write $W=\int|F_P-F_Q|$ and $\Delta=|s_P-s_Q|$. A high loss has a jump of size $|a|$ at zero. Its remaining part is 1-Lipschitz, so its error is at most $W+|a|\Delta$. CRPS controls the first term by integration, and the Brier supplement controls $\Delta$ directly. The distance supplement controls $m_Q\Delta$. Where $m_Q$ is small we can restrict the chosen action to be close to zero. We have no such freedom over the reference in a gain calculation.
+
+\sub{Why the ordinary gap enters.} The ordinary loss error is at most $e=\sqrt{2z}$ uniformly. Tighten the forecast constraint by $2e$. A mixture of the true high optimum and an ordinary optimum, with fraction $4e/g$ on the latter when $4e\le g$, is feasible for this tighter problem. Its high loss increases by at most $8e/g$. A two-input example in the appendix proves this dependence is necessary.

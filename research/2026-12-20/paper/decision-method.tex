@@ -1,0 +1,73 @@
+\pagepart{An observable condition on the reference}
+For the distance supplement, the price of certifying a gain can be controlled by how far the reference lies from the cutoff precisely where the forecast itself concentrates near zero. This restriction involves observable functions of the baseline and the forecast. It applies even to laws with point masses at zero.
+
+\begin{theorem}[Reference and prevalence]\label{thm:envelope}
+Take $D_d$, no margin condition and the same $z,g$ as in Theorem~\ref{thm:rates}. Replace knowledge of prevalence by a supplied interval
+\[
+             0<p\le\pi\le(1+\kappa)p\le1/8,\qquad 0\le\kappa\le1 .
+\]
+Write $m(x)=\E_{Q_x}|Y|$. Suppose $|b(x)|\le\omega(m(x))$, where $\omega:[0,1]\to[0,1]$ is nondecreasing, $\omega(t)\ge t$ and $\omega(t)/t$ is nonincreasing for $t>0$. The minimax decision regret remains of order $\min(1,z^{1/4}/p+\sqrt z/g)$. The minimax missed gain and absolute estimation error have order
+\[
+ \min\left\{1,\ \frac{z^{1/4}}p+\frac{\sqrt z}g+
+               \omega\left(\min\left\{1,\frac{\sqrt z}p\right\}\right)+\kappa\right\}.
+\]
+The procedure attaining the upper rates does not use $g$ or $\omega$. A lower bound on the \emph{unnormalized} gain can certify its sign without a prevalence input.
+\end{theorem}
+
+\sub{Reading the bound.} When $\pi$ is known and $p,g$ are fixed, $\omega(t)=t^\beta$ gives exponent $\min(1/4,\beta/2)$ for the certificate. The constant envelope $1$ recovers the obstruction in Figure~1. The forecast mean satisfies $\omega(t)=t$. Any forecast median satisfies $\omega(t)=\min(2t,1)$, but in that case $g_P\le 2\sqrt{2z}$ by the ordinary error bound. A favorable envelope alone does not imply a useful certificate.
+
+\begin{center}
+\begin{tikzpicture}[x=6.5cm,y=7.1cm,font=\sffamily\footnotesize]
+ \foreach \v/\txt in {0/0,.125/0.125,.25/0.25}{
+ \draw[linecolor] (0,\v)--(1,\v);
+ \node[anchor=east,text=muted] at (-.02,\v){\txt};}
+ \draw[muted] (0,.27)--(0,0)--(1,0);
+ \foreach \v/\txt in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+  \draw[muted] (\v,0)--(\v,-.009);
+  \node[anchor=north,text=muted] at (\v,-.01){\txt};}
+ \draw[sea,line width=1.5pt] (0,.25)--(1,.25);
+ \draw[rust,line width=1.3pt,densely dashed] (0,0)--(.5,.25)--(1,.25);
+ \draw[rust,fill=white] (.5,.25) circle (2.2pt);
+ \node[anchor=south west,text=ink] at (0,.272){Exponent of $z$};
+ \node[anchor=north,text=ink] at (.5,-.075){Reference exponent $\beta$};
+ \draw[sea,line width=1.5pt] (1.12,.236)--(1.24,.236);
+ \node[anchor=west,text=ink] at (1.27,.236){Decision, $1/4$};
+ \draw[rust,densely dashed,line width=1.3pt] (1.12,.165)--(1.24,.165);
+ \node[anchor=west,text=ink] at (1.27,.165){Certificate, $\min(1/4,\beta/2)$};
+ \node[anchor=north west,align=left,text=muted] at (1.11,.111){Both rates agree from $\beta=1/2$.\\A larger exponent means faster\\decay as the budget shrinks.};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\figlab{Figure 2.}{Small-error exponents under the power envelope at fixed positive $p$ and $g$ with $\kappa=0$. The point $\beta=0$ denotes the constant envelope. The diagram represents the rate theorem. Empirical convergence of a trained model is a separate question.}
+
+\sub{The jump is observable.} For a proposed report $a$, define $d=|b|-|a|$. The difference of high losses has a jump of size $d$ at zero. Reports equally far from the cutoff have no jump penalty, even if they fall on opposite sides. The continuous remainder depends only on the interval between $a_+$ and $b_+$, where $v_+=\max(v,0)$. This gives a one-dimensional computation of a lower bound.
+
+\sub{Why prevalence still matters.} Imagine that all attainable improvement comes from a subpopulation of probability $p$ whose error can be reduced by one. A further mass $\kappa p$ might lie just below or exactly at the cutoff. If its error does not change, the unnormalized gain stays $p$ in either case. The conditional gain changes from $1$ to $1/(1+\kappa)$. The sign of the effect is certain while the size of the effect remains ambiguous.
+
+\pagepart{Computing a decision and a lower bound}
+Use the distance supplement with a supplied positive budget $z$. For the decision problem, return the forecast optimizer in step 1 if feasible. For a certificate, also apply steps 2 and 3. All expectations in this procedure use the known deployment input probabilities. Write $\HH_Q(a)=\E_{\nu Q}[J|Y-a|]$. The rule is defined even when $Q$ assigns high outcomes probability zero.
+
+\sub{1. Tighten the ordinary cap.} Set $e=\sqrt{2z}$ and $\tau=z^{1/4}$. Minimize
+\[
+ \HH_Q(a)\quad\text{subject to}\quad A_Q(a)\le A_Q(b)-2e,\qquad
+ |a(x)|\le\begin{cases}\min(1,2\tau)&m(x)\le\tau,\\1&\text{otherwise.}\end{cases}
+\]
+If infeasible, return the baseline with zero guarantee. Call the feasible optimizer $a$.
+
+\sub{2. Price the error at the jump.} Write $q(x)=Q_x(Y\ge0)$, and set $r=q$ where $d\ge0$, $r=1-q$ elsewhere. Compute
+\begin{align*}
+ U &=2\sqrt{z\,\E_\nu|a_+-b_+|}, &
+ B_* &= \min_{c\ge0}\big\{11c\sqrt z+\E_\nu[r(|d|-cm)_+]\big\},\\
+ L_0&=\HH_Q(b)-\HH_Q(a)-U-B_* .
+\end{align*}
+The scalar objective is convex and piecewise linear. Its positive breakpoints are among $|d|/m$ where $m>0$. The proof in the appendix establishes $\pi[H_P(b)-H_P(a)]\ge L_0$.
+
+\sub{3. Decide what to issue.} If $L_0>0$, issue $a$ with certified gain $L=L_0/[(1+\kappa)p]$. Otherwise issue $b$ with zero. Any valid upper bound on prevalence works as divisor for a positive guarantee. A bound of one suffices to establish the sign.
+
+\sub{Finite implementation.} Start each input at its rightmost ordinary median clipped to the allowed interval. Moving right along a segment between adjacent outcome values costs $2F-1$ in ordinary loss per unit distance and saves $q-2S$ in high contribution, where $F$ is cumulative probability up to the left endpoint and $S$ counts only its high mass. Retain positive savings, sort by decreasing savings per cost and use the available budget, including the deployment weights. Costs increase and savings decrease along each path. An exchange argument gives an optimum with at most one partial move. An independent check uses the resulting common price to test the weighted-median conditions and complementary slackness. With $K$ total forecast entries, the sort takes $O(K\log K)$ arithmetic operations.
+
+\sub{What exact arithmetic exposed.} Across 135 paired examples, a rational solver and a generic linear program agreed on optimized high contributions to within $2.3\times10^{-11}$. They found positive bounds in 21 and 27 of 30 prevalence-interval examples. All six differences were exact ties of the forecast objective. Changing the report where $q=0$ can change its jump penalty while leaving the forecast high loss unchanged. Every returned guarantee held under both possible populations. These counts concern constructed examples only.
+
+\sub{Illustration.} Give three inputs probabilities $1/32,1/64,61/64$. Their forecast laws are deterministic at $1,-5\cdot10^{-9},-1$, respectively. With $b=0$, $z=10^{-8}$ and prevalence at most $3/64$, the procedure issues these three points and certifies a gain above $0.6424$. Moving the middle outcome to zero is also consistent with the assumptions. The common prediction remains feasible and the certificate remains valid.
+
+\mini{The \repo{experiments/constrained_exact.py}{rational implementation} rounds square roots upward with relative error at most $2^{-80}$. The issued bound uses the actual selected action. The \repo{results/constrained/exact.csv}{ledger} preserves exact fractions and checks the separate decimal representation. Neither empirical procedure below has a verified excess-score budget.}

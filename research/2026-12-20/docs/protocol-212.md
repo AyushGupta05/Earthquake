@@ -1,0 +1,9 @@
+# P212. Does applying the learned rule preserve the fitted guarantee?
+
+22 December 2026, 02:02 UTC. P206 helped on the five seismic pilots but lost to using more resolution. On the 25-task panel of P207 at 32 groups, the support optimizer passed both modeled targets 3,758 times. Applying the fitted rule to those same rows retained them only 550 times. These are model quantities. The P209 ordered-rank method gives exact induction on a finite grid but has a cost proportional to the product of signal count and rank count. This is unaffordable when every training anchor supplies its own knot.
+
+For continuous common physical magnitudes in a class, sweep the thresholds through the observed anchors. Maintain a tree of derivative jumps indexed by the donor and recipient breakpoints with one active key per signal. For every open interval calculate both the minimizing sign and the mixing fraction on its ties to balance the derivative. Integrate these local decisions. Seek exact agreement with the fitted support value on training rows, including ties, an O(n log n) fitted calculation and logarithmic-time application per record. Compare to the original P205 scalar action solver and the explicit LP. Use held-out rows in separately defined comparisons. Analyze iid validity when the supplied class masses and restrictions are fixed. Do not change a P206 result.
+
+### Implementation note, 02:05 UTC
+
+The 28-task primary panel gave 4,241 and 386 for the same two counts. We can reuse the existing P205 native tree. Sweep through the ordered score breakpoints using its previous crossing quantiles, invert the resulting monotone staircase at the physical intervals, then calculate all tied fractions with range additions on that grid. This is the same binary optimality argument with the order of the two sweeps exchanged. Check both the recovered derivative conditions and the gain of the individual rule.

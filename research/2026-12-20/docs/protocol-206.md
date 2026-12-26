@@ -1,0 +1,21 @@
+# P206. Can a coarsened forecast improve the early magnitude?
+
+22 December 2026 at 01:24 UTC. The original five catalogues and the auxiliary datasets have been used before. The P203 and P205 mathematical checks are complete. P197 has matched the shared optimizer on the first three smaller earthquake fits and several other panels. No P206 forecasts have been scored. Keep the network budget, timing, folds, outcomes and controls of P155. Use the designated development material only. Full Chile is still training.
+
+## Primary rule
+
+Start with the three original mixture networks as the deterministic reference. Obtain the heterogeneous pool from 15 networks. Use the calibration-only P15 correction, with exactly the three P155 sequence blocks. Fit the decision using the held-out corrected distributions and original sampling weights from the calibration panel. Refit that correction on all calibration data for issuance. Do not fit postprocessing on test inputs.
+
+Group the outcome axis into intervals of length **.5** anchored at the high cutoff and clipped to the histogram support. Include the cutoff as an exact boundary. Trust the supplied interval masses for the optimization. Within each interval use the P205 ambiguity class with a private fraction of **1/8** and one common component. Both the resolution and the fraction are hypotheses. The latter means the conditional CDFs inside a label class can differ by at most .125 in the Kolmogorov metric under this model. It is not an observed upper bound.
+
+For each high-label multiplier at least one on the original P153 grid, compute the exact P205 supported action on the calibration signals, obtaining its robust improvements on all labels and the high contribution. Keep the original reference available. Use the P155 product with ordinary exponent 2/3 over the resulting pairs, choosing at most two multipliers. If the high scores all vanish choose the best ordinary gain or retain the reference. Use only the corresponding fitted curves to turn the **current** station's coarse probabilities and its reference into a point at each selected multiplier. Interpolate the reports. Log the support values, chosen prices and combination and the costs of applying the inductive version on the calibration inputs. The training guarantee applies to the finite sample optimization under the prescribed distributions. It does not follow for each new signal or after refitting.
+
+## Essential comparisons
+
+* Repeat fitting at zero private fraction and at entirely private laws. Also replace the warped distribution by the original pooled distribution. Compare against using the pool as the anchor with its own choice of price.
+* With the primary prices and interpolation fixed, compare the ordinary full-resolution weighted median of the corrected histogram, the uniform interpolation within the coarse median class, projection of the anchor to that class, and a fixed halfway step from anchor to full-resolution median. Check sensitivity to .25 and 1 unit intervals. Include an alternative that trusts the entire corrected distribution for both price selection and issuance on the same grid with the same reference. No selection among these controls after observing scores.
+* Use the earlier P153, P145, supervised, P58, P66, individual endpoint and equal-pool benchmarks and the 15 ordinary networks when available. Include the shared midpoint control where it has been computed. Check agreement of one-at-a-time and batched issuance. Keep prior deadlines separate. Preserve all losses.
+
+## Criteria
+
+Require strictly lower high-label MAE and no increase in ordinary MAE against the original mixtures in all 15 cells of the smaller independent retraining comparison. Separately require improvement on both equal-cell and pooled-record summaries and more joint wins than losses vs P153 and the full-distribution matched-price control to motivate the new mechanism. Apply the same criteria to the equal pool. Preserve the individual windows, sequence and event sensitivity, uncertainty, crossing counts and residual-tail checks from the earlier work. Use historical, full-size, California, later Japanese, rotated Japanese and USGS evaluations as secondary comparisons. These are research forecasts with known picks, unrelated to deployment certification.

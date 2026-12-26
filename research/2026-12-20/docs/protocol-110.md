@@ -1,0 +1,7 @@
+# P110. Tight out-of-sample transfer bounds under a change of group mass
+
+21 December 2026 at 06:58 UTC. I have seen the P108 tests including the two-group counterexample for a pure change of mass. I have seen three individual lines on GEOFON and a control on INSTANCE. I have not read the aggregated P108 diagnostics or P109. This theoretical question was motivated by the counterexample to risk-order sufficiency under mass drift.
+
+Characterize the worst possible high-label sacrifice of any allocation satisfying (1) in the [ordered-step study](rank-curve.md), for any target mass distribution and label chances. Separate the actual fitted loss from the largest loss over the feasible class. Test whether the entire curve of worst losses for the same target is given by isotonic quantile regression, an integrated squared projection residual, and a single coherent path. Extend to a subset of permissible transfers and ask when protecting every target vector still allows a gain. Derive a finite-sample certificate when target opportunities come from independent sequences of arbitrarily dependent observations. Empty groups and unseen support must be explicit.
+
+Check by linear programming on arbitrary small partial orders, including incomparable groups, chains, flat, reversed, tied and shifted populations. Compare the new bound with the norm bound from P107. Report empirical diagnostics separately from any finite-sample statement and keep unknown assumptions visible.

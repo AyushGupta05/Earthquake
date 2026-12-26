@@ -1,0 +1,16 @@
+# P126. Robust decisions with a training-only grouping of relative corrections
+
+21 December 2026, 10:45 UTC. P125 found little need to adapt movements by their length alone. P25 previously included a later teacher. Here we explore a different way to use information from an additional training prefix. This protocol concerns the decision problem and its checks only. It does not score new earthquake forecasts. I have seen P122 on five archives, four pilots and the corrected California source, P123 on two source fits and the P124–125 comparisons.
+
+## Proposed learning problem
+
+Each training example has an ordinary prediction r, allowable endpoint u, label y, original weight w and high threshold T. Require a nonzero step to be upward and at most T−r. The learner sees a finite partially ordered set of **prediction cells** derived only from features available when making the prediction. It assigns a monotone fraction g of u−r to each cell. The training data also contain groups formed using more information. A later forecast can define a group for training an earlier forecast. No such membership is needed at test time.
+
+Write d=u−r, m=wd, b=clip((y−r)/d,0,1) and h=1{y≥T} when d>0. Discard zero-length opportunities for fitting. Allow reassignment of the pair (b,h) within each training group, preserving its weighted distribution and the weighted masses of the prediction cells. Mass can split. A specified fraction of the training law can remain paired exactly. This stress test concerns **normalized residual information weighted by the available movement**. It does not claim that physical earthquake labels can be permuted or that a whole new region is covered.
+
+1. Derive the worst achievable ordinary improvement G(g) and high-label improvement H(g). Ask if both are attained together for a given policy. Characterize when there is one joint distribution on which all monotone policies obtain these same worst gains.
+2. Solve the maximum of G+λH for λ≥0, including every tie and cases with zero high-label opportunity. Investigate whether the largest and smallest optimizers can be monotone in λ. Consider how to compute the constrained frontier, the effect of refining the training groups and a certificate from upper sets. Give both an algorithm on general diagrams and an efficient small-lattice solver.
+3. Examine the cost of replacing this robust objective with supervised training on one fixed coupling. Determine when this is exact and when even quantifying the best uniform approximation can be hard.
+4. Check the formulas independently with rational small examples, actual permutations, linear programs, multiple group weights, full and partial information, and at least 100 random partial orders. Verify the claims about fixed supervision separately on graphs. An explicit failure should be preserved with any corrected statement. Test within-row bounds under changes to later inputs before using a trained forecast on seismic data.
+
+The closest prior work includes the Fréchet bounds, rearrangement, isotonic regression, submodular minimization, adversarial labels and privileged information. These ingredients are established. The priority question concerns the specific decision reduction, simultaneous representation test and complexity gap.

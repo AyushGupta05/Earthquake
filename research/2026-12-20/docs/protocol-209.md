@@ -1,0 +1,7 @@
+# P209. Can we retain the detail in each signal's forecast?
+
+22 December 2026 at 01:49 UTC. The P206 coarse method passed all 15 smaller point checks but lost both objectives to halving the interval width in every cell. The same occurred on historical weights. P207 is running. P208 proved an obstruction to independent physical thresholds.
+
+Give each signal its own ordered map from a latent rank to actual magnitude inside a trusted class. Permit a single uncertain distribution on that rank, with an optional band at each cumulative probability and an arbitrary private fraction per signal. The maps may cross. This includes errors on very different physical scales. The resulting signs need only be ordered in the shared rank coordinate. Unlike P205 the costs of changing them can vary by both signal and rank.
+
+Seek an exact fast support calculation, a matching adverse distribution, and **one rule on new signals that attains the finite support value on the training signals even with ties**. Use weighted isotonic regression of one-sided hinges, and recover the tied decisions from the partial sums of directional derivatives. Compare to original scalar decisions and direct optimization. Investigate how much information the rule needs, dimension-free sampling error, failure without the order constraint and applicability to price selection. Separate any predictions and their own protocols from this mathematical question.

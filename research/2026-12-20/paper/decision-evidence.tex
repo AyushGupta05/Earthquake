@@ -1,0 +1,174 @@
+\pagepart{Two fixed procedures and a falsifiable test}
+The theory concerns information in a probabilistic forecast. An empirical claim about a training procedure is stronger in a different direction. A learned model must actually attain useful accuracy and exploit it after calibration. We tested two existing procedures from the project. Neither receives the true conditional law or a bound on its excess score.
+
+\sub{The decision rule for the study.} In each cell compute the mean paired difference in absolute error on all records and again on targets at or above a fixed cutoff. A pass requires the first difference to be nonpositive and the second strictly negative. A tie on high MAE fails. Arithmetic uses unrounded losses. The same procedure must pass against the first reference, the pooled reference and an ordinary CatBoost MAE model in every cell. Averages cannot offset a single loss.
+
+The \repo{docs/decision-protocol.md}{frozen design} also requires persistence under deletion of each dependence block and improvement over the candidate's own simpler control in at least eight earthquake cells and three chronological tasks. A loss to the pool with larger fits rules out a claim independent of scale. These are thresholds for the proposed empirical claim. Failure does not rule out gains for a narrower population.
+
+\sub{A. A projection from a rounded quarter step.} Write $p_0$ for the median of the pooled forecast, $h$ for an existing high-cost proposal and $Q_r$ for rounding to a resolution inferred from calibration labels. Begin at
+\[
+                  b_0=Q_r\big(p_0+(h-p_0)/4\big).
+\]
+Fit fractions of the remaining movement toward $Q_r(h)$ in 12 categories. Compare to $b_0$ separately above and below the cutoff under both record and sequence weights. Require nonincrease when each sequence mass can be upweighted by a factor up to 1.25. Apply a further upper-residual constraint across mixtures of three calibration blocks. The ablation stops at $b_0$. The constraints refer to the calibration anchor. They grant no protection against a separate tree on a later population.
+
+\sub{B. Forecast training with a distance supplement.} Fit a probability network on 50 summaries from ordinary trees and probabilistic forecasts. Put two tags at the high threshold $T$ to preserve membership when distributing a response across adjacent grid points. Add to CRPS a weighted square loss for $|Y-T|/\max(.5,|T-b_1|)$, with $b_1$ the midpoint of the pool and plain tree. Give high labels weight four, others one. The prediction for the square loss is the same weighted expectation under the forecast. Its coefficient is $.25$.
+
+Use weighted medians for high multipliers $2^{j/2}$, $0\le j\le16$, alongside the ordinary and point-correction options. Compare their held-out calibration losses. Allocate up to half the overall improvement over the best original option to reducing high error. Minimize linearly interpolated high error under that cap, mixing at most two reports. Convexity bounds the losses on those calibration forecasts. Refit for test. The ablation uses CRPS alone with the same selection rule. The two tags can be indistinguishable to CRPS, a distinction from the real-valued theory.
+
+\sub{Why a simple reference is essential.} The two base forecasts use the initial fit labels. Both corrections learn from further calibration labels. Our named ordinary comparator uses those labels too. It is a CPU CatBoost with absolute loss, depth eight and 512 iterations, fixed before the new fits. Separate controls use only initial labels or the same summaries as B. These comparisons match different aspects of supervision and representation.
+
+\mini{Study codes \quad \repo{docs/protocol-248.md}{A, P248}\quad$\cdot$\quad\repo{docs/protocol-274.md}{B, P274}\quad$\cdot$\quad\repo{docs/protocol-268.md}{Point controls, P268}\quad$\cdot$\quad\repo{docs/decision-diagnostics.md}{Diagnostic definitions}}
+
+\pagepart{Five earthquake catalogues}
+The flagship test predicts the recorded magnitude from one station, given a P arrival pick. A cell is a catalogue and a deadline after the pick. The three-network reference is a subset of a pool of 15 networks. We average their distributions before taking a median. The ordinary tree uses spectral, motion and available station features. Each procedure sees the same held-out recordings. We use five sequence-based assignments with separate calibration folds. Pilot neural fits use at most 32,768 training examples, half width and eight epochs.
+
+\begin{center}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Catalogue & s & Mixture & Pool & Tree & A & B \\
+\midrule
+GEOFON & 1 & \pair{.5752}{1.7174} & \pair{.5760}{1.6698} & \pair{.4921}{1.5183} & \pair{.5459}{1.3760} & \pair{.5643}{1.3508} \\
+ & 3 & \pair{.5108}{1.5264} & \pair{.5107}{1.4765} & \pair{.4200}{1.1969} & \pair{.4762}{1.1280} & \pair{.4767}{1.0876} \\
+ & 5 & \pair{.4834}{1.4317} & \pair{.4802}{1.3666} & \pair{.3910}{1.0024} & \pair{.4478}{1.0027} & \pair{.4400}{.8955} \\\addlinespace[2pt]
+Chile & 1 & \pair{.2488}{2.2679} & \pair{.2502}{2.1032} & \pair{.2380}{1.4431} & \pair{.2452}{1.6123} & \pair{.2400}{1.3717} \\
+ & 3 & \pair{.2207}{2.1505} & \pair{.2184}{1.7600} & \pair{.2038}{.9655} & \pair{.2103}{1.0442} & \pair{.2072}{.8846} \\
+ & 5 & \pair{.2182}{2.1362} & \pair{.2152}{1.6937} & \pair{.1965}{1.1990} & \pair{.2058}{.7764} & \pair{.2022}{.6454} \\\addlinespace[2pt]
+INSTANCE & 1 & \pair{.3772}{1.7739} & \pair{.3752}{1.6605} & \pair{.3788}{1.2599} & \pair{.3629}{1.2434} & \pair{.3712}{.8526} \\
+ & 3 & \pair{.3494}{1.6143} & \pair{.3431}{1.4998} & \pair{.3548}{1.1593} & \pair{.3270}{1.0769} & \pair{.3396}{.6796} \\
+ & 5 & \pair{.3371}{1.5729} & \pair{.3284}{1.4558} & \pair{.3334}{.9927} & \pair{.3076}{1.0726} & \pair{.3200}{.5304} \\\addlinespace[2pt]
+STEAD & 1 & \pair{.3208}{1.3757} & \pair{.3215}{1.2553} & \pair{.2932}{.8304} & \pair{.3007}{.7375} & \pair{.2982}{.6093} \\
+ & 3 & \pair{.2838}{1.2983} & \pair{.2792}{1.1310} & \pair{.2688}{.8018} & \pair{.2618}{.5885} & \pair{.2693}{.4179} \\
+ & 5 & \pair{.2699}{1.2920} & \pair{.2633}{1.1069} & \pair{.2506}{.7879} & \pair{.2439}{.5507} & \pair{.2505}{.3983} \\\addlinespace[2pt]
+Taiwan CWA & 1 & \pair{.5112}{1.0944} & \pair{.5116}{1.0952} & \pair{.4982}{.9521} & \pair{.5024}{1.0524} & \pair{.4967}{.9653} \\
+ & 3 & \pair{.4524}{.8731} & \pair{.4517}{.8912} & \pair{.4298}{.7632} & \pair{.4371}{.8393} & \pair{.4315}{.7704} \\
+ & 5 & \pair{.4339}{.8290} & \pair{.4341}{.8445} & \pair{.4074}{.7178} & \pair{.4176}{.7731} & \pair{.4105}{.7252} \\\addlinespace[2pt]
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+\figlab{Table 3.}{Pilot overall MAE / high MAE in magnitude units. The threshold is 7 for GEOFON, 6 for Chile and 5 elsewhere. The 3,882,597 records include 86,861 high observations. The same events appear at all three deadlines. All earthquake results are exploratory.}
+
+\sub{A strong result against the neural baselines.} Both A and B passed 15 of 15 cells against each neural baseline. These signs survived deletion of each individual earthquake sequence. Relative to the pool, equal-cell mean changes in overall and high MAE were $-4.80\%$ and $-28.22\%$ for A, $-4.36\%$ and $-40.75\%$ for B. Twenty-one outputs including the quarter step, point-only selector and several ordinary controls achieved all 15 point passes against both neural references.
+
+\sub{The ordinary comparison changes the conclusion.} Both candidates passed against the tree in four cells. For A these were INSTANCE at 1 and 3 seconds and STEAD at 3 and 5. For B they were all INSTANCE deadlines and STEAD at 5. Each retained three after deletion. Both simultaneous upper limits favored A in the two STEAD passes and favored B in none. On Taiwan at 5 seconds, B's overall and high errors increased by $.75\%$ and $1.03\%$ respectively. Taiwan supplies $95.28\%$ of high recordings.
+
+\sub{Attribution.} A passed relative to the rounded quarter step in every cell. B passed against its CRPS ablation in four and against the point-only choice in two. Its calibrated report used a nonzero weight on the new distribution in 52 of 75 assignments. This limits what a gain over the pool tells us about training with the new score.
+
+\mini{The \repo{docs/decision-earth-results.md}{earthquake report} gives unrounded contrasts, equal-event and sequence sensitivity, alternative arithmetic, the full comparison set and the cutoff analysis. Local magnitude conventions differ. No operational warning claim is made.}
+
+\pagepart{Why averaging the results can mislead}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,text=muted]
+\begin{scope}[xshift=0cm,x=.237cm,y=.057cm]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-10,63) {A. Projection};
+\fill[mist] (-10,0) rectangle (0,54);
+\foreach \t in {-10,-5,0,5,10,15}{
+\draw[linecolor,thin] (\t,-17) -- (\t,54);
+\node[anchor=north] at (\t,-17) {\t};
+}
+\foreach \t in {-10,0,10,20,30,40,50}{
+\draw[linecolor,thin] (-10,\t) -- (17,\t);
+\node[anchor=east] at (-10,\t) {\t};
+}
+\draw[muted] (-10,0)--(17,0);
+\draw[muted] (0,-17)--(0,54);
+\node at (3.5,-31) {Overall MAE change (\%)};
+\node[rotate=90] at (-13.3,18.5) {High MAE reduction (\%)};
+\node[text=sea,anchor=west,font=\sffamily\scriptsize\bfseries] at (-10,50){4 pass};
+\fill[rust,opacity=.90] (3.06253,-11.72021) circle (1.9pt);
+\fill[rust,opacity=.90] (3.19078,-8.14981) circle (1.9pt);
+\fill[rust,opacity=.90] (4.71284,35.24052) circle (1.9pt);
+\fill[rust,opacity=.90] (0.84508,-10.53475) circle (1.9pt);
+\fill[rust,opacity=.90] (1.69653,-9.96345) circle (1.9pt);
+\fill[rust,opacity=.90] (2.48653,-7.69993) circle (1.9pt);
+\fill[rust,opacity=.90] (10.93054,9.37420) circle (1.9pt);
+\fill[rust,opacity=.90] (13.37932,5.75469) circle (1.9pt);
+\fill[rust,opacity=.90] (14.52634,-0.03074) circle (1.9pt);
+\fill[sea,opacity=.90] (-4.20993,1.30913) circle (1.9pt);
+\fill[sea,opacity=.90] (-7.81882,7.10697) circle (1.9pt);
+\fill[rust,opacity=.90] (-7.74288,-8.05421) circle (1.9pt);
+\fill[rust,opacity=.90] (2.56610,11.19688) circle (1.9pt);
+\fill[sea,opacity=.90] (-2.59793,26.60864) circle (1.9pt);
+\fill[sea,opacity=.90] (-2.69332,30.10299) circle (1.9pt);
+\end{scope}
+\begin{scope}[xshift=7.9cm,x=.237cm,y=.057cm]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-10,63) {B. Distance score};
+\fill[mist] (-10,0) rectangle (0,54);
+\foreach \t in {-10,-5,0,5,10,15}{
+\draw[linecolor,thin] (\t,-17) -- (\t,54);
+\node[anchor=north] at (\t,-17) {\t};
+}
+\foreach \t in {-10,0,10,20,30,40,50}{
+\draw[linecolor,thin] (-10,\t) -- (17,\t);
+\node[anchor=east] at (-10,\t) {\t};
+}
+\draw[muted] (-10,0)--(17,0);
+\draw[muted] (0,-17)--(0,54);
+\node at (3.5,-31) {Overall MAE change (\%)};
+\node[rotate=90] at (-13.3,18.5) {High MAE reduction (\%)};
+\node[text=sea,anchor=west,font=\sffamily\scriptsize\bfseries] at (-10,50){4 pass};
+\fill[rust,opacity=.90] (0.86039,4.95185) circle (1.9pt);
+\fill[rust,opacity=.90] (1.67625,8.38086) circle (1.9pt);
+\fill[rust,opacity=.90] (2.89552,46.16727) circle (1.9pt);
+\fill[rust,opacity=.90] (-0.31497,-1.39072) circle (1.9pt);
+\fill[rust,opacity=.90] (0.39081,-0.94134) circle (1.9pt);
+\fill[rust,opacity=.90] (0.74544,-1.02739) circle (1.9pt);
+\fill[rust,opacity=.90] (14.67026,11.03665) circle (1.9pt);
+\fill[rust,opacity=.90] (13.48827,9.12867) circle (1.9pt);
+\fill[rust,opacity=.90] (12.51820,10.66478) circle (1.9pt);
+\fill[sea,opacity=.90] (-2.01896,32.32765) circle (1.9pt);
+\fill[sea,opacity=.90] (-4.28080,41.37725) circle (1.9pt);
+\fill[sea,opacity=.90] (-4.02674,46.56552) circle (1.9pt);
+\fill[rust,opacity=.90] (1.73085,26.63295) circle (1.9pt);
+\fill[rust,opacity=.90] (0.20298,47.88585) circle (1.9pt);
+\fill[sea,opacity=.90] (-0.07370,49.44988) circle (1.9pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\figlab{Figure 3.}{Each dot compares one pilot cell with the expanded tree. Left means lower overall MAE. Up means less error on high targets. A pass lies above the horizontal zero line and on or left of the vertical one. The shaded region shows the desired tradeoff. The two nearby B points to the right of the origin are Taiwan at 3 and 5 seconds.}
+
+\sub{Averaging can even reverse the signs.} Against the tree, A's equal-cell percentage changes were $+2.16\%$ overall and $-4.70\%$ high. Summing errors by recording before taking the ratios gave $-1.11\%$ and $+8.46\%$. B's equal-cell changes were $+2.56\%$ and $-22.08\%$, while its pooled changes were $-0.54\%$ and $-0.95\%$. This small pooled improvement in both errors coexists with 11 misses. For the original question every deadline and catalogue matters.
+
+\sub{What the high average misses.} On INSTANCE at 5 seconds, B cut high MAE by $46.57\%$ and overall MAE by $4.03\%$. Of the 1,757 high records, 1,414 improved and 343 worsened. B produced 1,419 correct threshold crossings against the tree's 304, and 8,595 false positives against 176. Its mean absolute error over the largest 1\% of residuals rose from 1.647 to 1.714. Lower error on high labels alone says little about event detection, a false alarm rate per hour or the most extreme residuals.
+
+\sub{When scale changes.} On the same held-out records, we also used all eligible training data, full-width networks and ten epochs for GEOFON and Chile. We fixed the additional comparisons after the original Chile and GEOFON fits were known. The two procedures now beat the ordinary tree at all three Chile deadlines and none in GEOFON. Against the pool A passed five of six and B three of six. Only A in Chile at 3 seconds retained all three reference comparisons after any one-sequence deletion.
+
+\sub{The smallest failure.} At 1 second in Chile, A's high MAE fell by $.157229$ relative to the pool. Its overall MAE increased by $.000021746$. Excluding 100 previously flagged observations changed the latter to a decrease of $.000054056$. Only 103 of 505,666 recordings were high. They came from 12 events in eight sequences. The primary rule retains every test row. Reweighting or excluding a small part of the data can decide the sign of a very small difference.
+
+\mini{The \repo{docs/decision-scale-results.md}{larger-fit comparison} uses previously observed recordings. \repo{docs/station-stability.md}{Single-record replay} tests sensitivity to numerical changes in the underlying forecasts. Both checks are supplementary.}
+
+\pagepart{Four previously unused chronological tests}
+We used the same two procedures on four UCI datasets that had never been used for fitting or evaluation in this project. The first two references are a 64-tree forest and a pool of five forest distributions. Leaf histograms replace the earthquake forecast banks. The third reference is the expanded CatBoost. The high cutoff is the fitting sample's 99th percentile. All chronological predictions were sealed before the shuffled-block diagnostic was fitted. Both designs were sealed before scoring test errors.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Dataset & High / total & Tree & A & B\\
+\midrule
+Beijing & 96 / 8,661 & \pair{43.072}{248.852} & \pair{41.554}{242.847} & \pair{42.184}{192.994}\\
+Metro & 139 / 15,246 & \pair{227.575}{426.544} & \pair{238.716}{359.402} & \pair{257.926}{379.009}\\
+News & 96 / 9,112 & \pair{2,108}{59,030} & \pair{2,217}{58,564} & \pair{2,215}{58,451}\\
+Turbine & 235 / 14,542 & \pair{.8360}{4.0514} & \pair{.8526}{3.2375} & \pair{1.1222}{2.9952}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-7pt}
+\figlab{Table 4.}{Overall / high-target MAE. Beijing measures PM$_{2.5}$ in $\mu$g/m$^3$, Metro vehicles per hour, News shares and Turbine carbon monoxide in mg/m$^3$. Comparisons use the unrounded original units within each task. No pooled MAE is defined across tasks.}
+
+\sub{All eight high reductions came with six overall losses.} A and B each passed against all three references only in Beijing. A's pass against the pool reversed on deleting a single time block. B's passes there survived the deletion check. Neither method cleared both simultaneous limits against the tree on any task. The equal-task percentage changes against the tree were $+2.13\%$ overall and $-9.76\%$ high for A, $+12.64\%$ and $-15.16\%$ for B.
+
+\sub{The cost of one extra unit of error.} For high frequency $p$ and changes in the two groups $\Delta_H,\Delta_L$,
+\[
+              \Delta_{\rm all}=p\Delta_H+(1-p)\Delta_L .
+\]
+In Metro, A reduced high error by about 67 vehicles per hour and increased below-cutoff error by 11.86. At $p=.0091$ the allowable increase was only .62. Keeping both conditional errors fixed would require about 15\% high to break even. This is a sensitivity calculation. It does not predict the effect of a real shift in target mix.
+
+\sub{Simpler explanations.} The rounded quarter step already beat both forests on all four tasks. A beat the step once, on Turbine, where deletion reversed the overall gain. B never beat its CRPS ablation on the two metrics together. In seven of the eight task and split combinations B's forecasts were identical to the point-only selector and CRPS version. Neither A nor B passed against all three references in any shuffled task. The shuffled design reuses the same records.
+
+\sub{Conclusion.} The empirical claim fails the fixed decision rule. Improved tail MAE relative to a weak baseline and a new score's effect on the final report demand separate evidence. The theoretical result identifies a precise difficulty. A forecast may contain enough information to choose a near-optimal action while hiding whether a reference already performs just as well. Its practical value depends on obtaining a credible, sufficiently small discrepancy bound.
+
+\mini{The \repo{docs/decision-shift-results.md}{chronological results} include reference errors and diagnostics. The \repo{docs/decision-release.md}{reproduction guide} separates public CPU experiments from checks requiring cached earthquake inputs.}

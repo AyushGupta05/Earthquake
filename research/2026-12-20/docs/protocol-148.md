@@ -1,0 +1,17 @@
+# P148. A statistical limit for learning from crossed forecast errors
+
+21 December 2026, 17:00 UTC. I have seen the first USGS scores, full-size GEOFON, P145 through STEAD, the smaller P146 results on GEOFON and the nonseismic P147 conclusions. The full-width three-network residual rule missed overall MAE at 1 s in GEOFON. Both the uncapped USGS training and the fifth Japanese block are in progress. The laptop has been asleep for parts of the day. P148 is a new mathematical experiment with **no earthquake test labels**. Keep P145, P146 and their scores unchanged.
+
+## Claim to try to disprove
+
+Can one get most of the squared-error benefit of breaking the pairing between inputs and forecast errors when this is justified, with a controlled worst-case cost when it is wrong? Study the numerator of a high-label gain, using actual recomputed membership for each possible pairing. First consider independent draws of single records with a fixed forecast and decision. A theoretical extension can use a representative record from each independent cluster. Do not assume that all the stations observing one earthquake are independent.
+
+For paired empirical gain A, full product gain B and the permutation distribution of A conditional on the two marginal lists, find the least uniform change to A under a fixed mean squared departure budget from B. Set the budget equal to one kth of the conditional variance of A for k observations. Compute the exact rule on small examples and a deterministic upper bound on its threshold, using the minimum of row and column oscillation bounds and a variance bound for the sum along a random permutation. State a bound under independence, its cost without independence and a lower bound on adaptation. Give an example where the observation of no high labels is likely, marginal information suffices under independence, and the sign of the high gain can change under a statistically indistinguishable pairing.
+
+## Checks
+
+1. Enumerate permutation orbits with ties on hand-built and seeded random matrices of sizes 2–7. Check the mean, variance, supremum bound, quadratic budget and minimality of the exact threshold. Test positive rescaling, sign and row and column reordering invariance, zero variance and the sample size boundary.
+2. For a binary context with a continuous action displacement of size one, use a centered high coordinate taking values −1 and +1 with total probability π and zero otherwise. Let the mean of their signed product be πρ, by multiplying the independent joint density by one plus ρ times the signed product. Check risks exactly on small samples and by fixed simulation at k = 32, 128, 512, 2048, 8192 and 32768, π = 1 and 1/8. Include ρ = 0, .05, .25, .75, 1 and the lower-bound alternative capped at one. Use 65,536 draws per cell, seeds derived from [148,k,denominator,case]. Include observed, product, P145's one-coordinate rule, soft threshold, hard threshold at the same bound, fixed half and oracle fixed coefficient. Report risk as a ratio to the scale π/k, with Monte Carlo errors. Count clipped lower bounds honestly.
+3. Check the rare sign-reversal construction with the exact joint masses and diminishing prevalences. Compare the ability to detect a large label with the precision of estimating its gain. State what can be claimed about an interpolated decision.
+
+Do not use the simulation to change the original estimators. A result for a risk estimator is separate from any later operational decision or new empirical method.

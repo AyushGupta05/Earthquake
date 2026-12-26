@@ -1,0 +1,10 @@
+# P56. How much of P49 is necessary?
+
+20 December 2026 at 22:09 UTC. These are exploratory ablations after inspecting all five original P49 results, including the tiny margins. No CEED performance has been measured.
+
+There is a confounder in P49_raw. It removes order repair but it also removes the extra weight given to overall gain at the scalar decision. Make a matched mean-emphasis comparison. Estimate the following on each fold without touching test responses.
+
+* Replay P49 exactly. Replace the specialist by the raw sequence using the same two output indices and mixture as the binary rule. Also redo the scalar choice for raw, sorted, equal-weight projected and linearly repaired sequences with the same doubled emphasis on ordinary improvement. Compare the same decision from the unexpanded 26 experts. Verify the fitted choices against the archived forecast code. Under a consistent weighting, does the crossing theorem account for improvements in the final point?
+* Replace the specialist by P21_probe or P23_independent. Use the simple P21 choices at 1, 2, 4, 8, 16 and 32, and plain pooled tilted medians at 2, 4 and 8. Retain the P49 fraction. Check the interpretation of a scalar contribution against these substantially cheaper postprocessing alternatives.
+* Replace the conservative endpoint by P42_quarter (no station adjustment), the same value without rounding, the station correction alone, or the full local and station change without rounding. Apply the same rule with the original endpoint. As a separate diagnostic block, preserve the reference's decision at T only, at 3.95 and T−.05 only, or at all four of 3.95, M4, T−.05 and T. These are changes to a forecast after fitting it.
+* Keep all ablations separate. Count gains against r, the pooled median, and the historical eqdgr head by deadline for the same test populations. Compare the size of overall and high-label gains directly with P49. Use no winner to alter either P49 or the California hypotheses. Same deadlines and sample definitions.

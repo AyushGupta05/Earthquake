@@ -1,0 +1,7 @@
+# P76. Characterization of classes supporting ordered weighted optima
+
+21 December 2026 at 01:27 UTC. The proposed [proof](class-order.md) concerns two optimal estimators chosen from a compact class including all its possible prediction vectors on a finite input set. I have seen the earlier ordered-menu and scalar studies up to P75 and initial transfer P49 on Northern California in the earlier coordinate system.
+
+Test the discrete case with exact arithmetic. Enumerate all nonempty classes on three binary inputs, two ternary inputs and two inputs with unequal, nonuniform grids of lengths three and four. For each class failing the criterion construct and directly verify a law and positive prices giving no ordered pair of minimizers. Include a test on a class violating just one of the two conditions. For every passing class check explicit repair and the stronger set order on random finite outcome laws, including off-grid outcomes and unequal or tied prices. Include sampled higher-dimensional classes. Retain observed failures and provide a small exact witness generator for replication.
+
+The positive result is for a class of vectors, not for a finite set of examples of successful neural training. A network parametrization need not satisfy the conditions. Use the result to derive a restricted method of combining forecasts in the next experiment. Direct performance is still judged against the original error criteria.

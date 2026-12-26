@@ -1,0 +1,58 @@
+\appsect{Do the distinctions show up on real forecasts?}\label{sec:experiments}
+We use the development study in Appendix~\ref{app:design} to answer two questions. How often would a fitted menu require more than one distribution? Does learning how to combine forecasts lower high-label error while keeping overall error from increasing? The first question concerns what can be represented. The second is a comparison with a specific baseline. Neither is evidence of the other.
+
+\sub{Incompatible decisions}
+We fit the class of Theorem~\ref{th:fusion} separately at each price, using an anchor $a$ and a specialist $v$ built from one waveform. We use no prior penalty, take the least optimizer and permit one predictive distribution per recording and deadline. Each menu includes the unpriced estimate, prices $2,5,7,18$ at $T$, and prices $1.5,2$ at half-unit steps from 1 through $T-0.5$. The linear program in Section~\ref{sec:menu} tests whether one law per input can realize all these decisions. We also allow every issued estimate to shift up or down by 0.01. We count a rejection only if the maximum slack is below $-10^{-7}$ in unnormalized probability units.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Networks & Tolerance & Rejected & High rejected & Ambiguous & Three laws needed\\ \midrule
+3 & 0 & 9,807 & 695 & 143,005 & 1\\
+3 & .01 & 7,828 & 563 & 40,913 & 0\\
+15 & 0 & 7,730 & 634 & 178,460 & 4\\
+15 & .01 & 6,204 & 520 & 65,437 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\strong{Table 1.} The 11,647,791 reports include 260,583 with high labels. Ambiguous means optimum within $10^{-7}$ of zero. In the last column each cutoff can be assigned to a law, with the ordinary decision included in every group. Counting ambiguous fits as feasible, all other rejections need two laws.}
+
+For three networks, fewer than one in a thousand menus failed even without tolerance. The pooled result hides substantial differences. At tolerance .01, 320 of 5,028 high reports in STEAD failed (6.36\%). Taiwan, with 248,289 of the high reports, had no failures on this pair. With exact decisions, enlarging every allowed interval to the range of least through greatest fitted optimizers and adding $10^{-7}$ still rejected 9,676 and 7,713 cases at three and fifteen networks. This relaxation ignores constraints between inputs, so rejection is stronger than failure of a particular choice of ties.
+
+\sub{An attempted use of the diagnostic}
+Starting at the deadline rule below, we moved upward toward the price-18 action on a rejection at tolerance .01, stopping at protected boundaries. At three networks the update helped 562 high reports but increased the sum of absolute errors by 1,171.50 across all reports. It improved neither budget on both metrics in any of the 15 cells. A magnitude-only selector, matched for calibration movement, saved more high-label error per unit moved. The representation test is a diagnostic with no demonstrated value as a trigger.
+
+\sub{A check independent of the waveforms}
+We enumerated all 66,572 nonempty two-input classes on grids $\{0,1\}$, $\{0,1,2\}$, $\{0,1,3\}$ and $\{0,1,2,3\}$. Theorem~\ref{th:all} predicts 12, 29, 17 and 26 positive classes. Every predicted negative class had a finite integer certificate of incompatibility, even after allowing a whole interval from the smallest to largest optimum in a selected coordinate. Appendix~\ref{app:design} explains the check.
+
+\appsect{Earthquake magnitude estimates}\label{sec:tests}
+A cell is one catalogue at one deadline. The reference is the median of a mixture of three conventional probabilistic estimators. A heterogeneous bank provides $a,v$ and an estimate $q=a+g(v-a)$ using a training-only fraction $g$. At $d$ seconds put $\tau=d/5$ and use a simple schedule $b=a+\sqrt\tau(q-a)$. Our deadline rule learns between $b+\tau(a-b)$ and $b+\tau(q-b)$ with a penalty for leaving $b$. For every label,
+\[
+ \abs{F-Y}-\abs{b-Y}\le\abs{F-b}\le \tau\max(\sqrt\tau,1-\sqrt\tau)\abs{q-a}.
+\]
+This adverse-change limit works on any subgroup. Its multiplier is about .111 at one second. It is a design choice, and gives no sign guarantee. We also fit on the wider interval from $a$ to $v$ using the average of the least and greatest solutions. This average retains optimal cost by convexity but can fall outside the original class.
+
+\begin{center}\small
+\begin{tabular}{@{}r l rr rrrr@{}}
+\toprule
+Nets & Rule & All \% & High \% & Reference & Pool & Family & Band\\ \midrule
+3 & Schedule & $-1.70$ & $-18.42$ & 15 & 15 & 11 & 13\\
+3 & Wide fit & $-1.65$ & $-23.54$ & 14 & 7 & 9 & 7\\
+3 & Deadline & $-1.73$ & $-18.82$ & 15 & 15 & 12 & 13\\ \midrule
+15 & Schedule & $-2.72$ & $-18.28$ & 15 & 15 & 12 & 15\\
+15 & Wide fit & $-2.67$ & $-24.13$ & 15 & 9 & 13 & 15\\
+15 & Deadline & $-2.75$ & $-18.93$ & 15 & 15 & 12 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\strong{Table 2.} Historical replay. Percentages average the 15 within-cell relative changes against the reference. The next two columns count joint passes against the reference and against the median of the identical heterogeneous bank. Family counts cells with both one-sided jackknife upper bounds below zero, using level $.05/30$. Band counts nonincreases in residual CVaR at every level from .95 to .99. Both use the reference.}
+
+\sub{What accounts for the gains?}
+Both the schedule and the deadline rule passed in every cell against the reference and equal pool. The smallest overall gain against that pool was just .000020 for three networks. Directly comparing the learned rule to the schedule gave only 3 and 5 joint passes at the two budgets. No cell improved on both metrics over $q$ itself. At three networks, 120,306 high reports got worse by more than $10^{-7}$ and 10,670 additional false threshold crossings appeared relative to the reference. In Italy, the largest residuals grew at three and five seconds. The constrained range and endpoint quality explain more of the result than the choice of function inside it.
+
+\sub{A retraining failure}
+In smaller experiments separating neural training sequences from calibration sequences, the three-network deadline rule improved both metrics at all three deadlines in GEOFON. In Chile it improved high-label MAE by .625356 at one second while raising overall MAE by .002805. The fifteen-network version improved both in these six cases. These experiments reuse the same held-out earthquakes. They test sensitivity to training protocol. A claim of reliable improvement across new regions would require separate evidence.
+
+\sub{Beyond seismology}
+On 28 regression datasets in both target directions, the wide fit passed 50/56 cases against a single forest and 28/56 against the five-forest pool. A single optimized fraction passed 46 and 24. On the weighted objective without the prior penalty, the wide fit beat this simpler control on just 13/28 datasets averaging the two directions. Full comparisons are in Appendix~\ref{app:tables}.

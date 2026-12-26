@@ -1,0 +1,31 @@
+# Does the information calculation help choose a useful update?
+
+26 December 2026. Written after the old segment, block-law and controlled simulation results, before the transfer calculation. [Original finding](decision-report.md) · [First retrospective diagnostic](direction-scope.md)
+
+## Decision
+
+The new closure procedure missed the simulation power screen. A different use of the same theory is to choose a change on pilot labels according to how hard it would be to overturn on fresh groups. Test that proposition against simpler choices on **the same** frozen prediction bank. A tuning score never supplies its own guarantee. This is an exploratory transfer check. All source outcomes had been studied, including the chronological test periods. Neither the controls nor the pilot fitting make these data untouched.
+
+## Frozen path and selection
+
+* Keep the fitted forecasts unchanged. In each cell work separately on a segment from the expanded CatBoost MAE baseline to B (P274, primary). Use A (P248), the matched CRPS control (P274_crps) and the point-only control (P268) as separate diagnostics. Do not choose among the four segments on any evaluation label. Use fractions 0.01, 0.025, 0.05, 0.10, 0.20, 0.40, 0.60, 0.80 and 1. Use the exact original threshold and recording weights. No further directions or fraction searches.
+* Require a strict overall improvement and a **5% relative reduction** in high MAE versus **each** of the three original references on the selection half. This extra effect size prevents rewarding an arbitrarily small change. Separately repeat the selection with the original strict high benefit of any size. Use a conservative numerical margin of $10^{-10}$ times the corresponding unmodified reference loss when fitting. Never use rounding or this tolerance to turn a test failure into a success.
+* For each of the six requirements form sums $X_g$ of paired excesses per block, using $|q-y|-|r-y|$ overall and $1\{y\ge T\}(|q-y|-(1-\gamma)|r-y|)$ for high. Compare these four selectors on the same feasible grid.
+  1. Minimize high MAE among feasible points.
+  2. Maximize the minimum relative slack $-\sum X_g/\sum \ell_r$, using the corresponding reference absolute-loss sum for each endpoint.
+  3. Maximize the minimum self-normalized slack $-\sum X_g/\sqrt{\sum X_g^2}$. This is a simple signal-to-noise control. It gives the same ordering as the centered studentized version for fixed block count and positive sample variances.
+  4. Maximize the minimum empirical reverse-KL distance from the uniform selection-block law to a nonnegative-mean alternative **on that support**. For an entirely nonpositive vector with a negative mean the distance is infinite. Off-support harm remains possible in the real world. Call this the information selector.
+* Break score ties by lower high loss, then lower overall loss, then grid order. If there is no feasible point, no high support or no positive denominator for a required relative comparison, keep CatBoost. Do not count retaining CatBoost alone as improvement. Evaluate the static 0.05 fraction and the old full action on every corresponding evaluation population as contextual controls. These two controls use no new labels. The 0.05 fraction is a hindsight example. It is unrelated to a 5% effect-size target.
+
+## Honest separation inside reused data
+
+1. In each earthquake catalogue verify that a whole sequence belongs to a single one of the five original held-out folds. Within **each** fold randomly halve its sequences independently of labels. Fit the fraction on one half and apply it to the other, then exchange halves. The underlying forecast for the entire fold was fitted without either half. Do not borrow fraction-fitting labels from other folds whose fitted models could have seen the evaluation labels. Aggregate the issued predictions once per original record. The different fitted folds still share training data. Do not claim sample independence or population validity.
+2. Repeat for ten partitions, with partition zero primary and the other nine showing sensitivity to partition only. Use NumPy SeedSequence from 261227, repetition index, fold index and catalogue name bytes. Use identical assignments for all deadlines, methods, effect sizes and fit scales on the same groups. In the original shuffled UCI diagnostic treat the entire held set as one fold and use its original block IDs. Never treat a repetition as another dataset.
+3. For each chronological UCI task, use the earlier floor-half of distinct ordered blocks in the previously scored final period to fit the rule. Evaluate only on the later half. Also rescore every comparator on precisely those later rows. Do not pool with the previous four time results. Retain the six available larger earthquake fits as a separate sensitivity panel.
+4. Report the original weak overall and strict high criterion against the tree and all three references, the 5% target, relative effects and whether results survive deleting any one evaluation block **holding the issued actions fixed**. If deleting a group leaves no high denominator, do not affirm deletion stability. Count changes, abstentions and absence of high support in selection. Keep all signs and both denominators. No deployment, uncertainty or novelty claim follows from cross-fitting alone.
+
+## Triage
+
+The goal remains every original earthquake cell, evaluated separately, with temporal transfer checked separately. To justify more implementation of this specific selector, require at least two additional all-reference 5% passes over the best of the three fitted controls on the primary 15-cell B screen, no fewer original-criterion passes there or in the four later UCI periods, and a positive median paired increase in 5% pass counts across partitions. Also inspect absolute gains, harm and fallback. This is a resource decision, not statistical significance. Do not replace the method by a better-looking control after viewing the test results.
+
+Reconcile the full-step and 0.05-step scores with independently computed contrasts on identical populations. Cross-check the information calculation with the more precise scalar root implementation and test block separation, ties, degenerate cases and omitted-block signs.

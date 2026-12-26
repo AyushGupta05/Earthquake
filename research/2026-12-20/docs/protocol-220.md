@@ -1,0 +1,5 @@
+# P220. Test the median and residual gain decomposition on 53 regression tasks
+
+22 December 2026 at 02:51 UTC. [P219](protocol-219.md) gives the rule and controls. Use them with the P215 forests, calibration samples and evaluation roles. Use no waveform features or P15. The first forest provides A and the pooled histogram provides the continuous median m. Compute the calibration offset in the transformed units, separately for both directions. Include both older centering and robust variants as comparisons, alongside P153 and the original continuous median plan. Verify matching old comparison rows by key.
+
+Use the two primary 95th-percentile, 32-group comparisons of P215. Require improvements on both means, more joint wins than losses and favorable differences after every individual task deletion, separately against the moved reference at zero width, the exact original-reference rule, the continuous median at the same price, and P153. Show the contributions of families, repeated splits, missing-high calibration sets, contradictory offsets and larger calibration sizes. Report 99th-percentile outcomes separately. These are exploratory comparisons.

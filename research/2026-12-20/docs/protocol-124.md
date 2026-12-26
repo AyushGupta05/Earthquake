@@ -1,0 +1,9 @@
+# P124. Test the retained-fraction profile on 28 numeric datasets
+
+21 December 2026, 10:27 UTC. This comparison reuses known development tasks from P96, P105 and P109. I have seen those results and P122 on the five historical catalogues, four smaller retraining pilots and California. I have seen the disappointing southern California transfer through two source fits. I have not fitted the retained-fraction method on the nonseismic splits.
+
+Use both directions, two repetitions, all three incumbents, the same cap of 1 and the same fold-specific threshold as [P105](protocol-105.md). Pooling the five forests is primary. Use the P121 fit with the squared grid and uncertainty radius .001 from P122. Use only the target cutoff as an upper bound and allow the forecast to reach it. Use no earthquake-specific locks. Train on the reserved calibration rows. Fit for each fold and repetition separately. Report calibration brackets, including degenerate fits, and enforce the pointwise bounds on held-out rows.
+
+* Compare the balanced curve (P124), ordinary curve and the two P122 fitted constants with the full, half and quarter steps and a step capped at .25. Reconcile all three simple fractions with [P109](protocol-109.md) and P105. Include head-to-head comparisons with P95, P98, P101, P103, P108, its adaptive version, the full step, half step and fitted constants.
+* Use the same score, both-repeat and material criteria as P105. Record individual harm, crossing counts, residual risks, the P104 single-fraction test, and the paired difference against half. Distinguish a point estimate from superiority to a test-label oracle. Report the primary and secondary denominators. As the two directions have the same rows and many tasks are related, also group results by family.
+* No refitting the forests or modifying the roster. These tasks establish how often a proposed advantage appears under changes in the regression problem. They cannot validate seismic forecasting.

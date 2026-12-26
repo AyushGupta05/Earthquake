@@ -1,0 +1,42 @@
+\appsect{Detailed comparisons}\label{app:tables}
+\sub{Historical deadline rule, three networks}
+Each pair gives the changes in all-record MAE and high-label MAE in magnitude units relative to three free mixtures. Superscript $*$ marks the 12 cells for which the two Bonferroni upper endpoints were both negative. These delete-one-sequence estimates hold the fitted forecasts fixed. They omit refitting, overlapping folds, screening, cross-catalogue dependence and the search over decision rules.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{1 s} & \multicolumn{2}{c}{3 s} &\multicolumn{2}{c}{5 s}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+&All&High&All&High&All&High\\\midrule
+GEOFON & $-.008179$&$-.128347^*$&$-.010967$&$-.166933^*$&$-.011821$&$-.190962^*$\\
+Chile  & $-.003350$&$-.229908^*$&$-.004110$&$-.354236^*$&$-.005163$&$-.430647^*$\\
+INSTANCE & $-.004041$&$-.131455$&$-.004792$&$-.201187^*$&$-.006279$&$-.214930$\\
+STEAD & $-.002084$&$-.102342^*$&$-.002372$&$-.150876^*$&$-.002402$&$-.164080^*$\\
+CWA & $-.001104$&$-.002753$&$-.002203$&$-.005931^*$&$-.003212$&$-.008533^*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\strong{Table 4.} Under equal event weighting, overall MAE in GEOFON at one second increased by .001696. Against three constrained distance-supervised models, high MAE increased at one second in Italy and overall MAE rose at three and five seconds in Chile. \repo{results/deadline/three-prefix}{Detailed scores}.}
+
+\sub{Other numeric regression tasks}
+We used 28 numeric tables from the \href{https://zenodo.org/records/17429036}{Pinheiro repository}. Split unique feature vectors into five folds. Rotate fitting, calibration and test roles in proportions $3:1:1$. Use two split seeds and both signs of the target, estimating the 95th percentile on fitting labels only. A reference forest and four additional forests provide a pool of leaf-neighbor histograms. Endpoints are the reference median and the median of the pooled distribution with upper-label mass tripled. The prior is their midpoint. See \repo{docs/benchmark.md}{data selection} and \repo{docs/protocol-81.md}{protocol P81}.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Single & Both repeats & Same pool & Five ordinary\\ \midrule
+Unweighted pool & 27 & 21 & 0 & 26\\
+Midpoint & 46 & 46 & 15 & 43\\
+One cut & 46 & 42 & 23 & 39\\
+Optimized fraction & 46 & 45 & 24 & 44\\
+Fraction per orientation & 48 & 44 & 26 & 46\\
+Full integer grid & 48 & 47 & 28 & 44\\
+Midpoint isotonic & 44 & 43 & 19 & 44\\
+Potential without penalty or premium & 51 & 48 & 27 & 48\\
+Wide fit & 50 & 47 & 28 & 46\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\strong{Table 5.} Joint passes out of 56 task directions. Both repeats requires separate passes against the single forest. Other columns pool the two repeats. Correlated tasks and opposite signs are descriptive checks.}
+
+\sub{Precision and use}
+At 16 selected waveforms per fold and deadline, the maximum differences between batched and single-record outputs were .016303 and .004713 at three and fifteen networks. Each was within the maximum endpoint discrepancy. This check does not rule out a change in the sign of a very small aggregate gain. Every result is a research comparison on picked prefixes. An operational evaluation would need automatic triggers, late data, event association, alert thresholds, false alarms and missed events.

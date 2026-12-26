@@ -1,0 +1,13 @@
+# P150. Can we protect every comparison of a forecast menu?
+
+21 December 2026, 17:27 UTC. The [first two pairing studies](block-guard.md) produced a sharp scalar result but very conservative borrowing under moderate dependence. The P145 historical and five smaller studies are known. Japan rotation and uncapped USGS are still training. This is a new theoretical study. It does not change the definitions of any earlier tests.
+
+## Proposal
+
+Use a vector of gains from paired observations. Compute the mean A of the actual gains, the mean B across the entire product, and the exact covariance K of the paired mean over random permutations. Let W be the sum of the sample covariance matrices of row and column averages divided by twice the sample size. Try to retain as much of A−B as possible while limiting residual covariance by both K and a multiple of W. Select the covariance maximizing normalized trace by simultaneous diagonalization of the two constraints. Use its positive semidefinite transport from K. In particular, handle singular covariance in a menu with duplicated forecasts and exact linear dependence.
+
+To deal with dependence, use a second estimate of A−B. In an eigenbasis of K, apply the P149 local test to each projection, budgeting its squared energy across directions. Keep the actual pairing discrepancy on rejection, zero on acceptance. Subtract the same statistic for a single new random permutation of donor residuals with the local test fully recomputed. Combine this centered estimate with the linear correction. Seek a finite simultaneous mean squared error bound under independence for **every fixed linear combination of gains**, and a sharp leading constant for squared Euclidean loss under arbitrary dependence. Investigate the effect of a growing menu and the relation to choosing a decision. Explicitly distinguish the sampling idealization from the use of clustered, fitted and weighted seismic forecasts.
+
+## Tests
+
+Compare to direct permutation enumeration, including zero variance, repeated observations, rank deficiency and changes of basis. Check the product law by enumerating small distributions. Exercise a nonzero rejection regime, including a paired shift, and compare to the earlier estimators in the signed example. Implement the full covariance for a family of thresholded absolute-error contrasts without storing the full recipient-by-donor matrix. Check against literal sums on unequal weights, empty high support, ties and repeated actions. Use double precision. Document numerical truncation, corrections and scope. Use a separate design for applications.

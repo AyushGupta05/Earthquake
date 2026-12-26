@@ -1,0 +1,354 @@
+{
+  "experiments/dominance.py": {
+    "updated": "ae746fc39f8488b7803202a893816f345bc0fc4993a55672b65728ad5eef3a02",
+    "explanation": "Set reported excess tail cost to zero for unchanged reference forecasts at or above the cutoff. Does not change the act."
+  },
+  "results/price_screen_chile.csv": {
+    "updated": "bc87adc66cd789272623e7dc05554b12d7b1e6aad3bc52654708ac90231aa95b",
+    "explanation": "Corrected diagnostic costs from the same unchanged development predictions. See diagnostic.patch."
+  },
+  "experiments/prepare_ceed.py": {
+    "updated": "26fa7ce77938a6f7a397553ac765680a0d447d12d15ee0345ecc667e993feeb8",
+    "explanation": "Added a named h5py fallback for one 2023 object whose layout is missing from the short HDF5 headers. Verify address, dimensions, size and type. No change to selection or scoring."
+  },
+  "experiments/replay.py": {
+    "updated": "4a39a2ed919680d5b7db639df72c9bb120dbb9ddd65e6e4a04f8dc8886ffcd64",
+    "explanation": "For a forecast entirely empty on the float16 export grid, preserve its two omitted tails in their nearest bins. Needed on INSTANCE eqdgr row 408000. All other forecasts are unchanged. See docs/grid.md. Apply horizontal rotations after physical calibration. Actual rotation runs used GEOFON with identical horizontal factors and are numerically unchanged. Identity is unchanged everywhere."
+  },
+  "experiments/local_fit.py": {
+    "updated": "734dc08d643ec98210a5ad9b6c356429fd7d2d4c6c242ea27c06843b424a9fa7",
+    "explanation": "Apply the same empty-export handling to single-seed local forecasts, before any California fit. Existing GEOFON arrays are retained and checked separately. See docs/grid.md. Removed unused imports or unused local assignments. No change to decisions or reported measurements. Reject local forecasts with missing root configuration or associated model. Avoid rewriting matching configurations. Document the fixed evaluation grid. No optimizer or inference change. Pin the local optimization, waveform and histogram implementation when continuing training. The pending CEED run uses the same numerical functions. The completed GEOFON run predates the revised zero-mass guard and is kept separate."
+  },
+  "experiments/sign_audit.py": {
+    "updated": "c4f81e09c85d0fe396c0ef30eda7b75c918d79d07a003fc333318f2e1dc7298c",
+    "explanation": "Omit the optional split-sign diagnostic for an entire catalogue when an outer fold cannot be subdivided into three intact sequence blocks. Italy first exposed this problem. F, the fitted-sign rule, P4 and P5 are unchanged. Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/ordered_budget.py": {
+    "updated": "01e34caa328d8130557567b8b364fb9d9b2c705bdbd5e26d8fa3a3f63b369a79",
+    "explanation": "Use an explicit sum for reporting calibration loss and reject nonfinite measurements. The macOS BLAS dot product emitted invalid floating-status warnings. No price, fit or decision uses this diagnostic."
+  },
+  "experiments/ordered_budget_audit.py": {
+    "updated": "f9c6e0725bd14c2db129d732311ec6673ff7e68139a7ecb63b417ecbeeb00f05",
+    "explanation": "Italy includes two single-sequence folds. Keep every primary row and omit the optional separate-half analysis when an intact split of any fold is impossible."
+  },
+  "experiments/exposure_policy.py": {
+    "updated": "5c34b0786c9d15bc547531f05524336d58bfd177e3f4d4b85b96f069904f24ba",
+    "explanation": "Batch the independent profile ratios using the same support recurrence. Replace BLAS vector products with explicit sums after Apple Accelerate emitted runtime warnings. No changes to the method or inputs."
+  },
+  "experiments/exposure_guard.py": {
+    "updated": "5a787db64613d6f73871e428231cf75d7b5dc855637c6fb8cbfd2ca99a4d1b87",
+    "explanation": "Batch the independent profile ratios using the same support recurrence. Replace BLAS vector products with explicit sums after Apple Accelerate emitted runtime warnings. No changes to the method or inputs."
+  },
+  "experiments/probe.py": {
+    "updated": "4057fb0536585368f0706076f0efa45f2db9031406f8bc9f858ef8cdfb0dc2e8",
+    "explanation": "Allow the nonseismic transfer benchmark to switch off the seismic M4 boundary. Default for P15 and P16 unchanged."
+  },
+  "experiments/mix_only.py": {
+    "updated": "4d5f0a3bcf94fb928e1b29d9584fcb80c1d1853d1ff9ea75f03e476226534f5e",
+    "explanation": "Support a separate Chile one-second trigger check with the earlier cached prefix provider. Original panel and prefix recovery unchanged."
+  },
+  "experiments/tilt_audit.py": {
+    "updated": "84bf19a1b98cdb1b48ef36bd04ae69e17dc3f4b0db86a2ac74a38ef5ad7bffef",
+    "explanation": "Add missing import of the ledger context before the first run on any dataset. No rule, parameter or data selection changed."
+  },
+  "experiments/blend.py": {
+    "updated": "b1508030c314d115ba905a44006adf882e1743c7c0d2262e349663356e282275",
+    "explanation": "Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/lattice.py": {
+    "updated": "1a0eebf0229151fd183bf61356175b15f4462c460de596e0c99e53d01614fa49",
+    "explanation": "Initialize the rectangle accumulator explicitly before the first layer for static checking. The same first-layer update is skipped."
+  },
+  "experiments/pricing.py": {
+    "updated": "dc6c7c025362691629df20eb76672b751371b5e761a37d8bb09d509b02597903",
+    "explanation": "Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/signs.py": {
+    "updated": "3047ef88dfc342d67a0566ea6b751079509808eeead1f91599c1654bbaa302d6",
+    "explanation": "Removed unused imports or unused local assignments. No change to decisions or reported measurements."
+  },
+  "experiments/training_panel.py": {
+    "updated": "b10ae732ac1ab4752791fa909522e9d3eb443d46de5cc27d9e9d19d1ac12849f",
+    "explanation": "Require exact archive model, source, waveform, feature and inference configuration fingerprints before reusing training panels. Legacy unsigned panels remain separate. Sampling and predictions are unchanged. Reject n below four, the minimum for three populated strata. All panels use 24,000, including CEED additional seeds run from the identical pre-guard source."
+  },
+  "experiments/menu_projection.py": {
+    "updated": "3e925267a05e1d77ab0a577649d50241fb8524a67a54518cd7017862f5e9f8ac",
+    "explanation": "Share the same vectorized PAVA calculation with the P21 control. No change to P22 calculations."
+  },
+  "experiments/order_repair.py": {
+    "updated": "118cdcb50c8606ecc3233c3b39e3f7f41f0cbbddb86194c28059b0ccd39c97d4",
+    "explanation": "Move the P22 max-min calculation to the shared repair module for reuse."
+  },
+  "experiments/landmark.py": {
+    "updated": "6179b97ad10d80e58374bb5d3ae3e8d50ccea611a25e13e9bd37105c5e2deb51",
+    "explanation": "Report arithmetic point pooling separately from integrated layer pooling. Recalculated the six-setting audit without changing the P21 forecasts."
+  },
+  "tests/test_landmark.py": {
+    "updated": "41ada501247c52d9f25116828be0b00a806ca1a4f9347a3f684661e97e70d639",
+    "explanation": "Discriminate point and bit pooling by a three-way violation."
+  },
+  "experiments/routing.py": {
+    "updated": "375b5adae33f4497d6aca2977cea7145a57120b2293850268973458768668ed9",
+    "explanation": "Select P30_family once per fold, using the average of the three deadline costs and allowing price choices to vary across leaves. Preserve the separate per-deadline control as P30_family_time. No change to P30."
+  },
+  "experiments/routing_audit.py": {
+    "updated": "f08ef4b7589b49f156afc122079770ba772a942fa2e679c462dd7c518e8d9ec5",
+    "explanation": "Joint fold calculation and an explicit cross-deadline check on the actual neural queries. The fold objective and bounds are repeated once per deadline, with scope=fold. Corrected before any complete outer fold."
+  },
+  "tests/test_routing.py": {
+    "updated": "c6903f311c5a3c3121c7e30bd06d0ae0d8e4d6a8f3d0bed3c21c118a8c3e5777",
+    "explanation": "Exercise conflicting optimal families at three deadlines."
+  },
+  "experiments/profile_stops.py": {
+    "updated": "55c4d692c52620cb6646d3c5751e9686b519e90814fe0d5b516c879a0bcdb823",
+    "explanation": "Added a rescaled transposed game only when HiGHS rejects the first linear program. Measure the successful dual combination in original units and count fallbacks. The primary path failed on GEOFON fold 0 at 3 seconds, after Italy had completed."
+  },
+  "tests/test_profile_stops.py": {
+    "updated": "6a0dfb367bc596000d6b7494e8d5dd98a8bd8ca96d7875062dc47ff4b99ce841",
+    "explanation": "Check the rescaled game against an analytic example with row scales differing by nine orders of magnitude."
+  },
+  "experiments/uncross.cpp": {
+    "updated": "aacd172867bdffb56783ce466046cadf176367b0bcfd38569fb94fcd6fa0f0d0",
+    "explanation": "Added a lower-portion tie rule when an interval following a comparison is the singleton high-only price. The supported paths use intervals with positive lengths. No primary decision depends on a singleton."
+  },
+  "experiments/uncross.py": {
+    "updated": "f8e693ab0a2a9e46f7b88f1279360bb8d93197f109cc30609280f09349445874",
+    "explanation": "Build a replacement native library in a new file before activating it."
+  },
+  "tests/test_uncross.py": {
+    "updated": "ae3ca556befe672363d308b16eeca8a74ebbc448c6146bf9d51d588b6d84bdb3",
+    "explanation": "Exercise the pure-high degenerate interval counterexample in the theory note."
+  },
+  "experiments/strong_benchmark.py": {
+    "updated": "32ffb848c230f30066e1cc4b8b3766508a54ac511879eeda545e3a8de6f76072",
+    "explanation": "Persist high-label calibration counts and empty folds for each direction. Counts are a separate audit on the identical splits. No model or score was changed."
+  },
+  "tests/test_strong_controls.py": {
+    "updated": "f4bfe10d7ca28e79a3a7126dfd18994066b5424ffc853d7c247cc0c6136379c8",
+    "explanation": "Check calibration count and zero-high reporting."
+  },
+  "experiments/paired_profiles.py": {
+    "updated": "0a226559f2f2b27360aebe099a7f9bb242bf09221aa441e1569278b0b128a390",
+    "explanation": "Register the separate P41 revision decisions in the sensitivity audits. Earlier comparisons are unchanged. Add the P42 resolution group separately to the robustness checks. Include a distinct group of P43 site and three-network variants. Add separate P45 ablation outputs to the paired analyses. Register the P47 comparison for use with the existing P39 and P40 diagnostics. Register P49 in the optional comparison list. Add compact and calonly groups for P58, P60 and mixed P63 diagnostics. Include P49 as an additional comparator for those groups. P66 register shared and disjoint comparisons, loading the matched held-panel booster and P60/P63 comparator in the disjoint check."
+  },
+  "experiments/census_sanity.py": {
+    "updated": "6da1931a63e96f27aab402877d6c0a405c6892f26f3a3d6bb8841552535c7f7e",
+    "explanation": "P55 supplemental summary. Include equally weighted event fractions for large errors and repeat alarm and impact counts with STEAD record-level labels. No forecast or exclusion metric changes."
+  },
+  "tests/test_census_sanity.py": {
+    "updated": "a407f9df9a38bb5a79626ad524d81de6632164ff20b36523a2a4ba1ceedc9d3b",
+    "explanation": "Test distinct record and event weights for the large-error diagnostic."
+  },
+  "experiments/ceed_origins.py": {
+    "updated": "d70dd80398513a277a72b2a891a67a0c855b4cbd4d09f6d881ca0f2b791b9f70",
+    "explanation": "Parse bounded initial HDF5 group blocks larger than 24 bytes for sc2015 event ci37359784. No change to earlier inputs."
+  },
+  "tests/test_ceed_origins.py": {
+    "updated": "478223bad81ff079c2a4d8f13fbdb0a30539e90090135c1fc1dfac78904aa578",
+    "explanation": "Exercise 80-byte object header."
+  },
+  "experiments/gate_audit.py": {
+    "updated": "f3e34141e95b43a9632ed93fd59a393a1e137033023b5ba1eb61a7ac1220ab45",
+    "explanation": "Disambiguate scalar drift versus the old order from changes relative to the free mixture. The duplicate field stopped report writing after the first fit. Separate --depth evaluation and files for P65, sharing the P64 scorer."
+  },
+  "experiments/gate_schedule.py": {
+    "updated": "64381808770e32adeefa48a10317d33248f6138ccff44b347d842df6ed1b26ef",
+    "explanation": "P65 adds an optional optimal-depth schedule. The P64 schedules are unchanged."
+  },
+  "tests/test_connectivity.py": {
+    "updated": "69ae32effff848e1b4d75d01e5dfe4c7d11cf6f907d21f9659eb2cd46fb8ab76",
+    "explanation": "Use an explicit contraction for the independent covariance check to avoid spurious Apple Accelerate floating point warnings."
+  },
+  "experiments/stopping_users.py": {
+    "updated": "3f1e74324a0b77cfe95b1ad975be7678558d5b6846009a1d64e47f93e1bd21d3",
+    "explanation": "Apple Accelerate emitted floating-point warnings for the reference hindsight statistic during the first strict audit. Use the same explicit summation as the optimizer bound. The stopping policies and their input losses are unchanged."
+  },
+  "experiments/ramp_audit.py": {
+    "updated": "b4e58e5258adfd62b486ddd1597fd165ace9b73d51232bbd63495348a9420ae7",
+    "explanation": "Avoid Mac BLAS overflow and divide warnings in a vector by matrix reduction. Sum explicitly and reject nonfinite candidate risks before selecting. Repeat the whole comparison. Let the P74 mechanism comparison reuse the original split and data loading functions. The default scoring callback is unchanged."
+  },
+  "experiments/transport_stats.py": {
+    "updated": "3e298bd44126081e7790b62d8110ece4a9cbd4504ba741403b9e02c6312946ce",
+    "explanation": "Avoid repeated Apple vector-product warnings in effective-sample-size reporting. Use explicit float64 squares. Recompute and check the supplemental sizes from stored inputs. The predictive comparisons are unaffected."
+  },
+  "experiments/field_core.py": {
+    "updated": "c001f16992b77ea7f600f4129ed42ed6f29b241b38e1c8d0db6bf4e88a621434",
+    "explanation": "Reproduce exact copied input values using the interpolation vertices. A float64 test had shown residuals up to 2.7e-15 from grid conversion alone. Retain the exact range of the inputs."
+  },
+  "experiments/field_fit.py": {
+    "updated": "c464a969db6e7bb986d20231d2bd7a6882d261855586fdc03991c846f348a5ff",
+    "explanation": "Preserve unanimous vertices and exact endpoint copies through numerical interpolation, including the fallback."
+  },
+  "tests/test_field_core.py": {
+    "updated": "cf709212b9e13ae1fb5df5f6709b32a901ea4a92208d83a3923da9ca5f32f33c",
+    "explanation": "Add exact endpoint and abstention checks on the production grid."
+  },
+  "experiments/prox_audit.py": {
+    "updated": "56e48025e134cbd53fdc8418d807e5897c42aa9e5734be326c803182ca9002cb",
+    "explanation": "Match the optional expert control to the same designated individual specialist in calibration and testing at three networks. Keep the homogeneous eqdgr comparator separate."
+  },
+  "experiments/posterior_audit.py": {
+    "updated": "9a76f7a6b9c5d45345cb15e788e60215253a0bd2a63ccd76caa449f3f7562748",
+    "explanation": "Use the specialist from the designated three-network bank consistently in the optional eqdgr pair, replacing the three-seed comparison input at testing only."
+  },
+  "experiments/continuum.cpp": {
+    "updated": "af9b4f593bf213f21aa1ab8f0301e2bda1c228d7e1563e0ab1159b4211c4b4ca",
+    "explanation": "P106 preserves the addition residual when a forecast takes a sub-ulp step before a threshold charge."
+  },
+  "experiments/miss_budget.cpp": {
+    "updated": "52689a6f096c2eda28b1664b0eb003a530b7ca38519adcb2b291a68871f59260",
+    "explanation": "P106 preserves the addition residual when a forecast takes a sub-ulp step before a threshold charge."
+  },
+  "experiments/continuum.py": {
+    "updated": "d5eec800f9c70d93c1f8625c4f3f892d36b65fd5adbb0291d63034bff90a0a0a",
+    "explanation": "P106 also checks the time-arithmetic header before loading the native code."
+  },
+  "experiments/miss_budget.py": {
+    "updated": "f3d6db093c3ebbd1eb5e942b4d477015f840aa39e058bea982ea53b8e6ba8004",
+    "explanation": "P106 also checks the time-arithmetic header before loading the native code."
+  },
+  "experiments/time_audit.py": {
+    "updated": "91b5d9bae2ba67f900695cde4ead2943008ba0f21a72022b77086438cb8fce4f",
+    "explanation": "Reconstruct the P03 California pool comparator with its original double-precision uniform-bin quantile. Retain exact equality and keep the prediction rule and other catalogue readouts unchanged."
+  },
+  "experiments/field_audit.py": {
+    "updated": "f3c27bb6718c7be986e62655d240916cb5c7ba1219192c19a0fe01649bf93189",
+    "explanation": "Apply the original P03 California pool quantile consistently to both calibration and held-out values before fitting and verifying P77. The former float32 check could not match the double-precision control."
+  },
+  "tests/test_time_audit.py": {
+    "updated": "e0f08d4d05419cb9ed620670974c30a7226dfa43f07ee7421e9ac5ff763ff06d",
+    "explanation": "Exercise the two pool comparator conventions across a block boundary."
+  },
+  "experiments/robust_pairs.py": {
+    "updated": "0a6aa053f8d0cec8297116cb6a9c9c649d67e5531ab6f154c5d44b4d424b3be8",
+    "explanation": "The larger P121 verification produced NumPy Accelerate warnings on incidence products even with finite direct LP agreement. Sum incidences explicitly and check both panels again."
+  },
+  "experiments/fold_ledger.py": {
+    "updated": "f3af2c98e0b5c0981549ab1551f084bb5c8125d7e726d2b1067477ae0b0295e5",
+    "explanation": "P125 initially omitted the additional California source from the CLI choices. Added the same ceed_local option as P122 after the parser rejected the command. Estimation and scoring unchanged."
+  },
+  "experiments/pair_vote.py": {
+    "updated": "c249f96452847453da2e44305b6a20c614bd442fd0a44c62fa48a639e2096981",
+    "explanation": "P135. Replace the BLAS vector product in the deleted-pair control with an explicit sum of nonnegative terms and check finiteness after floating-point warnings. Neither the main objective nor its fitting code changed."
+  },
+  "experiments/trim_checks.py": {
+    "updated": "8071b10f1313ca95c7d99ab9af2d90fb3829c26bf55413bcf68902d2444504f8",
+    "explanation": "In the independent dense verification, use explicit sums instead of three small matrix products with Apple BLAS warnings, and require finite errors. Repeated all 1,200 cases with RuntimeWarnings promoted to exceptions. All counts agreed and all summary numbers differed by less than 1e-12. No model or linear program changed."
+  },
+  "experiments/trim_proxy.py": {
+    "updated": "fcaaecf2e4a9a94dffd8cd18e4cf90ac755297f4fccf16f21221bd04bd157912",
+    "explanation": "Use explicit elementwise sums and contractions for dense one-dimensional products after BLAS raised matmul warnings on larger calibration panels. No LP constraint, cost, normalization, endpoint or decision definition changed. Re-run every diagnostic and prediction comparison."
+  },
+  "experiments/menu_covariance.py": {
+    "updated": "d012fa4b25b7ca53da24107bdead9d348ef0ebccf858bdcacbd002bf2f2e333d",
+    "explanation": "The first P151 dataset stopped before producing scores when independent numerical rank truncation in K and K plus scaled W violated a covariance limit by 1.14e-6. Compute a single joint SVD of the two truncated factors instead. Keep the original abort threshold. The same case now has a 1.17e-12 residual."
+  },
+  "tests/test_menu_covariance.py": {
+    "updated": "a61063c5dd76cbd8f3d7c0e0e4772f490405e521fce676fc2bf43d7380d0b05c",
+    "explanation": "Added 75 nearly dependent small-matrix examples after P151's precision check."
+  },
+  "experiments/menu_policy.py": {
+    "updated": "434281b5b47bb345057bd891688c665551d358eda0bacd7f3f529fe4c897f751",
+    "explanation": "After the capped USGS gain audit and before inspecting the Japanese rotation or uncapped USGS scores, rescale the P145_law diagnostic to unconditional gain units. The original rounded P145_law decision is retained. Recompute capped USGS and restart the five pilots before reading their P152 results."
+  },
+  "tests/test_menu_policy.py": {
+    "updated": "21c5484657d90ebeb4b2a437db40abad514f191355ea9d70cd6e216157c7369a",
+    "explanation": "Require the unnormalized design gain and the exact original P145_law plan in one comparison."
+  },
+  "experiments/edge_checks.py": {
+    "updated": "1a408c52a02312902516dd65d8916c15ed959438f1b5bb2903f04ac070b666c7",
+    "explanation": "Compute long weighted sums with explicit contractions after warnings in Accelerate matrix products. Check finite results and rerun with runtime warnings treated as errors."
+  },
+  "experiments/leave_gains.py": {
+    "updated": "c15f69005e4d74ac47aaebf26f07b024ff41799b43d38964fb02ca0df92026dc",
+    "explanation": "P188 exposes the local test factors before multiplying. P178 and P184 use the original product by default."
+  },
+  "experiments/switch_numeric.py": {
+    "updated": "c80d9fce196566b3d6d01d603287debd706c129fec5fcd18beab1cafd17691ca",
+    "explanation": "The first P184 run on 28 tasks stopped at the cross-check because published mean calibration group counts are rounded to 12 significant digits. Recover the integer sum over draws, verify the decimal and compare as before. The scores and tolerances on them are unchanged. Add a P188 comparison using the same splits, evaluation and original P184 controls."
+  },
+  "experiments/switch_policy.py": {
+    "updated": "04b09ba4edd3b4182099cc00a51ae6b6948d9298ce77d577315457e7709b0310",
+    "explanation": "Reused for P189 with an explicit bank argument. P185 remains the default with the same names and functions."
+  },
+  "experiments/switch_audit.py": {
+    "updated": "c2dd92470da77660d1aacb4771bc921bba05af08945a4e214027097be5b0f65a",
+    "explanation": "Add P189 as a separate experiment, store and compare predictions by study, retain P185 as the default with its original labels and outputs."
+  },
+  "experiments/strata_solver.py": {
+    "updated": "142ca641e5dd3ccdcc622a61aa3e7d458266a6e9a20bf95f8c0cb2899b698634",
+    "explanation": "Retry the identical outer program with HiGHS presolve off when both reduced solves fail. The first solar_flare pass of P194 reported infeasibility despite an exact zero-gain feasible point. Both solvers succeeded without the reduction. Earlier successful solves keep their algorithm, tolerances and objective."
+  },
+  "tests/test_strata.py": {
+    "updated": "e3169d44892b6f5392634293808eba5661a9c9fafdca16373912955f1625578d",
+    "explanation": "Check recovery from failure of both algorithms during presolve and fail closed if all attempts fail."
+  },
+  "experiments/report_grid.py": {
+    "updated": "5a6716a89cd9710962788eeb68c21dae279fbdbf21e282511b923d4345f1d118",
+    "explanation": "The 2048-trial run stopped on duplicate prices at an endpoint tie (trial 309), then a near-tie (553). Use both endpoint gaps and subdivide wide intervals when the residual bound is at machine precision. Keep the conservative previous bound. Reran the original draw stream from the beginning."
+  },
+  "tests/test_report_grid.py": {
+    "updated": "98c2220bd4159bf5bbf33f983c4d30c41fa3b2d50e5f3f456e2b29efb5730156",
+    "explanation": "Add reversal, exact-tie and near-tie regression checks from the original batch run."
+  },
+  "experiments/refit_grid.py": {
+    "updated": "0e9f647532577bc9d6a964c1ccb9657d28baec592531df80a0c6295a6cd05d80",
+    "explanation": "Review before scoring found the saved P228_base named in the equality test was absent from the load list. Added to the load list."
+  },
+  "tests/test_refit_grid.py": {
+    "updated": "3fe3be277193381873788888834982b983967417b5553374b0850ae16f8c01da",
+    "explanation": "Require the P228 replay's loaded names to include both matched controls."
+  },
+  "experiments/common_mixture.py": {
+    "updated": "995e7500d552a4694fdf65feb2b075fda6e2c41860ce61e09bd35bae21ebddcb",
+    "explanation": "HiGHS returned unknown status on pilot and full GEOFON before scoring those panels. Replace plain feasibility with equivalent minimum signed violation. Require an explicit primal or dual witness. Rerun all P244 calculations. A pilot Chile menu had near-parallel slopes. Restrict impossible repeated ties exactly by high or low support under a strict two-tier price schedule, and use the same threshold for feasibility and tie recovery. Restart all panels. Apply the same no-repeated-tie rule to the returned solution. A synthetic tiny high probability of 1e-12 exposed ambiguity in reading the bounds even after the support correction."
+  },
+  "tests/test_common_mixture.py": {
+    "updated": "eb97b1ae5adb1f559380811bb810a4b5ee1cb2c9c7ba290cf5b9060d5948e81a",
+    "explanation": "Check contradictory signed linear constraints and an equality with a feasible solution. Add the repeated-tie example with tiny positive high probability and its exact-zero control. Check the returned and equal-prior factors, as well as feasibility."
+  },
+  "docs/common-mixture.md": {
+    "updated": "10fed0b6f1ca4fe4fde98b75e03aedcd785216cf0755737e6b859aebe3070c95",
+    "explanation": "Prove the support condition used after the arithmetic issue in Chile."
+  },
+  "experiments/sequence_radius.py": {
+    "updated": "da3d7657fe66663dd9329a5f69c11f3cec288e5cfe773da0ef18b5058c870ad5",
+    "explanation": "P248 adds three named prediction banks to --methods for the same saved-decision comparisons. P247 defaults and all calculations are unchanged."
+  },
+  "experiments/transport_fit.py": {
+    "updated": "88191a262698fa4f637741810d0ce7ecd645538f23b7d213ae33ac4909139482",
+    "explanation": "A 9.03e-9 excess above an active overall constraint on the historical INSTANCE no-offset calibration at fold 4 and 3 s reversed the numerical bound. Scale the LP, compute a lower bound from normalized supporting-plane weights and the explicit design minimum, interpolate with the feasible incumbent when necessary and limit accepted slack to 1e-13. Recompute all P261 tables from the same frozen task. The first pass had reached GEOFON and some pilot scores."
+  },
+  "tests/test_transport_fit.py": {
+    "updated": "6c054a7882bf0d36e7677490c40236b51a19b4578915a0184c0199ffcfbe917e",
+    "explanation": "Add an analytic regression case with a steep trade-off after the original numerical bound failed."
+  },
+  "experiments/transport_descent.py": {
+    "updated": "9c4c72383146f1c949510f7b40f37afa049818795e648f393a3b2881c979225b",
+    "explanation": "During the first historical INSTANCE radius search the independent dual at radius .0480656623840332 missed the primal optimum by 1.34e-6. Scale the dual objective by 65536 to reduce sensitivity to tiny reduced costs with large multipliers. Recompute bounds from the nonnegative weights in the original units and keep the original gap test. Rerun all comparisons."
+  },
+  "tests/test_transport_descent.py": {
+    "updated": "84c9d8173dc7764c31ad5d3dfb3e89f8a9db370ea6cbd4082f656ad0b27b4b6b",
+    "explanation": "Include a regression case with a large constraint multiplier."
+  },
+  "experiments/radial_fit.py": {
+    "updated": "1b8749bfed404717a3e090a527b71fadca68d30855b6fdd669e7c0a19898853f",
+    "explanation": "Before scoring any held-out result the original solver stalled at a binding constraint in historical INSTANCE fold 1 at three seconds and on smaller CWA. On INSTANCE the measured constraint was 1.52e-13 versus a solver acceptance threshold of 1e-13. Move slightly toward the known anchor within the existing objective gap budget and add cutting planes there. Check both constraints again. No tolerance or objective was changed. All assignments rerun."
+  },
+  "tests/test_radial_fit.py": {
+    "updated": "a5360eb21f8a67fe43aad21ddf1ce3808cf9407daaab895bb8ae12224f3b3503",
+    "explanation": "Exercise the small binding-constraint overshoot and require a feasible shortened step."
+  },
+  "experiments/repair_panel.py": {
+    "updated": "03df8193685b87c620fe073b3b23efd61f3df5940a65419c7729f69ffa161c8b",
+    "explanation": "P272 initially referenced the wrong module for the output directory. Set the directory directly after the unit test and first run stopped at import, before fitting or scoring."
+  },
+  "experiments/distance_checks.py": {
+    "updated": "ae48579789d33debf7eae7807d4ac3613549af29392edfeead64320f71c3486c",
+    "explanation": "Use cumulative weights to select the weighted median, retaining direct loss verification. The first atomic run rounded the losses at the two sides of zero to ties for some extremely small separations, changing the recorded sign of the decision. Add explicit location checks for those examples."
+  },
+  "tests/test_distance_checks.py": {
+    "updated": "e8abd35db23a1f95b93d0f836d7c2e0ecd373f159ceb4f538527e20557472f2b",
+    "explanation": "Check the side of zero of the issued action for both transfer directions."
+  }
+}

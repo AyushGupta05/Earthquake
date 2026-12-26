@@ -1,0 +1,47 @@
+\appsect{Experimental design and verification}\label{app:design}
+\sub{Waveforms and targets}
+Each forecast uses one station, the observed signal up to its deadline from the catalogue P pick, and available station features. No true distance is supplied at inference. We keep all eligible test recordings, with the original five sequence folds and the original label scales. Chile uses its development files. The published benchmark test split remains sealed. Magnitude types, instrument units and prior preprocessing differ by catalogue. Every cell compares predictions for the same rows.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Catalogue & $T$ & Recordings & High records & High events & High sequences\\ \midrule
+GEOFON &7&31,020&562&50&46\\
+Northern Chile &6&505,666&103&12&8\\
+INSTANCE &5&1,159,249&1,757&31&11\\
+STEAD &5&996,894&1,676&718&456\\
+Taiwan CWA &5&1,189,768&82,763&317&103\\ \bottomrule
+\end{tabular}
+\end{center}
+\note{\strong{Table 3.} Counts before multiplying by the three deadlines. Multiple stations observe the same earthquake. Several catalogues share events.}
+
+Historical replay crops each prefix before resampling in calibration and at test. The neural weights are archived. Their training preprocessing and prior model selection cannot be undone. Calibration reuses part of neural training. A separate experiment removes flagged duplicates, empty signals and close cross-fold origins from the fitting pools, then reserves the next eligible outer fold for calibration and trains half-width models for eight epochs on at most 32,768 records from the remaining training folds. The test cohort is unchanged. Both experiments fit the decisions on at most 24,000 stratified calibration recordings per outer fold with inverse sampling weights. Duplicate screening is retrospective. None of this removes the strong dependence between the fitted models across folds.
+
+\sub{Constructing two endpoints}
+The three-network bank contains a free mixture, a mixture with distance supervision and a constrained model with distance supervision. Each takes a distinct initialization index. The fifteen-network bank uses five families at three initializations each. The reference for the headline comparisons is three free mixtures at those same indices. The pooled estimate $p$ is the median of the average probability vector over 101 magnitude bins. A conservative estimate $a$ adds a quarter of a fitted sensor adjustment and a quarter of a historical station offset before rounding. Station offsets use differences among stations observing common training earthquakes. Missing stations have zero offset.
+
+A fitted scalar $\theta\in[-1/2,1/2]$ updates each grid CDF value $z$ to $z+\theta(z^2-z)$. A specialist $v$ interpolates a pair chosen from 19 upper-label weighted medians of this distribution and a free-model reference. On the calibration rows, the updated distributions for this selection are computed by three-way sequence cross-fitting. The design law per row puts half the weight on its observed label, a quarter on the bank, and a quarter on the updated bank. The selection maximizes the product of squared overall saving and high-label saving among nonnegative savings on the lower convex frontier of candidate cost pairs. The specialist is refit for evaluation. For exact tie conventions and the construction of both adjustments see \repo{experiments/compact.py}{the fitting code} and \repo{docs/protocol-58.md}{protocol P58}.
+
+\clearpage
+\sub{From training disagreements to a point decision}
+Let $e$ be the constrained distance-supervised median. Compute
+\[
+ h=\frac{\sum_{Y_i\ge T}w_i(\abs{e_i-p_i}+\abs{p_i-Y_i}-\abs{e_i-Y_i})}
+ {2\sum_{Y_i\ge T}w_i\abs{e_i-p_i}},\qquad
+ g=\frac{h^2}{h^2+2(1-h)^2}.
+\]
+The sums pool the three deadlines in training. Take $g=0$ for a zero denominator. The numerator divided by two measures how far the direction from $p$ toward $e$ travels toward the label before reaching or passing it. Using this fraction to interpolate \emph{different} endpoints in $q=a+g(v-a)$ is a heuristic. At evaluation, only the current prefix is used.
+
+\sub{Loss and optimizer}
+For the deadline rule set $D_i=w_i\abs{q_i-a_i}$ before narrowing the interval and sum these quantities by sequence to obtain a vector $G$. Put
+\[
+ \eta=\frac{\lVert G\rVert_2}{\sum_{Y_i\ge T}D_i},\qquad
+ W_i=w_i(1+\eta\ind\{Y_i\ge T\}),\qquad
+ \beta=\min\{1/2,\lVert B\rVert_2/\lVert B\rVert_1\},
+\]
+where $B$ repeats the calculation of $G$ using $W_i$. Set ratios to zero for vanishing denominators. The objective is $\sum_i W_i(\abs{F_i-Y_i}+\beta\abs{F_i-b_i})$. Use all sixteenths and the orientation-adjusted prior fraction as the fraction grid. Keep the least optimizer in the deadline rule. The wide fit uses the pre-shrinkage width $\abs{v_i-a_i}$ instead and the same prior $b$ with its own grid fraction. For the menu test, replace $W_i$ by the specified price times $w_i$ and set $\beta=0$. See \repo{docs/protocol-79.md}{P79}, \repo{docs/protocol-82.md}{P82} and \repo{docs/protocol-85.md}{P85} for the choices.
+
+\sub{Integer rejection certificates}
+For each small class, try finite joint laws and price menus with rational weights. Compute the optimum at each query by enumeration. Relax the coordinate to the interval $[l,u]$ formed by the extreme optimal values. When the cutoff and interval bounds belong to a finite grid, rounding every off-grid mass down to the next grid value preserves price membership and cannot worsen either median inequality. Clip outside the range first. Thus it suffices to consider a grid distribution $p$. Form the matrix $H$ with rows proportional to the price weights times $2\ind\{Y<l\}-1$ and $2\ind\{Y>u\}-1$, clearing denominators. A representation would imply $Hp\le0$. A linear program proposes nonnegative multipliers $z$ which we round after rescaling. If every component of $z^\top H$ is strictly positive in integer arithmetic, $z^\top Hp>0$ for every probability vector, a contradiction. The \repo{experiments/class_enumeration.py}{search} found certificates for 3, 482, 494 and 65,509 classes in grid order. Absence of a certificate for the remaining cases cannot establish sufficiency.
+
+\sub{Reproducibility}
+The \repo{docs/experiment-index.md}{decision log} and \repo{docs/inference.md}{inference note} document the exploratory comparisons. The \repo{docs/fresh.md}{retraining recipe} specifies the disjoint experiment. Results and software are public. Original waveform files and trained weights are separate dependencies. These calculations have not undergone independent replication or peer review.

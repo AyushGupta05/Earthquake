@@ -1,0 +1,9 @@
+# P260 · Rebuild the calibration inputs for a shared-target decision
+
+[What is being reconstructed](grid-results.md) · [One-label loss](event-transport.md)
+
+Use the exact calibration records, positive weights, earlier sequence blocks and forecast strengths used by P248. Refit only the ordinary correction inside the three-way split of the calibration records. Recompute the cost menu and selected high proposal from these out-of-block responses. Recover the prior grid projection from its saved coefficients. For each calibration fold and time verify its selected indices, mixing fraction, resolution, total gain and high contribution against the saved P248 tables. Recompute gains for the ordinary correction and the high proposal against the appropriate saved tables, where the specified comparator agrees. Keep order and labels separate from prediction inputs.
+
+On held-out rows use the previously issued three-mixture point, pooled point, ordinary corrected median P241_ordinary and high proposal P246_plain. Recreate the rounded quarter step and final P248 point using the calibration parameters. Require agreement within $10^{-9}$ magnitude. Use the same fold assignment, every recording once, and check for shared sequences and events. Report all discrepancies before training any new decision. Held-out magnitude never enters the feature calculation or the calibration loss. These are checks of existing estimates and their inputs. They are not independent earthquake tests.
+
+Start on the smaller and historical models for the five primary catalogues, plus completed full retrainings as available. This study does not change the earlier plans for model comparison. Per-record estimates, calibration identifiers and waveforms remain local. The aggregate checks and hashes of the intermediate files suffice for identifying the exact local experiment.

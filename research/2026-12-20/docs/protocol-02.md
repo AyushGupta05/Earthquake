@@ -1,0 +1,19 @@
+# Fixed test of an aggregate risk constraint with pointwise tail protection
+
+Written locally at 2026-12-20 11:08 UTC, before obtaining complete INSTANCE, STEAD or CWA waveforms and before reading any California waveforms. All five original studies' previously published summaries were known. This is a second *development-selected* procedure. The first fixed comparison remains in force and will be reported irrespective of this result. No public registration is claimed.
+
+## Primary candidate P2
+
+For a reference median r and a tail starting at T use the entire interval [r, max(r, 2T−r)]. This is the largest set of choices that cannot increase absolute loss for **any** outcome y≥T. If r<3.95, limit the increase to half the remaining gap to 3.95. This preserves the old alert indicator without assigning mass at 3.94999. The reference and equal five-head histogram are as in protocol-01.
+
+Use a relative density range [1/ρ, ρ] around the equal pool F with ρ=1/0.88. Under this model the upper CDF envelope U=min(ρF, 1−(1−F)/ρ) is attained by shifting probability density toward low outcomes. For each nonnegative price k, calculate the median of U reweighted by 1+k on [T,∞). Project this median to the interval above. This action minimizes the least-favourable excess of overall plus k times **unnormalized** tail absolute loss compared with r. T is the actual threshold for this calculation. It is distinct from the bin-centre convention used in the P1 rarity estimate.
+
+Use only the outer fold's training inputs to set k. A stratified, inverse-probability-weighted sample of up to 24,000 records per fold is formed by experiments/training_panel.py, excluding all held-out sequences. Labels are used for strata, not for measuring training errors. Each of the five trained experts supplies its forecast on the same training sample. At each deadline, start with the average worst-case change C0 at zero price. Choose the largest k in [0,256] at which the weighted model cost stays at or below 0.75 C0. If there is no gain at price zero, keep price zero. Thus at most one quarter of the predicted mean improvement may be used to reduce tail error. Freeze this price before evaluating the outer fold. No other station, future prediction, held-out distribution or verification label enters the action.
+
+Both the density bound and 0.25 are empirical design choices. We explored 0, 0.1, 0.25, 0.5 and 0.75 on GEOFON and Chile. With 0.75, GEOFON failed at 1 s despite negative model cost. The policy selected here leaves room for misspecification but cannot certify true overall error. Training-panel predictions are in-sample. Scope the robust optimality claim to this empirical model and the declared uncertainty class. Pointwise tail and alert protection need no distribution assumptions.
+
+## Comparisons and failure criteria
+
+Use the same strict 15 paired comparisons, jackknives, secondary outcomes, equal-cost controls and caveats as in protocol-01. Also report the 9 newly evaluated cells. Compare the no-tail-price action, a matched ordinary upweighted median with the same price and bounds, the uncapped decision, a symmetric alternative and the strongest historical heads. Disclose if a simpler rule competes. Show the changes for labels near but below T, and the number of new threshold crossings at the large-event boundary. The preserved alert applies only to 3.95.
+
+The fixed parameters apply on the new Northern California CEED test as well. Use NC 2019–2023 at 100 Hz with manual P picks and physical velocity/acceleration where available, five disjoint sequence folds, primary M5 and a separately run M4 sensitivity. CEED metadata counts and file headers were inspected for feasibility (21 M5 and 136 M4 events before QC). A separate protocol will describe the locally trainable forecasters. Keep CEED outside all development, including any choice of risk setting. Do not describe it as a sixth exact replication if its prediction models differ.

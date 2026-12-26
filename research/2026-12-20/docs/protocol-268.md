@@ -1,0 +1,17 @@
+# P268 · A matched point-forecast comparison for the weighted means
+
+The [tree comparisons](tree-reference.md) and all earlier original-panel results are known. The inputs for this phase have been built, but no real-data second-stage regressions have yet been run. This is a follow-up in the [smaller retraining](protocol-67.md). It does not reuse the historical fits in training.
+
+## Inputs
+
+Use the calibrated and held-out rows of each of the 75 P67 pilot assignments. Include only the five triplets of neural networks and the three [boosted regressors](protocol-266.md) fitted on the neural training subset. Take the median, quartiles, expectation and two exceedance probabilities from each triplet's histogram and their equal linear pool. The thresholds for these probabilities are T−1 and T. Use uniform interpolation within histogram bins. Match the original mixture and pooled medians exactly. The common anchor b averages the pool median and plain tree prediction. The 50 features are these 36 neural summaries, the anchor, the three tree forecasts, four contrasts among trees or against the pool and the six neural deviations from the anchor. Use no fitted P248 or P264 signal in training or choice of a decision. These may only be comparators in evaluation.
+
+## Point controls
+
+Use the calibration panel to fit six regressors of the residual from b. Use squared and absolute loss, squared loss with the high class weighted 4, 16 or 64 times as much as other labels, and squared loss with labels below T weighted four times as much. Apply calibration sampling weights, normalizing the final vector to mean one on each training partition. Use 72 histogram boosting iterations with 15 leaves, learning rate .07, minimum leaf count 40, L2 regularization 2, no early stopping and seed 268. Hold out one of the original three sequence blocks in turn to obtain calibration predictions. Refit using the entire panel for the test rows. Retain the anchor, all six fits, and the five original points (three trees, pool, mixture).
+
+For a common control, compute the difference between the best overall MAE among the five originals and the best among the entire menu on out-of-block calibration forecasts. Allow the chosen rule to use half this gain in return for lowering high MAE. Choose a convex average of at most two actions to minimize the linear interpolation of their high MAEs subject to the cap on linearly interpolated ordinary MAE. Break ties by smaller overall MAE then candidate order. By convexity the actual MAEs of the averaged action are no larger on those calibration forecasts. This need not hold after refitting. Also allow zero, a quarter, three quarters or all of the gain to be used. If calibration lacks high labels, minimize overall MAE.
+
+## Tests
+
+Report every variant, each fixed regression and the anchor on the original held-out recordings. Use all 15 dataset and deadline combinations. Require strict high improvement and nonincreasing overall MAE per comparison, against the original mixture and pool and then additionally against each of the three tree controls. Show the count satisfying all five simultaneously. Compare separately to P248, P153 and P264_direct. Include event balance, worst change after deleting one sequence, below-cutoff change and descriptive jackknife limits. Record all choices, compare issued forecasts on replay and preserve hashes. No catalogue-specific selection from the test results.

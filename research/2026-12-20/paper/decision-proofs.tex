@@ -1,0 +1,164 @@
+\appendix
+\pagepart{Upper bounds for the decision and the gain}
+Write $E$ for expectation over $\nu$, $s=s_{P_x}$, $q=s_{Q_x}$, $\Delta=|s-q|$, $m=m_{Q_x}$, $W=\int|F_{P_x}-F_{Q_x}|$ and $e=\sqrt{2z}$. The source bound and likelihood ratio imply $E D\le z$. All comparisons below are uniform over compatible laws. Losses are bounded by two, so for upper rates it suffices to consider $z<1$ and $4e\le g$.
+
+\sub{Ordinary error.} Integration of a Lipschitz function against the difference of two laws on the interval bounds its expectation error by its Lipschitz constant times $W$. For scores containing CRPS, $W^2\le 2D_0$. For relative entropy, $W\le2\TV(P_x,Q_x)$, so Pinsker gives $W^2\le2D_\ell$. Thus $EW^2\le2z$ and $\sup_a|A_P(a)-A_Q(a)|\le e$. All actions satisfying $A_Q(a)\le A_Q(b)-2e$ are feasible. The reference is always available as fallback.
+
+Let $a^*$ minimize true high risk under the ordinary cap and $a^o$ minimize true ordinary risk. For $\lambda=4e/g$, $v=(1-\lambda)a^*+\lambda a^o$ improves $A_P$ by at least $4e$ by convexity. Hence it is feasible for the tightened cap. Also $H_P(v)\le V_P+2\lambda$. This witness is used only in the proof.
+
+\sub{A common comparison.} Suppose $|H_P(a)-\widetilde H_Q(a)|\le U$ uniformly, where $\widetilde H_Q$ is a known positive rescaling of $\HH_Q$. For an unrestricted minimizer $\hat a$ under the tightened cap, the regret is at most $8e/g+2U$. For a certificate, put $D'=\widetilde H_Q(b)-\widetilde H_Q(\hat a)$. Issue $\hat a$ with $L=D'-2U$ when positive, else $(b,0)$. This is valid, and
+\[
+ D'\ge G_P-8e/g-2U,\qquad 0\le G_P-L\le 8e/g+4U.
+\]
+The certificate is also an estimator, with the same error bound. Regimes whose rate is constant admit $(b,0)$ immediately.
+
+\sub{Relative entropy and Brier.} For $D_\ell$, apply the KL chain rule to the joint law of $(X,Y)$, splitting on $J$. The conditional relative entropy between the two joint laws given $J=1$ is at most $z/\pi$. The forecast high probability is positive since KL is finite. Normalize each risk by its own prevalence. Pinsker and the loss range give $U=\sqrt{2z/\pi}$.
+
+For the other scores set $\widetilde H_Q=\HH_Q/\pi$. The map $y\mapsto\mathbf 1_{\{y\ge0\}}(|y-a|-|a|)$ is 1-Lipschitz. Consequently
+\begin{equation}\label{eq:tail}
+ \pi|H_P(a)-\widetilde H_Q(a)|\le e+E[|a|\Delta].
+\end{equation}
+For $D_b$, $E\Delta\le\sqrt z$, proving the assertion.
+
+\sub{Distance supplement.} Put $B_R=\E_R[w|Y|]$. Since $d_Rr_R=B_R$,
+\[
+ 3r_Q(s-q)=B_P-B_Q+d_P(r_Q-r_P).
+\]
+The response $w|Y|$ is 4-Lipschitz, $r_Q\ge m/4$ and $d_P\le4$. Thus $m\Delta\le \frac43(4\sqrt2+2)\sqrt{D_d}\le11\sqrt{D_d}$. In particular $E[(m\Delta)^2]\le121z$.
+
+Where $m\le\tau=z^{1/4}$ require $|a|\le2\tau$. Replace $v$ by zero if it violates this bound. The forecast ordinary risk cannot increase since $\E_Q|Y-v|\ge |v|-m>m$. Its true high contribution increases by at most $\tau+e$ since $m_{P_x}\le m+W$. For allowed actions, $E[|a|\Delta]\le2\tau+11\sqrt z/\tau$. Comparing twice in \eqref{eq:tail} with the modified witness proves the unrestricted distance decision rate.
+
+\pagepart{Mass near the cutoff}
+Assume the marginal condition in Theorem~\ref{thm:rates}. The following argument uses no density of $Q$, nor any bound conditional on $x$. All displayed radii are in $(0,1)$ unless extended explicitly.
+
+\sub{Smoothing the indicator.} If $s>q$, then on $[0,r]$ the difference $F_Q-F_P$ is at least $\Delta-P_x(|Y|\le r)$. For $s<q$, use $[-r,0)$ and $F_P-F_Q$. Integrating on the appropriate interval and applying Cauchy--Schwarz gives
+\[
+ \Delta\le P_x(|Y|\le r)+\sqrt{D_0/r},\qquad
+ E\Delta\le C r^\alpha+\sqrt{z/r}.
+\]
+Choose $r=(z/C^2)^{1/(2\alpha+1)}$. Then $E\Delta\le2R$ and \eqref{eq:tail} proves the CRPS rates. In this regime $\sqrt z\le R$.
+
+\sub{Local mass under the forecast.} For $m\le r$ and $W\le r$ we have $m_P\le2r$, so $P_x(|Y|\le4r)\ge1/2$. Since $E[W^2]\le2z$, for all $r>0$,
+\[
+ \nu(m\le r)\le 8Cr^\alpha+2z/r^2.
+\]
+For $4r\ge1$ this is immediate. Partition $m\ge u$ into $2^ju\le m<2^{j+1}u$ for integers $j\ge0$ and sum. Since $\alpha\le1$, the ratio in the first geometric series is at most $1/2$, and in the second it is $1/16$. Therefore
+\begin{equation}\label{eq:inverse}
+ E[\mathbf 1_{\{m\ge u\}}m^{-2}]\le32Cu^{\alpha-2}+z/u^4.
+\end{equation}
+The integrand is defined to be zero outside the stated set.
+
+\sub{Decision with the distance supplement.} Restrict $|a|\le2u$ on $m<u$. The same replacement by zero as in Appendix A costs at most $u\nu(m<u)+e$ in true high contribution. For admissible actions,
+\[
+ E[|a|\Delta]\le2u\nu(m<u)+11\sqrt z\,(32Cu^{\alpha-2}+z/u^4)^{1/2}.
+\]
+After comparison with the restricted witness, the contribution error is bounded up to constants by
+\[
+ \sqrt z+Cu^{1+\alpha}+z/u+\sqrt{zCu^{\alpha-2}}+z/u^2 .
+\]
+Take $u=(z/C)^{1/(\alpha+4)}$. Every term is at most a constant times $Cu^{1+\alpha}=T$. Use the better of this radius choice and the unconditional one based on the given $z,C,\alpha$. This yields the stated decision rate.
+
+\sub{Certifying a gain with unrestricted baseline.} We need a bound on $\Delta$ even for actions far from zero. Apply the pointwise smoothing bound with radius $u^2$ on $m<u$, then apply Cauchy--Schwarz and \eqref{eq:inverse} on the complement. This gives
+\[
+ E\Delta\le C u^{2\alpha}+\sqrt{8zCu^{\alpha-2}+2z^2/u^4}
+                    +11\sqrt{32zCu^{\alpha-2}+z^2/u^4}.
+\]
+With $u=(z/C)^{1/(3\alpha+2)}$ the right side is bounded by $70Cu^{2\alpha}=70S$. The earlier $2R$ bound is also available. Thus $U=(e+\min(2R,70S))/\pi$ suffices for both certification and estimation. The Brier and entropy arguments do not require any restriction near the threshold.
+
+\pagepart{Two sources of unavoidable regret}
+We give pairs of truths with identical supplied information, including exact prevalence. To transfer any deployment example below to the source problem, place mass $1/M$ on a copy of the deployment design and the balance on an unused input where $P=Q$. Then $\nu\le M\mu$ and the source discrepancy equals the deployment one divided by $M$. The same construction works for all later lower bounds.
+
+\sub{Little room to improve.} At two equally likely inputs use probabilities
+\[
+            (1/2+s_i,\ 1/2-s_i-\pi,\ \pi)
+            \quad\text{on}\quad(-1,-1/4,1).
+\]
+Take $s_1=s_2=2g$ in the first world and forecast. In the second change only $s_2$ to $2g+h$, with $h=\min(g/2,\sqrt{z/6})$. At that input CRPS divergence is $3h^2/4$, the distance term adds at most $9h^2/16$, and the Brier term vanishes. Relative entropy is at most the chi-squared divergence, bounded by $6h^2$ since the two altered forecast masses are at least $1/2$ and $1/4$. The margin holds for all four discrepancies.
+
+Use $b=(-1/2,-1/2)$ and let $\ell_i=a_i+1$. The ordinary excess above its minimum is $\sum_i s_i\ell_i$ while both $\ell_i\le3/4$ and at least this much outside. The baseline gap is $(s_1+s_2)/2\ge g$. Conditional high improvement equals $(\ell_1+\ell_2-1)/2$ in both worlds. In the first, feasibility forces $\ell_1+\ell_2\le1$. In the second the feasible choice
+\[
+                \ell_1=3/4,\qquad \ell_2=1/2-\frac{2g}{4(2g+h)}
+\]
+improves high MAE by $h/[8(2g+h)]$. Any decision feasible in both forgoes at least this improvement in the second. A certificate must give zero, and any estimate incurs at least half the separation somewhere. This proves the $\min(1,\sqrt z/g)$ lower bound for all three problems.
+
+\sub{No room at all.} Take input probabilities $\pi,1-\pi$, labels $-1,1$ and reference $-1$. High probabilities in the first world are $1/2$ and $\pi/[2(1-\pi)]$. In the second decrease the first by $u>0$ and increase the second by $\pi u/(1-\pi)$. Use the second as forecast. The ordinary gap is zero in both. For small $u$ the reference is uniquely optimal in the second. In the first, changing the first report to one costs nothing and reduces high MAE by one. All four discrepancies tend to zero as $u$ goes to zero. If the discrepancy is exactly zero, the true law on deployment inputs is known and the exact oracle and gain are available.
+
+\sub{The constant certificate obstruction.} In Figure~1, the reference has ordinary loss at least $(1-\eta)/2$ and reporting zero costs at most $\eta$. This ensures the required ordinary gap for sufficiently small $\eta$. At each input the CRPS divergence is $\eta\pi^2$ and both weighted distance responses are in $[0,\eta]$. Thus $D_d\le\eta\pi^2+4\eta^2$. In population I the gain is one, in II zero. Any valid certificate vanishes and estimation error is at least $1/2$ in one world.
+
+\sub{Combining examples.} An upper bound on missed gain for a valid certificate also bounds the absolute error of that numerical estimate. For the converse we only need pairs of separated gains. The maximum of a fixed number of lower terms is within a universal factor of their sum, with or without truncation at one.
+
+\pagepart{Lower bounds from rare targets}
+Let $0<t\le1/8$, $0<u\le t/2$, $0<\rho\le d\le1$ with $\rho\le1/4$, and $0<\lambda\le1$ with $\lambda t\le\pi$. Give inputs A through D masses $\lambda/8,\lambda/8,1/4,3/4-\lambda/4$. Use opposite signs for two truths and set $u=0$ for the forecast. Entries below are conditional probabilities. The last column gives the outcome for the remaining mass.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Input & $+1$ & $+\rho$ & $-\rho$ & Remainder at\\\midrule
+A & $t$ & $t\pm u$ & $t\mp u$ & $-d$\\
+B & $0$ & $t\mp u$ & $t\pm u$ & $-d$\\
+C & $4(\pi-3\lambda t/8)$ & $0$ & $0$ & $-1$\\
+D & $0$ & $0$ & $0$ & $-1$\\\bottomrule
+\end{tabular}
+\end{center}
+All three prevalences equal $\pi$. Set $b=(\rho,\rho,1,0)$. Moving D to $-1$ frees at least $1/2$ ordinary MAE, enough to move A to either high optimum. At A the high contribution before input weighting has slopes $\pm u$ between $\rho$ and one. Projecting an action into that interval cannot hurt the high criterion there. Each common action therefore has worst regret at least $\lambda u(1-\rho)/(16\pi)$. The first truth has zero gain and the second has twice that lower bound. At A and B the CRPS divergence is $2\rho u^2$.
+
+\sub{CRPS.} For unrestricted laws take $\lambda=d=1$, $t=\pi$, $u=t/2$ and let $\rho$ be sufficiently small. This gives constant regret for every positive tolerance. With a margin take $t=\min(\pi,R)$, $u=t/2$, $\lambda=d=1$ and $\rho=(t/C)^{1/\alpha}$. The marginal mass at distance $\rho$ is $t/2$, and the deployment divergence is $\rho t^2/8\le z$.
+
+\sub{Brier and relative entropy.} Set $\lambda=d=1$, $\rho=1/4$, $t=\pi$. The extra Brier term is $u^2$. The conditional KL is at most $2u^2/t$ by the chi-squared bound. Use $u=\min(\pi/2,\sqrt{z/2})$ and $u=\min(\pi/2,\sqrt{z\pi/2})$, respectively. The margin condition holds since all outcomes are at least $1/4$ from zero.
+
+\sub{Distance.} Set $d=t$, $\rho=t^2$, $u=t/2$. Without a margin take $\lambda=1$. With a margin take $\lambda(t)=\min(1,Ct^\alpha)$. The only mass closer than $t$ is $\lambda t/2$ at distance $t^2$, at most $C(t^2)^\alpha$ since $\alpha\le1$. Up to radii below one the mass is at most $\lambda/4$. At A and B, $r_Q\le5t+5t^3$ by inspection and $|B_P-B_Q|=3\rho u$. The identity in Appendix A gives
+\[
+ D_d\le2t^2u^2+(3\rho+3r_Q)^2u^2\le258t^2u^2.
+\]
+Thus the deployment discrepancy is below $20\lambda t^4$. Choose the largest $t\le1/8$ with $\lambda t\le\pi$ and $20\lambda t^4\le z$. Without a margin this gives the desired $z^{1/4}$ term after truncation. With a margin, $\lambda t$ reaches $\pi$ at the prevalence boundary. At the error boundary it is
+\[
+ \min\{(z/20)^{1/4},\ C^{3/(\alpha+4)}(z/20)^{(\alpha+1)/(\alpha+4)}\}.
+\]
+The endpoint $t=1/8$ gives $\lambda t\ge1/16$. Since $\pi\le1/8$, truncation at this endpoint costs at most a universal factor. This completes all decision lower bounds. The distance certificate with a margin requires a different construction below.
+
+\pagepart{Certifying a gain when the outcome has a margin}
+\sub{The missing distance lower bound in Theorem 1.} Use $z'=z/4$ and evaluate $R,S$ of Table 1 at $z'$. Define
+\[
+ a_0=\min(\pi,R,S),\qquad \rho=(a_0/C)^{1/\alpha},\qquad
+ d=\sqrt\rho,\qquad \lambda=\min(1,\sqrt{Ca_0}),\qquad t=a_0/\lambda .
+\]
+Use the four input probabilities of Appendix D. At A and B put mass $1-t$ on $-d$. Put the remaining $t$ at $+\rho$ at A and $-\rho$ at B, reversing these signs in the other truth. At each input the forecast divides that mass equally between these two values. At C put probability $4(\pi-a_0/8)$ at one and the balance at $-1$. At D the outcome is always $-1$.
+
+Here $t=\max(a_0,\sqrt{a_0/C})<1$. Both truths and the forecast have prevalence $\pi$. The mass at distance $\rho$ is $a_0/4\le C\rho^\alpha$ and total mass at or below $d$ is $\lambda/4\le C d^\alpha$. At either affected input write $v=t/2$. The CRPS divergence is $2\rho v^2$. The extra term is bounded by $(3\rho+3d)^2v^2$ since $r_Q\le d$. The deployment discrepancy satisfies
+\[
+ E D_d\le38\lambda d^2t^2/16\le4a_0^2\rho/\lambda\le z .
+\]
+For the last inequality use $a_0\le R(z')$ if $\lambda=1$, and $a_0\le S(z')$ otherwise.
+
+Use $b=(-1,\rho,1,0)$. The common action $(\rho,\rho,1,-1)$ has zero high loss in both worlds. Ordinary savings at D pay for the move at A, and $g_P\ge1/2$. The attainable gain is $a_0(1+\rho)/(8\pi)$ in one world and zero in the other. This proves the certificate and estimation lower bounds and finishes Theorem~\ref{thm:rates}.
+
+\sub{A one-sided calculation for Theorem 2.} The remainder of this appendix no longer assumes a margin. For any fixed $a$ define $N_P(a)=\pi[H_P(b)-H_P(a)]$, $d=|b|-|a|$ and $r=q$ for $d\ge0$, $r=1-q$ otherwise. The continuous part of $J(|Y-b|-|Y-a|)-dJ$ has derivative of magnitude two between $a_+$ and $b_+$ and zero elsewhere almost everywhere. Integration against the CDF difference and Cauchy--Schwarz in $(x,y)$ bound its expectation error by $U=2\sqrt{zE|a_+-b_+|}$.
+
+Let $d_c=\clip(d,-cm,cm)$, $c\ge0$. The jump part obeys
+\[
+ qd-r(|d|-cm)_+=qd_c-(-d-cm)_+,\qquad
+ |E[(s-q)d_c]|\le11c\sqrt z.
+\]
+Indeed $E[m|s-q|]\le11\sqrt z$ by Appendix A. Subtracting the first identity from $sd$ leaves $(s-q)d_c+s(d-cm)_++(1-s)(-d-cm)_+$. The last two terms are nonnegative. Taking the best lower bound over $c$ gives the $L_0$ of Section 5, and for every $c\ge0$,
+\begin{equation}\label{eq:jumpslack}
+ 0\le N_P(a)-L_0\le 2U+22c\sqrt z+E[s(d-cm)_++(1-s)(-d-cm)_+].
+\end{equation}
+Keeping the signs in the final expectation is essential to the prevalence dependence below.
+
+\pagepart{Proof of the reference and prevalence result}
+\sub{Upper bounds.} The decision-only upper bound follows from Appendix A with $\pi\ge p$. Its optimizer requires no knowledge of the prevalence. For a certificate we can assume $4e\le g$ and $\tau=z^{1/4}<p$, since outside this regime the trivial bound of two suffices up to a constant. Put
+\[
+ u=\sqrt z/p,\qquad c=\max(1/\tau,\omega(u)/u).
+\]
+For $m\ge u$, the ratio condition gives $|b|\le cm$. Else $|b|\le\omega(u)$. Thus $E[s(d-cm)_+]\le\pi\omega(u)$. Where $m>\tau$, $cm\ge1$ and the opposite hinge vanishes. On the remaining inputs $|a|\le2\tau$. Hence $E[(1-s)(-d-cm)_+]\le2\tau$. Finally $c\sqrt z\le\tau+p\omega(u)$ and $U\le2\sqrt z$. The choice of $c$ here is for analysis alone.
+
+Combining \eqref{eq:jumpslack} with the decision bound and $L=\max(0,L_0)/[(1+\kappa)p]$ gives
+\[
+ 0\le G_P-L
+ \le H_P(a)-V_P+\frac{N_P(a)-L_0}{\pi}+2\kappa.
+\]
+In this formula $a$ denotes the proposed optimizer, before any fallback. To see the last term, subtract and add $L_0/\pi$ when $L_0>0$ and use $L_0\le N_P(a)\le2\pi$. When $L_0\le0$ the inequality follows directly. This proves the upper rates.
+
+\sub{Rarity under any envelope.} Use four equally likely inputs and baseline zero. Set $t=\min(p,(z/170)^{1/4})$, $u=t/2$ and $\eta=t^2$. At A put mass $t$ at one and $t\pm u$ at zero. At B put $t\mp u$ at zero. At C put $4p-3t$ at zero. Complete each row at $-\eta$. At D the outcome is $-1$. The forecast sets $u=0$ and all prevalences equal $p$. Moving D to $-1$ funds any move at A. The regret obstruction is $u/(8p)$ and the two gains are zero and $u/(4p)$. At either changed input $|B_P-B_Q|=\eta u$ and $r_Q\le4t+\eta$, so $D_d\le[\eta+(\eta+3r_Q)^2]u^2\le170t^2u^2$. The ordinary-gap pair in Appendix C also qualifies since $m\ge5/8$ and $|b|=1/2$.
+
+\sub{Reference term.} Set $d_0=\min(1/2,\sqrt z/(6p))$. Use masses $1/4,1/4,1/2$ for A,B,D. At A and B put $1-4p$ at $-d_0$. Put $4p$ at zero at A and $-d_0^2$ at B, reversing those locations in the second truth. Split this mass equally in $Q$. At D set $Y=-1$. Since $m\ge d_0/2$ at A,B, take $b=(-\omega(d_0/2),0,0)$. Reporting $(0,0,-1)$ achieves zero high loss and is feasible with $g_P\ge1/2$. The two gains are zero and $\omega(d_0/2)\ge\omega(\min(1,\sqrt z/p))/12$. The deployment divergence is at most $2p^2[d_0^2+(d_0^2+3d_0)^2]\le34p^2d_0^2\le z$.
+
+\sub{Prevalence term.} At inputs of mass $p,\kappa p,1-(1+\kappa)p$ use labels $1,-\eta,-1$, with $\eta=\min(1/2,z/2)$. This is the forecast and the first truth. The second changes the middle label to zero. Its divergence is $\kappa p(\eta+\eta^2)\le z$. Relative to zero, $(1,0,-1)$ has zero high loss and ordinary saving $1-\kappa p$. Gains are $1$ and $1/(1+\kappa)$, separated by at least $\kappa/2$. Both worlds admit the same optimal action. Combining the four bounds proves Theorem~\ref{thm:envelope}.

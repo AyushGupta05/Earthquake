@@ -1,0 +1,5 @@
+# P196. Does the new decision ever have a reason to move?
+
+21 December 2026, 23:49 UTC. The first GEOFON P193 pilot shows exactly the old P153 forecasts on all three deadlines. The Chile fit has reached its final deadline. The [P194](protocol-194.md) runs are in progress following a retry of the LP on one task. This is a theoretical follow-up to [P191](three-benchmarks.md).
+
+Consider a menu below the high cutoff and a representation of its supplied high gains by a single vector of nonnegative masses on the calibration records. How small can these masses be before they force the new method to coincide in utility with the old benchmark? Find a sufficient condition in terms of the price of the high gain and the maximum or weighted excess of the represented high probabilities. Look for a sharp example. Extend the condition to forecasts on either side of the cutoff, numerical uncertainty about the gains, ties with different deployed actions and approximate optimality. If possible turn this into a check on whether the proposed optimization is useful for any one fitted calibration table. Keep this separate from checking real held-out gains.

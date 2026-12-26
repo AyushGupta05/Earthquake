@@ -1,0 +1,5 @@
+# P213. Independent checks of the continuous common-label rule
+
+22 December 2026 at 02:05 UTC. No results for the modified application of P205 have been seen. Compare the rule on a grid of small problems with P205's support and a separate original-loss linear program, in addition to computing the exact gain achieved under all label laws on the physical interval. Include ties and almost-ties in comparison scores and anchors, private-only cases, boundary anchors, unequal weights, identical signals and different private fractions. Verify single-point issuance and repeated fitting with permuted rows. Only require equality of the final value for the original P205 algorithm, since ties can give different optimal points.
+
+For the comparison with the dense P209 rule, use all reference values and both endpoints as ranks. This comparison concerns support, not the choice among multiple optima. Include an illustration of how large the loss from the earlier application can be and time the fit and application on larger, continuous random cases. Report failed checks and corrections. Earthquake and nonseismic measurements need their own design.

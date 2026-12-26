@@ -1,0 +1,7 @@
+# P198 supplement. Checking the fitting criteria
+
+22 December 2026, 00:39 UTC. This is part 4 of [the original numerical checks](protocol-198.md). The first three parts passed synthetic checks. I used generated examples to test the compiled code, including a 24,000-record case, before running the numerical panel below. There are no earthquake, forest or chronological results of P197 yet.
+
+Use 24 small designs varying the number of actions, histogram resolution and cutoff, including ties, zero-probability bins and points beyond the histogram. Compare all edges from compiled integration to direct integration of the absolute loss in each bin, check the general simplex oracle against both implementations and test the supporting planes. Check the continuous control against a full LP with one epigraph per label on measured-only gains. Vary the source among direct, model, P153 and a coherent version using the ordinary weights for both endpoints.
+
+The continuous optimizer proposed for P199 and P200 uses a linear master and feasible lower values with a default 96-step cap. Stop at a gap of at most 0.0000002 plus 0.0002 times the best normalized objective. For a menu of at least 20 actions with a positive starting point, also try a constrained local search for a new feasible point. The upper estimate always uses a global tangent relaxation. Report active limits. The synthetic study uses a tighter tolerance. The P199 and P200 table optimizers retain their own much tighter numerical settings.

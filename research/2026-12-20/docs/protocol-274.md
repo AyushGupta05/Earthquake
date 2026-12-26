@@ -1,0 +1,21 @@
+# P274 · Can the distance response improve real forecasts?
+
+The [characterization](distance-score.md) uses population risks. This is a test of the training objective on the [smaller retraining](protocol-67.md). P268 and the earlier experiments on these records are known, as are P269 and P272 for GEOFON, STEAD and Chile. No P274 fits on these data have yet been run.
+
+## Training data and network
+
+Use exactly the [P268 inputs and roles](protocol-268.md). Split each continuous label between consecutive support points in proportion to distance, preserving its expectation. Use −1 to 9 in tenths, including two copies at the threshold, one approached from below and the other inclusive. Never split across the high indicator. For this split law every grid action has exactly the original absolute error in expectation, both ordinary and multiplied by the high indicator. Training on the split law for nonlinear targets uses the responses at its support points. Compute all final MAEs on the recorded labels.
+
+Fit a fully connected network with two hidden layers of width 64 and SiLU activation, using the 50 standardized inputs with standard deviations floored at .001 and standardized values clipped at ±6. Add fixed log odds of $-\sqrt{.04+(x-b)^2}/.38$ to the logits at support point $x$ where $b$ is the P268 simple average. Divide the prior mass at the cutoff equally between the two copies. Train with AdamW at .003, weight decay .01, eight epochs, random permutations, batch size 512. Average the training weights to one per fit, with equal seeds and permutations across scores. Use CPU and one thread per process. Use three sequence-block fits and one refit per assignment per score. Compute all normalization statistics within each training subset.
+
+## Scores
+
+Take ordinary CRPS as a common base unless otherwise stated. Put $w=1+3\,1_{Y\ge T}$ and $r=\max(.5,|T-b|)$. The primary score adds $.25 w(A-f(Y))^2$ where $f(y)=|y-T|/r$ and $A=E_Q[wf]/E_Q[w]$ for the forecast mass $Q$. Normalization uses only available covariates. The auxiliary coefficient matches a Brier coefficient of four to first order in the probability error in the idealized rare-event limit with low observations at distance $r$ and high observations at the cutoff. No equality of training budgets in floating-point operations is implied.
+
+Compare with the same formula raising $f$ to powers .25, .5, .75 and 2. Also compare the signed response $(y-T)/r$, the average of two signed penalties with opposite weighting directions, a coefficient-four Brier penalty on the high indicator, an added CRPS on the outcome-weighted law with coefficient $.25 w$, a CRPS weighting thresholds from T upward by four, CRPS alone, and logarithmic loss alone. For the two-penalty control, the second response uses $1+3\,1_{Y<T}$ for its fit and its loss. Integrate CRPS exactly on the grid. The coincident cutoff interval has length zero. Without a cutoff-sensitive penalty some scores do not distinguish the two tags there. Include cutoff probabilities and actual CRPS in evaluation.
+
+## Decision and comparison
+
+Issue the lowest weighted median on the grid for each high multiplier in [P269](protocol-269.md). Include the original points and the P268 control reports in the same half-gain choice, and separately allow only the five original points plus the new menu. Also report the fixed ratios 1, 4, 16 and 64. For every score include the same calibration selections, saved forecast digests, costs on replay and usage rates. Keep all model choices common across catalogues. Check held-out inputs only after fitting each model. Keep test labels out of fitting and selection.
+
+The primary success criterion is strict improvement in high MAE with nonincreasing overall MAE in all 15 cells against the original mixture, then also the pool. Compare with the three trees, P248, P153, P264_direct, P268 and the sixteen-fold weighted point regressor. For the value of the new training objective, compare paired performance to CRPS, the classifier penalty, the signed response and the two-way penalty with the same action selection. Give the direct fixed-price comparison even if the calibration rule chooses few new actions. These records have been used repeatedly in development.

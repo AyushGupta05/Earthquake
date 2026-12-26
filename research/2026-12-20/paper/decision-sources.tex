@@ -1,0 +1,21 @@
+\pagepart{Related work and scope of the contribution}
+
+\sub{Constrained decisions.}
+\source{https://proceedings.mlr.press/v202/hu23b.html}{Hu et al.\ (ICML 2023)} study omniprediction for optimization under constraints. \source{https://arxiv.org/abs/2510.23471}{Kiyani et al.} study robust decisions under partial calibration. \source{https://arxiv.org/abs/2404.13503}{Hu and Wu} measure the value of recalibrating probabilities across payoff functions. In our setting the decision maker sees a conditional forecast and an upper bound on its excess score. A single action must satisfy the ordinary cap for every compatible truth. Its benchmark on the second objective is the best action that knows which truth holds.
+
+\sub{The baseline.}
+\source{https://arxiv.org/abs/1607.03842}{Petrik et al.\ (NeurIPS 2016)} and \source{https://arxiv.org/abs/1805.08593}{Kallus and Zhou (NeurIPS 2018)} protect baseline policies under transition uncertainty and confounding, respectively. \source{https://www.jmlr.org/papers/v12/rigollet11a.html}{Rigollet and Tong (JMLR 2011)} use a strict feasibility gap to bound the cost of tightening a stochastic constraint. That interpolation argument gives our ordinary upper bound. The two-input lower construction explains why the dependence on $g$ cannot be removed, even with known prevalence and a clear margin around the high cutoff.
+
+\sub{A useful action and a measurable gain.}
+\source{https://arxiv.org/abs/1811.03056}{Dann et al.} report policy quality and suboptimality in reinforcement learning. \source{https://arxiv.org/abs/2610.10167}{Koch et al.} study both policy and value learning under weak treatment signals. Our distinction arises when high membership is nearly undetectable by a forecast score. The report may be restricted near the cutoff at little cost. The baseline report is fixed. This asymmetry gives a separation even with a shared optimal action, and the reference condition in Theorem~\ref{thm:envelope} quantifies when it disappears.
+
+\sub{From scores to decisions.}
+\source{https://arxiv.org/abs/2205.04360}{Pic et al.} and \source{https://arxiv.org/abs/2612.00385}{Kunkel et al.} give rates for estimating conditional distributions under CRPS and Fourier scores. \source{https://proceedings.mlr.press/v195/bao23a.html}{Bao (COLT 2023)} studies regret transfer for proper losses. \source{https://arxiv.org/abs/2202.12732}{Allen et al.} develop transformed kernel scores for high-impact events. \source{https://arxiv.org/abs/2607.01171}{Raeth and Ludwig} add a decision loss to the energy score. \source{https://arxiv.org/abs/2612.22554}{Sousa and Henriques} show why the consumer's decision rule matters. The question in Table 1 takes the score budget as given. An upper rate alone would leave open whether another robust rule could achieve a better order.
+
+\sub{Imbalance and calibration.}
+\source{https://proceedings.mlr.press/v139/yang21m.html}{Yang et al.\ (ICML 2021)}, \source{https://arxiv.org/abs/2203.16427}{Ren et al.\ (CVPR 2022)} and \source{https://doi.org/10.1007/s10994-021-06023-5}{Steininger et al.} motivate the imbalance controls. \source{https://doi.org/10.1016/j.asoc.2026.116733}{Kang's TailMender} already addresses rare-target corrections to a teacher while limiting damage elsewhere. \source{https://arxiv.org/abs/2110.01052}{Learn then Test} and \source{https://openreview.net/pdf?id=cyg2YXn_BqF}{Pareto Testing} inform the calibration comparisons. Dependence and sampling in this study limit the interpretation of the resulting tests. \source{https://proceedings.mlr.press/v266/almeida25a.html}{Almeida et al.} treat risk control with importance weighting under covariate shift.
+
+\sub{Priority.}
+The proposed contribution is the joint dependence on the score, rarity, ordinary gap and reference localization under exact feasibility. Baseline protection, a score supplement, a weighted median and a validation choice all have precedents. Some cited works are recent preprints. A focused search cannot exclude concurrent or earlier proofs.
+
+\mini{The \repo{docs/competitor-audit.md}{initial audit} and \repo{docs/decision-related.md}{extended comparison} link to implementations and further references. Data and implementation sources appear in the empirical appendix.}

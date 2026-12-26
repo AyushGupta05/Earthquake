@@ -1,0 +1,5 @@
+# P238. Does symmetry limit the cost of restoring order?
+
+22 December 2026 at 08:11 UTC. I have seen the P237 theorem and linear programs, GEOFON and some of the pilot forecasts. The [general example](regret-repair.md#sharp-example-for-a-general-norm) uses a choice of two groups without permutation symmetry. Does the smaller factor proved for the largest k still apply to ordered weighted averages?
+
+My candidate negative answer uses a tiny weight on a large group alongside one large weight. With $m^2$ small discrepancies of each kind and two individual ones, try the maximum plus $1/m$ times the sum of the largest $m^2$. Check whether an arbitrarily small price change on one of four labels suffices. If so, examine fixed dimensions separately. Extend from absolute to allowed quantile scaling and determine whether a law that implements the ordered menu must also provide a good approximation to choosing among the original scenario distributions. Test the constants by directly scoring compressed examples and by comparing with the uncompressed programs where feasible.
