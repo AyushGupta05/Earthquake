@@ -1,0 +1,539 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{122C3C}
+\definecolor{slate}{HTML}{496274}
+\definecolor{rulec}{HTML}{CAD7DF}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{jade}{HTML}{00766A}
+\definecolor{rust}{HTML}{A84424}
+\definecolor{paper}{HTML}{EDF5F4}
+\definecolor{paler}{HTML}{FCF1E9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={What can a shuffle hide? Limits for learning with missing correspondences},pdfauthor={Earthquake research project},pdfsubject={Statistical decision experiments with locally uniform assignments and a single-record prediction task}}
+\setlength\parindent{0pt}
+\setlength\parskip{5.7pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{.3pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}HIDDEN CORRESPONDENCES\quad\textcolor{slate}{/}\quad\textcolor{ink}{WORKING PAPER}}
+\fancyhead[R]{\sffamily\small\color{slate}26 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}STATISTICAL LEARNING\quad\textcolor{teal}{/}\quad THEORY AND SIMULATION}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\newcommand{\kicker}[1]{\par{\color{teal}\sffamily\bfseries\fontsize{10}{12}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}\fontsize{13}{15}\selectfont #1\par}\vspace{-3pt}}
+\newcommand{\smallnote}[1]{\par{\color{slate}\sffamily\fontsize{10}{12.0}\selectfont #1\par}}
+\newcommand{\source}[1]{\vfill{\color{slate}\sffamily\fontsize{10}{12.0}\selectfont #1\par}}
+\newcommand{\callout}[3]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\fontsize{10.95}{13.7}\selectfont\textbf{#2}\hspace{.5em}#3}}\par\endgroup}
+\newcommand{\doclink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/2cda202a025b95a8378d0f2a74ac69fe64bfe888/research/2026-12-20/docs/#1.md}{#2}}
+\newcommand{\csvlink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/2cda202a025b95a8378d0f2a74ac69fe64bfe888/research/2026-12-20/results/wave/#1.csv}{#2}}
+\newcommand{\ok}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{rust}{\textbf{#1}}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\enote}[2]{\textcolor{teal}{\sffamily\bfseries #1}\quad #2}
+\newcommand{\sect}[2]{\kicker{#1}\titleline{#2}}
+\newcommand{\citeurl}[2]{\href{#1}{#2}}
+\newcommand{\repolink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/2cda202a025b95a8378d0f2a74ac69fe64bfe888/research/2026-12-20/#1}{#2}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\law}{\mathcal M}
+\newcommand{\Q}{Q^{[n]}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\finish}{\hfill$\square$}
+\linespread{1.045}
+\begin{document}
+\color{ink}\raggedbottom
+
+\kicker{LEARNING FROM UNLINKED RECORDS\quad / \quad A DECISION-THEORETIC ANALYSIS}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont What can a shuffle hide?\par}
+{\sffamily\color{slate}\fontsize{15}{19}\selectfont Limits for learning with missing correspondences\par}\vspace{8pt}
+
+{\fontsize{12.4}{15.6}\selectfont Suppose a training control breaks almost every physical pair. Could the learner still use the relationship between two lists? Yes, even when every assignment of three records within a label has its uniform probability, as page 6 shows.\par}
+
+\sub{Two ways to lose the same links}
+\smallnote{A uniform choice in either design gives each link probability $1/n$. The order of each indexed list is visible.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \off/\label in {0/Arbitrary permutation,7.8/One cyclic offset}{
+  \begin{scope}[shift={(\off,0)}]
+  \node[font=\sffamily\small\bfseries,text=ink] at (2.7,3.17) {\label};
+  \foreach \i in {0,...,7}{
+   \foreach \h in {0.6,2.53}{
+      \fill[ink] (.77*\i,\h) circle (2.7pt);
+   }
+  }
+  \end{scope}
+}
+\foreach \i/\j in {0/4,1/0,2/6,3/1,4/7,5/3,6/5,7/2}{
+ \draw[slate,line width=.8pt] (.77*\i,2.42)--(.77*\j,.71);}
+\foreach \i/\j in {0/2,1/3,2/4,3/5,4/6,5/7,6/0,7/1}{
+ \draw[teal,line width=1pt] ({7.8+.77*\i},2.42)--({7.8+.77*\j},.71);}
+\node[font=\sffamily\small,text=slate] at (2.7,.12) {$n!$ possible arrangements};
+\node[font=\sffamily\small,text=teal] at (10.5,.12) {$n$ possible arrangements};
+\end{tikzpicture}
+\end{center}
+\callout{paper}{At 65,536 pairs, the distinction is large.}{For a weak association in our example, the best directional decision errs at least 49.08\% of the time on the left. On the right the estimated error is 19.09\% with Monte Carlo standard error 0.26 percentage points. Both observation schemes hide the true matching.}
+
+\sub{Abstract}
+We compare statistical experiments in which a learner sees two lists and knows the distribution of their missing correspondence. With independent uniform permutations in unequal blocks, a weak signed association has a Gaussian limit governed by the number of blocks. For a single block, we bound the evidence left by \emph{any} law whose probabilities for prescribed $k$ assignments are at most twice uniform. The threshold compares linked information with $k\log n$. A family with nearly uniform probabilities attains the bound.
+
+At the transition, a three-outcome experiment asymptotically simulates every admissible law. Laws of sufficiently small support also simulate it in reverse. We apply these comparisons to prediction from one record with a fixed overall error limit and a rare-target improvement requirement. Their simultaneous feasibility can differ even for laws with identical three-assignment probabilities.
+
+\source{Working draft, 26 December 2026. The calculations use specified populations and generated data. The seismic application motivates the problem. No earthquake prediction improvement is assumed. \doclink{wave-cycle}{Simulation} \quad / \quad \doclink{wave-blocks}{Finite example}}
+\newpage
+\sect{01\quad / \quad STATISTICAL EXPERIMENT}{What the learner observes}
+Let the parameter be an unknown sign $\theta\in\{-1,1\}$. Conditional on a permutation $\pi$, the $n$ pairs $(X_i,Y_{\pi(i)})$ are independent draws from $P_\theta$. The learner receives the two indexed lists and the assignment law $\law$, which is known and independent of the values and sign. Only the realization of $\pi$ is hidden. In the application, $X,Y$ here are records from two stations. The prediction target is a separate variable.
+
+\sub{A weak association with identical individual marginals}
+The two marginal laws are $\mu$ and $\nu$ under either sign. Put $Q=\mu\otimes\nu$ and $\Q=\mu^{\otimes n}\otimes\nu^{\otimes n}$. Use standard Borel spaces. All quantities may vary with $n$. Suppose $\delta=\delta_n>0$ tends to zero and
+\[
+ K_\theta=\frac{\dd P_\theta}{\dd Q}
+   =1+\theta\delta h+o_{L^2(Q)}(\delta),\qquad
+ \E_Q h^2=1,\qquad
+ \E_Q[h\mid X]=\E_Q[h\mid Y]=0 .
+ \tag{1}
+\]
+Assume the squares $h_n^2$ are uniformly integrable. A uniform fourth-moment bound suffices. The observer knows both possible laws. Under the independent reference the likelihood for assignment $\pi$ is
+\[
+ L_{\pi,\theta}=\prod_{i=1}^n K_\theta(X_i,Y_{\pi(i)}),\qquad
+ L_\theta=\E_{\pi\sim\law} L_{\pi,\theta}.
+\]
+The last expectation is the observed likelihood. We use $\log 0=-\infty$ in likelihood thresholds. Under this model every individual record has the same distribution at both signs.
+
+\sub{Why compare complete experiments?}
+A test of the sign might decide whether one fitted prediction rule can meet two population targets. It need not decide whether an arbitrary learner can meet both \emph{in expectation} over the training sample. A procedure may trade occasional losses against more frequent gains. We use a criterion that transfers both risks at once.
+
+Say that experiment $\EE_n$ simulates $\FF_n$ asymptotically if one randomized transformation, independent of $\theta$, maps the first pair of laws to within $o(1)$ total variation of the second, at both signs. We take total variation to be half the integrated absolute density difference. Equivalence means simulation in both directions, or vanishing Le Cam distance.
+
+\callout{paper}{Decision consequence.}{Apply any rule for $\FF_n$ to the simulated data. For a loss in $[0,M]$, the change of expected loss is at most $M$ times the simulation error. This holds simultaneously for any fixed set of losses. A fresh prediction record, independent of training given the sign, can have the ordinary or the tail-conditional law.}
+
+The same statement holds with a source experiment depending on $n$. It controls absolute risk differences and leaves the relative rate of vanishing errors open.
+
+\source{\doclink{wave-permutation}{Model and definitions} \quad / \quad \doclink{wave-order}{Risk comparison} \quad / \quad \repolink{artifacts/correspondence.pdf}{Companion report on the Blackwell order}}
+\newpage
+\sect{02\quad / \quad MAIN RESULTS}{What a local check guarantees}
+All three results require (1) and uniform integrability. Block membership and matching rules are specified independently of the measurements. Logs are natural.
+
+\sub{Theorem 1 \quad Independent blocks}
+Partition the $n$ pairs into $B$ known nonempty blocks of arbitrary sizes. Hide the links with independent uniform permutations inside the blocks. Along every size sequence, the two lists are asymptotically equivalent to
+\[
+                 G\sim N(\theta\delta\sqrt B,1).
+\]
+Disclosing all links gives the same comparison with $B=n$. Equal batch sizes and a uniform bound on the largest batch are unnecessary. The approximation is for optimal decisions.
+
+\sub{Theorem 2 \quad A threshold for a single block}
+Write $(n)_k=n(n-1)\cdots(n-k+1)$. For any $1\le k=k_n\le n$, assume
+\[
+ \Prb_{\law}\{\pi(i_a)=l_a,\ 1\le a\le k\}\le\frac{2}{(n)_k}
+ \tag{2}
+\]
+for all distinct input indices and all distinct output indices. The same relative bound holds at lower orders by summation. Set $b_n=n\delta^2/(2k\log n)$.
+
+\enote{Below.} If $\limsup b_n<1$, the law at either sign tends in total variation to independent lists for \emph{every} admissible matching law. Sign error under equal priors tends to $1/2$.
+
+\enote{Above.} If $\liminf b_n>1$, there exist known laws for which worst-sign error vanishes. Every probability in (2) can be within a factor $1\pm1/\log n$ of uniform. The fully uniform permutation still loses all sign evidence by Theorem 1.
+
+\sub{Theorem 3 \quad What remains at the transition}
+When $b_n\to1$, let $H=\log (n)_k$, $d_\theta=n\E_{P_\theta}\log K_\theta$ and $v_\theta=n\var_{P_\theta}\log K_\theta$. Define an experiment that reveals the true sign with probability
+\[
+            q_\theta=\Phi\!\left((d_\theta-H)/\sqrt{v_\theta}\right)
+\]
+and returns a blank otherwise. It asymptotically simulates every experiment obeying (2). For $\log|\supp\law|\le H+o(\sqrt H)$, the reverse holds too. Such matching laws exist. The supremum TV between the signs over admissible laws is therefore $\max(q_+,q_-)+o(1)$. A blank can carry evidence when the two reveal probabilities differ.
+
+\source{The constant two in (2) can be any fixed number greater than one. Theorem 2 describes uniform guarantees and attainable extremes. Pages 6 and 14 discuss the stricter case of exact assignment probabilities. \doclink{wave-boundary}{Critical proof}}
+\newpage
+\sect{03\quad / \quad CONNECTION TO REGRESSION}{A one-record decision}
+Can a predictor reduce mean absolute error (MAE) by 5\% on the largest 1\% of targets without increasing overall MAE? In this specified model, the answer depends on both the number of independent events and how precisely a learner can link their observations.
+
+\sub{Training observations}
+Each high event supplies two contexts $Z,Z'$ taking independent fair signs. Residual amplitudes are $u=\theta\beta Z'+\xi$ and $u'=\theta\beta Z+\xi'$, with independent standard Gaussian noises. The records are $(Z,u)$ and $(Z',u')$. For high events take labels fixed in advance, such as 1 or 1.1. The pair law is the same at each label. Events are independent. Any low training records have a common uninformative law with no dependence on the high records.
+
+For a correct link the density ratio against independent records is
+\[
+ K_\theta=(1+\theta Z\tanh(\beta u'))(1+\theta Z'\tanh(\beta u)).
+\]
+Indeed, a Gaussian observation of a fair bit with signal $\beta$ has posterior mean $\tanh(\beta u)$. Under independence the residual is a mixture centered at $\pm\beta$ and is independent of its own context. Equation (1) holds at $\delta=\sqrt2\beta$ with
+\[
+ h=\frac{Zu'+Z'u}{\sqrt{2(1+\beta^2)}} .
+\]
+It has both conditional means zero, unit variance and bounded fourth moment. The remainder is $O_{L^2}(\beta^2)$ by bounded sixth moments and $|\tanh x-x|\le |x|^3/3$.
+
+\sub{One observation at deployment}
+Let $D$ be the high flag with probability $p=0.01$. The target $M$ is uniform on $[-0.1,0]$ given $D=0$ and equally likely to be $1$ or $1.1$ given $D=1$. A new station observes
+\[
+         A=2.5D+\theta Z/4+\epsilon,\qquad Z\in\{-1,1\}.
+\]
+Here $Z$ is fair, $\epsilon$ is standard Gaussian and the two are independent of each other and of $(D,M)$. There is no calibration sample from deployment. The amplitude's association with context changes between the two domains. The learner knows exactly how the sign transfers.
+
+\callout{paper}{Decision.}{Take the amplitude-only conditional median as reference with risks $R_0,T_0$. For each sign separately, require $R_\theta\le R_0$ and $T_\theta\le0.95T_0$, where $R$ and $T$ are overall and high-conditional MAE averaged over the new record, training and learner randomness.}
+
+\sub{Numerical scale}
+The two limits are approximately $0.03405022$ overall and $0.78940271$ on high targets. The latter uses a reference high MAE of about $0.83095022$. The unweighted reference already minimizes the fair-prior overall loss when training supplies no sign information. Thus even an accurate high-target rule must find some additional evidence to protect the overall error.
+
+\source{This constructed shift makes the question mathematically explicit. Its parameters have no empirical seismic interpretation. \doclink{wave-mean}{Deployment law} \quad / \quad \doclink{wave-blocks}{From matched pairs to a signed normal experiment}}
+\newpage
+\sect{04\quad / \quad CONSEQUENCES}{How much evidence suffices?}
+Suppose the training observation is a Gaussian $N(\theta s,1)$ with $s\ge0$ or an experiment that reveals the sign with probability $q$ and otherwise reports a blank. Clipping predictions to $[-0.1,1.1]$ is sufficient. The smallest possible maximum of the four excess errors, two goals at two signs, decreases continuously through zero. Denote the crossing points by $s_*$ and $q_*$ respectively. Page 15 gives the decision calculation.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Experiment & Impossible at & Feasible at & Overall slack at upper end\\\midrule
+Gaussian strength $s$ & 0.555 & 0.556 & $>3.62\cdot10^{-8}$\\
+Reveal probability $q$ & 0.2043 & 0.2047 & $>2.41\cdot10^{-8}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{At the lower end every rule fails for at least one sign. At the upper end a single rule meets both goals strictly at both signs. The tiny margins depend on the specified law.}
+
+\sub{When a label is also a key}
+Partition the high events by a shared label or key independent of the sign. Conditional on all keys and labels assume the same independent pair law as on page 4. In each of $B$ occupied blocks take an independent uniform permutation, with no further information about the links. Let $n=4B$ and $\beta=1/(4\sqrt B)$. Theorem 1 gives limiting strengths
+\[
+ \underbrace{\beta\sqrt{2B}}_{1/\sqrt8}\ <\ 0.555
+ \quad<\quad 0.556\ <\
+ \underbrace{\beta\sqrt{2n}}_{1/\sqrt2}.
+\]
+Thus the same records eventually suffice with their links and fail without them. The conclusion follows from strict slack and two-way simulation. If every training label is unique and shared across the two records, the labels disclose the correspondence completely.
+
+\sub{When a permutation leaves collective structure}
+Use one block at the boundary of Theorem 3. In the station example $q_+=q_-$, $d_\theta=n\beta^2+O(n\beta^4)$ and $v_\theta\sim 2n\beta^2$. Each of the two independent log likelihood terms is $\theta\beta Zu'-\log\cosh(\beta u')$. Use $x^2/2-x^4/12\le\log\cosh x\le x^2/2$ to obtain the mean. For $H=o(n^{2/3})$, set
+\[
+                   n\beta^2=H+t\sqrt{2H}.
+\]
+Then $q_\theta\to\Phi(t)$. Since $-0.827<\Phi^{-1}(q_*)<-0.824$, the decision is eventually impossible under every admissible law at $t=-1$, and feasible under the small-support laws at $t=0$. This concerns fixed limits with strict margins. It gives no finite-sample cutoff.
+
+\source{\csvlink{gaussian}{Gaussian certificate} \quad / \quad \csvlink{boundary}{Reveal certificate} \quad / \quad \doclink{wave-boundary}{Decision transfer at criticality}}
+\newpage
+\sect{05\quad / \quad A FINITE SEPARATION}{Every triple can agree}
+Here is an example without asymptotic approximations. Let the two high labels index two independent blocks, each with $m=65{,}538$ physical pairs. Use $\beta=1/16$ in training. Within either label, each assignment of three distinct positions to three distinct images has probability $1/(m)_3$ in both designs. Cross-label checks factor by block.
+
+\sub{Design A \quad All permutations equally likely}
+Against independent lists, one true link has kernel from Section 3. In the centered orthonormal coordinates $Z$, $\tanh(\beta u)/\sqrt r$, $Z\tanh(\beta u)/\sqrt r$ its nonconstant singular values are $\sqrt r,\sqrt r,r$ for $r=\E\tanh^2(\beta u)\le\beta^2$. The last bound follows by posterior averaging, $r=\E\tanh(\beta^2+\beta\xi)$, and unit Lipschitz continuity. The cycle calculation on page 10 gives a per-block second moment at most
+\[
+                 A_2=(1-\beta^2)^{-2}(1-\beta^4)^{-1}.
+\]
+Under equal priors the mutual information $I$ between the sign and the lists is bounded by the mean divergence to independent lists, hence by $A_2^2-1<0.01581$ nats. The \doclink{wave-mean}{posterior risk inequality} with the \doclink{wave-uniform}{scalar entropy bound} lower-bounds the optimal fair-prior excess $R-R_0+\lambda(T-0.95T_0)$ at $\lambda=.01(e^{.20}-1)$ by $10^{-6}(59.8-305\cdot1.56\,I)$. For the posterior sign mean $W$, the risk inequality uses $g(W)=3W^2/(4-W^2)$, with $\E g(W)\le1.56 I$ from the scalar inequality. The resulting excess exceeds $0.00005227$. Every rule fails for at least one sign.
+
+\sub{Design B \quad Fractional linear maps}
+Index each list by the projective line over the field of 65,537 elements. Give each fractional linear map equal probability. Such a map is determined uniquely by three distinct inputs and their distinct images. To see existence, send a triple $(x,y,z)$ to $(0,1,\infty)$ by $v\mapsto(v-x)(y-z)/((v-z)(y-x))$, using limits at infinity. Only the identity fixes the canonical triple.
+
+Use one block. For every allowed map $\tau$ score $S_\tau=\sum_i(Z_i u'_{\tau(i)}+u_i Z'_{\tau(i)})$. Select the sign of the largest absolute score. At the true map $\theta S_\pi\sim N(2m\beta,2m)$. For any map the conditional mean of $\theta S_\tau$ is $\beta$ times
+\[
+ D_\tau=\sum_i\{Z_iZ_{\pi^{-1}\tau(i)}+Z'_{\tau(i)}Z'_{\pi(i)}\},\qquad \E D_\tau\ge0 .
+\]
+Each of $2m$ bits changes this sum by at most four. Bounded differences give $\Prb(D_\tau<-m/4)\le e^{-m/256}$. Otherwise the wrong-direction threshold is at least $5m\beta/4$ away from the mean. The conditional variance is $2m$. Gaussian tails at $\pm3m\beta/2$ and a union bound give error at most
+\[
+ e^{-m\beta^2/16}+(m)_3\big(e^{-m/256}+e^{-25m\beta^2/64}\big)<1.13\cdot10^{-7}.
+\]
+The \doclink{wave-match}{signed action} with tilt 0.20 then has expected MAEs at most 0.03384526 and 0.77159495 at either sign. Both pass. The scan is an existence argument. It would examine over $2.8\cdot10^{14}$ assignments in one block.
+
+\source{\doclink{wave-blocks}{Complete finite proof and arithmetic} \quad / \quad \repolink{experiments/wave_blocks.py}{Verification program} \quad / \quad \citeurl{https://abel.math.harvard.edu/~elkies/M122.23/proj.html}{Projective action}}
+\newpage
+\sect{06\quad / \quad CONTROLLED SIMULATION}{A slow approach to the limit}
+A circular shift gives a tractable example with $k=1$, $H=\log n$ and $n\beta^2=\log n+t\sqrt{2\log n}$. For a candidate shift $j$, indices modulo $n$, write $S_j=\beta\sum_i(Z_i u'_{i+j}+u_i Z'_{i+j})$. Under the fair prior the exact posterior sign mean is
+\[
+ W=\tanh\left(\tfrac12\left[\log\sum_j e^{S_j}-\log\sum_j e^{-S_j}\right]\right).
+\]
+The remaining Gaussian factors cancel. Evaluate every score via circular correlations. Fix the true sign positive and the offset zero, since the distribution of $|W|$ is invariant to both. Each size uses 4,096 independent samples with common noise and contexts across $t$.
+
+\sub{The two moments should converge to the same value}
+\smallnote{At 65,536 events, the horizontal marks show the limiting reveal probability $\Phi(t)$. A reveal has posterior magnitude one, a blank zero. Finite observations can instead supply partial evidence.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.88cm]
+\foreach \z/\label in {0/0,.25/.25,.5/.50,.75/.75,1/1}{
+  \draw[rulec] (1,4.2*\z)--(13.9,4.2*\z);
+  \node[left,text=slate,font=\sffamily\scriptsize] at (.92,4.2*\z) {\label};}
+\fill[teal] (2,0) rectangle (2.55,0.58195);
+\fill[ink] (2.65,0) rectangle (3.2,0.18256);
+\draw[line width=1.15pt,rust] (1.82,0.44373)--(3.38,0.44373);
+\node[below,text=slate,font=\sffamily\small] at (2.6,-.06) {$-1.25$};
+\fill[teal] (5.2,0) rectangle (5.75,1.20794);
+\fill[ink] (5.85,0) rectangle (6.4,0.64217);
+\draw[line width=1.15pt,rust] (5.0200,0.85968)--(6.58,0.85968);
+\node[below,text=slate,font=\sffamily\small] at (5.8000,-.06) {$-0.825$};
+\fill[teal] (8.4,0) rectangle (8.95,2.59617);
+\fill[ink] (9.05,0) rectangle (9.6000,2.08680);
+\draw[line width=1.15pt,rust] (8.22,2.10000)--(9.7800,2.10000);
+\node[below,text=slate,font=\sffamily\small] at (9,-.06) {$0$};
+\fill[teal] (11.6000,0) rectangle (12.1500,3.55373);
+\fill[ink] (12.2500,0) rectangle (12.8,3.29824);
+\draw[line width=1.15pt,rust] (11.4200,3.34032)--(12.98,3.34032);
+\node[below,text=slate,font=\sffamily\small] at (12.2000,-.06) {$0.825$};
+\node[font=\sffamily\footnotesize,text=teal] at (3.12,4.7) {$\blacksquare$ Mean $|W|$};
+\node[font=\sffamily\footnotesize,text=ink] at (7.1,4.7) {$\blacksquare$ Mean $W^2$};
+\node[font=\sffamily\footnotesize,text=rust] at (11.32,4.7) {--- Limit};
+\node[font=\sffamily\small,text=slate] at (7.45,-.99) {Standardized offset $t$};
+\end{tikzpicture}\vspace{-6pt}
+\end{center}
+
+\sub{Sign error at the nominal center}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Events & Linked & Cyclic & Cyclic SE & Uniform lower bound\\\midrule
+256 & 0.0004339 & 0.19972 & 0.00248 & 0.39585\\
+4,096 & 0.0000226 & 0.19300 & 0.00256 & 0.46813\\
+65,536 & 0.0000012 & 0.19093 & 0.00265 & 0.49080\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{Here $t=0$. Cyclic error averages $(1-|W|)/2$. Linked error is $\Phi(-\beta\sqrt{2n})$. The uniform lower bound uses the \doclink{wave-match}{cycle inequality} and is rounded down. The leading limiting cyclic error is 0.25.}
+
+At $t=-0.825$ the estimated weighted excess at tilt 0.248658 was positive at every size. At $t=0$ both estimated MAEs passed at every size. For 65,536 events they were 0.03398946 and 0.780787. These estimates illustrate finite behavior. The theorem alone cannot certify them.
+
+\source{\doclink{wave-cycle-plan}{Numerical plan} \quad / \quad \doclink{wave-cycle}{Twelve scenarios} \quad / \quad \csvlink{cycle}{Simulation estimates and standard errors}}
+\newpage
+\sect{07\quad / \quad IMPLICATIONS FOR TRAINING}{When the label restores the link}
+A matched earthquake experiment asks whether multiple stations observing the same training event improve early magnitude prediction from a single station. One control attempts to exchange peers across events of similar magnitude. How much correspondence is left in the records even after this operation?
+
+\sub{Shared magnitudes in the eligible training sets}
+\smallnote{Counts at full training support, summed within fitting partitions and then across five outer refits. Unique counts high events whose stored magnitude occurs at no other eligible high event in the same partition.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Tree encoder} & \multicolumn{2}{c}{Temporal encoder}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Catalogue & Appearances & Levels & Unique & Levels & Unique\\
+\midrule
+Northern Chile & 9 & 9 & 9 & 9 & 9\\
+GEOFON & 150 & 150 & 150 & 150 & 150\\
+INSTANCE & 67 & 48 & 37 & 39 & 26\\
+STEAD & 26 & 24 & 22 & 23 & 20\\
+Taiwan CWA & 945 & 716 & 539 & 472 & 234\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{The same event may appear in multiple refits. Each fit uses three training partitions for the tree amplitude stage and one for the temporal encoder. Levels are distinct stored magnitudes, counted within partitions.}
+
+In the first two catalogues, equality of the label would reconstruct every eligible high group if the learner knew the eligible pool. In Taiwan, finer partitioning substantially increases the frequency of such keys. Eligibility itself uses identifiers. Some STEAD records disagree on the magnitude of their event and require separate treatment.
+
+\callout{paper}{A control worth auditing.}{The \doclink{wave-overlap}{exchange audit} for the full Chile tree amplitude stage found that 99.16\% of all pairs were broken. All 20 high-pair appearances survived. Report survival by target range and which links the remaining inputs could disclose.}
+
+\sub{What the calculation leaves open}
+The empirical learner receives particular targets and features. Its access to the peer information differs by stage. The real groups have varying numbers of views and events cluster in sequences. A constrained reassignment within bands may depend on recorded values. None of Theorems 1--3 directly evaluates that procedure. The table describes an information source available in principle. It cannot show that a network used the information.
+
+The experiment therefore compares true pairing with both ordinary training and a budget-matched shuffle. Thinning rare sequences changes record counts, composition and weights. A separate comparison matches record counts. Independence between sequences is an assumption. All test-time predictions use one station. A protected gain still has to be observed against strong predictors in all five catalogues at 1, 3 and 5 seconds.
+
+\source{\doclink{wave-labels}{Label audit} \quad / \quad \csvlink{label_links}{Training inventory} \quad / \quad \doclink{wave-controls}{Matched design} \quad / \quad \doclink{wave-exposure}{Exposure checks}}
+\newpage
+\sect{08\quad / \quad PROOF OF THEOREM 1}{One score per block}
+For a block of size $m$ write $f=K_\theta-1$. Expand the uniform average of $\prod_i(1+f(X_i,Y_{\pi(i)}))$. The term of order $j$ is
+\[
+ U_j=\binom mj^{-1}\sum_{|I|=|J|=j}
+ \frac{1}{j!}\sum_{\eta:I\to J\ \mathrm{bijective}}\prod_{i\in I} f(X_i,Y_{\eta(i)}).
+\]
+All norms in this argument use independent lists. Distinct $(I,J)$ give orthogonal terms. Some variable occurs exactly once in a cross product and its factor integrates to zero. Each product has norm $\|f\|_2^j$. Averaging over bijections and counting the index sets gives $\|U_j\|_2^2\le\|f\|_2^{2j}$. This is the classical broken-sample expansion.
+
+\sub{Uniform control of the linear approximation}
+The map $H_m(h)=m^{-1}\sum_{i,l}h(X_i,Y_l)$ is an isometry for doubly centered kernels. The likelihood in this block is $1+\theta\delta H_m(h)+R$, with $\E R=0$ and
+\[
+ \E R^2\le\|f-\theta\delta h\|_2^2+\|f\|_2^4/(1-\|f\|_2^2)=o(\delta^2)
+\]
+uniformly in $m$. For bounded doubly centered $g$, $\E H_m(g)^4\le9\E_Qg^4$. Any singleton index makes the product integrate to zero. The rest are covered by three pairings on each side with at most $m^4$ assignments per pair of pairings. Apply H\"older. Truncate $h$ at a fixed height and project back by subtracting both conditional means and adding the grand mean. By uniform integrability and the isometry the score can thus be approximated uniformly in $L^2$ by scores with bounded fourth moments. Its squares are uniformly integrable.
+
+\sub{Passing from likelihoods to decisions}
+Take $B\delta^2\to s^2<\infty$ and denote the block scores by $H_j$. Independence and the tail bound give $\delta\sum_j H_j\Rightarrow sZ$ by Lindeberg, with $Z$ standard normal. For $s=0$ use variance directly. Also $\max_j|\delta H_j|\to0$ and $\delta^2\sum_jH_j^2\to s^2$ in probability by truncation. The remainders sum to $o_{L^2}(1)$ and their squares to $o_{L^1}(1)$. Taylor expansion, with Cauchy--Schwarz for cross terms, gives jointly
+\[
+              \log L_\theta=\theta\delta\sum_j H_j-B\delta^2/2+o_P(1).
+\]
+Both likelihoods have bounded second moment, at most $(1+O(\delta^2))^B$. Under the reference laws couple their vector to the Gaussian experiment's likelihood vector $(e^{sZ-s^2/2},e^{-sZ-s^2/2})$ by almost sure representation. Convergence is also in $L^1$. Lift the coupling to observations by regular conditional laws. In either direction conditioning on the input simulates the output with TV at most half the corresponding mean absolute likelihood difference. Replacing $s$ by $\delta\sqrt B$ costs $o(1)$.
+
+If $B\delta^2\to\infty$, retain $\lfloor M^2/\delta^2\rfloor$ blocks for arbitrary fixed $M>0$. The limiting optimal worst-sign error is $\Phi(-M)$. Both full experiments allow consistent sign estimation. Estimate the sign and simulate at that sign. Subsequences cover oscillation.\finish
+
+\source{\citeurl{https://dept.stat.lsa.umich.edu/~thsing/papers/Link.pdf\#page=8}{Bai and Hsing, expansion} \quad / \quad \doclink{wave-permutation}{Full proof and counterexample without uniform integrability}}
+\newpage
+\sect{09\quad / \quad PROOF OF THEOREM 2}{Below the threshold}
+Fix one sign and suppress it. Write $r=\|K-1\|_2^2\sim\delta^2$ and $L_\pi=L_{\pi,\theta}$. The linked log likelihood has mean $d\sim n\delta^2/2$ and variance $v\sim n\delta^2$. Indeed
+\[
+ \frac{x\log x-(x-1)}{(x-1)^2},\qquad
+ \frac{x\log^2x}{(x-1)^2},\qquad
+ \frac{x|\log x|^3}{(x-1)^2}
+\]
+are bounded for $x\ge0$ by continuation, with respective limits $1/2,1,0$ at one. Integrate at $x=K$ using uniform integrability of $(K-1)^2/\delta^2$ from (1). When $n\delta^2\to\infty$, Lyapunov's theorem also gives $(\log L_\pi-d)/\sqrt v\Rightarrow N(0,1)$ under the linked law. The sum of third absolute centered moments is $O(n\delta^2)$.
+
+\sub{Two matchings share cycles}
+Let $\pi,\tau$ be independent draws. Write $C_j$ for the number of $j$-cycles of $\pi^{-1}\tau$ and $F=C_1$. Regard $D=K-1$ as an integral operator from $L^2(\nu)$ to $L^2(\mu)$. Integrating independent variables around each alternating cycle gives
+\[
+ M_{\pi,\tau}:=\E_{\Q}L_\pi L_\tau
+ =\prod_{j=1}^n(1+\tr[(DD^*)^j])^{C_j}
+ \ \in\ \left[1,\exp\left(\sum_j r^j C_j\right)\right].
+ \tag{3}
+\]
+The constant operator and $D$ act on orthogonal spaces by centering. The eigenvalues of $DD^*$ are nonnegative and sum to $r$. Conditional on $\pi$, the relative permutation satisfies (2). Counting $(n)_{ja}/j^a$ ordered sets of $a$ disjoint $j$-cycles therefore yields
+\[
+               \E(C_j)_a\le 2/j^a,\qquad 1\le ja\le k . \tag{4}
+\]
+
+\sub{Discarding high likelihoods}
+In the lower regime we may replace $k$ by $\min(k,\lceil n/\log n\rceil)$, preserving the strict bound since $\delta\to0$. Thus $k=o(n)$. Choose $\eta>0$ so $n\delta^2/2\le(1-2\eta)k\log n$ eventually. Put $A=(1-\eta)k\log n$, $L_\pi^*=L_\pi\ind_{\{\log L_\pi\le A\}}$. Its integral is $1-o(1)$ by Chebyshev under the linked law. For $F>n/16$ the truncated product has integral at most $e^A$, and (4) bounds this event's contribution by $2e^A/(\lfloor n/16\rfloor)_k=o(1)$.
+
+\smallnote{For page 6, use the exact cycle weights $(1+r_0^j)^2$ from the three singular values there, with $r_0=\E\tanh^2(\beta u)$. Counting uniform permutations by cycle lengths gives the coefficient of $z^m$ in $\exp\{\sum_{j\ge1}(1+r_0^j)^2z^j/j\}=(1-z)^{-1}(1-r_0z)^{-2}(1-r_0^2z)^{-1}$. Positivity bounds it by $(1-r_0)^{-2}(1-r_0^2)^{-1}$.}
+
+\source{\doclink{wave-permutation}{Cycle calculation} \quad / \quad \citeurl{https://arxiv.org/abs/2503.14619}{Broken-sample likelihoods}}
+\newpage
+\sect{10\quad / \quad PROOF OF THEOREM 2}{Controlling short cycles}
+We prove that for $k=o(n)$, $r\to0$ and $nr\le3k\log n$,
+\[
+       \E\left[\ind_{\{F\le n/16\}}\exp\left(\sum_{j=1}^n r^j C_j\right)\right]\le 1+o(1).
+       \tag{5}
+\]
+The exponent from $j>k$ is bounded by $nr^{k+1}/(k+1)=o(1)$. For $k\ge\log n$ this follows from $r\to0$. For smaller $k$ we have $nr^2=O((\log n)^4/n)$.
+
+For each $1\le j\le k$, set $C=C_j$, $h=\lfloor k/j\rfloor$, $v'=(2r)^j$ and $N=\lfloor n/j\rfloor$, except $N=\lfloor n/16\rfloor$ at $j=1$. Then (4) gives
+\[
+ \E[e^{v'C}\ind_{\{C\le N\}}]\le
+ 1+2\{\exp((e^{v'}-1)/j)-1\}+\frac{2e^{v'N}}{j^h(N)_h}. \tag{6}
+\]
+Expand $(1+(e^{v'}-1))^C$. For positive degrees below $h$ apply (4) directly. At degree $a\ge h$ use $\binom Ca\le\binom Na(C)_h/(N)_h$ for $C\le N$, sum, then apply (4).
+
+\sub{A bound uniform in the cycle length}
+For $j=1$, $v'N\le nr/8\le3k\log n/8$ and $(N)_k\ge(n/32)^k$ eventually. For $j\ge2$, $jh\ge k/2$ and $j^h(N)_h\ge(n/2)^h$ eventually since $k=o(n)$. Thus
+\[
+              v'N\le4r^2n/j\le24rh\log n=o(h\log n).
+\]
+The last term in (6) vanishes uniformly. The middle term does too since $\max_j v'\to0$. Apply H\"older with exponents $2^j$ and a constant factor for the unused reciprocal weight. Put the fixed-point indicator on the first factor. This proves (5). Omitting $j=1$ removes the need for the indicator and then $nr=O(k\log n)$ suffices.
+
+By (3) and the large-overlap estimate on page 10, the second moment of $\E_\pi L_\pi^*$ under independent lists is at most $1+o(1)$. Its first moment tends to one. Hence it tends to one in $L^2$, and the discarded part vanishes in $L^1$. This proves the lower regime.\finish
+
+\sub{An admissible family with few permutations}
+Draw $N_*=\lceil12(n)_k k(\log n)^3\rceil$ independent uniform permutations and use their empirical law. For one prescribed $k$-tuple of images the multiplicative Chernoff bound gives probability at most $2n^{-4k}$ of relative error above $1/\log n$. There are at most $n^{2k}$ constraints. Fix one successful law. Its log support is at most $H+O(\log k+\log\log n)=H+o(\sqrt H)$. Any admissible law has log support at least $H-\log2$ by (2).
+
+\source{Page 14 proves achievability for this family, both at and above the threshold. \doclink{wave-permutation}{Alternative proof via bounded scores}}
+\newpage
+\sect{11\quad / \quad PROOF OF THEOREM 3}{Finding the common part}
+At $b_n\to1$ we have $k=o(n)$ and $H\sim k\log n\to\infty$. Fix a sign. Choose $a\to\infty$, $a=o(\sqrt H)$, with $\log|\supp\law|-H-a\to-\infty$ when the small-support hypothesis holds. Put
+\[
+ T=\E_\pi\left[L_\pi\ind_{\{\log L_\pi\le H-a\}}\right].
+\]
+Its integral is $1-q+o(1)$ by the linked central limit theorem on page 10. A continuous limit gives uniform convergence of the distribution functions even for moving thresholds. We claim
+\[
+                    \E_{\Q}\big[(T-(1-q))^2\big]=o(1). \tag{7}
+\]
+
+\sub{Large overlap requires an affinity estimate}
+On both truncation events $L_\pi L_\tau\le e^{H-a}\sqrt{L_\pi L_\tau}$. Let $W$ be the integral operator with kernel $\sqrt K=1+D'$. Dividing $K-1$ by $1+\sqrt K$ and using uniform integrability gives $D'=\theta\delta h/2+o_{L^2}(\delta)$. Both conditional means have norms $o(\delta)$ and $2\E_QD'=-\E_Q[(D')^2]=-\delta^2/4+o(\delta^2)$. The length-two cycle integral is
+\[
+                 \tr[(WW^*)^2]=1-\delta^2/2+o(\delta^2).
+\]
+Indeed the four linear terms sum to $4\E_QD'$. Adjacent quadratic terms are squared conditional-mean norms, opposite terms products of means. All are $o(\delta^2)$. Each term of higher order $\ell$ has modulus at most $\|D'\|_2^\ell$ by successive operator bounds. For $j\ge2$, nonnegative eigenvalues bound the $j$-cycle integral by this trace raised to $j/2$. Fixed points contribute one. Thus
+\[
+           \int\sqrt{L_\pi L_\tau}\,\dd\Q\le \exp[-\delta^2(n-F)/8]
+\]
+eventually. For $F>n/16$, taking logs term by term gives $(n)_k/(F)_k\le\exp[32k(n-F)/n]$. Since $n\delta^2/k\to\infty$, the affinity absorbs this ratio. The contribution to $\E_{\Q}T^2$ is bounded by $e^{-a}\E(F)_k\le2e^{-a}$.
+
+\sub{Small overlap reduces to a pair of normal variables}
+Call a pair typical when $D_n=\sum_j C_j(16\delta^2)^j\le\epsilon_n$ for suitable $\epsilon_n\downarrow0$. This holds with probability tending to one by (4), the long-cycle bound on page 11 and Markov. Also $\Prb(F>n/16)=o(1)$. On $F\le n/16$ the total atypical contribution is $o(1)$ even without truncation by (3), (5) and $M_{\pi,\tau}\ge1$. On typical pairs $M_{\pi,\tau}=1+o(1)$ uniformly. Under the law with density $L_\pi L_\tau/M_{\pi,\tau}$ the two standardized logs converge jointly to independent normals by page 13. Hence both truncations occur with probability $(1-q)^2+o(1)$, proving (7).
+
+\source{\doclink{wave-boundary}{Detailed proof at the threshold} \quad / \quad \repolink{tests/test_wave_boundary.py}{Finite checks}}
+\newpage
+\sect{12\quad / \quad PROOF OF THEOREM 3}{A joint normal limit under tilting}
+We analyze the two log likelihoods under the joint tilt without requiring finite moments of the logs under that law. Use the original linked $d,v$ throughout. For fixed real $t$ let $z=t/\sqrt v$ and
+\[
+                m_z=\E_Q K^{1+iz},\qquad P_z=K^{1+iz}/m_z-1 .
+\]
+Set the complex power to zero at zero. The derivative of $x^{1+iz}$ has modulus $\sqrt{1+z^2}$ on the positive line. Thus $m_z\to1$, $\E_QP_z=0$ and $\|P_z\|_2\le4\delta$ eventually.
+
+\sub{Endpoint cancellation}
+We first show
+\[
+           \|\E_Q[P_z\mid X]\|_2+\|\E_Q[P_z\mid Y]\|_2=o(1/\sqrt n). \tag{8}
+\]
+Subtract $1+(1+iz)(K-1)$ from $K^{1+iz}$. The linear term has conditional mean zero. On $|K-1|\le\alpha$ for fixed $0<\alpha<1/2$, Taylor bounds the remainder by $C|z|(K-1)^2$, of norm $O(\alpha|z|\delta)$. On the complement $B$ the remainder equals
+\[
+             K(e^{iz\log K}-1)-iz(K-1).
+\]
+The last term on $B$ has norm $o(|z|\delta)$ for nonzero frequency by uniform integrability. For the first term use $|e^{ix}-1|\le |x|$ and conditional Cauchy--Schwarz,
+\[
+ (\E_Q[K|\log K|\ind_B\mid X])^2
+ \le \E_Q[K\mid X]\E_Q[K\log^2 K\ind_B\mid X].
+\]
+The first factor is one. The other has expectation $o(\delta^2)$ by the ratio bound on page 10. The same holds given $Y$. Send $\alpha$ to zero, remove the unconditional mean and divide by $m_z$. This proves (8) since $|z|\delta=O(n^{-1/2})$. At zero frequency use double centering.
+
+\sub{Integrating paths and cycles}
+Use frequencies $t,u$ for the two matchings. Factor out the edge means. Expand the product of the remaining $1+P_z$ terms. Each selected edge set splits into disjoint paths and whole alternating cycles, including doubled edges. Independent variables make component integrals multiply.
+
+Let $\gamma_n/\sqrt n$ bound the endpoint norms in (8) for both frequencies, $\gamma_n\to0$. A lone edge integrates to zero. For a path of length $\ell\ge2$ integrate both endpoints and apply the Hilbert--Schmidt bound on each remaining operator, giving $\gamma_n^2(4\delta)^{\ell-2}/n$ in modulus. A whole $2j$-edge cycle costs at most $(4\delta)^{2j}$ by the trace bound. Orient each cycle once. There are at most $2n$ possible paths of each length. Allowing even incompatible components bounds the sum of nonconstant terms by
+\[
+                 \exp\{2\gamma_n^2/(1-4\delta)+D_n\}-1=o(1).
+\]
+Finally $e^{-itd/\sqrt v}m_{t/\sqrt v}^n\to e^{-t^2/2}$ by the linked limit. Multiplying the two limits and dividing by $M_{\pi,\tau}=1+o(1)$ gives $\exp(-(t^2+u^2)/2)$ along every typical sequence.\finish
+
+\source{This path expansion also covers the case of two parallel edges. A complete doubled edge is a cycle with $j=1$. Each single edge in isolation integrates to zero. \doclink{wave-boundary}{Joint tilt proof}}
+\newpage
+\sect{13\quad / \quad COMPLETING THEOREMS 2 AND 3}{Simulation in both directions}
+\sub{From the three outcomes to the lists}
+At each sign decompose the observed distribution into the part with density $T_\theta$ under independent lists and the nonnegative discarded measure. On a blank simulate independent lists. On a revealed sign simulate the corresponding normalized discarded measure, using any law for zero mass. By (7) the integrated absolute difference between $T_\theta$ and $1-q_\theta$ is $o(1)$. The discarded mass differs from $q_\theta$ by $o(1)$. The sum of these errors bounds the discrepancy even when $q_\theta$ vanishes.
+
+\sub{From the lists to the three outcomes}
+Under the small-support condition, scan both signs and every matching in the support. Report the sign of any log likelihood exceeding $H+a$, breaking ties arbitrarily. Return a blank if none crosses. Under $\Q$, Markov bounds the probability of any crossing by $2|\supp\law|e^{-H-a}=o(1)$. By (7), the mass of crossings from the common part is negligible. The actual sign at the true matching crosses with probability $q_\theta+o(1)$ by the linked limit, so the probability of any crossing is $q_\theta+o(1)$.
+
+For fixed trial $\tau$ and true $\pi$, the cross integral $\E_{\Q}L_{\pi,\theta}L_{\tau,-\theta}$ has a fixed-point factor $1-\delta^2+o(\delta^2)\le1$. For $j\ge2$ the cycle factor is at most $1+r^j$ with $r=\|K_\theta-1\|_2\|K_{-\theta}-1\|_2$, by the trace bound for the two centered operators. For fixed $\tau$, $\pi^{-1}\tau$ satisfies (2) by reversing the maps. The version of (5) omitting fixed points gives
+\[
+             \E_\pi\E_{\Q} L_{\pi,\theta}L_{\tau,-\theta}\le1+o(1)
+\]
+uniformly in the trial. By Markov and a union bound a wrong crossing costs at most $(1+o(1))|\supp\law|e^{-H-a}=o(1)$. This proves reverse simulation. TV contracts under both simulations. The output laws of the three outcomes have TV $\max(q_+,q_-)$. Page 11 gives attainment.\finish
+
+\sub{Above the threshold}
+For $\liminf b_n>1$ use the same family. Replace each right record independently by a fresh draw from $\nu$ with probability $1-c$, where $c=\min(1,\sqrt{4k\log n/(n\delta^2)})$. Discard the replacement indicators. Conditional on the matching this gives independent pairs. Scan with the new kernel $K_\theta^{(c)}=1+c(K_\theta-1)$, with strength $c\delta$ and remainder $o_{L^2}(c\delta)$. Now $1<\liminf c^2b_n\le\limsup c^2b_n\le2$. Thus $k=o(n)$, $H\sim k\log n$, and the cross bound still holds. Use $a=H^{1/3}$. The linked mean exceeds $H$ by a fixed fraction of $H$, its variance is $O(H)$, and $\log N_*-H=o(a)$. Hence the true likelihood passes with probability tending to one and a wrong crossing has probability $o(1)$. This finishes Theorem 2.\finish
+
+\sub{Exact assignment probabilities}
+Represent each permutation by its indicators for the $(n)_k^2$ constraints. The uniform expectation lies in their convex hull. Carath\'eodory gives exact uniformity with support at most $(n)_k^2+1$. Scanning above $2H+H^{1/3}$ now works if $\liminf b_n>2$, using $c=\min(1,\sqrt{6k\log n/(n\delta^2)})$. Exact cyclic, affine and projective examples attain support $(n)_k$ at $k=1,2,3$ on suitable size sequences. The factor of two remains unresolved for general exact $k$ here.
+
+\source{\doclink{wave-permutation}{Exact assignment examples} \quad / \quad \doclink{wave-boundary}{Two simulations at the critical point}}
+\newpage
+\sect{14\quad / \quad CALCULATING THE RISK THRESHOLDS}{A decision with two limits}
+Let $W$ be the training posterior mean of $\theta$ under equal priors. It equals $\tanh(sG)$ in the Gaussian case and takes values $0,\pm1$ with a symmetric reveal. Put $t_0=0.95T_0$. For $u\in[0,1]$ and sign mean $w$, write
+\[
+ j_u(w)=\inf_f\{(1-u)(\bar R_w(f)-R_0)+u(\bar T_w(f)-t_0)\},
+ \qquad V=\max_{0\le u\le1}\E j_u(W),
+\]
+where the barred risks mix the signs with weights $(1\pm w)/2$ and $f$ uses $(A,Z)$. Then $V$ is the smallest maximum excess across the four requirements. Reflecting the training sign and $Z$ exchanges the populations. Averaging a rule and its reflection makes both sign risks at most the fair averages by convexity. Clipped rules form a weakly compact convex set in the mixture input $L^2$. The risks are convex and weakly lower semicontinuous. Minimax exchange with the weight $u$, followed by conditioning on training, gives the formula and attainment.
+
+\sub{The minimizing action}
+For $u<1$, let $\lambda=u/(1-u)$, $\tau=\log(1+\lambda/.01)$, $\rho=e^\tau/99$, and $v=wZ$. With standard normal density $\phi$ put
+\[
+ f_v(x)=\tfrac{1+v}{2}\phi(x-0.25)+\tfrac{1-v}{2}\phi(x+0.25),
+ \qquad L_v(x)=\rho\, f_v(x-2.5)/f_v(x).
+\]
+Under the weighted loss the odds of a high target are $L_v(A)$. The median is $(L_v(A)-1)/20$ for odds below one, and $1$ otherwise. The reference uses $v=\tau=0$. The log odds have derivative at least two. For $w=\pm1$ the unique crossing locations differ by $0.5$ at fixed $Z$. Thus no action minimizes both sign risks for this weight. The even, concave $j_u$ satisfies $j_u(0)>j_u(1)$.
+
+With reveal probability $q$ the objective for a given weight is $(1-q)j_u(0)+qj_u(1)$. For $s<s'$ obtain $G_s$ by scaling $G_{s'}$ by $s/s'$ and adding independent Gaussian noise to restore variance one. Then $\E[W_{s'}\mid G_s]=W_s$ with full conditional support on $(-1,1)$, so Jensen is strict. The weight $u=1$ cannot maximize since $0.05-t_0<-R_0$. Taking a maximizing weight at greater strength proves strict decrease of $V$. Bounded losses give continuity. At zero the unique overall optimum misses the tail limit.
+
+\sub{Numerical certificates}
+At the lower endpoints on page 5, the minimum fair-prior excess $R-R_0+\lambda(T-t_0)$ for a fixed weight exceeds $4.4\cdot10^{-8}$. At the upper endpoints the indicated median rules give strict slack. Use $\tau=0.24575$ for Gaussian training and $0.248658$ for reveals. For the former partition $|G|$ into 64 equal cells up to four and a final tail cell. Concavity gives the lower bound by chords in posterior magnitude. For feasibility use the signed cell posterior rounded to within $10^{-12}$. The linked appendices give the outward interval calculations.
+
+\source{\doclink{wave-gaussian}{Integral enclosures} \quad / \quad \doclink{wave-boundary}{Reveal comparison} \quad / \quad \doclink{wave-mean}{Median derivation} \quad / \quad \doclink{wave-order}{Minimax exchange}}
+\newpage
+\sect{15\quad / \quad PRECEDENTS AND LIMITS}{What deserves further review?}
+\callout{paper}{The narrow claim.}{Under a relative upper bound on all prescribed $k$ assignments, the strongest possible experiment at the likelihood threshold has a three-outcome description. Its value transfers simultaneously to bounded prediction losses. Priority remains open.}
+
+\sub{The count of blocks has close precedents}
+\citeurl{https://doi.org/10.1007/s00440-004-0384-5}{Bai and Hsing} and \citeurl{https://arxiv.org/abs/2503.14619}{Jiao, Wu and Xu} analyze broken samples. \citeurl{https://arxiv.org/abs/2602.09833}{Bi, Schmitzer and Stier} study parameter estimation over independent batches. \citeurl{https://arxiv.org/abs/2612.02241}{Chen, Gentile, Kaplan and Koren} characterize effective sample size by a minimum flow energy on a candidate graph. Each complete balanced block contributes one, even with unequal block sizes.
+
+Theorem 1 gives a two-way comparison for the local binary experiment. In Theorems 2 and 3 two laws may even share a complete candidate graph. The learner knows a law on joint matchings, which can contain additional information. This leaves graph-only guarantees intact.
+
+\sub{Several ingredients of the threshold are familiar}
+\citeurl{https://arxiv.org/abs/2008.10097}{Wu, Xu and Yu} use conditional second moments and fixed-point counts in graph testing. \citeurl{https://arxiv.org/abs/2007.11138}{Niles-Weed and Zadik} study thresholds involving twice log support. \citeurl{https://arxiv.org/abs/2007.11482}{Romanov, Bendory and Ordentlich} analyze cyclic shifts. \citeurl{https://arxiv.org/abs/1404.5507}{Watanabe and Hayashi} study second-order channel resolvability. \citeurl{https://toc.ilab.sztaki.hu/articles/v009a015/v009a015.pdf}{Alon and Lovett} explain small-support permutation families. We use these subjects as prior work. The key step to scrutinize here is the uniform comparison at the boundary via the two jointly tilted log likelihoods.
+
+\sub{What this says about a seismic application}
+Multiple training views and a single test view are established by \citeurl{https://proceedings.mlr.press/v37/wangb15.html}{Wang et al.} Single-station magnitude prediction from network labels appears in \citeurl{https://doi.org/10.1093/gji/ggz416}{M\"unchmeyer et al.} \citeurl{https://doi.org/10.1093/gji/ggad187}{SeismAmp} uses network-derived site effects. \citeurl{https://doi.org/10.1785/0120250071}{SymVAE} studies separation of source and path effects. The \citeurl{https://www.alphaxiv.org/abs/2611.seisloc-fm-single-station-seismic-sensing}{SeisLoc-FM posting} describes same-event cross-station training for other single-station tasks. We make no first-use claim for pairing or scarce labels.
+
+\sub{Open questions}
+The model assumes a known orientation transfer, a known value-independent matching law and independent pairs. Quantitative finite-sample bounds, computationally feasible scans beyond cyclic structure, the exact-$k$ support gap and generalization to data-dependent grouping all remain open. Evidence for a new empirical method requires separate experiments against matched controls and a fresh evaluation.
+
+\source{\doclink{wave-priority}{Seismic prior art} \quad / \quad \doclink{wave-permutation}{Statistical references} \quad / \quad \doclink{wave-boundary}{Critical result} \quad / \quad \doclink{wave-cycle}{Replication files}}
+\end{document}
