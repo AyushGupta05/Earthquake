@@ -82,6 +82,18 @@ The second step uses optimality of $m_n$ against $Y_n$ compared with $m$ evaluat
 
 We therefore have $V_{\mathcal F}\le-ds+o(1)$ and $V_{\mathcal E}\ge2ds-o(1)$ on the smooth tasks. For all sufficiently large $n$ the first signal in these inequalities succeeds and the second fails. Taking the supremum proves (1). No optimal task or finite common degree is required.
 
+## Closest comparisons of information
+
+The directional gap $\delta$ is a classical testing quantity. At prior $\pi=(1-t)/2$ on the positive sign, the optimal binary error is
+$
+E\min\{\pi(1+W),(1-\pi)(1-W)\}=\pi-C(t)
+$
+with the expectation taken under the equal mixture. Symmetry covers the other priors. Thus $\delta$ is the largest directed difference in optimal sign error over priors. The $\beta$ curve in [Yu and Polyanskiy, Definition 17 and Proposition 18](https://people.lids.mit.edu/yp/homepage/data/2022_bpuniq.pdf#page=9) equals $t+2C(t)$ on this interval. [Torgersen, Theorem 15 and Corollary 16](https://link.springer.com/content/pdf/10.1007/BF00534598.pdf#page=14) already reduce deficiency of binary experiments to tests. Our use of error specifies the normalization.
+
+There are other ways to reduce a family of losses to a fixed objective. [Buscemi, Corollary 3](https://arxiv.org/pdf/1511.08893#page=9) uses conditional min-entropy, equivalently optimal guessing, with varying auxiliary variables, probabilities and encodings. [Brooks, Frankel and Kamenica](https://doi.org/10.1257/aer.20230430) compare the value of signals allowing arbitrarily correlated supplementary information. In this note the test record is independent of the training experiment conditional on the sign.
+
+The part of (1) worth comparing with further work is the **lower bound with fixed margins and a fixed pass threshold**. Both the probability of a high outcome and the relative improvement are prescribed, the overall allowance is zero, and even the response density can be given in advance. The benchmark remains task dependent. Precedent for Blackwell comparison, posterior curves, binary deficiency and using a single type of loss rules out a broad novelty claim.
+
 ## Explicit bounds for the two crossing examples
 
 For $p=1/100$ one can use the same decreasing polynomial density in both tasks,
