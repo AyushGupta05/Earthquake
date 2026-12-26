@@ -91,7 +91,7 @@ The same bound at lower orders follows by summation. Two can be replaced by any 
 * If $\limsup b_n<1$, **every** matching law satisfying (3) makes each observed sign law approach independent lists in TV. No sign test can outperform guessing by a nonvanishing amount under the equal prior.
 * If $\liminf b_n>1$, there **exist** known matching laws with every probability in (3) between $(1-1/\log n)/(n)_k$ and $(1+1/\log n)/(n)_k$ for all sufficiently large $n$, for which the worst-sign testing error vanishes. The fully uniform law still loses all sign information by Theorem 1.
 
-The threshold concerns what a bound on low-order assignment probabilities can guarantee, uniformly over laws. There is no assertion for equality. The positive result uses indexed lists with meaningful restrictions on their joint arrangement. If an observer independently randomizes the order of either list completely and discards the key, the second construction loses its advantage.
+The threshold concerns what a bound on low-order assignment probabilities can guarantee, uniformly over laws. The [critical regime](wave-boundary.md) requires the exact linked information and its fluctuations. The positive result uses indexed lists with meaningful restrictions on their joint arrangement. If an observer independently randomizes the order of either list completely and discards the key, the second construction loses its advantage.
 
 ### 2.1 Truncation when the linked information is small
 

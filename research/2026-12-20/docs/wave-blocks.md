@@ -2,7 +2,7 @@
 
 Two training questions should be separated. How many independent events were observed? How much can a learner infer about their grouping without receiving event identifiers? A label with many recorded digits can separate nearly every event, while another catalogue can report thousands of different events at just a few magnitudes.
 
-[Scope](wave-blocks-plan.md) · [General proofs](wave-permutation.md) · [Gaussian risk calculation](wave-gaussian.md) · [Checks](../experiments/wave_blocks.py)
+[Scope](wave-blocks-plan.md) · [General proofs](wave-permutation.md) · [Gaussian risk calculation](wave-gaussian.md) · [Critical regime](wave-boundary.md) · [Checks](../experiments/wave_blocks.py)
 
 ## 1. What is visible in these catalogues?
 
