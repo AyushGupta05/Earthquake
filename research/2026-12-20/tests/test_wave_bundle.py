@@ -1,0 +1,117 @@
+"""Test the offline bundle on synthetic releases with no local data dependencies."""
+from contextlib import contextmanager
+import csv
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from experiments import wave_bundle as b
+
+if __package__:
+    from . import test_wave_public as fixture
+else:
+    import test_wave_public as fixture
+
+
+@contextmanager
+def synthetic():
+    data, prior = fixture.documents()
+    pins = {}
+    with TemporaryDirectory() as key, patch.object(b.audit, "manifests", return_value=prior):
+        root = Path(key)
+        for name in b.inventory("AB"):
+            dest = root/name
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            dest.write_bytes(b"synthetic\n")
+        rows = root/"results"/"wave"
+        for name, items in data.items():
+            (rows/name).write_bytes(fixture.csv_bytes(items))
+        (rows/"splits.csv").write_bytes(fixture.csv_bytes([
+            dict(tag=tag, fold=f, budget=budget, e_rows=5, p_rows=3)
+            for tag in b.audit.CUT for f in b.audit.FOLD for budget in b.audit.SIZES]))
+        for r in ("a", "b"):
+            route = r.upper()
+            pins["seal_"+r] = b.sha256((rows/f"seal_{r}.csv").read_bytes()).hexdigest()
+            pins["aggregate_"+r] = b.audit.fingerprint(b.audit.output_files(route), rows)
+            replay, recheck, stress = [], [], []
+            _, pairs, shifts = b.audit.panel(route)
+            refs = (b.audit.HIST | b.audit.matched(route) | b.audit.representations(route)
+                    | {b.audit.RMSE, "A_X_D", "A_center_D" if r == "a" else "A_pair_D"})
+            for q in data[f"seal_{r}.csv"]:
+                reused = 40 if r == "a" and (q["fold"] or q["seconds"] != 1) else 0
+                width = 105*23+48*28 if r == "a" else 8*28
+                replay.append(dict(**q, features=width, reused=reused, forecasts=(820 if r == "a" else 200)-reused))
+            for tag, sec in b.tables.CASES:
+                c = dict(route=route, tag=tag, seconds=sec, n=100, high=10, high_sequences=2)
+                recheck.append(dict(**c, sequences=10, draws=2000, empty_draws=0, pairs=len(pairs), shifts=len(shifts),
+                                    exact_checks=10+12*len(pairs)+6*len(shifts), interval_checks=4*(len(pairs)+len(shifts)),
+                                    omissions=10*len(pairs), rate_checks=3*len(pairs), max_point_error=0.,
+                                    max_interval_error=0., max_omission_error=0.))
+                for ref in sorted(refs):
+                    stress.append(dict(**c, method=b.audit.MAIN[route], reference=ref, seq_improved=0,
+                                       delta=0., delta_tail=0., seq_tied=2, seq_worse=0, original_both=0, original_high_ok=0,
+                                       original_overall_ok=1, stress_both=0, stress_high_ok=0, stress_overall_ok=1,
+                                       repaired_misses=0, new_misses=0, repaired_false=0, new_false=0))
+            for key, items in (("replay", replay), ("resample", recheck), ("stress", stress)):
+                (rows/f"{key}_{r}.csv").write_bytes(fixture.csv_bytes(items))
+        yield root, pins
+
+
+class Bundle(unittest.TestCase):
+    def test_round_trip(self):
+        with synthetic() as (root, pins):
+            (root/"private.csv").write_bytes(b"unlisted\n")
+            payload = b.make(root, "B", "f"*40, pins)
+            a, z = root/"a.zip", root/"b.zip"
+            self.assertEqual(b.pack(payload, a), b.pack(payload, z))
+            with self.assertRaises(FileExistsError):
+                b.pack(payload, a)
+            with ZipFile(a) as archive:
+                self.assertEqual(set(archive.namelist()), {"earthquake-study/"+k for k in payload})
+                archive.extractall(root)
+            extracted = root/"earthquake-study"
+            n, summary = b.check(extracted)
+            self.assertEqual(n, len(b.inventory("AB"))+3)
+            self.assertFalse((extracted/"private.csv").exists())
+            self.assertEqual(summary["B"]["decision"], "stop_models")
+            items = list(csv.DictReader(StringIO((extracted/"overview.csv").read_text())))
+            self.assertEqual(len(items), 30)
+            self.assertEqual([q["D_signal"] for q in items], ["0"]*15+[""]*15)
+            for field in ("tree", "mix", "pool", "primary"):
+                self.assertTrue(all(float(q[field+"_tail"]) == 1. for q in items))
+            (extracted/"overview.csv").write_bytes(b"different")
+            with self.assertRaisesRegex(ValueError, "overview.csv"):
+                b.check(extracted)
+
+    def test_pin_and_privacy_checks(self):
+        with synthetic() as (root, pins):
+            a = {k: v for k, v in pins.items() if k.endswith("_a")}
+            payload = b.make(root, "A", "1"*40, a)
+            self.assertEqual(len(payload["overview.csv"].splitlines()), 16)
+            self.assertNotIn("results/wave/b_cells.csv", payload)
+            for changed in ({}, dict(a, seal_a="a"*64), dict(a, aggregate_a="a"*64)):
+                with self.assertRaises(ValueError):
+                    b.make(root, "A", "1"*40, changed)
+            with self.assertRaises(ValueError):
+                b.make(root, "A", "short", a)
+            (root/"artifacts"/"hidden-links.pdf").write_bytes(b"/"+b"Users"+b"/someone/local")
+            with self.assertRaisesRegex(ValueError, "Unexpected content"):
+                b.make(root, "A", "1"*40, a)
+
+    def test_incomplete_or_contradictory_diagnostics(self):
+        with synthetic() as (root, _):
+            results = root/"results"
+            for table, key in (("resample", "omissions"), ("stress", "seq_tied"),
+                               ("stress", "new_false"), ("replay", "features"), ("replay", "forecasts")):
+                path = results/"wave"/f"{table}_a.csv"
+                original = path.read_bytes()
+                items = list(csv.DictReader(StringIO(original.decode())))
+                idx = next(i for i, q in enumerate(items) if q.get("reference", b.audit.TREE) == b.audit.TREE)
+                items[idx][key] = str(int(items[idx][key])+1)
+                path.write_bytes(fixture.csv_bytes(items))
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    b.supplement(results, "A")
+                path.write_bytes(original)

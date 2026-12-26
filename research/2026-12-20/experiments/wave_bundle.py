@@ -1,0 +1,263 @@
+"""Build and verify a compact reading copy of the public study. Python 3.10+."""
+from __future__ import annotations
+
+import argparse
+import csv
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from experiments import wave_public as audit
+from experiments import wave_tables as tables
+
+
+def overview(root, summaries):
+    """One row per task, time and route. Use the recorded signs, never rounded MAEs."""
+    rows = []
+    for route in summaries:
+        data, cells = tables.inventory(root, route)
+        for tag, sec in tables.CASES:
+            c, d = cells[tag, sec], data[tag]
+            primary = audit.MAIN[route]
+            q = d["pairs"][tag, sec, primary, audit.TREE]
+            row = dict(route=route, catalogue=tag, seconds=sec, threshold=audit.CUT[tag],
+                       n=c["n"], high=c["high"], high_sequences=c["high_sequences"])
+            for label, name in (("primary", primary), ("tree", audit.TREE), ("mix", "mix"), ("pool", "pool")):
+                score = d["scores"][tag, sec, name]
+                for k in ("overall", "tail"):
+                    row[label+"_"+k] = score[k]
+            for k in ("delta", "delta_tail", "gain", "delta_lo", "delta_hi", "delta_tail_lo",
+                      "delta_tail_hi", "boot_joint", "robust"):
+                row["vs_tree_"+k] = q[k]
+            for k in ("vs_tree", "vs_neural", "historical", "material", "deleted", "matched", "representation",
+                      "misses", "tree_misses", "false_alarms", "tree_false_alarms", "D_signal", "scarcity_trend"):
+                row[k] = c.get(k, "")
+            rows.append(row)
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return out.getvalue().encode("ascii")
+
+
+def inventory(routes):
+    """No directory scans. Individual inputs, predictions and fitted states stay private."""
+    names = {"experiments/wave_"+name+".py" for name in ("public", "tables", "bundle")}
+    names.update("artifacts/"+k+".pdf" for k in ("wave-study", "hidden-links", "correspondence"))
+    names.update("results/"+k for k in audit.frozen_files())
+    for r in routes:
+        names.update("results/wave/"+k for k in audit.output_files(r))
+        names.update(f"results/wave/{k}_{r.lower()}.csv" for k in ("replay", "resample", "stress"))
+    names.update("results/wave/"+k+".csv" for k in
+                 ("auxiliary", "composition", "fixed", "label_links", "overlap", "permutation_weights",
+                  "reuse", "stations", "blocks", "gaussian", "cycle", "boundary", "mean_check"))
+    return names
+
+
+def supplement(root, route):
+    """Check replay coverage and sizes of the independently verified comparisons."""
+    base, r = root/"wave", route.lower()
+    signed = audit.table(base/f"seal_{r}.csv", ("tag", "fold", "seconds"), audit.ALL)
+    replay = audit.table(base/f"replay_{r}.csv", ("tag", "fold", "seconds"), audit.ALL)
+    design = audit.table(base/"splits.csv", ("tag", "fold", "budget"),
+                         {(tag, f, b) for tag in audit.CUT for f in audit.FOLD for b in audit.SIZES})
+    totals = {"states": 0, "forecasts": 0, "reused": 0, "features": 0}
+    for key, rec in replay.items():
+        tag, fold, sec = key
+        seal = signed[key]
+        n = audit.count(seal, "n")
+        reused = 2*n if route == "A" and (fold or sec != 1) else 0
+        sizes = {b: tuple(audit.count(design[tag, fold, b], k) for k in ("e_rows", "p_rows"))
+                 for b in audit.SIZES}
+        e, p = sizes["full"]
+        width = (105*(p+n) + 12*sum(i+j+n for i, j in sizes.values()) if route == "A" else 8*(e+p+n))
+        audit.same(rec, dict(features=width, route=route, signed=seal["signed"], states=audit.count(seal, "states"),
+                             reused=reused, n=n, forecasts=(41 if route == "A" else 10)*n-reused))
+        for name in totals:
+            totals[name] += audit.count(rec, name)
+    recheck = audit.table(base/f"resample_{r}.csv", ("tag", "seconds"), audit.CELLS)
+    data, cells = tables.inventory(root, route)
+    _, pairs, shifts = audit.panel(route)
+    for tag in audit.CUT:
+        support = data[tag]["support"]
+        for sec in audit.TIME:
+            row = recheck[tag, sec]
+            counts = support[tag, sec]
+            nseq = audit.count(counts, "sequences")
+            empty = audit.count(data[tag]["pairs"][tag, sec, audit.MAIN[route], audit.TREE], "empty_draws")
+            audit.same(row, dict(empty_draws=empty, interval_checks=4*(len(pairs)+len(shifts)),
+                                 exact_checks=10+12*len(pairs)+6*len(shifts),
+                                 route=route, pairs=len(pairs), shifts=len(shifts), omissions=nseq*len(pairs),
+                                 draws=2000, sequences=nseq, rate_checks=3*len(pairs),
+                                 **{k: audit.count(counts, k) for k in ("n", "high", "high_sequences")}))
+            for name in ("point", "interval", "omission"):
+                audit.need(audit.number(row, "max_"+name+"_error") >= 0, "Negative deviation")
+    refs = (audit.HIST | audit.matched(route) | audit.representations(route)
+            | {audit.RMSE, "A_X_D", "A_center_D" if route == "A" else "A_pair_D"})
+    stress = audit.table(base/f"stress_{r}.csv", ("tag", "seconds", "reference"),
+                         {(k, t, v) for k, t in audit.CELLS for v in refs})
+    for k, t in audit.CELLS:
+        for ref in refs:
+            x = stress[k, t, ref]
+            audit.same(x, dict(route=route, method=audit.MAIN[route],
+                               **{v: audit.count(cells[k, t], v) for v in ("n", "high", "high_sequences")}))
+            p = data[k]["pairs"][k, t, audit.MAIN[route], ref]
+            audit.same(x, {"original_both": audit.bit(p, "passed"),
+                           "original_overall_ok": int(audit.number(p, "delta") <= 0),
+                           "original_high_ok": int(audit.number(p, "delta_tail") < 0)})
+            for field in ("delta", "delta_tail"):
+                audit.close(audit.number(x, field), audit.number(p, field), field)
+            for kind, field in (("misses", "miss"), ("false", "false_alarm")):
+                left, right = (data[k]["scores"][k, t, v] for v in (audit.MAIN[route], ref))
+                u, v = audit.count(left, field), audit.count(right, field)
+                new, repaired = (audit.count(x, c+"_"+kind) for c in ("new", "repaired"))
+                denom = audit.count(x, "high") if kind == "misses" else audit.count(x, "n")-audit.count(x, "high")
+                audit.need(new-repaired == u-v and new <= u and repaired <= v and v+new <= denom,
+                           "Different threshold errors")
+            audit.need(sum(audit.count(x, "seq_"+v) for v in ("improved", "tied", "worse"))
+                       == audit.count(x, "high_sequences"), "Incomplete high sequence counts")
+            for z in ("original", "stress"):
+                audit.need(audit.bit(x, z+"_both") == audit.bit(x, z+"_overall_ok")*audit.bit(x, z+"_high_ok"),
+                           "Invalid joint comparison")
+            audit.need(audit.bit(x, "stress_both") <= audit.bit(x, "original_both"), "Stress reversed a failure")
+        wins = all(audit.bit(stress[k, t, ref], "original_both") for ref in audit.HIST)
+        audit.need(int(wins) == audit.bit(cells[k, t], "historical"), "Different historical result")
+    return totals
+
+
+def instructions(revision, summaries):
+    url = f"https://github.com/AyushGupta05/Earthquake/tree/{revision}/research/2026-12-20"
+    blob = url.replace('/tree/', '/blob/')
+    lines = []
+    for route, s in summaries.items():
+        lines.append(f"| {route} | {s['historical']}/15 | {s['material']}/15 | {s['matched']}/15 | "
+                     f"{s['representation']}/15 | {s['decision']} |")
+    return f"""# Learning from earthquake recordings
+
+Open [the research decision](artifacts/wave-study.pdf) or [the compact table](overview.csv).
+For the mathematical arguments see [the decision problem](artifacts/correspondence.pdf)
+and [hidden links](artifacts/hidden-links.pdf). All earthquake comparisons are retrospective.
+No independent or operational validation is claimed.
+
+| Route | Historical | At least 5% | Matched heads | Representation | Action |
+|---|---:|---:|---:|---:|---|
+{chr(10).join(lines)}
+
+## Reading overview.csv
+
+Each row is a complete catalogue and prefix. A uses physical peers in training.
+B, if present, is the one prespecified fallback. No forecast uses a second station.
+The tree is expanded CatBoost MAE. Mix and pool are the original neural references.
+Tail means the true high-label subset, including misses. MAEs are in magnitude units.
+
+* Delta is candidate minus tree. Gain is one minus the tail MAE ratio, as a fraction.
+* Interval endpoints summarize 2,000 stratified sequence resamples with forecasts fixed.
+  The joint proportion uses draws with high records. Robust means every one-sequence
+  omission retained both signs against the tree. These are descriptive checks.
+* For binary flags, one means the condition holds, zero means it fails and blank means inapplicable.
+  Historical uses all three references. Material also requires 5% lower high MAE.
+  Deleted requires both signs after every single-sequence omission against all three.
+  D_signal is the pairing check for the primary tree ensemble. Scarcity_trend is only
+  one part of the scarcity rule. Counts of errors are for already detected earthquakes.
+
+## Offline verification
+
+From this extracted directory run the following with Python 3.10 or newer.
+No external packages or private records are required.
+
+~~~sh
+python3 -B -S -m experiments.wave_bundle
+~~~
+
+The command checks the listed files, reconstructs decisions and overview from public
+tables, and cross-checks selected coverage and threshold counts. A bundle can be
+replaced together with its own checksums. Compare the ZIP hash or the independent
+release digests in the [source study]({url}). Verification cannot establish source
+authenticity by itself. Reproducing the actual forecasts needs the private archives.
+
+The [protocol]({blob}/docs/wave-protocol.md), [controls]({blob}/docs/wave-controls.md)
+and [replay guide]({blob}/docs/wave-reproduce.md) explain the full calculation.
+""".encode()
+
+
+def encode(obj):
+    return (json.dumps(obj, indent=2, sort_keys=True, allow_nan=False)+"\n").encode()
+
+
+def make(root, route, revision, pins):
+    audit.need(bool(re.fullmatch("[0-9a-f]{40}", revision)), "Use a full public revision")
+    for label in (["a", "b"] if route == "B" else ["a"]):
+        for kind in ("seal", "aggregate"):
+            pin = pins.get(kind+"_"+label)
+            audit.need(bool(pin), "An independently recorded digest is required")
+            audit.digest(pin)
+    results = root/"results"
+    summaries = audit.verify(route, results, **pins)
+    totals = {r: supplement(results, r) for r in summaries}
+    files = {name: (root/name).read_bytes() for name in sorted(inventory(summaries))}
+    for name, body in files.items():
+        if (not body or re.search(rb"/(?:Users|home)/[^/]+/|-----BEGIN [A-Z ]*PRIVATE KEY-----|"
+                                  rb"(?:ghp|ghs)_[A-Za-z0-9]{34,}", body)):
+            raise ValueError("Unexpected content in "+name)
+    files["overview.csv"] = overview(results, summaries)
+    files["README.md"] = instructions(revision, summaries)
+    hashes = {name: sha256(data).hexdigest() for name, data in files.items()}
+    files["evidence.json"] = encode(dict(route=route, revision=revision, digests=pins,
+                                         decisions=summaries, replay=totals, sha256=hashes))
+    return files
+
+
+def pack(files, output):
+    """Create a new archive only. Keep timestamps and member order fixed."""
+    with ZipFile(output, "x") as z:
+        for name, body in sorted(files.items()):
+            item = ZipInfo("earthquake-study/"+name, date_time=(2026, 12, 26, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            z.writestr(item, body, compress_type=ZIP_DEFLATED, compresslevel=9)
+    with ZipFile(output) as z:
+        audit.need(z.testzip() is None and len(z.namelist()) == len(files), "Corrupt archive")
+        for name, body in files.items():
+            audit.need(z.read("earthquake-study/"+name) == body, "Changed bytes for "+name)
+    return sha256(output.read_bytes()).hexdigest()
+
+
+def check(root):
+    d = json.loads((root/"evidence.json").read_bytes())
+    audit.need(d["route"] in audit.MAIN, "Unknown release")
+    files = make(root, d["route"], d["revision"], d["digests"])
+    for name, body in files.items():
+        audit.need((root/name).read_bytes() == body, "File differs from the recorded release: "+name)
+    return len(files), d["decisions"]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--pack", type=Path, help="New destination ZIP. Without this, verify an extracted bundle.")
+    p.add_argument("--revision")
+    p.add_argument("--route", choices=("A", "B"))
+    for kind in ("seal", "aggregate"):
+        for label in ("a", "b"):
+            p.add_argument(f"--{kind}-{label}")
+    opts = vars(p.parse_args())
+    output = opts.pop("pack")
+    if not output:
+        if any(opts.values()):
+            p.error("Only a new bundle needs build options")
+        count, decisions = check(Path("."))
+        print("Checked", count, "listed files and reconstructed the public comparisons.")
+        for route, item in decisions.items():
+            print(route, item["decision"], item["aggregate_sha256"])
+        return
+    route, revision = opts.pop("route"), opts.pop("revision")
+    if not route or not revision:
+        p.error("Supply a route and source revision")
+    files = make(Path("."), route, revision, opts)
+    print(pack(files, output), output)
+
+
+if __name__ == "__main__":
+    main()
