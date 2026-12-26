@@ -58,6 +58,8 @@ def synthetic():
                                        repaired_misses=0, new_misses=0, repaired_false=0, new_false=0))
             for key, items in (("replay", replay), ("resample", recheck), ("stress", stress)):
                 (rows/f"{key}_{r}.csv").write_bytes(fixture.csv_bytes(items))
+            ref = list(b.reference.rows(route, root/"results"))
+            (rows/f"reference_{r}.csv").write_bytes(b.reference.encode(ref))
         yield root, pins
 
 
@@ -86,6 +88,12 @@ class Bundle(unittest.TestCase):
             (extracted/"overview.csv").write_bytes(b"different")
             with self.assertRaisesRegex(ValueError, "overview.csv"):
                 b.check(extracted)
+
+    def test_reading_table_must_match_release(self):
+        with synthetic() as (root, pins):
+            (root/"results"/"wave"/"reference_a.csv").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Different control table"):
+                b.make(root, "B", "f"*40, pins)
 
     def test_pin_and_privacy_checks(self):
         with synthetic() as (root, pins):

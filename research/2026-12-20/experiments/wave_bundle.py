@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from experiments import wave_public as audit
 from experiments import wave_tables as tables
+from experiments import wave_reference as reference
 
 
 def overview(root, summaries):
@@ -45,9 +46,10 @@ def overview(root, summaries):
 
 def inventory(routes):
     """No directory scans. Individual inputs, predictions and fitted states stay private."""
-    names = {"experiments/wave_"+name+".py" for name in ("public", "tables", "bundle")}
+    names = {"experiments/wave_"+name+".py" for name in ("public", "tables", "reference", "bundle")}
     names.update("artifacts/"+k+".pdf" for k in ("wave-study", "hidden-links", "correspondence"))
     names.update("results/"+k for k in audit.frozen_files())
+    names.update(f"results/wave/reference_{r.lower()}.csv" for r in routes)
     for r in routes:
         names.update("results/wave/"+k for k in audit.output_files(r))
         names.update(f"results/wave/{k}_{r.lower()}.csv" for k in ("replay", "resample", "stress"))
@@ -164,6 +166,7 @@ def instructions(revision, summaries):
     for route, s in summaries.items():
         lines.append(f"| {route} | {s['historical']}/15 | {s['material']}/15 | {s['matched']}/15 | "
                      f"{s['representation']}/15 | {s['decision']} |")
+    controls = " and ".join(f"[{r} comparisons](results/wave/reference_{r.lower()}.csv)" for r in summaries)
     return f"""# Learning from earthquake recordings
 
 Open [the research decision](artifacts/wave-study.pdf) or [the compact table](overview.csv).
@@ -191,6 +194,22 @@ Tail means the true high-label subset, including misses. MAEs are in magnitude u
   Deleted requires both signs after every single-sequence omission against all three.
   D_signal is the pairing check for the primary tree ensemble. Scarcity_trend is only
   one part of the scarcity rule. Counts of errors are for already detected earthquakes.
+
+## Comparing the controls
+
+Use {controls} to see every method with recorded pairwise comparisons against all
+three historical references. This is a post-score display of precomputed results.
+Only rows marked primary determine the research decision. The columns overall_held,
+tail_lower, historical, material and deleted use all three references. The
+vs_tree columns and threshold count changes use expanded CatBoost MAE alone.
+Positive miss_change and false_alarm_change mean more mistakes.
+
+X uses the old inputs. F adds fixed waveform features. Ordinary learns residuals
+without a peer target. Pair uses peer responses. Center learns only the first
+stage of Pair. Shuffled reassigns groups. D averages the MAE, RMSE and high-weighted
+MAE trees. C replaces the last with a second ordinary MAE tree. N denotes neural
+readouts. If B is present, Positive and Signed use different slope constraints.
+A control with more wins cannot replace the designated forecast after scoring.
 
 ## Offline verification
 
@@ -226,6 +245,10 @@ def make(root, route, revision, pins):
     results = root/"results"
     summaries = audit.verify(route, results, **pins)
     totals = {r: supplement(results, r) for r in summaries}
+    for r in summaries:
+        path = results/"wave"/f"reference_{r.lower()}.csv"
+        audit.need(path.read_bytes() == reference.encode(list(reference.rows(r, results))),
+                   "Different control table for "+r)
     files = {name: (root/name).read_bytes() for name in sorted(inventory(summaries))}
     for name, body in files.items():
         if (not body or re.search(rb"/(?:Users|home)/[^/]+/|-----BEGIN [A-Z ]*PRIVATE KEY-----|"
