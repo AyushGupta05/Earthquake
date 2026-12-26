@@ -42,6 +42,8 @@ Disclosing correspondence changes $B$ to $n$. For the [specified decision](wave-
 
 Suppose $n=4B$ and $\beta=1/(4\sqrt B)$. Both lists and all their values are available in either design. Knowledge of the links takes the limiting strength from $1/\sqrt8$ to $1/\sqrt2$, across the decision boundary. Adding more events under the same few observable keys is different from adding new keys. If every key is unique, disclosing the links changes nothing.
 
+**Which part of the link matters?** Full linked values are available in the positive result. The [centering calculation](wave-centering.md) shows that at this scaling the differences alone have limiting strength $1/2$, below the critical value. With four events per key, keeping the differences and one residual mean per key crosses the boundary. The distinction also holds at eight such keys by a finite calculation.
+
 **Why the normal reduction holds.** Relative to the product of the station marginals a correct link has likelihood
 
 $$

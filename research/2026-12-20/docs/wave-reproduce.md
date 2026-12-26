@@ -24,6 +24,7 @@ python -B -W error -m experiments.wave_feasibility
 python -B -S -W error -m experiments.wave_blocks --verify
 python -B -S -W error -m experiments.wave_gaussian --verify
 python -B -S -W error -m experiments.wave_boundary --verify
+python -B -S -W error -m experiments.wave_centering --verify
 python -B -W error -m experiments.wave_cycle --verify
 python -B -m experiments.check_freezes
 python -B -m experiments.decision_public
@@ -32,6 +33,8 @@ python -B -m experiments.decision_public
 The first theory check covers the [population and sampling study](wave-theory.md), including two extensions. The second covers [a same-input example](wave-match.md). It refuses to replace differing synthetic results. The [technical report](../artifacts/correspondence.pdf) links the expected-risk, uniform, fixed-goal and smooth-margin arguments and their numerical checks. The feasibility script prints power calculations for the [illustrative planning law](wave-feasibility.md). The last two commands check earlier freeze records and earlier decisions. They do not independently score any new predictions.
 
 The [working paper on hidden links](../artifacts/hidden-links.pdf) gives the three results on uniform blocks and constrained assignments. The four additional checks reproduce the [block calculation](wave-blocks.md), the [Gaussian decision](wave-gaussian.md), the [reveal decision](wave-boundary.md) and the [cyclic simulation](wave-cycle.md). The first also checks an aggregate table of high training label counts. Neither working paper reports an earthquake test result.
+
+The [centering calculation](wave-centering.md) draws on the Gaussian, uniform and expected-loss inequalities. It compares two reduced training observations with their combination in the same 32-event synthetic population. Run all four checks for the numerical premises.
 
 ## Reading tables from verified aggregates
 

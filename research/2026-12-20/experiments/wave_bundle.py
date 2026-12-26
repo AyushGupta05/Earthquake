@@ -55,7 +55,8 @@ def inventory(routes):
         names.update(f"results/wave/{k}_{r.lower()}.csv" for k in ("replay", "resample", "stress"))
     names.update("results/wave/"+k+".csv" for k in
                  ("auxiliary", "favorable", "phase", "composition", "fixed", "label_links", "overlap", "permutation_weights",
-                  "reuse", "stations", "blocks", "gaussian", "cycle", "boundary", "mean_check"))
+                  "reuse", "stations", "blocks", "gaussian", "cycle", "boundary", "mean_check", "centering",
+                  "theory_information"))
     return names
 
 
