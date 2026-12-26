@@ -57,6 +57,36 @@ def inventory(routes):
     return names
 
 
+def stress_table(path, refs):
+    """Only the two odds floors can be blank, precisely for a failed high sign."""
+    rows = {}
+    with path.open(encoding="utf8", newline="") as stream:
+        data = csv.DictReader(stream, strict=True)
+        cols = data.fieldnames
+        need = {"tag", "seconds", "reference", "stress_odds_floor", "original_odds_floor"}
+        audit.need(cols and all(cols) and len(cols) == len(set(cols)) and need.issubset(cols),
+                   "Missing or duplicate stress columns")
+        for rec in data:
+            empty = {name+"_odds_floor" for name in ("original", "stress")
+                     if not audit.bit(rec, name+"_high_ok")}
+            audit.need(None not in rec and None not in rec.values() and
+                       {k for k, v in rec.items() if not v} == empty, "Incorrect missing entries")
+            key = rec["tag"], audit.count(rec, "seconds"), rec["reference"]
+            audit.need(key not in rows, "Repeated stress comparison")
+            previous = 0.
+            for name in ("original", "stress"):
+                field = name+"_odds_floor"
+                floor = float("inf") if field in empty else audit.number(rec, field)
+                audit.need(previous <= floor, "Inconsistent odds floors")
+                # The exact cutoff can round to one from either side.
+                if floor != 1.:
+                    audit.need(int(floor < 1.) == audit.bit(rec, name+"_both"), "Invalid floor decision")
+                previous = floor
+            rows[key] = rec
+    audit.need(set(rows) == {(k, t, v) for k, t in audit.CELLS for v in refs}, "Stress coverage differs")
+    return rows
+
+
 def supplement(root, route):
     """Check replay coverage and sizes of the independently verified comparisons."""
     base, r = root/"wave", route.lower()
@@ -97,8 +127,7 @@ def supplement(root, route):
                 audit.need(audit.number(row, "max_"+name+"_error") >= 0, "Negative deviation")
     refs = (audit.HIST | audit.matched(route) | audit.representations(route)
             | {audit.RMSE, "A_X_D", "A_center_D" if route == "A" else "A_pair_D"})
-    stress = audit.table(base/f"stress_{r}.csv", ("tag", "seconds", "reference"),
-                         {(k, t, v) for k, t in audit.CELLS for v in refs})
+    stress = stress_table(base/f"stress_{r}.csv", refs)
     for k, t in audit.CELLS:
         for ref in refs:
             x = stress[k, t, ref]

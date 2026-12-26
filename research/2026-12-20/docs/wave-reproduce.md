@@ -43,6 +43,25 @@ python -B -S -m experiments.wave_tables A
 
 Substitute B if the fallback was run. Use `--check docs/wave-a.md` for a literal comparison against a published A table document and the corresponding `wave-b.md` path for B. Both support the [independent digest arguments](wave-public.md).
 
+## Portable reading copy
+
+The [bundle builder](../experiments/wave_bundle.py) collects an explicit list of public tables, three PDFs, the aggregate checker and the two reading tools. It adds a compact comparison CSV, a short guide and a JSON record with hashes. It never walks the local tree. A full build requires the final reports and verification tables at the selected revision. Use the SHA-256 values recorded independently in the research decision. Check out that exact archive before packaging. Use the current source commit for REVISION, without abbreviating it.
+
+~~~sh
+python3 -B -S -m experiments.wave_bundle --pack earthquake-study.zip \
+  --revision "$REVISION" --route B \
+  --seal-a "$SEAL_A" --aggregate-a "$AGGREGATE_A" \
+  --seal-b "$SEAL_B" --aggregate-b "$AGGREGATE_B"
+~~~
+
+For an A-only report use A and omit the two B digests. The destination must be new. The archive stores the public study only. From the extracted earthquake-study directory, verify it offline with
+
+~~~sh
+python3 -B -S -m experiments.wave_bundle
+~~~
+
+Verification rebuilds the summary, checks the listed files against their recorded hashes, verifies the public decisions and checks coverage of prediction replay, [resampling](wave-resample-check.md) and [sequence stress](wave-stress.md). A missing odds floor is required when the corresponding high gain fails. A zero floor indicates every positive odds multiplier is admissible for that comparison. Contents are reproducible in the same environment. Compressed bytes can depend on the compression library. The manifest is an integrity check, so compare the outer archive hash or release digests against an independently recorded value. This copy cannot reconstruct a forecast without its original inputs and fitted state.
+
 ## Inputs and roles required for private replay
 
 Use the same historical material described in the [pilot](fresh.md) and [expanded CatBoost comparison](decision-earth-results.md). The original archive inputs, including the station descriptors, physical scales, supplied picks and previous filtering, must match. Keep the reserved Chile evaluation outside the workflow. In particular, no command here requires opening its results.

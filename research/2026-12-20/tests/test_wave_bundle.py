@@ -54,6 +54,7 @@ def synthetic():
                     stress.append(dict(**c, method=b.audit.MAIN[route], reference=ref, seq_improved=0,
                                        delta=0., delta_tail=0., seq_tied=2, seq_worse=0, original_both=0, original_high_ok=0,
                                        original_overall_ok=1, stress_both=0, stress_high_ok=0, stress_overall_ok=1,
+                                       original_odds_floor="", stress_odds_floor="",
                                        repaired_misses=0, new_misses=0, repaired_false=0, new_false=0))
             for key, items in (("replay", replay), ("resample", recheck), ("stress", stress)):
                 (rows/f"{key}_{r}.csv").write_bytes(fixture.csv_bytes(items))
@@ -115,3 +116,19 @@ class Bundle(unittest.TestCase):
                 with self.subTest(key=key), self.assertRaises(ValueError):
                     b.supplement(results, "A")
                 path.write_bytes(original)
+
+    def test_floors_follow_strict_tail_condition(self):
+        with synthetic() as (root, _):
+            file = root/"results"/"wave"/"stress_a.csv"
+            items = list(csv.DictReader(StringIO(file.read_text())))
+            refs = {q["reference"] for q in items}
+            first = items[0]
+            first.update(original_high_ok="1", original_both="1", original_odds_floor="0.5")
+            file.write_bytes(fixture.csv_bytes(items))
+            b.stress_table(file, refs)
+            for change in (dict(original_odds_floor=""), dict(original_odds_floor="1.1"),
+                           dict(stress_odds_floor="0.7"), dict(method=""), dict(original_odds_floor="nan"),
+                           dict(stress_odds_floor="0.1", stress_high_ok="1", stress_both="1")):
+                with self.subTest(**change), patch.dict(first, change), self.assertRaises(ValueError):
+                    file.write_bytes(fixture.csv_bytes(items))
+                    b.stress_table(file, refs)
