@@ -1,0 +1,9 @@
+# Correspondence left in the shuffled control
+
+Diagnostic planned on 26 December 2026 after the [pair counts](../results/wave/pairing.csv) and before the first evaluation of any new test errors. This is a follow-up to the observation that 20/20 eligible high pairs in the first stage for Northern Chile remain paired. The original [five comparisons and decisions](wave-controls.md) stay fixed.
+
+**Aim.** Separate the extent of mixing we observed from what the matching constraints could possibly allow. Count sets of records, not distinct earthquakes. A set surviving in a different group still counts. Use no forecast errors, no change to the shuffle, no extra training and no searches for better seeds.
+
+1. For each fitting partition and each stage, group high records by the fixed half-magnitude band and the group-size class used in the exchange. For each band and size class separately, every relabeling respecting the design gives a table with equal prescribed row and column margins. Ignore receiver uniqueness and cross-band links to obtain a conservative upper bound on the proportion of breakable high pairs or high triples. Contrast this upper bound with the achieved fraction.
+2. Compute the mass of high pairs and triples under the actual equal-event objective. Measure the total variation of the unnormalized objective weights on the high subsets between the true and shuffled designs. Zero difference rules out a direct change to those terms for fixed predictions and residuals. It does not rule out transfer from other records. Show all catalogues and budgets, even where there are no eligible high subsets.
+3. Check the counting argument exhaustively on small synthetic examples and reconcile every physical pair count with the earlier table. The bound does not distinguish a suboptimal permutation from constraints that it relaxes. Report that uncertainty. Neither this diagnostic nor a favorable synthetic result can change the model decision.
