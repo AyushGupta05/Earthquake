@@ -27,3 +27,17 @@ If $S_R\ge0$, no positive $x$ can guarantee a strict high improvement. Otherwise
 Compute sequence sums exactly from the saved binary64 operands. Make all signs, crossings and roots with integer or rational arithmetic, rounding only for display. Compare the reconstructed original changes and signs with the released scores and verify net crossings against the released threshold counts. Suppress all per-sequence identities and scores. Only counts and aggregate effects are public.
 
 A smaller threshold indicates greater tolerance for a fall in high odds under this restricted reweighting. None of these thresholds is a confidence bound. This calculation cannot model omitted events, changes in measurements, new labels inside a group, new station networks, or changes in the fitted predictor. The original decision always uses $R=x=1$ with the original controls and all its additional requirements.
+
+## Reading and reproducing the diagnostics
+
+Each row compares one primary forecast to one reference. The three `delta` fields use primary minus reference. The column `allowed_below` is the maximum below-threshold increase at the original recording mix. `high_movement` and `high_overshoot_change` are signed high-record means. The two fields prefixed `repaired` count former errors made correct, while `new` counts the reverse. The fields prefixed `seq` concern only sequences with high targets.
+
+The `original` columns use $R=1$ and the `stress` columns use $R=1.25$. Each three-flag group checks high improvement, overall protection and both at $x=1$. Each odds floor is the corresponding minimum $x_*$ rounded to binary64 after the decisions. A blank means strict high improvement cannot be guaranteed at that $R$, even with arbitrarily large $x$. Zero means every positive $x$ works.
+
+The [program](../experiments/wave_stress.py) requires the same pilot files and independently recorded digests as the [resampling check](wave-resample-check.md). It uses the same binary digit representation for per-sequence loss sums. The [tests](../tests/test_wave_stress.py) compare the slope calculation with exhaustive enumeration of weight combinations, including ties. Run these commands in the [replay environment](wave-reproduce.md) after checking the relevant releases. Omit the last command if route B was never run.
+
+~~~sh
+python -B -W error -m unittest discover -s tests -p test_wave_stress.py
+python -B -W error -m experiments.wave_stress A --seal-a "$SEAL_A" --aggregate-a "$AGGREGATE_A"
+python -B -W error -m experiments.wave_stress B --seal-a "$SEAL_A" --aggregate-a "$AGGREGATE_A" --seal-b "$SEAL_B" --aggregate-b "$AGGREGATE_B"
+~~~
