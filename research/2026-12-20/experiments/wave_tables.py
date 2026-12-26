@@ -122,7 +122,8 @@ class Tables:
         r = self.compare(case, self.name, audit.TREE)
         return [s["sequences"], s["high_sequences"], fmt(s["largest_high_share"], percentage=True, sign=False),
                 r["empty_draws"], r["deletion_passes"], r["empty_deletions"],
-                fmt(r["worst_delta"]), fmt(r["worst_delta_tail"])]
+                fmt(r["worst_delta"]), fmt(r["worst_delta_tail"]),
+                fmt(r["max_influence"], sign=False), fmt(r["max_influence_tail"], sign=False)]
 
     def primary(self):
         name, d = self.name, self.summary
@@ -175,15 +176,20 @@ class Tables:
                "Intervals are 2.5th and 97.5th percentiles over 2,000 resamples of whole sequences "
                "within folds. Stable checks both signs after every single-sequence omission. "
                "Joint % is the share of nonempty draws passing both signs. The forecasts stay fixed. "
-               "These summaries do not measure variation across training draws or guarantee a future result.")
+               "In INSTANCE two folds each contain one sequence. They keep [44.27% of records and "
+               "47.64% of high records fixed](wave-exposure.md) in every draw. These summaries do "
+               "not measure variation across training draws or guarantee a future result.")
         yield self.grid(["Overall Δ", "Interval", "High Δ", "Interval", "Gain %", "Pass", "Stable", "Joint %"],
                         lambda c: self.impact(c, audit.TREE))
         yield "## Influence of individual sequences versus the tree"
         yield ("Largest % gives the largest share of high recordings from one sequence. Empty draws "
                "and empty omissions have no high recordings. Successful omissions must pass both "
-               "signs. The two worst changes can occur on different omissions.")
+               "signs. Worst is the largest primary-minus-tree difference after an omission. "
+               "Influence is the largest absolute change to that difference from omitting one sequence. "
+               "The four extrema can occur on different omissions.")
         yield self.grid(["Sequences", "High sequences", "Largest %", "Empty draws",
-                         "Successful omissions", "Empty omissions", "Worst overall Δ", "Worst high Δ"],
+                         "Successful omissions", "Empty omissions", "Worst overall Δ", "Worst high Δ",
+                         "Overall influence", "High influence"],
                         self.stability)
         yield "## Event weighting and the quality screen"
         yield ("Event columns average within each eligible event first. Clean columns restrict the "
@@ -222,7 +228,7 @@ class Tables:
                "the signs against both after every single-sequence omission. Qualification requires "
                "nine signals across four catalogues, with six stable. Only D decides advancement. "
                "Effective shuffling counts all eligible links. "
-               "[Many high links can survive](wave-overlap.md).")
+               "[Many high links can survive](wave-overlap.md), and [auxiliary weights can change](wave-exposure.md).")
         labels = {"D": "Tree ensemble D", "mae": "Ordinary MAE tree",
                   "direct": "Direct neural median", "probe": "MAE tree on frozen neural features"}
         d = self.summary
@@ -255,12 +261,12 @@ class Tables:
         d = self.summary
         yield "## Scarcity of independent high sequences"
         yield (f"**Trend in {d['scarcity_trend']}/15 across {d['scarcity_catalogues']}/5 catalogues.** "
-               f"Positive lower endpoints in {d['scarcity_lower']}/15, matched-record condition in "
+               f"Trend with positive lower endpoints in {d['scarcity_lower']}/15, matched-record condition in "
                f"{d['scarcity_records']}/15. The scarcity criterion {'passes' if d['scarcity_qualifies'] else 'fails'}. "
                "Thresholds are nine trends across four catalogues, at least six with positive lower "
                "endpoints against both controls and at least six meeting the record condition. "
                "The last two sets can differ.")
-        yield ("All three arms use the same smaller MAE tree, including the full-budget arm. "
+        yield ("All four budgets and all three encoders use the same smaller MAE tree. "
                "Only training changes. Full, Half and Quarter retain nested sets of rare sequences. "
                "Records matches Quarter's high and lower recording counts per role while spreading "
                "high recordings over more sequences when possible. Positive gains mean lower "

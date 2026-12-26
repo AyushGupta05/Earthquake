@@ -21,11 +21,17 @@ python -B -W error -m experiments.wave_uniform
 python -B -W error -m experiments.wave_order
 python -B -W error -m experiments.wave_margins
 python -B -W error -m experiments.wave_feasibility
+python -B -S -W error -m experiments.wave_blocks --verify
+python -B -S -W error -m experiments.wave_gaussian --verify
+python -B -S -W error -m experiments.wave_boundary --verify
+python -B -W error -m experiments.wave_cycle --verify
 python -B -m experiments.check_freezes
 python -B -m experiments.decision_public
 ~~~
 
 The first theory check covers the [population and sampling study](wave-theory.md), including two extensions. The second covers [a same-input example](wave-match.md). It refuses to replace differing synthetic results. The [technical report](../artifacts/correspondence.pdf) links the expected-risk, uniform, fixed-goal and smooth-margin arguments and their numerical checks. The feasibility script prints power calculations for the [illustrative planning law](wave-feasibility.md). The last two commands check earlier freeze records and earlier decisions. They do not independently score any new predictions.
+
+The [working paper on hidden links](../artifacts/hidden-links.pdf) gives the three results on uniform blocks and constrained assignments. The four additional checks reproduce the [block calculation](wave-blocks.md), the [Gaussian decision](wave-gaussian.md), the [reveal decision](wave-boundary.md) and the [cyclic simulation](wave-cycle.md). The first also checks an aggregate table of high training label counts. Neither working paper reports an earthquake test result.
 
 ## Reading tables from verified aggregates
 
@@ -101,6 +107,17 @@ Record the second digest as `SEAL_B` before scoring. Route B authenticates both 
 python -B -m experiments.wave_replay verify B "$SEAL_B"
 python -B -m experiments.wave_score B --seal-a "$SEAL_A" --seal-b "$SEAL_B"
 python -B -m experiments.wave_decision B
+~~~
+
+## Independent resampling check
+
+After comparing the public files with the recorded digests, a separate [verifier](../experiments/wave_resample_check.py) rebuilds stratified draws and every single-sequence omission from the private row predictions. It checks changes, gains, interval endpoints, joint signs, sequence influence and the cross-budget contrasts. It uses its own grouping and integer arithmetic. This can detect numerical or implementation discrepancies. It uses the same data, models and resampling design. The [limitations of fixed folds](wave-exposure.md) carry through.
+
+With `AGGREGATE_A` and, when applicable, `AGGREGATE_B` set to the recorded aggregate SHA-256 values, run the applicable commands after the corresponding decisions.
+
+~~~sh
+python -B -W error -m experiments.wave_resample_check A --seal-a "$SEAL_A" --aggregate-a "$AGGREGATE_A"
+python -B -W error -m experiments.wave_resample_check B --seal-a "$SEAL_A" --aggregate-a "$AGGREGATE_A" --seal-b "$SEAL_B" --aggregate-b "$AGGREGATE_B"
 ~~~
 
 ## Audit trail
