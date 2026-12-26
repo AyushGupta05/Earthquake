@@ -16,11 +16,26 @@ export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -B -W error -m unittest discover -s tests -p 'test_wave_*.py' -q
 python -B -W error -m experiments.wave_theory_checks --verify
 python -B -W error -m experiments.wave_match
+python -B -W error -m experiments.wave_mean --verify
+python -B -W error -m experiments.wave_uniform
+python -B -W error -m experiments.wave_order
+python -B -W error -m experiments.wave_margins
+python -B -W error -m experiments.wave_feasibility
 python -B -m experiments.check_freezes
 python -B -m experiments.decision_public
 ~~~
 
-The first theory check covers the [population and sampling study](wave-theory.md), including two extensions. The second covers [a same-input example](wave-match.md). It refuses to replace differing synthetic results. The last two commands check earlier freeze records and earlier decisions. They do not independently score any new predictions.
+The first theory check covers the [population and sampling study](wave-theory.md), including two extensions. The second covers [a same-input example](wave-match.md). It refuses to replace differing synthetic results. The [technical report](../artifacts/correspondence.pdf) links the expected-risk, uniform, fixed-goal and smooth-margin arguments and their numerical checks. The feasibility script prints power calculations for the [illustrative planning law](wave-feasibility.md). The last two commands check earlier freeze records and earlier decisions. They do not independently score any new predictions.
+
+## Reading tables from verified aggregates
+
+After the relevant [aggregate release](wave-public.md), the [table generator](../experiments/wave_tables.py) checks the public evidence and produces a fixed set of comparisons. It needs no private records or ML libraries. It will reject a missing, partial or inconsistent panel. It shows all 15 cases, original baselines, matched features and readouts, high and overall errors, event-weighted and clean checks, threshold errors, bootstrap ranges and sequence omissions. Route A also includes all four pairing comparisons and the matched-record experiment. The choice of tables predates opening the new forecast errors.
+
+~~~sh
+python -B -S -m experiments.wave_tables A
+~~~
+
+Substitute B if the fallback was run. Use `--check docs/wave-a.md` for a literal comparison against a published A table document and the corresponding `wave-b.md` path for B. Both support the [independent digest arguments](wave-public.md).
 
 ## Inputs and roles required for private replay
 
@@ -42,6 +57,7 @@ python -B -m experiments.wave_features $tags
 python -B -m experiments.wave_features $tags --tokens
 python -B -m experiments.wave_support
 python -B -m experiments.wave_overlap
+python -B -m experiments.wave_labels
 python -B -m experiments.wave_diagnostics --exposure
 for tag in $tags
 do
