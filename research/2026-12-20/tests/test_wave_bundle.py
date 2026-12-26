@@ -65,6 +65,14 @@ def synthetic():
                  high_minimum=1.8, high_possible_125=0, both_minimum="inf", both_possible_125=0,
                  nonempty=2000, ordinary_count=0, shuffled_count=0, intersection_upper=0)
             for k, t in b.tables.CASES for m in b.audit.TRACK]))
+        missing = {name: "na" for name in
+                   ("x_overall", "x_tail", "f_overall", "f_tail", "delta", "delta_tail", "gain", "best_delta",
+                    "best_delta_tail", "worst_delta", "worst_delta_tail", "passed", "material", "robust")}
+        (rows/"phase.csv").write_bytes(fixture.csv_bytes([
+            dict(tag=k, seconds=t, subset=s, head=m, inside_n=0, inside_high=0, later_n=0, later_high=0,
+                 unknown_n=100, unknown_high=10, n=100*int(s == "all"), high=10*int(s == "all"),
+                 high_events=4*int(s == "all"), high_sequences=2*int(s == "all"), status="insufficient", **missing)
+            for k, t in b.tables.CASES for s in ("all", "later5", "inside") for m in ("D", "mae")]))
         yield root, pins
 
 
@@ -136,6 +144,15 @@ class Bundle(unittest.TestCase):
             rows = list(csv.DictReader(StringIO(path.read_text())))
             for change in (dict(high_minimum="nan"), dict(both_minimum=1.7), dict(high_possible_125=1),
                            dict(ordinary_count=1), dict(intersection_upper=1), dict(nonempty=1999)):
+                with self.subTest(**change), patch.dict(rows[0], change), self.assertRaises(ValueError):
+                    path.write_bytes(fixture.csv_bytes(rows))
+                    b.supplement(root/"results", "A")
+
+    def test_phase_coverage(self):
+        with synthetic() as (root, _):
+            path = root/"results"/"wave"/"phase.csv"
+            rows = list(csv.DictReader(StringIO(path.read_text())))
+            for change in (dict(high_sequences=4), dict(unknown_high=8), dict(gain=0), dict(n=95)):
                 with self.subTest(**change), patch.dict(rows[0], change), self.assertRaises(ValueError):
                     path.write_bytes(fixture.csv_bytes(rows))
                     b.supplement(root/"results", "A")

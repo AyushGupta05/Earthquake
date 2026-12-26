@@ -54,7 +54,7 @@ def inventory(routes):
         names.update("results/wave/"+k for k in audit.output_files(r))
         names.update(f"results/wave/{k}_{r.lower()}.csv" for k in ("replay", "resample", "stress"))
     names.update("results/wave/"+k+".csv" for k in
-                 ("auxiliary", "favorable", "composition", "fixed", "label_links", "overlap", "permutation_weights",
+                 ("auxiliary", "favorable", "phase", "composition", "fixed", "label_links", "overlap", "permutation_weights",
                   "reuse", "stations", "blocks", "gaussian", "cycle", "boundary", "mean_check"))
     return names
 
@@ -118,6 +118,62 @@ def favorable(path, data):
         audit.same(rec, {"intersection_upper": min(counts)})
 
 
+def phase(path, data):
+    """Verify the observed coverage and arithmetic, without access to archived picks."""
+    heads = {"D": ("A_F_D", "A_X_D"), "mae": ("A_F_mae", audit.TREE)}
+    panels = ("all", "later5", "inside")
+    keys = {(k, t, a, m) for k, t in audit.CELLS for a in panels for m in heads}
+    rows = audit.table(path, ("tag", "seconds", "subset", "head"), keys)
+    stats = ("n", "high", "high_events", "high_sequences")
+    coverage = tuple(s+"_"+v for s in ("inside", "later", "unknown") for v in stats[:2])
+    losses = ("x_overall", "x_tail", "f_overall", "f_tail")
+    changes = ("delta", "delta_tail", "gain", "best_delta", "best_delta_tail", "worst_delta", "worst_delta_tail")
+    flags = ("passed", "material", "robust")
+    for (k, t, panel, m), row in rows.items():
+        source = data[k]["support"][k, t]
+        base = rows[k, t, "all", "D"]
+        match = rows[k, 5 if panel == "later5" else t, panel, "D"]
+        audit.same(row, {key: base[key] for key in coverage})
+        audit.same(row, {key: match[key] for key in stats})
+        n, h, ev, seq = (audit.count(row, key) for key in stats)
+        audit.need(0 <= seq <= ev <= h <= n, "Invalid phase subgroup")
+        for name in stats[:2]:
+            audit.need(sum(audit.count(row, s+"_"+name) for s in ("inside", "later", "unknown"))
+                       == audit.count(source, name), "Phase totals differ")
+            expected = (source[name] if panel == "all" else row["inside_"+name] if panel == "inside" else
+                        rows[k, 5, "all", "D"]["later_"+name])
+            audit.same(row, {name: expected})
+        if panel == "all":
+            audit.same(row, {key: source[key] for key in stats})
+        if h < 10 or seq < 3:
+            audit.need(row["status"] == "insufficient" and all(row[key] == "na" for key in losses+changes+flags),
+                       "Reporting an unsupported timing subset")
+            continue
+        audit.need(row["status"] == "scored", "Missing timing comparisons")
+        a, b, c, d = (audit.number(row, key) for key in losses)
+        audit.need(min(a, b, c, d) >= 0 and b > 0, "Impossible phase losses")
+        for field, value in (("delta", c-a), ("delta_tail", d-b), ("gain", 1-d/b)):
+            audit.close(audit.number(row, field), value, field)
+        z = {key: audit.number(row, key) for key in changes}
+        for field in ("delta", "delta_tail"):
+            audit.need(z["best_"+field] <= z[field] <= z["worst_"+field], "Invalid phase extrema")
+        win = z["delta"] <= 0 and z["delta_tail"] < 0
+        robust = win and z["worst_delta"] <= 0 and z["worst_delta_tail"] < 0
+        audit.same(row, dict(passed=int(win), robust=int(robust)))
+        if z["gain"] != .05:
+            audit.same(row, dict(material=int(win and z["gain"] > .05)))
+        if panel == "all":
+            f, x = heads[m]
+            p = data[k]["pairs"][k, t, f, x]
+            for field in changes:
+                audit.close(z[field], audit.number(p, field), field)
+            for code, method in (("x", x), ("f", f)):
+                for field in ("overall", "tail"):
+                    audit.close(audit.number(row, code+"_"+field),
+                                audit.number(data[k]["scores"][k, t, method], field), field)
+            audit.same(row, {key: audit.bit(p, key) for key in flags})
+
+
 def supplement(root, route):
     """Check replay coverage and sizes of the independently verified comparisons."""
     base, r = root/"wave", route.lower()
@@ -143,6 +199,7 @@ def supplement(root, route):
     data, cells = tables.inventory(root, route)
     if route == "A":
         favorable(base/"favorable.csv", data)
+        phase(base/"phase.csv", data)
     _, pairs, shifts = audit.panel(route)
     for tag in audit.CUT:
         support = data[tag]["support"]
@@ -247,6 +304,12 @@ observed sequences would have to move to make both pairing comparisons pass.
 An inf entry means no strictly positive weights work. Intersection_upper is an
 upper bound on joint successes in the original resamples. The [explanation]({blob}/docs/wave-favorable.md)
 distinguishes this post-score check from the registered decision.
+
+The [timing check](results/wave/phase.csv) compares F with X on all recordings,
+on a fixed subset where the archived S pick falls outside five seconds and on
+the subset with an S pick inside each window. Entries marked na are intentionally
+withheld for low support. Timing is used only to interpret the fixed forecasts.
+See [the support and limits]({blob}/docs/wave-phase.md).
 
 ## Offline verification
 
