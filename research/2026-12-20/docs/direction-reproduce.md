@@ -6,7 +6,7 @@ All scoring in this investigation used already inspected predictions. No model w
 
 ## Start without the original data
 
-Use the study branch from [draft PR 1](https://github.com/AyushGupta05/Earthquake/pull/1). Python 3.10.20, NumPy 2.2.6, pandas 2.3.3 and SciPy 1.15.3 were used locally. Use an isolated environment. The older release includes additional reproduction dependencies.
+Check out the revision containing this guide and [the score-order tests](../tests/test_direction_order.py). The [initial study](https://github.com/AyushGupta05/Earthquake/pull/1) was merged before that follow-up. Python 3.10.20, NumPy 2.2.6, pandas 2.3.3 and SciPy 1.15.3 were used locally. Use an isolated environment. The older release includes additional reproduction dependencies.
 
 ~~~sh
 cd research/2026-12-20
@@ -22,7 +22,7 @@ python -W error -m experiments.direction_signal
 python -W error -m experiments.direction_simulation
 ~~~
 
-The average validation writes into the results directory created by the preceding command. The simulation has 620,000 paired trials on generated worlds. On the original workspace, the public verification reconciled 1,920 scores and 9,281 contrasts, 63 focused tests passed with warnings treated as errors, and the complete local suite passed 1,521 tests. The complete suite uses other project resources. This does not imply every historical module can be rerun from public aggregates. Floating LP residues can depend on package and solver versions. Reconcile signs, case counts, attained values and tolerances before comparing literal CSV bytes.
+The average validation writes into the results directory created by the preceding command. The simulation has 620,000 paired trials on generated worlds. On the original workspace, the public verification reconciled 1,920 scores and 9,281 contrasts, 70 focused tests passed with warnings treated as errors, and the complete local suite passed 1,528 tests. The complete suite uses other project resources. This does not imply every historical module can be rerun from public aggregates. Floating LP residues can depend on package and solver versions. Reconcile signs, case counts, attained values and tolerances before comparing literal CSV bytes.
 
 ## Verify the reported decisions from aggregate tables
 
@@ -64,6 +64,13 @@ for suffix in ["_any", "_five"]:
     print(flags.groupby(signal.stage).sum())
     eq = signal.stage == "earthquake"
     print(flags[eq].groupby(signal.loc[eq, "proposal"]).sum())
+
+order = read("order")
+assert len(order) == 232
+print(order.groupby(["stage", "bands", "reference", "scope"])[
+    ["feasible", "positive", "five"]].sum())
+curves = order.query("reference == 'joint' and scope == 'all'")
+print(curves.groupby(["stage", "bands", "order"]).size())
 ~~~
 
 The paired simulation check treats each discordant event as a Bernoulli variable over trials. A one-sided bound for each direction of each matched comparison and a union bound give the stated familywise Monte Carlo coverage. This uncertainty concerns the random generator only. It is separate from risk on future data. The signal table's labels distinguish infeasible, strictly tied, near-boundary and passing cases. Missing numeric optima are not zero-gain actions.
@@ -79,6 +86,7 @@ python -m experiments.direction_transfer
 python -m experiments.direction_floor_prices
 python -m experiments.direction_average
 python -m experiments.direction_signal_prices
+python -W error -m experiments.direction_order
 ~~~
 
 | Question and specification | Evidence and units |
@@ -90,11 +98,12 @@ python -m experiments.direction_signal_prices
 | [Uniform benefit](direction-floor-plan.md) | [58 reference prices](../results/direction/floor_prices.csv) and [348 forecast comparisons](../results/direction/floor_credits.csv) in movement fractions and percentages of tree MAE. [Validation](../results/direction/floor_validation.csv) has one row per check. |
 | [A single eligibility rule](direction-localization-plan.md) | [696 rows](../results/direction/localization.csv) include global and high-score eligibility. Deduplicate references before counting covered forecast–cell pairs. [Average validation](../results/direction/average_validation.csv) reports each constructed case family. |
 | [Value of a second summary](direction-signal-plan.md) | [348 rows](../results/direction/signal.csv) with movement fractions, references, feasibility labels, oracle comparisons and numerical residuals. [Validation](../results/direction/signal_validation.csv) compares competing optimizers. |
+| [Ordering of score groups](direction-order-plan.md) | [232 rows](../results/direction/order.csv) with two partitions, two reference comparisons and two action sets per cell. See the [ceiling calculations](direction-order-results.md) and [constructed lower bound](direction-measurements.md). |
 
 The 29 cells comprise 15 pilot earthquake cells, six larger fits on overlapping earthquake data, four chronological tasks and four shuffled reassignments. Report each panel separately. The 174 comparisons are 29 cells times six fixed suggestions, not 174 independent datasets. Each reference adds a second row, so the signal table contains 348.
 
 ## Theory and provenance
 
-Read the [floor result](direction-floor.md), [average reduction](direction-average.md) and [extra summary and common policy](direction-signal.md) in order. Separate [inference notes](direction-theory.md) support the [two negative screens](direction-evidence.md). The practical and theoretical interpretations are in the [information audit](direction-floor-results.md) and [prior-art review](direction-prior.md).
+Read the [floor result](direction-floor.md), [average reduction](direction-average.md) and [extra summary and common policy](direction-signal.md) in order. Separate [inference notes](direction-theory.md) support the [two negative screens](direction-evidence.md). The practical and theoretical interpretations are in the [information audit](direction-floor-results.md) and [prior-art review](direction-prior.md). The [measurement note](direction-measurements.md) gives a separate synthetic construction and exact population query model. The [follow-up](direction-order-results.md) explicitly rejects the simplest score groups as a lead approach.
 
 The plans document the order of this exploratory investigation. They were written locally and released together. They are not independently time-stamped preregistrations. No original prediction arrays, raw waveforms, personal paths, credentials or new model weights are part of this addition. The work made substantive use of AI assistance for literature synthesis, mathematical reasoning, experimental design, code, analysis and drafting. Static automated review, regression tests and independent algorithms are distinct from human peer review.

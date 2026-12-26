@@ -1,0 +1,15 @@
+# Last diagnostic before a new study
+
+26 December 2026 · [Proposed measurement result](direction-measurements.md) · [Decision](direction-plan.md)
+
+This local plan was written after the aggregate and paired-shrinkage analyses, before calculating these score-band results. It is a retrospective diagnostic, with no fresh evaluation or training. Do not choose score boundaries, targets or models from the results.
+
+**Question** · Is the top normalized score group really the cheapest place to move up? Would the previously proposed two equal bands or four equal bands even permit the desired gains with known outcomes? The [constructed example](direction-measurements.md) shows why the answers can differ.
+
+* Use the unchanged tree and the existing B score only. Keep the same 15 pilot cells, six larger fits and four chronological plus four shuffled tasks. Report panels separately. The original paired shrinkage comparison is already available from the [signal study](direction-signal-plan.md). Its actions vary continuously, so grouping does not contain it.
+* Use $d=(T-b)_+$ and $V=\mathrm{clip}((B-b)/d,0,1)$ for positive movements. Define scores with the stored double-precision predictions and ordinary binary64 subtraction, division and clipping. Ignore zero movement in the score distribution but retain those rows for errors and reference gaps. Use the upper band on an exact internal tie, put 1 in the last band and include score zero in the first.
+* Within a band, weight by movement and compute the normalized ordinary change curve $C_i(u)=E_d[|u-Z|-Z\mid i]$. Check the maximum of $C_{\rm top}-C_i$ for all active groups and every $u$ from zero to one. A positive gap refutes the proposed order in this empirical law. Empty top or comparison groups give no evidence for their ordering. Report how many distinct high blocks occur in the top band.
+* Assess a rule moving only in the top band and a rule allowing one movement per band. Score against the tree and, separately, against all three reference constraints. Optimize independently in each cell using the complete outcomes to find the greatest high gain allowed by the overall cap. Record infeasibility, strict high improvement and the exploratory 5% relative high goal. The gain is relative to the lowest high MAE among the included references. Multiplying the movement by 0.05 is a different operation.
+* Use the original operands for costs, frequency weights and reference gaps. Cross-check optimized values with direct paired MAE on the archived data, a generic program on small examples and the inclusion of top-only actions within all-band actions. The unrestricted four-band optimum must dominate the two-band optimum. Do not assume this nesting for the two top-only sets.
+
+A negative ceiling rules out the proposed action class for that cell with those inputs. A positive ceiling measures possible headroom given complete outcomes, with no claim about estimating it. Sparse support and the lack of independent evaluation still apply. Stop after this diagnostic. Any fitted rules require a separate design and a locked test.
