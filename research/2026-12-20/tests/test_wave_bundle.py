@@ -60,6 +60,11 @@ def synthetic():
                 (rows/f"{key}_{r}.csv").write_bytes(fixture.csv_bytes(items))
             ref = list(b.reference.rows(route, root/"results"))
             (rows/f"reference_{r}.csv").write_bytes(b.reference.encode(ref))
+        (rows/"favorable.csv").write_bytes(fixture.csv_bytes([
+            dict(tag=k, seconds=t, readout=m, sequences=10, high_sequences=2,
+                 high_minimum=1.8, high_possible_125=0, both_minimum="inf", both_possible_125=0,
+                 nonempty=2000, ordinary_count=0, shuffled_count=0, intersection_upper=0)
+            for k, t in b.tables.CASES for m in b.audit.TRACK]))
         yield root, pins
 
 
@@ -124,6 +129,16 @@ class Bundle(unittest.TestCase):
                 with self.subTest(key=key), self.assertRaises(ValueError):
                     b.supplement(results, "A")
                 path.write_bytes(original)
+
+    def test_tampered_favorable_mix(self):
+        with synthetic() as (root, _):
+            path = root/"results"/"wave"/"favorable.csv"
+            rows = list(csv.DictReader(StringIO(path.read_text())))
+            for change in (dict(high_minimum="nan"), dict(both_minimum=1.7), dict(high_possible_125=1),
+                           dict(ordinary_count=1), dict(intersection_upper=1), dict(nonempty=1999)):
+                with self.subTest(**change), patch.dict(rows[0], change), self.assertRaises(ValueError):
+                    path.write_bytes(fixture.csv_bytes(rows))
+                    b.supplement(root/"results", "A")
 
     def test_floors_follow_strict_tail_condition(self):
         with synthetic() as (root, _):

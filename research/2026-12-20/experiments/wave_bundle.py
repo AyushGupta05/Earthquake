@@ -54,7 +54,7 @@ def inventory(routes):
         names.update("results/wave/"+k for k in audit.output_files(r))
         names.update(f"results/wave/{k}_{r.lower()}.csv" for k in ("replay", "resample", "stress"))
     names.update("results/wave/"+k+".csv" for k in
-                 ("auxiliary", "composition", "fixed", "label_links", "overlap", "permutation_weights",
+                 ("auxiliary", "favorable", "composition", "fixed", "label_links", "overlap", "permutation_weights",
                   "reuse", "stations", "blocks", "gaussian", "cycle", "boundary", "mean_check"))
     return names
 
@@ -89,6 +89,35 @@ def stress_table(path, refs):
     return rows
 
 
+def favorable(path, data):
+    """Aggregate consistency. Optimizing weights requires private sequence sums."""
+    keys = {(k, t, m) for k, t in audit.CELLS for m in audit.TRACK}
+    rows = audit.table(path, ("tag", "seconds", "readout"), keys)
+    for (k, t, m), rec in rows.items():
+        base = data[k]["support"][k, t]
+        audit.same(rec, {key: audit.count(base, key) for key in ("high_sequences", "sequences")})
+        previous, flag = 1., 1
+        for label in ("high", "both"):
+            field = label+"_minimum"
+            ratio = float("inf") if rec[field] == "inf" else audit.number(rec, field)
+            feasible = audit.bit(rec, label+"_possible_125")
+            audit.need(previous <= ratio and feasible <= flag, "Inconsistent favorable ratios")
+            if ratio != 1.25:
+                audit.need(feasible == int(ratio < 1.25), "Invalid favorable flag")
+            previous, flag = ratio, feasible
+        name = audit.TRACK[m].format
+        counts = []
+        for control in audit.CONTROL:
+            pair = data[k]["pairs"][k, t, name("pair"), name(control)]
+            n = audit.count(base, "draws")-audit.count(pair, "empty_draws")
+            rate = audit.number(pair, "boot_protected_2pct")
+            win = audit.count(rec, control+"_count")
+            audit.need(0 < n == audit.count(rec, "nonempty") and 0 <= win <= n and win/n == rate,
+                       "Inconsistent resample bound")
+            counts.append(win)
+        audit.same(rec, {"intersection_upper": min(counts)})
+
+
 def supplement(root, route):
     """Check replay coverage and sizes of the independently verified comparisons."""
     base, r = root/"wave", route.lower()
@@ -112,6 +141,8 @@ def supplement(root, route):
             totals[name] += audit.count(rec, name)
     recheck = audit.table(base/f"resample_{r}.csv", ("tag", "seconds"), audit.CELLS)
     data, cells = tables.inventory(root, route)
+    if route == "A":
+        favorable(base/"favorable.csv", data)
     _, pairs, shifts = audit.panel(route)
     for tag in audit.CUT:
         support = data[tag]["support"]
@@ -210,6 +241,12 @@ stage of Pair. Shuffled reassigns groups. D averages the MAE, RMSE and high-weig
 MAE trees. C replaces the last with a second ordinary MAE tree. N denotes neural
 readouts. If B is present, Positive and Signed use different slope constraints.
 A control with more wins cannot replace the designated forecast after scoring.
+
+The [favorable mix analysis](results/wave/favorable.csv) asks how far the weights of
+observed sequences would have to move to make both pairing comparisons pass.
+An inf entry means no strictly positive weights work. Intersection_upper is an
+upper bound on joint successes in the original resamples. The [explanation]({blob}/docs/wave-favorable.md)
+distinguishes this post-score check from the registered decision.
 
 ## Offline verification
 
