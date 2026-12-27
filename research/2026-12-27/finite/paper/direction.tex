@@ -1,0 +1,59 @@
+\section{The directional price of a linked sample}
+The ideal design $H^+_\nu$ reveals a joint count vector $k\sim\nu$ in
+$\{0,\ldots,m\}^b$. Block $i$ has the first $k_i$ diagonals linked and all other endpoints independent. For one block let $P$ contain its conditional edge probabilities given $A$. For a size-$k$ matching $J$ write $U(J)$ for the square of unused left and right positions. Put $h=m-k$ and take empty ratios as zero.
+\[
+ G(P,k)=\min_{|J|=k}\left\{\frac{\sum_{e\in J}(1-P_e)}{\sqrt k}
+       +\frac{\sum_{e\in U(J)}P_e}{h}\right\}.
+\]
+\begin{theorem}[Directional comparison]
+For arbitrary partial source matchings,
+\[
+ d(E,H^+_\nu)\asymp\sqrt r\inf_{\pi\in\Pi(\mathcal L(A),\nu)}
+ E_\pi\sum_i G(P_i(A),k_i).
+\]
+Here $\Pi$ denotes couplings. The whole count vector must have its specified law.
+\end{theorem}
+\begin{proof}
+Draw counts conditional on the anchor using any such coupling, choose minimizers with fixed tie order and put their pairs on the first diagonals. Shuffle these pairs jointly and each unused list independently. Do this independently by block conditional on the choices. Return only counts and arrays. Fix truth and choices before shuffling. In one block let $x$ count wrong selected pairs and $y$ count actual links in the unused square.
+
+We bound the cost of deleting edges incident to wrong selected left positions after averaging over shuffles. Relative to product marginals expand the density in centered factors $K-1$ on selected left positions, keeping the other left factors intact. Group by subset $I$ of selected left positions carrying centered factors. Missing edges give zero for terms requiring them. Different subsets are orthogonal even across shuffles since a left variable appearing only once integrates to zero conditional on all right variables. For $|I|=j$ the term norm in $L^2$ is at most $r^{j/2}e^{L/2}$ by disjointness. It vanishes in the difference unless $I$ hits a wrong slot, of probability at most $jx/k$. Triangle before squaring thus bounds squared norm by
+\[
+ e^L(x/k)^2\sum_{j=1}^k \binom{k}{j}j^2r^j
+ \le e^{2L}(1+L)rx^2/k ,
+\]
+using the first two binomial factorial moments. Repeat on selected right positions to delete remaining incident edges, then on the left to restore missing diagonals. These are comparisons of laws only. The simulator never sees wrong slots. TV is at most half the norm, so the three changes cost $O(\sqrt r\,x/\sqrt k)$, zero for $k=0$.
+
+There remain $y$ links uniformly placed in the unused square independently of the complete prefix. Expand all centered factors there. Across two independent shuffles only subsets with identical left and right sets contribute, again by centering. Each size-$j$ subset has independent uniform endpoint sets, and each cross integral is bounded by $r^j$ by Cauchy--Schwarz. Thus squared distance in $L^2$ to density one is at most
+\[
+ \sum_{j=1}^y r^j\left(\binom{y}{j}/\binom{h}{j}\right)^2
+ \le (y/h)^2 r e^L ,
+\]
+since $m^{j-1}\ge(j-1)!$. This also covers $h=0$ by convention. Sum TV over conditional block products and average. Conditional expectations of $x,y$ give the two numerators, proving the upper bound.
+
+For the converse use Theorem 1 and repair the count marginal at cost at most twice the original error in total. The resulting permutations and counts depend only on anchor and independent randomness. Use a single tuple with $X$ a vector of $m^2$ independent fair signs and $Y=(J,V)$ a uniform coordinate and independent fair sign under the product. Set
+\[
+ \eta=\min(\sqrt L,1/10)/\sqrt m,\qquad K=1+\eta X_J V .
+\]
+Centering gives the stated marginals and $\eta^2\le r$. Within each block the right coordinates are distinct with probability $\rho\ge1/2$ by a union bound, independent of the matching. Given distinct right data, under product reference all $W_{jl}=X_{j,J_l}V_l$ are independent signs. Tilting on actual edges preserves independence with mean $\eta$ there and zero elsewhere.
+
+For a set of $a$ positions take $U_a=\operatorname{Im}\prod_e(1+\mathrm i W_e/\sqrt a)$, zero for $a=0$. Its modulus is at most $e^{1/2}$. With $j$ true edges its mean is $g_a(j)=\operatorname{Im}(1+\mathrm i\eta/\sqrt a)^j$. Successive increments up to $\min(a,m)$ are at least $\cos(.1)\eta/\sqrt a$, by taking the real part of the preceding power whose argument is at most $.1$. Sum over blocks the statistic
+\[
+ g_k(k)-U_k(\text{prefix diagonals})+U_{h^2}(\text{unused square}),
+\]
+zeroing the entire block on collisions. The ideal mean is zero. Conditional on permutations and truth the simulated mean per block is at least
+$\rho\cos(.1)\eta(x/\sqrt k+y/h)$. The preimage prefix is a candidate matching, so averaging gives at least the coupling objective times $\rho\cos(.1)\eta$. The statistic is bounded by $3be^{1/2}$ and $\eta\asymp\sqrt r$. The TV test bound yields the claim.
+\end{proof}
+
+\paragraph{Count transport.}
+For $n$ ideal source links the exact minimum in $G$ is
+\[
+ c_m(n,k)=
+ \begin{cases}
+ (k-n)/\sqrt k & n<k,\\
+ 0 & n=k,\\
+ (n-k)/\max(m-k,\sqrt k)& n>k .
+ \end{cases}
+\]
+For a deficit at least $k-n$ misses are unavoidable and padding attains this. For a surplus the selected endpoints meet at most $k-x+2x$ genuine edges, hence $x+y\ge n-k$. Leave the surplus in the unused square if $h\ge\sqrt k$. Otherwise swap the $n-k\le h\le k$ surplus right endpoints with distinct selected right endpoints, giving $x=n-k,y=0$. Apply the shuffles above. Thus compare random counts by minimizing the expected sum of these costs separately in each direction. Exact zero requires identical joint laws for $L>0$.
+
+For clarity the maximum of the two minima is comparable to joint $\ell_1$ transport $W_1$ on square-root counts. Indeed $c_m(n,k)\ge(\sqrt k-\sqrt n)_+$ and $c_m(n,k)\le 3|\sqrt k-\sqrt n|$ since for surplus $\sqrt n+\sqrt k\le 2\sqrt k+\sqrt h$ and $h\ge1$. The positive-part sum equals half the absolute sum plus half the signed sum, whose expectation is fixed. Thus the two positive-part minima add to $W_1$. The asymmetric minima themselves need not use a common plan.

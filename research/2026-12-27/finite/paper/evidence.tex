@@ -1,0 +1,256 @@
+\section{Does the finite decision survive replacement?}
+\label{sec:finite-evidence}
+
+The answer depends on the margin. At every tested size the original
+Broad Global files allow the required pair of improvements within the
+simultaneous bands. Their proposed replacement provably fails the same
+decision. Here we compare two \emph{specified binary experiments}.
+The worst-case task in a comparison theorem need not coincide with this one.
+
+\subsection{Frozen decision and information}
+
+For four blocks of size $m$, take independent uniform shifts $u,v$ modulo $m$.
+Global uses $(u,v,u+v,u+2v)$ and Split uses $(u,u,v,v)$ on the right lists.
+Both have $m^2$ possible words and identical one-block laws.
+An aligned pair of fair anchor signs has product mean
+$\sqrt{\log(m)/m}$. Independently, each aligned training row has a fair
+input sign $X$ and a category $H$ with
+\[
+  \Pr(H=1\mid X,\theta)=\tfrac12[1+e(\theta X-a)],
+  \qquad e=(4\sqrt m)^{-1},\quad \theta\in\{-1,1\}.
+\]
+Rows are independent before shuffling, and the unknown sign is common.
+The response is uniform on $[0,w]$ or $[1-w,1]$ for $H=0$ or $1$,
+respectively, with $w=.1$. This within-band draw is ancillary given $H$.
+The original files use the posterior summing over all shift words.
+In the replacement, Global delivers either all four linked blocks or none
+with equal probabilities. Split delivers each consecutive pair independently
+with probability $1/2$. Delivered counts are observed and independent of
+$\theta$. Both designs average two blocks. Each delivered row retains its
+finite law. These masks come from the parent study's limiting construction.
+
+A fresh deployment row uses the training stratum with probability $D$.
+Otherwise $X=0$ and the high rate is $q_o=(p-Dq_i)/(1-D)$, with
+$q_i=(1-ae)/2$ and $p=.01$. Selective uses $(D,a)=(.018,.70)$ and
+Broad uses $(.0025,.24)$. The reference in each stratum is the pooled
+median $w/[2(1-q)]$, $q=q_i,q_o$. Write $R,T$ for MAE overall and
+conditional on $Y\ge .5$, each averaging training randomness, and use
+subscript $0$ for reference risks. For experiment $E$ the objective is
+\[
+ V_E=\inf_{\pi}\max_{\theta}\max\{A_\theta,B_\theta\},\qquad
+ A_\theta=(R_\theta-R_0)/(De),\qquad B_\theta=T_\theta-.95T_0 .
+\]
+One randomized prescription $\pi$ must meet both requirements for both signs.
+Clipping to $[0,1]$ can only help. Negative values give strict feasibility,
+positive values give infeasibility. Intervals touching zero are unresolved.
+
+Reflecting training and fresh active inputs exchanges the two parameters.
+Mixing a prescription equally with its reflection makes both costs their
+fair-prior averages under each parameter. Thus one can minimize the maximum
+of the two averaged costs. Their attainable set is compact convex by
+randomization over a compact action set on finitely many relevant transcripts.
+Separating it from the open lower quadrant below the optimum gives a supporting
+normal $(1-t,t)$ with $0\le t\le1$. Hence
+\[
+ V_E=\max_t\mathbb E\psi_t(M_E),\qquad
+ M_E=\mathbb E[\theta\mid E]\quad\text{under the fair prior}.
+\]
+Here $\psi_t(s)$ minimizes $(1-t)A+tB$ conditionally on posterior mean $s$.
+Average over both active signs with rates $q_i+eXs/2$, and include $q_o$
+outside. For rate $q$ the two bands carry loss weights
+$u_0=(1-t)(1-q)/(De)$ and $u_1=((1-t)/(De)+t/p)q$ before stratum
+weighting. A median of this weighted law minimizes absolute loss by the
+one-sided derivative test. Use $w(u_0+u_1)/(2u_0)$ when $u_0\ge u_1$,
+and $1-w(u_0+u_1)/(2u_1)$ otherwise. Include the fixed reference offsets.
+
+\subsection{Deterministic bounds on the replacement}
+
+Put $J=2H-1$ and $S=XJ$. Then
+$\Pr(S=s,J=j\mid\theta)=(1-aej+\theta es)/4$.
+A bit of reliability $r$ has conditional mean $r\theta$.
+Discarding $J$ leaves reliability $e$. Given $J=j$ the reliability
+is $e/(1-aej)$. From a bit of reliability $r_+\ge e/(1-ae)$,
+sample $J$ independently with its known marginal and flip the bit with
+probability $[1-e/((1-aeJ)r_+)]/2$. Recover $X=SJ$ and draw the response
+in its band. Conversely an independent flip of $S$ yields any reliability
+$0\le r_-\le e$. Applying these kernels row by row gives
+$V_+\le V_{\rm replacement}\le V_-$, with identical deployment laws.
+Given the delivered count $n$, the number of positive bits is sufficient
+and binomial with probability $(1+\theta r)/2$.
+
+\paragraph{Certificates.}
+The code takes $e_-=10^{-26}\lfloor10^{26}e\rfloor$ by integer square
+root, $e_+=e_-+10^{-26}$, $r_-=e_-$ and $r_+=e_+/(1-ae_+)$.
+For the strong channel a single rational dual weight gives a lower bound
+by exact conditional minimization. For the weak channel use the better of two
+median rules and their equal-cost intersection mixture if attainable.
+Taking the maximum of the two componentwise upper bounds for that lottery
+gives an achievable upper bound. The rules depend on $Xs$ in the active
+stratum and are sign-equivariant. Floating search only proposes weights.
+
+The following errors are accounted for separately.
+\begin{itemize}
+\item Scale the binomial mode $\lfloor(n+1)(1+r)/2\rfloor$ to $10^{60}$
+under $\theta=1$. Recur outward by exact adjacent ratios, flooring each
+step. Ratios are at most one, so each unnormalized mass loses at most $n$
+units. Normalization gives TV at most $n(n+1)10^{-60}<6.66\cdot10^{-53}$
+for $n\le8156$, also after reflection and mixing. Compare \emph{fixed}
+rules before conditioning on rare bins, extending them by the reference
+on bins of zero rounded mass. The conditional risk ranges for the two
+components are bounded by $1/(De)$ and $1/p$, both at most $80000$.
+Uniform bounds survive optimization. No small pointwise posterior error is
+required.
+\item Using $e_-$ for deployment changes the law by at most
+$1.2D\zeta$ in TV, $\zeta=e-e_-$, from the active rate change
+$\le .85\zeta$ and outside change $Da\zeta/[2(1-D)]$.
+Each reference median moves by at most $.07\zeta$ by differentiation.
+Since $e,e_-\ge .005$ and $D\ge .0025$, the error for $A$ is bounded by
+$[80000(2.4D+.07)+1.6\cdot10^7]\zeta$, including the change in reciprocal
+scale. For $B$ it is at most $100(2.4D+.07)\zeta$ since $p$ stays fixed.
+Together with the training error these fit within the $10^{-16}$ slack.
+\item Separately floor each probability-weighted component and the outside
+term at resolution $10^{-19}$. Add one unit per term for upper endpoints.
+Combine bounds with rational weights and round outward to eleven decimals.
+\end{itemize}
+
+A separate 73-digit binomial computation checks all 32 endpoints.
+At $m=31$ direct enumeration also groups rows by $J$, then counts positive
+$S$ in each group using the two conditional reliabilities. Reflecting these
+counts gives the opposite likelihood. Numerical maximization gives
+$10^3 V$ of $-.867,.964,3.056,-2.747$ in Selective Global, Selective Split,
+Broad Global, Broad Split order. These are checks of the same model.
+
+\subsection{How far apart are the two experiments?}
+
+For the symmetric binary experiments here define
+$C_E(z)=\mathbb E(|M_E|-z)_+$, $0\le z\le1$. Then
+\[
+ \delta(E,F)=\tfrac12\max_z\{C_F(z)-C_E(z)\}.
+\]
+To see the lower bound, pay one for a correct sign, zero for an error
+and $(1+z)/2$ for abstaining. The optimal fair-prior reward is
+$(1+z+C_E(z))/2$, and simulation changes bounded reward by at most TV.
+For the converse, reduce to finite transcripts by removing ancillary draws.
+Averaging a simulation kernel with its reflection equalizes its two TV errors
+at no more than their original average. Minimize that average, expressing each
+TV as the maximum target minus simulated expectation over payoffs in $[0,1]$
+on target outcomes. Finite bilinear minimax interchanges kernel and payoff.
+The target's identity action earns at most its optimal reward. The best
+kernel earns exactly the optimal source reward for that action set.
+For payoff $g$ the optimal conditional reward is
+\[
+ h(s)=\max_d\{(1+s)g(+,d)+(1-s)g(-,d)\}/2 .
+\]
+Both posterior laws are symmetric, so replace $h$ by its even part.
+This convex piecewise linear function has slopes bounded by $1/2$ in
+absolute value. On $[0,1]$ it is a constant plus a nonnegative combination
+of $(s-z)_+$ with coefficients totaling at most $1/2$, by taking initial
+slope at zero and subsequent slope jumps. This proves the upper bound.
+Direct kernel linear programs check all 49 ordered pairs of seven small laws.
+
+For our decision, $\psi_t$ is even and concave as an infimum of affine
+costs with sign symmetry. For any fixed prescription $f$ its active
+contribution to the posterior slope is
+\[
+ \frac{1-t}{2}\mathbb E_X X(L_1-L_0)(f(X))
+ +\frac{tDe}{2p}\mathbb E_X X L_1(f(X)),
+\]
+where $L_j$ is expected absolute loss in band $j$. Translation gives
+$|L_1-L_0|\le .9$, and $L_1\in[.025,.95]$ gives an absolute second
+expectation at most $.4625$. Hence the Lipschitz constant is at most
+$.45$ over this grid. Applying the same slope argument to $-\psi_t$
+(using linear interpolation and uniform convergence) and maximizing over
+$t$ gives $V_E-V_F\le .9\delta(E,F)$. In particular, for files $E$ and
+replacement $F$ with bounds $[l,u]$, the transferred interval is
+\[
+ [l-.9\overline\delta(F,E),\ u+.9\overline\delta(E,F)] .
+\]
+The coefficient is specific to this normalized decision.
+
+\paragraph{Sampling uncertainty.}
+After exploratory choice of settings, the original protocol fixed
+65,536 independent trials per setting at each
+of the first three sizes and 32,768 at the last. Designs and controls share
+trials. Sign and shift symmetry allow fixed true sign and shifts for
+$Z=|M|$. We verified all eight array digests and reused the original
+simultaneous 95\% Dvoretzky--Kiefer--Wolfowitz event. With $N$ trials
+the CDF radius is $\sqrt{\log(64/.05)/(2N)}$ by a union bound over
+32 panels. Shift the empirical CDF on $[0,1)$ up and down by that radius,
+clipping to $[0,1]$ and assigning remaining mass at one. These laws bracket
+all increasing call expectations. The weak and strong channels bracket
+replacement calls by the abstention argument. Subtract upper source calls
+from lower target calls for a lower bound and reverse the envelopes for
+an upper bound. The maximum occurs at a support knot or endpoint.
+\texttt{distances.csv} includes maximizing thresholds for both the lower
+band and the empirical lower gap in each direction. Distance and transfer
+calculations use floating point with $10^{-8}$ buffers. These buffers
+are numerical precautions without a formal rounding guarantee. The sampling statement assumes accurate posterior computation.
+
+\paragraph{Exploratory check.}
+Under $V_E\le0$, $\mathbb E\psi_t(Z)\le0$ for every $t$ and
+$c=\psi_t(1)\le\psi_t(Z)$. For $c<0$ multiply across trials the factors
+$1+(j/20)\psi_t(Z)/(-c)$ and otherwise use product one.
+Average the 1,919 products for $t=0,.01,\ldots,1$ and $j=1,\ldots,19$.
+For fixed choices this statistic is nonnegative with expectation at most
+one by independence. Markov's inequality and a union bound give threshold
+$16/.05=320$. The implementation subtracts $10^{-8}$ from both cost
+and endpoint before taking the ratio on active terms, which decreases it
+since $\psi_t(Z)\ge c$. It averages in log space and adds $10^{-8}$ to
+the log threshold. The maximum discrepancy between two integrated cost
+computations was below $5.4\cdot10^{-13}$. The choice to perform this
+analysis followed inspection of the original outcomes. Seven Selective
+panels exceed the threshold, all except Global at 2039. No Broad panel
+does. Small values are inconclusive. Selection precludes treating this as
+independent confirmation or revising the frozen decisions.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrccrrcr@{}}
+\toprule
+Setting & $m$ & Files & Replacement & $E\to F$ & $F\to E$ & Transfer & $\log$ score\\
+\midrule
+Selective G & 31 & ? & $[-1.535,-0.837]$ & 5.241 & 49.860 & ? & $25.46$\\
+Selective S & 31 & ? & $[0.365,1.016]$ & 1.607 & 35.339 & ? & $33.19$\\
+Broad G & 31 & $-$ & $[2.810,3.075]$ & 4.011 & 49.937 & ? & $-295.15$\\
+Broad S & 31 & $-$ & $[-3.049,-2.717]$ & 0.986 & 36.188 & $-$ & $-354.57$\\
+\addlinespace
+Selective G & 127 & ? & $[-1.086,-0.748]$ & 4.497 & 44.622 & ? & $20.37$\\
+Selective S & 127 & ? & $[0.730,1.044]$ & 1.510 & 31.291 & ? & $95.50$\\
+Broad G & 127 & $-$ & $[2.970,3.100]$ & 3.788 & 45.309 & ? & $-256.59$\\
+Broad S & 127 & $-$ & $[-2.877,-2.714]$ & 0.982 & 32.339 & $-$ & $-323.86$\\
+\addlinespace
+Selective G & 509 & ? & $[-0.876,-0.709]$ & 4.289 & 40.719 & ? & $18.45$\\
+Selective S & 509 & + & $[0.921,1.077]$ & 1.565 & 28.945 & ? & $144.52$\\
+Broad G & 509 & $-$ & $[3.054,3.120]$ & 4.007 & 40.919 & ? & $-220.46$\\
+Broad S & 509 & $-$ & $[-2.778,-2.697]$ & 1.289 & 28.919 & $-$ & $-295.44$\\
+\addlinespace
+Selective G & 2039 & ? & $[-0.770,-0.686]$ & 4.214 & 40.708 & ? & $-0.27$\\
+Selective S & 2039 & ? & $[1.020,1.098]$ & 1.794 & 29.611 & ? & $61.72$\\
+Broad G & 2039 & $-$ & $[3.098,3.131]$ & 4.443 & 39.782 & ? & $-102.33$\\
+Broad S & 2039 & $-$ & $[-2.725,-2.684]$ & 1.788 & 29.274 & $-$ & $-145.80$\\
+\bottomrule
+\end{tabular}
+\caption{All panels. G denotes Global, S denotes Split.
+Files show original signs, with $-$ feasible, $+$ infeasible and
+? unresolved. Replacement intervals for $V$ and directional upper
+bounds on $\delta$ are multiplied by 1,000 and rounded outward.
+Transfer uses the higher precision values in the companion CSVs.
+The exploratory log score is unscaled, with threshold $\log(320)\simeq5.768$.}
+\label{tab:finite-audit}
+\end{table}
+
+\paragraph{Decision.}
+Both opposite strict pairs are certified together at four of four sizes in the
+replacement and zero of four under the frozen file criterion. Fully linked controls
+passed eight of eight and blank controls failed eight of eight. The latter
+discard all observations, unlike a file with uncertain matches.
+The direction matters. At $m=31$ for Broad Global, the lower bound on
+$\delta(F,E)$ exceeds $.042$ with a witness at zero, while the upper
+bound on $\delta(E,F)$ is below $.0041$. The files allow more accurate
+sign decisions than the proposed mask at this size. The reverse simulation
+penalty can overwhelm the small positive replacement margin.
+Only the four Broad Split passes transfer by the sufficient bound.
+The twelve remaining transfer intervals straddle zero. This discrepancy
+does not contradict convergence without a finite margin guarantee.
+No new trials or seismic observations enter this comparison.

@@ -6,6 +6,8 @@
 
 Imagine knowing half the links between two files. That could mean receiving every link in half the files, or half the links in every file. Both designs can provide the same average information. Throwing away uncertain files works well in the first case and can lose useful training information in the second. Keeping individual rows changes the answer.
 
+[Finite companion, proofs and replay](finite/README.md) · [Companion PDF](finite/paper/finite-links.pdf)
+
 ## Claims and evidence
 
 | Question | Main result | Where to check |
