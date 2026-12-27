@@ -1,4 +1,4 @@
-"""Training-block selection with iid draws of the matching given anchors.
+"""Block and row selection with iid draws of the matching given anchors.
 
 A permutation maps each left index to the corresponding observed right index.
 Callers supply posterior draws from the linkage model using anchors alone.
@@ -32,6 +32,16 @@ def _check(draws, count):
     return s.astype(np.intp, copy=False)
 
 
+def _inputs(left, right, draws):
+    s = _check(draws, 2)
+    b, m = s.shape[1:]
+    if len(left) != b or len(right) != b:
+        raise ValueError("one left and right array per block required")
+    if any(len(x) != m or len(y) != m for x, y in zip(left, right)):
+        raise ValueError("invalid number of records")
+    return s
+
+
 def select(left, right, draws, rng):
     """Return only the retained, randomly relabeled blocks.
 
@@ -40,21 +50,40 @@ def select(left, right, draws, rng):
     agree on half of its rows or more. Match using the first draw. Keep
     neither the reorderings nor linkage scores as downstream inputs.
     """
-    s = _check(draws, 2)
+    s = _inputs(left, right, draws)
     b, m = s.shape[1:]
-    if len(left) != b or len(right) != b:
-        raise ValueError("one left and right array per block required")
     result = []
     keep = 2 * np.sum(s[0] == s[1], axis=1) >= m
     for i in range(b):
-        if len(left[i]) != m or len(right[i]) != m:
-            raise ValueError("invalid number of records")
         if keep[i]:
             order = rng.permutation(m)
             x = np.asarray(left[i])[order]
             y = np.asarray(right[i])[s[0, i, order]]
             result.append(LinkedBlock(i, x, y))
     return tuple(result)
+
+
+def select_rows(left, right, draws):
+    """Keep each row where two posterior matchings agree, in left order.
+
+    Return one block per input, including empty blocks. The learner sees
+    the block counts and the pairs. Do not include row keys as features.
+    Both draws must be independent given the anchor, as in select().
+    """
+    s, t = _inputs(left, right, draws)
+    result = []
+    for i in range(len(s)):
+        j = np.flatnonzero(s[i] == t[i])
+        x = np.asarray(left[i])[j]
+        y = np.asarray(right[i])[s[i, j]]
+        result.append(LinkedBlock(i, x, y))
+    return tuple(result)
+
+
+def row_diagnostic(draws):
+    """Unbiased estimates of each block's row-average c_ij (1 - c_ij)."""
+    s, t, u, v = _check(draws, 4)
+    return np.mean((s == t) & (u != v), axis=1)
 
 
 def overlap_diagnostic(draws):

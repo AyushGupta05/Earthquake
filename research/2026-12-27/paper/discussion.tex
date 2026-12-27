@@ -38,6 +38,16 @@ orthogonal expansions for permutation mixtures \cite{jiao,han} explain why
 the upper estimates are plausible. The simultaneous finite converse in
 Lemma~\ref{lem:gains} is central to the claim.
 
+\topic{Why two normalized gains need a proof for this model.}
+Consider a fair sign and a bit of observed reliability $r$, correct with
+probability $(1+r)/2$. Let $r$ equal $1$ or $1/2$ with equal probability.
+Hide the weaker bit and flip the perfect bit independently with probability
+$1/12$. For posterior mean $M$, both $\E|M|$ and $\E M^2$ retain $5/9$ of
+their earlier values. But $\E(|M|-0.9)_+$ is now zero. A genuine erasure at
+retention $5/9$ gives a positive value. This payoff is attainable by allowing
+abstention and charging $0.9$ to predict a sign. Thus even matching both
+fractions does not in general characterize noisy erasure.
+
 \topic{Decoding precedents.}
 Maximum decodable subsets \cite{motahari} anticipate the deletion and extension
 tests implicit in \eqref{eq:selector}. One-shot random binning \cite{yassaee}

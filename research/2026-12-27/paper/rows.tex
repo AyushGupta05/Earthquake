@@ -1,0 +1,132 @@
+\psection{What if the learner can keep individual rows?}\label{app:rows}
+
+Let $\Erase^{\rm row}_{\nu,B}$ report $N\sim\nu$ on $\{0,\ldots,m\}^b$,
+independent of $\theta$, and $N_i$ fresh linked iid draws from $B_{i,\theta}$
+per block, independent across blocks given $N$. Write
+\[
+ c_{ij}=\sum_kP_i(j,k)^2,\qquad
+ d_{\rm row}=\max_i\E\frac1m\sum_j c_{ij}(1-c_{ij}),\qquad
+ g_{\rm row}=\max_i\E\frac1m\sum_j(\sqrt{c_{ij}}-c_{ij}).
+\]
+Here we apply the scalar functions \emph{before} averaging over rows.
+
+\begin{theorem}[Row criterion]\label{th:rows}
+Under the assumptions of Theorem~\ref{th:main}, with
+$\lambda=\min(1,\sqrt L)$,
+\begin{align*}
+ \frac{\lambda}{48e}\,d_{\rm row}
+ &\le \frac{\lambda}{24e}\,g_{\rm row}
+ \le \inf_{\nu}\sup_{B\in\mathfrak B_L}
+       \Delta(\Expmt_B,\Erase^{\rm row}_{\nu,B})\\
+ &\le \max\{\sqrt{2},\tfrac12 e^{bL_0/2}\sqrt{1+L_0}\}
+       \sqrt{bL\,d_{\rm row}} .
+\end{align*}
+Thus for fixed $b,L>0$ the error vanishes exactly when $d_{\rm row}\to0$.
+The bounds do not in general specify the same rate.
+\end{theorem}
+
+\topic{Extracting rows.}
+Draw $s,t$ independently from the joint posterior given $A$. In block $i$
+retain $J_i=\{j:s_i(j)=t_i(j)\}$. Give the learner the pairs using $s_i$
+on $J_i$ in increasing left index order, omitting indices. Use
+$\nu=\Law((|J_i|)_{i=1}^b)$ in both simulations.
+Condition on $A,s,t,S$. Correct pairs factor out. Among the $k_i$ retained
+wrong pairs, the actual law comprises at most $k_i$ intact true edges and
+otherwise independent endpoints, up to relabeling. Its KL divergence from
+the product of the marginals is at most $k_i L/m$ since
+$D(B_{i,\theta}\Vert Q_i)\le\log(1+\chi^2(B_{i,\theta},Q_i))\le L/m$.
+The ideal law on the same slots has the same bound. Apply Pinsker twice
+to the product over blocks. For $p_k=P_i(j,k)$, the conditional probability
+of retaining row $j$ incorrectly is $\sum_k p_k^2(1-p_k)\le c_{ij}(1-c_{ij})$
+by Cauchy--Schwarz. Jensen's inequality gives error at most
+$\sqrt{2bL\,d_{\rm row}}$ after averaging.
+
+\topic{Reconstructing the files.}
+Given the counts, draw $A,s,t,S$ from their conditional law. Place linked
+draws using $S$ on the retained slots and fill all remaining endpoints
+independently from the marginals. This reverse kernel is an existence claim.
+For the error analysis condition only on $A,s,t$. Write $f,\tilde f$ for
+the actual and reconstructed list densities relative to product marginals.
+Expand each matched density as $1+(K_{i,\theta}-1)$. Only terms with an
+omitted left index survive in $f-\tilde f$.
+
+In the square, use two fresh independent draws of $S$ given $A$. By centering,
+terms integrate to zero unless their left subsets and right image sets coincide
+block by block. For a common subset of size $\ell$, the absolute inner product
+is at most $r^\ell$ by Cauchy--Schwarz, with $r=L/m$. Sum these bounds by a
+union over omitted indices. In block $i$ a subset containing such a $j$ must
+contain its image under the relative permutation. This is $j$ with probability
+$c_{ij}$, and otherwise another required index. Hence for $m\ge2$,
+\begin{align*}
+ \norm{f-\tilde f}_2^2
+ &\le e^{(b-1)L}\sum_i\sum_{j\notin J_i}r\left[
+ c_{ij}(1+r)^{m-1}+(1-c_{ij})r(1+r)^{m-2}\right]\\
+ &\le e^{bL}(1+L)\frac Lm\sum_i\sum_{j\notin J_i}c_{ij}.
+\end{align*}
+Here $c_{ij}\ge1/m$ and we dropped constraints on all other blocks.
+Since $\PP(j\notin J_i\mid A)=1-c_{ij}$, half the square root and Jensen
+give the stated bound. At $m=1$ nothing is omitted.
+
+\clearpage
+\subsection*{A bounded decision that detects partial row information}
+\topic{Task.}
+Give one block a fair sign parameter $\theta\in\{-1,1\}$. Other blocks
+carry no dependence. The left variable is $(F,Z)$ with independent
+$F\sim{\rm Bernoulli}(1/m)$ and fair sign $Z$. The right variable $Y$ takes
+values $-1,0,1$ with probabilities $1/6,2/3,1/6$. Use the density
+\[
+ K_\theta(F,Z,Y)=1+\theta\lambda FZY
+\]
+relative to the product. Both marginals stay fixed, $K_\theta$ is nonnegative
+and its row chi-square is $\lambda^2/(3m)$. One common family suffices by
+allowing a parameter in $\{-1,0,1\}^b$ and setting all but one coordinate
+to zero in each comparison.
+
+\topic{A three-decision contrast.}
+For $0\le t\le1$, actions $a\in\{-1,0,1\}$ and reward $a\theta-t|a|$,
+the optimal expected reward is $G_t=\E(|M|-t)_+$, with $M$ the posterior
+mean of the sign. Each reward has range of length two. Consequently
+\[
+ G_0-2G_{\lambda/2}+G_\lambda=\E\psi(M),\qquad
+ \psi(x)=\min\{|x|,(\lambda-|x|)_+\}
+\]
+changes by at most $8\Delta$ between experiments. We use a linear combination
+of three optimal values. No single decision need realize this contrast.
+
+\topic{Any ideal count law.}
+For $\lambda<1$, the posterior mean conditional on the observed ideal sample is
+\[
+ \tanh\left(\operatorname{atanh}(\lambda)\sum_{j:F_j=1} Z_jY_j\right).
+\]
+The sum is an integer. The absolute mean is zero or at least $\lambda$.
+For $\lambda=1$, any flagged nonzero product reveals the sign, and otherwise
+the posterior mean is zero. Thus every ideal count experiment has zero contrast.
+
+\topic{Scrambled files.}
+It suffices to consider a single flag since $\psi\ge0$. Given the anchor and
+left data with a unique flag at $j$, the fair prior cancels the linear tilt.
+Hence the observed right entries $Y_k^{\rm obs}$ are independent with their
+original marginals under this mixture. The posterior mean is $M=\lambda Z_j T$
+where $T=\sum_k p_kY_k^{\rm obs}$, $p_k=P_i(j,k)$. With $c=\sum_k p_k^2$,
+\[
+ \E T^2=c/3,\qquad
+ \E T^4=\tfrac13\sum_k p_k^4+\tfrac69\sum_{k<l}p_k^2p_l^2=c^2/3.
+\]
+By H\"older's inequality $\E|T|\ge(\E T^2)^{3/2}/(\E T^4)^{1/2}=\sqrt c/3$.
+As $|T|\le1$, the conditional contrast is at least
+\[
+ \lambda\E\big[|T|(1-|T|)\big]\ge\lambda(\sqrt c-c)/3.
+\]
+For $m\ge2$ exactly one flag occurs with probability $(1-1/m)^{m-1}\ge1/e$,
+at a uniformly random index independent of the anchor. Average over the index
+and anchor, divide by eight and maximize over the active block. This yields
+$\lambda g_{\rm row}/(24e)$. Finally $c(1-c)\le2(\sqrt c-c)$, and at $m=1$
+both lower bounds vanish. \hfill$\square$
+
+\topic{Example.}
+For policy B on page 1 the revealed rows have $c_{ij}=1$, and the other
+rows have $c_{ij}=1/(m-k)$. Thus $d_{\rm row}\le1/m$ for any $k$.
+Exactly the $k$ revealed rows are guaranteed to be retained when $m-k>1$.
+Additional accidental agreements among the other rows have expected count one.
+This does not imply equivalence to a deterministic fraction of rows for every
+anchor policy.

@@ -56,3 +56,15 @@ marginals. For the converse, giving all blocks of a chosen subset a common
 unknown sign identifies their joint inclusion probabilities from optimal sign
 accuracy. Appendix~\ref{app:mask} proves the statement. Equal expected sample
 size alone does not determine a decision experiment.
+
+\topic{Can we instead keep individual rows?}
+Let $c_{ij}=\sum_k P_i(j,k)^2$ and
+$d_{\rm row}=\max_i\E m^{-1}\sum_j c_{ij}(1-c_{ij})$.
+Allow an ideal learner a random number of correctly aligned iid pairs
+in each block, with counts observed and independent of the task.
+For fixed $b,L>0$, the best worst-case distance tends to zero exactly
+when $d_{\rm row}\to0$ (Appendix~\ref{app:rows}). Keep a row when two
+posterior draws agree on its partner. For policy B on the first page, this
+retains the revealed rows and the approximation succeeds, even though a
+whole-block rule has a positive worst-case cost. The finite row bounds
+do not match in general.

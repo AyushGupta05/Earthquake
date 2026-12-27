@@ -57,3 +57,13 @@ if and only if every $C_i$ concentrates near the two endpoints, with arbitrary m
 The converse requires the class to include the diagnostic task. An uninformative
 task admits exact simulation regardless of its links. The upper bound applies
 even to a single specified family.
+
+\topic{Connection to regression.}
+For responses and predictions in $[0,1]$, expected absolute loss on a fresh
+example is bounded by one. Its expectation conditional on a rare target is
+also bounded by one whenever the conditioning event has positive probability.
+At a fixed parameter, both risks average over fresh deployment draws
+independent of training. One simulation therefore transfers both risks of
+a single fitted predictor up to the same additive error. If both margins
+exceed that error, a strict pass transfers as well. This does not guarantee
+improvement over a reference predictor or accuracy on a particular test set.
