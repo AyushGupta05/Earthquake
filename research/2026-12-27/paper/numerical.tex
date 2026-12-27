@@ -1,0 +1,112 @@
+\psection{Numerical protocol and implementation}\label{app:numeric}
+\subsection{Sampling and exact likelihoods}
+The numerical examples were designed after preliminary Gaussian calculations.
+The finite panels were specified before the finite draws. At $m=31,127,509$
+we used 65,536 trials per setting. At $m=2{,}039$ we used 32,768 per setting.
+Trials are independent within each panel. Each trial is shared by the two
+designs and the two controls. The design never declares a finite reversal
+unless both opposite pairs of strict signs are resolved at the same $m$.
+
+NumPy PCG64 uses SeedSequence entropy $(20261227,m,j)$ for $j=0,1$ in Selective
+and Broad respectively, in batches of 128. A separate stream with an appended
+$1$ supplies uniform true shifts for the alignment diagnostic. For the signed
+posterior magnitude, shifting the right lists by any legal word permutes the
+entire likelihood sum. Flipping all task inputs reflects the posterior.
+Simulation at fixed zero shift and positive sign therefore generates the
+correct law of the absolute posterior mean. Only this magnitude enters the
+decision calculation, which averages the two deployment input signs. The
+continuous within-band draw is integrated exactly. The blank control sees
+no downstream observations and the fully linked control sees the true pairs.
+
+For each block compute the integer circular correlations of the anchor signs,
+$A_i(u)$, and of the task signs $X,V$, $D_i(u)$, using zero-padded FFTs and
+folding modulo $m$. The maximum tolerated distance from an integer is $10^{-6}$.
+Set $\eta=\sqrt{\log(m)/m}$ and
+\[
+ q_\pm=\operatorname{atanh}\frac{\pm\eps}{1\mp a\eps},\qquad
+ z_i^\pm(u)=A_i(u)\operatorname{atanh}(\eta)
+          \pm D_i(u)(q_+-q_-)/2 .
+\]
+
+Let $Z^\pm$ be the sum over prior words $s$ of
+$\exp\{\sum_i z_i^\pm(s_i)\}$. Each of the $m^2$ words has the same prior mass.
+The posterior sign mean is
+\[
+ \tanh\!\left((q_++q_-)\sum X_{ij}/2+
+                 (\log Z^+-\log Z^-)/2\right).
+\]
+This follows by splitting the log likelihood into its sign average and its
+half difference. The former depends only on the right category counts for the
+task, up to a constant, and hence cancels. The Split sum factors over the two
+halves. The Global enumerator uses $O(m)$ scratch space and $O(m^2)$ positive
+double operations after subtracting the maximum in each block for each sign.
+The implementation rejects a rescaled sum below $10^{-200}$. Direct products
+and full enumeration verify the implementation on small instances.
+
+The oracle subset diagnostic uses \eqref{eq:selector}. A separate achievable
+diagnostic maximizes the penalized anchor score in Appendix~\ref{app:crit}
+with $a=(\log m)^{1/4}$ as penalty per block, unrelated to the regression bias.
+Its exact recovery frequencies refer to the selected subset and \emph{all}
+of its assignments. Ties use a fixed observed-coordinate order. Drawing actual
+shift origins for this diagnostic prevents favoring a known origin.
+The posterior-sampling learner in Section~\ref{sec:algorithm} was derived
+after these simulations. It has separate unit checks and was not a competing
+arm in the frozen comparison.
+
+\clearpage
+\subsection{Uncertainty for the optimized decision}
+For fixed $t$ the minimum scalarized risk conditional on a posterior mean is
+the infimum of affine functions of that mean. Averaging over the two active
+deployment inputs makes the result even, hence nonincreasing in the absolute
+posterior mean. The outside contribution is constant. This monotonicity
+holds through positive averaging and the maximization over $t$.
+
+For $n$ trials let $\widehat F$ be the empirical CDF of posterior magnitudes
+and $\eta_n=\sqrt{\log(2\cdot32/0.05)/(2n)}$. By the Dvoretzky--Kiefer--Wolfowitz
+inequality with Massart's constant \cite{massart}, all 32 CDFs are covered
+simultaneously with probability at least 0.95 by the union bound. We use exact
+values for the blanks. The stochastically strongest admissible distribution
+has CDF $(\widehat F-\eta_n)_+$ on $[0,1)$ with remaining mass at one.
+The weakest has CDF $\min(1,\widehat F+\eta_n)$ on $[0,1)$ with added mass at
+zero. Solve the full decision problem separately at both extremes.
+This bounds the optimum even though the optimizer depends on the observations.
+
+For each distribution the weighted median supplies an attainable risk pair
+$(A,B)$ and supergradient $B-A$ of $J_m$. Bisect on the sign of this slope,
+handling endpoints separately. A dual evaluation is a lower bound. Mixing the
+two bracketing rules until both risks coincide gives an attainable upper
+bound. This handles discontinuous median choices. The stopping tolerance is
+$2\cdot10^{-11}$ and we widen the reported interval by $10^{-9}$ on each side.
+The finite-panel calculations are floating point, unlike Appendix~\ref{app:task}'s
+limiting arithmetic. The probability statement concerns Monte Carlo sampling
+under the model. It does not cover numerical errors or incorrect assumptions.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Setting at $m=2{,}039$ & Estimate of $10^3V_m$ & Lower & Upper\\
+\midrule
+Selective Global & $0.336$ & $-1.238$ & $1.491$\\
+Selective Split & $1.098$ & $-0.483$ & $2.172$\\
+Broad Global & $-6.337$ & $-7.704$ & $-5.084$\\
+Broad Split & $-9.112$ & $-10.348$ & $-8.000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{After the finite results.}
+The additional anchor analysis reconstructed the same streams. It summed
+the exact model weights by shift within each block and compared stored
+diagnostic vectors for every trial before computing the posterior summaries.
+Reported descriptive standard errors use independent trials, averaging four
+dependent blocks within each trial. No new operating point, decision rule for
+the benchmark, or sample size was added.
+
+\topic{Reproducibility and responsibility.}
+All numerical work here used synthetic data on a Mac CPU, with NumPy 2.2.6,
+SciPy 1.15.3 and a C++17 enumerator. The primary simulation took about 171 seconds
+on the reference machine, excluding analysis and later diagnostics. The release
+contains the protocol, generators, verification scripts and aggregate outcomes.
+AI agents developed the proofs, code and draft, reviewed intermediate arguments
+and executed the experiments. These checks are not independent human review.
+The manuscript requires author verification before any submission.

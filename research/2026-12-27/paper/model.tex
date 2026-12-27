@@ -1,0 +1,59 @@
+\psection{How much of a partially linked sample can we replace?}\label{sec:model}
+
+There are $b$ blocks of $m$ records. Before scrambling, block $i$ consists of iid pairs
+$(X_{ij},Y_{ij})\sim B_{i,\theta}$. The blocks are independent for each parameter $\theta$.
+Independently draw $(A,S)$ from a known law, where $S=(S_i)_{i\le b}$ is a tuple of
+permutations and $A$ is any side observation, called the anchor. The learner sees $A$, the
+left lists and the right lists with $Y_{ij}$ in position $S_i(j)$. Neither the anchor nor
+the ordering alone depends on $\theta$. The permutations may be dependent across blocks.
+
+Each $B_{i,\theta}$ has known, parameter-independent marginals. Write $Q_i$ for their
+product and $K_{i,\theta}=\dd B_{i,\theta}/\dd Q_i$. For a budget $L>0$ assume
+\begin{equation}
+  m\int(K_{i,\theta}-1)^2\dd Q_i\le L
+  \qquad\text{for every }i,\theta. \label{eq:budget}
+\end{equation}
+This controls total dependence in a block on the scale of local statistical alternatives.
+For matched fair signs of correlation $\eta$, it says $m\eta^2\le L$. The constraint
+is on the learning task. The anchor can be arbitrarily informative. All observation
+spaces are standard Borel. Denote the collection of task families by $\mathfrak B_L$.
+
+\topic{Experiments and loss.}
+Write $\Expmt_B$ for these observations and $\Erase_{\nu,B}$ for an ideal experiment.
+It draws $R\sim\nu$ independently, reports $R$, and supplies fresh correctly linked
+samples for precisely those blocks. The simulation error from $E$ to $H$ is
+$\inf_T\sup_\theta\TV(TE_\theta,H_\theta)$ over randomized maps $T$ independent of
+$\theta$. The Le Cam distance $\Delta$ is the larger error in the two directions
+\cite{lecam,raginsky}. TV is half the integrated absolute difference. A simulation
+with error $\delta$ transfers \emph{every} loss in $[0,1]$ with at most $\delta$ extra
+expected risk for each parameter. This follows by composing the decision rule with
+the simulation. It also controls simultaneous risks of the same decision.
+
+\topic{Observable criterion.}
+Let $P_i(j,k)=\PP\{S_i(j)=k\mid A\}$ and define
+\begin{equation}
+ C_i=\frac{\norm{P_i}_F^2}{m},\quad h(c)=\sqrt c-c,\quad
+ g=\max_{i\le b}\E h(C_i),\quad \rho=\Law\{i:C_i\ge 1/2\}. \label{eq:gap}
+\end{equation}
+Here $C_i\in[1/m,1]$ is the expected fraction of agreeing rows of two independent
+posterior draws, conditional on $A$. The order of operations in $g$ matters.
+
+\begin{theorem}[Finite comparison]\label{th:main}
+For any $L_0>0$, all $0<L\le L_0$, all $m,b$ and any law of $(A,S)$, there is a single
+four-dimensional task family $B^\circ\in\mathfrak B_L$ for which
+\begin{align}
+ c_{L_0}\sqrt L\,g
+ &\le \inf_\nu\Delta(\Expmt_{B^\circ},\Erase_{\nu,B^\circ})
+ \le \inf_\nu\sup_{B\in\mathfrak B_L}\Delta(\Expmt_B,\Erase_{\nu,B}) \notag\\
+ &\le \sup_{B\in\mathfrak B_L}\Delta(\Expmt_B,\Erase_{\rho,B})
+ \le K_{b,L_0}\sqrt L\,g. \label{eq:main}
+\end{align}
+One may use $c_{L_0}=0.01\min\{1/\sqrt2,\,0.1/\sqrt{L_0}\}$. An explicit
+$K_{b,L_0}$ appears in Appendix~\ref{app:bounds}.
+\end{theorem}
+
+At fixed $b,L>0$, a task-independent erasure is asymptotically valid for this class
+if and only if every $C_i$ concentrates near the two endpoints, with arbitrary mixing.
+The converse requires the class to include the diagnostic task. An uninformative
+task admits exact simulation regardless of its links. The upper bound applies
+even to a single specified family.

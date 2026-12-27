@@ -1,0 +1,68 @@
+\psection{Two simulations and a reason to randomize row order}\label{sec:upper}
+
+The two directions require different arguments. To reconstruct uncertain records,
+the simulator must preserve dependence across blocks. To extract trustworthy
+records, a small fraction of wrong matches must cost only a small fraction of
+the information.
+
+\topic{A likelihood identity.}
+Fix $\theta$ and a block, and put $r=\chi^2(B_{i,\theta}\Vert Q_i)$.
+For a proposed permutation $s$, write $L_s=\prod_j K_{i,\theta}(X_j,Y_{s(j)})$,
+where $Y$ now denotes the right list in its observed order. Let
+$M(s,t)=\E_{Q_i^m} L_s L_t$. If $s,t$ agree on $f$ rows, then
+\begin{equation}
+ (1+r)^f\le M(s,t)\le
+ (1+r)^f\exp\{(m-f)r^2/2\},\qquad M(s,t)\le e^L .
+ \label{eq:cycles}
+\end{equation}
+The superposition of the two assignments splits into cycles. Each common link gives
+$1+r$. Each longer cycle contributes between $1$ and $1+r^2$. This is the
+classical broken-sample second-moment calculation \cite{jiao,gong}. Appendix~\ref{app:bounds}
+gives the operator argument.
+
+\topic{From linked blocks to the two observed lists.}
+Given $R$ in the ideal experiment with law $\rho$, sample $(A,S)$ conditionally on
+the selected set being $R$. Apply $S$ to the supplied pairs, and fill omitted
+blocks $D=R^c$ using independent marginals. To bound the discrepancy, condition
+on $A$ and use two independent \emph{joint} posterior draws $s,t$. With $M_J$
+denoting a product over $J$, the squared $L^2$ norm of the density difference
+against product marginals is exactly
+\begin{equation}
+ \E_{s,t\mid A}\!\left[M_R(s,t)\{M_D(s,t)-1\}\right].
+ \label{eq:omit}
+\end{equation}
+In particular, a highly correlated prior cannot be factored into its marginal
+posteriors here. Equation~\eqref{eq:cycles} bounds \eqref{eq:omit} by
+$e^{bL}(L+L^2/2)\sum_{i\in D} C_i$. Take the square root and use
+$\sqrt c\le(2+\sqrt2)h(c)$ for $c<1/2$.
+
+\topic{From observed lists to linked blocks.}
+Select $R$ from $A$ and draw one joint posterior matching. Use it to align retained
+blocks. Then apply a fresh uniform row permutation to the \emph{pairs} in each
+retained block and discard the ordering key. If $k$ rows are wrong, this makes
+the error a uniformly random conjugate $\pi$ of a fixed permutation. Without this
+step, errors in known positions can be disproportionately informative.
+
+\begin{lemma}[Cost of hiding error locations]\label{lem:shuffle}
+For $k$ moved rows and $d=1+r$,
+\[
+ \E_{Q_i^m}\big(L_{\rm id}-\E_\pi L_\pi\big)^2
+ \le e^L(2L^2+2L)(k/m)^2 .
+\]
+\end{lemma}
+\begin{proof}
+For independent conjugates $\pi,\pi'$, the two moved sets intersect in $J$
+positions with $\E J=k^2/m$. The relative permutation moves between $2k-2J$
+and $2k$ rows. By \eqref{eq:cycles},
+$\log M(\pi,\pi')-(m-2k)\log d\le 2rJ+kr^2$.
+The difference on the original scale is at most $e^L(2rJ+kr^2)$.
+Expanding the square therefore gives at most
+\[
+ d^m(1-d^{-k})^2+e^L(2rk^2/m+kr^2).
+\]
+Use $1-d^{-k}\le kr$ and $k\le k^2$.
+\end{proof}
+
+The resulting TV cost is linear in $k/m$, whose conditional expectation is
+$1-C_i$. Sum over retained blocks and use $1-c\le(1+\sqrt2)h(c)$ for
+$c\ge1/2$. Averaging both simulations proves the upper bound.

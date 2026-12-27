@@ -1,0 +1,61 @@
+\psection{Predicting the retained blocks from a model of the anchors}\label{sec:critical}
+
+For two internally ordered files a common uncertainty is a shift in the origin
+of a repeated index. We study cyclic shifts because they allow an explicit
+answer at the transition between easy and hard alignment. The shift prior
+$p$ can couple the $b$ blocks arbitrarily. A shift acts on both right-side
+lists, one for anchors and one for the downstream task.
+
+Draw the entire shift vector independently of the aligned anchors and task
+arrays. The aligned anchors are independent across all blocks and rows and
+independent of the task. Each is a matched pair of fair signs with correlation
+$\eta_i>0$ in block $i$. Write $A_{ij},D_{ij}$
+for the recorded signs. The anchor likelihood at shift $u$ relative to
+independent lists is
+\[
+ L^A_{i,u}=\prod_{j=1}^m(1+\eta_i A_{ij}D_{i,j+u}),
+\]
+with indices taken modulo $m$. Let $p_J$ be the prior marginal on blocks $J$.
+For the \emph{true} shifts $S$ define the oracle statistic
+\begin{equation}
+ F(J)=\log p_J(S_J)+\sum_{i\in J}\log L^A_{i,S_i},\qquad
+ F(\varnothing)=0,\qquad R_*=\arg\max_{J\subseteq[b]}F(J).
+ \label{eq:selector}
+\end{equation}
+Break ties deterministically. This formula predicts a distribution. A learner
+does not know the true shifts.
+
+\begin{theorem}[Critical subset law]\label{th:crit}
+Fix $b$ and let $m\eta_i^2\asymp\log m$ for every block. Write $L_m$ for a
+possibly growing budget in \eqref{eq:budget}. Uniformly over joint shift
+priors and admissible tasks, if $L_m=o(\sqrt{\log m})$ then
+\[
+ \Delta(\Expmt_B,\Erase_{\Law(R_*),B})\longrightarrow0 .
+\]
+Replacing each true log likelihood in \eqref{eq:selector} by mutually independent
+$N(m\eta_i^2/2,m\eta_i^2)$ draws independent of $S$ changes the mask law by $o(1)$ in TV.
+\end{theorem}
+
+\topic{Why this law.}
+A block with many possible shifts pays a large prior penalty. Other selected
+blocks can make its shift predictable. In the proof a penalized scan recovers
+the selected assignments without seeing the downstream data. To simulate the
+rest, we compare pairs of candidate alignments indexed by their exact set of
+agreements. Whenever adding a subset loses the oracle competition by a large
+margin, its conditional prior times its anchor likelihood is small. This
+absorbs the possible increase in the second moment due to the downstream task.
+Appendix~\ref{app:crit} gives the finite bounds and the proof.
+
+\topic{Why the task budget appears.}
+At order $\sqrt{\log m}$ a task observation can influence alignment even though
+the learner only cares about prediction. In one explicit example the anchor-only
+oracle keeps the block with limiting probability $1/2$. Joint use of the task
+and anchor yields limiting sign advantage at least $\Phi(c)>1/2$ for a specified
+$c>0$. Thus the same proposed mask law can fail at the boundary
+(Appendix~\ref{app:boundary}). This does not assert that every possible mask
+law fails at that scale.
+
+At fixed budget Theorem~\ref{th:main} also identifies the limit of the posterior
+criterion in this model. The gap $g$ vanishes and $\rho$ approaches the law of
+$R_*$ by Corollary~\ref{cor:mask}. No such conclusion follows merely from a
+large expected number of correct links.

@@ -1,0 +1,59 @@
+\psection{What the comparison adds and where it stops}\label{sec:limits}
+
+\topic{Information about individual links.}
+Regression with linkage error uses match probabilities \cite{lahiri}. Bayesian
+linkage and linkage averaging already supply partial decisions and posterior
+draws \cite{sadinle,averaging}. The overlap $C_i$ is familiar. It equals one
+minus the normalized squared-error Bayes risk of estimating a permutation
+matrix by its posterior mean \cite{wee}. At independence, a unit-variance
+doubly centered local score $f$ yields the conditional observed score
+$m^{-1/2}\sum_{j,k}P_i(j,k) f(X_j,Y_k)$ by score projection \cite{pollard}.
+Distinct edges are orthogonal under independence, so its conditional variance
+is $C_i$. Our criterion uses the distribution of this known quantity to
+control two simulations uniformly over a local class.
+
+\topic{Hidden supervision.}
+Chen et al.\ \cite{chen} use minimum squared flow on a known candidate graph
+and give generalization and lower bounds for classes of losses. The posterior
+matrix is feasible for that flow problem. Its squared norm need not equal the
+minimum. For example, both a uniform shift and a prior giving one shift
+probability $1/2$ and spreading the rest equally admit the full candidate
+graph. Its minimum energy is one. Without anchors their respective $C$ values
+are $1/m$ and $1/4+1/[4(m-1)]$, giving different limiting answers in
+Theorem~\ref{th:main}. We assume a known probability law over matchings and compare all
+bounded decisions for specified row distributions. Neither result implies
+the other's learning guarantees. Cao et al.\ \cite{cao} use experiment
+comparison for retaining selected joint counts in contingency tables. Our
+retained observations are whole noisy samples under latent permutations.
+
+\topic{Samples and channels.}
+Blackwell comparison and Le Cam deficiency are classical \cite{lecam,raginsky,liese}.
+Testing and quadratic decisions have standard connections to binary information
+measures \cite{reid}. Perfect-bit erasure comparisons for symmetric channels
+\cite{hirche} do not give the two normalized gains for erasing an already noisy
+experiment. Symmetrization also has important precedents. Sample amplification
+hides independently contaminated draws by shuffling \cite{axelrod}.
+Here a bad pair reuses endpoints of other pairs. The cycle analysis and
+orthogonal expansions for permutation mixtures \cite{jiao,han} explain why
+the upper estimates are plausible. The simultaneous finite converse in
+Lemma~\ref{lem:gains} is central to the claim.
+
+\topic{Decoding precedents.}
+Maximum decodable subsets \cite{motahari} anticipate the deletion and extension
+tests implicit in \eqref{eq:selector}. One-shot random binning \cite{yassaee}
+anticipates the exact-agreement decomposition. Chen and Cao \cite{chencao}
+derive second-order testing curves for random codebooks. Our critical example
+uses the dependent cyclic likelihoods of actual lists and an arbitrary joint
+shift prior to obtain a random subset experiment.
+
+\topic{Limitations.}
+The constants deteriorate with the number of blocks. The results require
+independence of the matched data and the entire linkage mechanism. Known
+marginals can be a strong assumption. Estimating match probabilities, correcting
+selection bias when rows are missing, and validating behavior under domain
+shift require separate work. Our motivating early-magnitude problem has known
+event associations, correlated stations and heterogeneous sources. Its previous
+paired-training comparison did not establish an advantage. Neither that
+negative result nor the synthetic examples validate a new earthquake model.
+The contribution here is a criterion for when a reduction of uncertain
+training records is accurate, together with explicit limits on its use.

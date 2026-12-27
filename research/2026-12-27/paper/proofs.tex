@@ -1,0 +1,248 @@
+\psection{Proofs for arbitrary matching laws}\label{app:bounds}
+\subsection{Likelihoods on relative cycles and explicit constants}
+Fix $i,\theta$ and let $\mu,\zeta$ be the two marginals of $B_{i,\theta}$.
+The kernel $K$ defines the conditional expectation operator
+$D:L^2(\zeta)\to L^2(\mu)$ by $(Df)(x)=\int K(x,y)f(y)\dd\zeta(y)$.
+Its norm is at most one by Jensen's inequality. Write $D=\Pi+T$, where $\Pi$
+maps $f$ to the constant $\int f\dd\zeta$. Both $T$ and its adjoint kill
+constants and $\norm T_{\rm HS}^2=r$. Thus $TT^*$ is trace class, its eigenvalues
+lie in $[0,1]$, and their sum is $r$.
+
+For a length-$j$ cycle of $s^{-1}t$, integrating the right variables gives a
+cyclic integral of $j$ kernels of $DD^*$. Its value is
+$1+\tr((TT^*)^j)$. For $j=1$ this is the squared Hilbert--Schmidt norm of $D$.
+For $j\ge2$ the trace identity follows by composing the integral kernels and
+taking their Hilbert--Schmidt inner product, or first using finite-rank
+approximations in Hilbert--Schmidt norm. The product integral is continuous
+under this approximation by repeated Cauchy--Schwarz on each cycle.
+For $j\ge2$, $\tr((TT^*)^j)\le\tr((TT^*)^2)\le r^2$, even for $r>1$.
+There are at most $(m-f)/2$ such cycles. This proves \eqref{eq:cycles},
+with its last inequality following from Cauchy--Schwarz and $(1+r)^m\le e^L$.
+
+For \eqref{eq:omit} condition on $A$ so that $R$ is fixed. The difference of the
+two conditional densities relative to product marginals is
+$\E_{s\mid A} L_{R,s}(L_{D,s}-1)$, with $L_{J,s}$ the corresponding product.
+Square and integrate, using that each likelihood integrates to one. Since
+$M_D\ge1$ and $M_R M_D\le e^{bL}$,
+\[
+ M_R(M_D-1)\le e^{bL}\sum_{i\in D}\log M_i.
+\]
+In each block $\E_{s,t\mid A} f_i=m C_i$, so the expected log on the right is at
+most $LC_i+L^2/(2m)\le (L+L^2/2)C_i$. Conditional TV is at most
+$\sqrt L\,a_0\sum_{i\in D}\sqrt{C_i}$ with $a_0=\frac12 e^{bL_0/2}\sqrt{1+L_0/2}$.
+Anchor distributions in the two simulations coincide, so averaging the
+conditional distances suffices. Conditional sampling is asserted only for
+positive-probability masks.
+
+In the other direction, after fixing the true and guessed permutations,
+simultaneous reindexing conjugates their relative permutation and preserves
+the aligned distribution by exchangeability. Distinct blocks use independent
+reindexings. The conditional error is bounded by the sum of the individual TV
+distances by the product inequality. Lemma~\ref{lem:shuffle} bounds this by
+$\sqrt L\,a_1\sum_{i\in R}k_i/m$ with
+$a_1=\tfrac12 e^{L_0/2}\sqrt{2L_0+2}$.
+Only the analyst conditions on the true match. Thus a valid constant is
+\[
+ K_{b,L_0}=b\max\{(2+\sqrt2)a_0,(1+\sqrt2)a_1\}.
+\]
+The bound can be loose and is always capped at TV one. No uniform claim as
+$b$ or $L_0$ diverges is intended.
+
+\subsection{Conditional draws and the retained data}
+For Proposition~\ref{prop:sample}, include the two posterior draws with $A$.
+They are conditionally independent of the truth, so the posterior of the truth
+remains unchanged. When simulating from the sampled mask, generate the augmented
+anchor and the truth jointly conditional on that mask, then proceed as before.
+For the opposite direction the first draw itself is the guessed assignment.
+The deterministic $k_i/m$ bound given the guesses and truth still applies.
+Markov's inequality applied to $W_i$ and $1-W_i$ gives the two inequalities
+in Section~\ref{sec:algorithm}. This proves the proposition also when draws
+within each tuple have arbitrarily dependent blocks.
+
+\clearpage
+\subsection{Proof of Lemma~\ref{lem:gains}}\label{app:gains}
+Put $\ell=\lambda^2\le0.01$ and $c=e^{-\ell/2}$. Fix the anchor and a single
+active block. Write $p$ for the conditional matching law and $P$ for its
+matrix of marginal probabilities. Use a permutation matrix with a one in
+position $(j,s(j))$. Stack the $X_j$ as rows of a matrix, and let
+$v_s=\Pi_s^\top X/\sqrt m$ flattened to a vector. Under sign $\theta$, the
+observed right list conditionally has distribution $N(\theta\lambda v_s,I)$.
+For likelihoods in this proof use a standard Gaussian $G$ as reference,
+independent of $X$. This differs from the common right marginal used in
+\eqref{eq:budget}. Define
+\[
+ Z_s=\ip{v_s}{G},\quad a_s=c\sinh(\lambda Z_s),\qquad
+ b_s=c\cosh(\lambda Z_s),\qquad H_s=\tanh(\lambda Z_s).
+\]
+The two likelihoods are $b_s\pm a_s$ and the matched posterior mean is $H_s$.
+An overbar averages with respect to $p$ at fixed $X,G$. The observed posterior
+mean is $\bar a/\bar b$.
+
+\topic{Geometry of the posterior.}
+Put $V=\norm{\bar v}$, $r_{st}=\ip{v_s}{v_t}$ and let $d=4$. For any real $m$ by
+$m$ matrix $B$,
+\[
+ \E_X \sum_{j,k} B_{jk}\ip{X_j}{X_k}=\tr B,\quad
+ \Var_X\sum_{j,k}B_{jk}\ip{X_j}{X_k}
+ =\frac1d\sum_{j<k}(B_{jk}+B_{kj})^2 .
+\]
+The diagonal terms are constant. Distinct unordered pairs are uncorrelated by
+centering, even when they have an index in common. Each off-diagonal inner
+product has second moment $1/d$. For $B=PP^\top$, $\tr(B^2)\le\tr B=mC$ since
+$P$ is an average of isometries. Also $\sum_j B_{jj}^2\ge m C^2$. Thus
+\[
+ \E V^2=C,\qquad \Var(V^2)\le\frac{2C(1-C)}{md}.
+\]
+Using a relative permutation for $B$, the conditional mean of $r_{st}$ is
+the fraction of agreeing rows and its variance is at most $2/(md)$.
+For independent posterior draws $s,t$ it follows that
+\[
+ \E r_{st}=C,\qquad \E r_{st}^2\le C+2/(md)\le1.5 C .
+\]
+Here and below the expectation includes all displayed random variables unless
+indices are specified. Crucially,
+\begin{align}
+ \sqrt C-\E V
+ &=\frac{\E(V-\sqrt C)^2}{2\sqrt C}
+ \le\frac{\Var(V^2)}{2C^{3/2}}
+ \le\frac{1+\sqrt C}{md C}\,h(C)\le\tfrac12 h(C). \label{eq:length}
+\end{align}
+This accounts for repeated left values without assuming orthogonal rows.
+
+\topic{Sign reward.}
+Let $e=\bar v/V$ for $V>0$ and use $e=0$ otherwise. Predict the sign of the
+projection of the observed right list onto $e$, tossing a fair coin for a
+zero projection. Put $u_s=\ip{v_s}{e}$, so that $\bar u=V$. For
+$F(u)=2\Phi(\lambda u)-1$, $\tau_*=F(1)\ge0.79\lambda$ and
+$\tau\ge \E F(u_s)$. Let $a=\sqrt{2/\pi}\lambda/F(1)$. Integrating
+$1-z\le e^{-z}\le1$ for the normal density gives $1\le a\le1.002$ and
+\[
+ \frac{F(u)}{F(1)}\ge au-.002u^2,\qquad
+ \frac{F(u)}{F(1)}\ge u-.002(-u)_+,\qquad -1\le u\le1 .
+\]
+For the second inequality use concavity only on the positive half and the
+slope bound on the negative half. For the first, the positive cubic correction
+is at most $a\ell u^3/6$ and for negative $u$ the tangent gives a lower bound.
+For $D=\E_p v_s v_s^\top$, $\E u_s^2=\E e^\top D e\le
+\sqrt{\E\tr(D^2)}=\sqrt{\E r_{st}^2}$. Also
+$\E(-u_s)_+\le(1-\E V)/2\le1-\sqrt C$ since $V\ge V^2$.
+The smaller of $\sqrt{1.5C}$ and $1-\sqrt C$ is at most $3h(C)$
+by splitting at $C=1/4$. Therefore $\tau/\tau_*\ge \E V-.006h(C)
+\ge C+.494h(C)$ by \eqref{eq:length}.
+
+\clearpage
+\topic{Quadratic reward with clipped actions.}
+Let $u^*_s$ be the projection of $H_s$ onto $[-6\lambda,6\lambda]$. The best
+unconstrained action is the conditional mean. With aligned observations the
+unrestricted reward is at least $\ell/(1+\ell)$ by linear regression onto
+the matched scalar projection, and at most $\ell$ since
+$\E a_s\tanh(\lambda Z_s)\le\E a_s\lambda Z_s=\ell$.
+Clipping subtracts the mean squared distance of $H_s$ from the interval under
+the sign mixture. For standard normal $Z$, $|\tanh v|\le|v|$ bounds this loss by
+\[
+ \ell\,\E[(Z+\lambda)^2\ind_{\{|Z+\lambda|>6\}}]
+ \le 4\ell(5+1/5)\phi(5)<0.00004\,\ell.
+\]
+Use $|Z|>5$ on the indicated event and integrate the Gaussian tail. Thus
+$.99\,\ell\le\kappa_*\le\ell$.
+
+For the first upper bound on the observed reward, allow unrestricted actions
+and use $\bar b\ge c$. Conditional Gaussian integration gives
+$\E_G a_s a_t=\sinh(\ell r_{st})$. For $-1\le r\le1$ the power series gives
+$\sinh(\ell r)\le \ell r+(\sinh\ell-\ell)r^2$. Hence
+\[
+ \kappa\le\E\frac{\bar a^2}{\bar b}\le
+ c^{-1} C \{\ell+1.5(\sinh\ell-\ell)\}\le 1.02 C\kappa_* .
+\]
+For example $\sinh(\ell)/\ell\le1+\ell^2$ and $c^{-1}\le1.006$ suffice here.
+
+A different inequality is needed near exact alignment. For any allowed action
+$u$, the projection property of $u^*_s$ gives
+\[
+ (u-H_s)^2-(u_s^*-H_s)^2 \ge (u-u_s^*)^2 .
+\]
+Take $u$ to be the optimal action when the matching is hidden. The reward
+difference equals the average left-hand side weighted by $b_s$. Since $b_s\ge c$,
+\[
+ \kappa_*-\kappa \ge c\,\E_{X,G}\Var_{s\sim p}(u_s^*).
+\]
+For fixed $X$, project the functions $G\mapsto u_s^*$ onto the linear span of
+the Gaussian coordinates in $L^2$. This projection commutes with centering in
+$s$ and contracts squared norm. The projected function is
+$\gamma\ip{v_s}{G}$ with a common coefficient. Gaussian integration by parts
+for the Lipschitz clipped function yields
+\[
+ \gamma=\E Z\,\operatorname{clip}_{6\lambda}(\tanh(\lambda Z))
+ \ge\lambda\{1-\ell-\PP(|Z|\ge6)\}.
+\]
+Indeed the derivative off the clipping region is
+$\lambda(1-\tanh^2(\lambda Z))$, and clipping requires $|Z|\ge6$.
+The mean squared centered projection is $\gamma^2(1-C)$. As $\kappa_*\le\ell$,
+$c\ge1-\ell/2$ and $\PP(|Z|\ge6)<10^{-6}$, it follows that
+$\kappa/\kappa_*\le C+.026(1-C)$.
+Combining the two regions gives
+\[
+ \frac{\kappa}{\kappa_*}\le C+\min\{.02C,.026(1-C)\}
+ \le C+.08h(C)
+\]
+by splitting at $1/2$. This proves Lemma~\ref{lem:gains} including both endpoints.
+The exponent in $\sqrt L$ uses the clipped reward range. A bound on unscaled
+squared error alone would lose a factor of $\lambda$.
+
+\clearpage
+\subsection{Recovering the law of the retained subset}\label{app:mask}
+We prove Corollary~\ref{cor:mask}. Maximally couple $R\sim\rho$ and $T\sim\nu$.
+Given $R$ simulate $T$ by the coupling, retain common blocks, discard surplus
+ones, and fill blocks in $T\setminus R$ with independent marginals. Conditional
+on mask disagreement this costs at most $b\sqrt{e^L-1}/2$ in TV by Cauchy--Schwarz
+on each product, since $(1+L/m)^m\le e^L$. The same argument works in reverse.
+This and Theorem~\ref{th:main} give the claimed upper bound.
+
+For the converse take $B^\circ$ from Section~\ref{sec:lower}. For each nonempty
+$J\subseteq[b]$, set all active coordinates in $J$ to one common fair sign
+and the other coordinates to zero. Under an ideal mask $T$ the conditional sign
+gain is $f(|J\cap T|)$ where
+$f(x)=2\Phi(\lambda\sqrt x)-1$. Indeed the active retained blocks are independent
+Gaussian shifts of equal length, with known directions conditional on their left
+lists. Define
+\[
+ a_j=\sum_{k=0}^j(-1)^{j-k}\binom jk f(k),\qquad
+ q_I(\nu)=\PP_\nu\{I\subseteq T\}.
+\]
+The expected gain is
+$\sum_{\varnothing\ne I\subseteq J} a_{|I|} q_I(\nu)$ by binomial inversion.
+For $j\ge1$ the coefficient has a fixed sign $(-1)^{j-1}$ and
+\[
+ |a_j|=\frac{\lambda}{\sqrt{2}\,\pi}\int_0^\infty
+ \frac{u^{-1/2}(1-e^{-(u+\ell/2)})^j}{u+\ell/2}\dd u
+ \ \ge\ \frac{\lambda}{13}(1-e^{-1})^j.
+\]
+
+To verify the identity, use
+$f'(x)=\lambda e^{-\ell x/2}/\sqrt{2\pi x}$ and
+$x^{-1/2}=\pi^{-1/2}\int_0^\infty u^{-1/2}e^{-ux}\dd u$ for $x>0$.
+Integrate from zero and take finite differences. Restrict the integral to
+$[1,2]$ for the inequality.
+
+For $D=\Delta(\Erase_{\rho,B^\circ},\Erase_{\nu,B^\circ})$ every expected gain
+changes by at most $2D$. Inverting the subset sums bounds
+$|a_{|I|}|\,|q_I(\nu)-q_I(\rho)|$ by $2^{|I|+1}D$.
+One more inversion recovers each atom of the mask law, since
+$\PP(T=I)=\sum_{J\supseteq I}(-1)^{|J|-|I|}q_J$ and $q_\varnothing=1$.
+Thus $\lambda\TV(\rho,\nu)\le K_b D$ for a finite constant depending only
+on $b$. By the triangle inequality,
+\[
+ D\le K_{b,L_0}\sqrt L\,g+
+ \Delta(\Expmt_{B^\circ},\Erase_{\nu,B^\circ}).
+\]
+The first term is bounded by a constant times the second by Theorem~\ref{th:main}.
+This proves the lower bound for every prescribed mask using the same family.
+
+\topic{Why the law matters for an actual learner.}
+Under three equally likely cyclic shifts and a constant anchor, the sampled
+mask and the deterministic mask disagree with probability $1/3$ even as
+$L$ tends to zero. A learner reporting the sampled mask verbatim cannot simulate
+the deterministic mask with vanishing TV in this example. The comparison of
+two ideal experiments above allows a change of mask by a randomized map.
+Proposition~\ref{prop:sample} directly compares the implemented output to the
+ideal with its own mask law.
