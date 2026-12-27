@@ -50,6 +50,8 @@ def inventory(routes):
     names.update("artifacts/"+k+".pdf" for k in ("wave-study", "hidden-links", "correspondence"))
     names.update("results/"+k for k in audit.frozen_files())
     names.update(f"results/wave/reference_{r.lower()}.csv" for r in routes)
+    if "B" in routes:
+        names.add("results/wave/slopes.csv")
     for r in routes:
         names.update("results/wave/"+k for k in audit.output_files(r))
         names.update(f"results/wave/{k}_{r.lower()}.csv" for k in ("replay", "resample", "stress"))
@@ -299,6 +301,11 @@ stage of Pair. Shuffled reassigns groups. D averages the MAE, RMSE and high-weig
 MAE trees. C replaces the last with a second ordinary MAE tree. N denotes neural
 readouts. If B is present, Positive and Signed use different slope constraints.
 A control with more wins cannot replace the designated forecast after scoring.
+
+When B is present, slopes.csv counts signs across training, readout and evaluation
+roles. Records recur across folds and times. These entries include repeated
+events. B was completed after the original time limit. See the
+[completion note]({blob}/docs/wave-completion.md) and [control audit]({blob}/docs/wave-b-review.md).
 
 The [favorable mix analysis](results/wave/favorable.csv) asks how far the weights of
 observed sequences would have to move to make both pairing comparisons pass.

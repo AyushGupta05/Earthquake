@@ -199,6 +199,20 @@ Markov's inequality for the wrong-index probability and the simultaneous concent
 
 **What remains to check independently.** The argument in Sections 2 and 3 gives the common subprobability part for *every* admissible matching law, including large families with dependent scores. Section 4 gives the reverse for *every* such law meeting (1), without selecting a codebook. The two-direction comparison controls all bounded losses, and Section 6 fixes a particular pair of error requirements. These are the narrow claims we would submit for mathematical scrutiny. A literature search cannot certify priority.
 
+### 5.2 A closer precedent with dependent scores
+
+**Critical detection with overlapping scores.** The closest proof precedent we found is [Goswami and Mukherjee, Theorem 2.6](https://arxiv.org/pdf/2605.31583#page=11) (2026 preprint). For a fixed-size elevated Gaussian submatrix they obtain a limiting minimax sum of testing errors of $1/2$ at criticality. Their [Proposition 4.2](https://arxiv.org/pdf/2605.31583#page=15) and [Section 7](https://arxiv.org/pdf/2605.31583#page=27) use a truncated mixture with mean $1/2$ and vanishing variance even though candidate scores overlap.
+
+**Our deduction from their argument.** In an $N\times N$ array of independent standard normals let $S$ be a uniformly chosen $m\times m$ submatrix for fixed $m$. Write $Z_S$ for its sum divided by $m$ and $u=2\sqrt{m\log N}$. Shift the entries of $S$ equally so $E Z_S=\theta(u+c_\theta)$ for fixed $c_\theta$. Retaining likelihood terms with $\theta Z_S\le u$ gives null mean $\Phi(-c_\theta)$. The diagonal contribution to the variance is $O_{m,c_\theta}(1/u)$ by the normal tail bound. For overlap of $a$ rows and $b$ columns with $0<\rho=ab/m^2<1$, the joint Gaussian tilt and the $O_m(N^{-a-b})$ overlap probability bound the contribution by
+
+$$
+\exp\{[4m\rho/(1+\rho)-a-b]\log N+O(\sqrt{\log N})\}.
+$$
+
+This vanishes since $a+b\ge2m\sqrt\rho>4m\rho/(1+\rho)$. Disjoint scores are independent. The truncated mixture thus supplies the common part. Scanning both signs at $u$ has vanishing null crossing probability, which also bounds wrong-sign crossings under the shift. The true score crosses with probability $\Phi(c_\theta)$, giving the signed reveal experiment by Section 4.
+
+**Scope of Theorem 3.** Independent-coordinate results such as [Choi, Patil and Rinaldo, Eq. (12) and Theorem 4](https://arxiv.org/pdf/2610.41995#page=19) (preprint) reduce the full second moment to support overlap. Here two matchings reuse endpoint observations. For independent fair signs and $K(x,y)=1+\delta xy$, identity and swap on two rows share no links yet their likelihood cross-moment is $1+\delta^4$. The specific claims for review are uniform concentration of the common part under the $k$-link cap and reverse simulation for every admissible family satisfying (1), including control of opposite-sign crossings.
+
 ## 6. Consequence for the two MAE targets
 
 Return to the [shifted two-station example](wave-blocks.md). In one high training block the units are independent events with a common high label. Let $\beta\to0$ be the training coefficient, keeping the deployment magnitude response and noise fixed. The sign symmetry implies $q_+=q_-=q$. Denote the weighted achievable excess at posterior mean $w$ by $j_u(w)$ as in the [Gaussian calculation](wave-gaussian.md). For the three-outcome experiment the smallest possible maximum excess among the two expected MAEs in each of the two populations is exactly
