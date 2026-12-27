@@ -1,0 +1,32 @@
+# What would count as independent evidence?
+
+This is a conditional proposal. The [December study](wave-protocol.md) ends at its stopping gate. No new dataset was opened for evaluation and no external training run is scheduled. If both routes fail, retire these implementations. This note identifies what evidence a materially different hypothesis would have to earn before a large run.
+
+## A short feasibility review before new computing
+
+1. Specify one falsifiable claim. For example, can using a measurement’s physical links to other measurements reduce the number of **independent rare objects** needed when the recording budget and inference channel are fixed? A reduction in labeled examples with access to all unlabeled objects is a separate question.
+2. Verify licensing, stable object keys, split boundaries and how each measurement was produced. Use a custodian to keep outcomes closed and release only feasibility counts. Require training links in the needed stages, including three distinct views for a two-peer target. Preserve higher-level grouping. An event ID alone may leave related events on both sides of a split.
+3. Check whether labels already link objects, whether the rare links can actually be shuffled, how much pair weight moves and whether the equal-record control covers more independent objects. See [label ambiguity](wave-labels.md), [overlap limits](wave-overlap.md) and [exposure](wave-exposure.md). A failed manipulation check removes that dataset as a test of correspondence. It can still measure predictive errors.
+4. Choose the population, margin, dependence unit and sample size in advance. Use the [bounds on power](wave-feasibility.md) for a first check, then use development data to assess training randomness and the joint chance of passing every required comparison. Freeze one method, access policy, references, thresholds and stopping rule. An underpowered comparison remains unresolved.
+
+## Earthquakes remain the first test
+
+[GeoNet's catalogue](https://www.geonet.org.nz/data/types/eq_catalogue) provides detailed picks via QuakeML. Its [FDSN service](https://www.geonet.org.nz/data/access/FDSN) covers stations, events and waveforms, with [archived seismic traces](https://www.geonet.org.nz/data/types/seismic_waveforms). This makes an audit possible. It establishes neither adequate high-magnitude support nor an untouched split.
+
+Use a new time period after the development archives and a fixed geographic window. Keep a gap around the boundary, identify duplicate sources by time and location across catalogues and assign linked aftershocks together. Reject ambiguous cross-boundary groups. Declare the magnitude scale and cut, station channels, instrument correction, clipping and missing picks up front. A catalogue pick can support the existing archival task. A claim about warning time needs a causal detector, a recorded trigger clock, end-to-end delays and a separate evaluation covering missed events and non-events. The reserved Chile outcomes stay closed.
+
+## Three independent domains worth screening
+
+These are documentation checks. They do not imply current download access, useful imbalance, sufficient group counts or scientific comparability. A method that fundamentally requires a log-waveform amplitude has no automatic claim on these domains.
+
+| Candidate | Unit, target and one-view test | Plausible shift and reason to decline |
+|---|---|---|
+| [Anderson et al., mango spectra, version 6](https://data.mendeley.com/datasets/46htwnp833/6) | Replicate spectra of the same fruit for dry-matter estimation. Use a single scan at inference. A subset has repeated temperature conditions. | Respect the supplied later-season evaluation and keep each fruit and harvest batch intact. Verify fruit keys, which scans share a reference and whether replicates were averaged. Decline the correspondence experiment if the raw repeated observations cannot be recovered independently of the target. |
+| [SDSS Stripe 82 quasars](https://faculty.washington.edu/ivezic/macleod/qso_dr7/Southern.html) | A [source table](https://faculty.washington.edu/ivezic/macleod/qso_dr7/Southern_format_DB.html) links light curves to redshift for a catalogue of 9,258 quasars. One [visit](https://faculty.washington.edu/ivezic/macleod/qso_dr7/Southern_format_LC.html) provides five photometric bands with errors at slightly different times. | Hold objects and sky regions apart. Exclude the spectrum, absolute magnitude, full time series and object ID at inference. Check calibration shared across visits and whether released photometry uses information from later visits. Intrinsic source variability may contain signal. |
+| [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k/blob/main/README.md?plain=1) | Four side cameras see a dish. Use its total mass as the target and one prespecified image from one camera at inference. | Keep all incremental scans of a plate in the official split. Only views of an identical plate state share a target. The [acquisition procedure](https://openaccess.thecvf.com/content/CVPR2021/papers/Thames_Nutrition5k_Towards_Automatic_Nutritional_Understanding_of_Generic_Food_CVPR_2021_paper.pdf#page=4) adds ingredients across scans. Verify file availability because the repository was archived in 2026. |
+
+## Conditions for a general ML paper
+
+The [prior-art review](wave-priority.md) identifies earlier work on training with several views and using one, as well as single-station prediction from network targets. A defensible result needs an explicit new mechanism or theorem and strong practical evidence against those alternatives. If the paired mechanism survives its gates, the next controls should include a simple peer-mean residual, an otherwise identical same-event contrastive objective, and ordinary strong task-specific regressors. Match exposure, validation budget and head training roles. If the effect survives only in one sensor domain, narrow the claim to that domain.
+
+For a broad conclusion, prespecify which unrelated tasks the mechanism genuinely applies to and require prospective confirmation in the declared domains. Report unsuccessful tasks, variation across independent training draws and uncertainty for new objects separately, as encouraged by the [NeurIPS checklist](https://neurips.cc/public/guides/PaperChecklist). No result from a reused historical screen or a constructed Gaussian population establishes those external effects.

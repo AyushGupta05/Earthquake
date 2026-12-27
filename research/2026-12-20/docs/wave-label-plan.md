@@ -1,0 +1,9 @@
+# Can the training label itself reveal a physical match?
+
+This additional supporting check follows the [same-input example](wave-match.md) and earlier [overlap analysis](wave-overlap.md). The event support and training-label agreement have already been seen. Run the calculation before opening the new test MAEs. It does not change any comparison, qualification or training procedure.
+
+Count within each existing E partition, retaining the exact rows already assigned to each stage. Look at all observations and at the true high subset. Consider a simple bookkeeping question. If we linked every two **different stations** with exactly the same stored label, how many of those links would be true? Repeat with the half-magnitude bands used to constrain the shuffle. Both calculations may use the station identifier, the fitting partition and eligibility, with no time, event or location information for forming links. Use physical event membership only to count correct links. Treat rows in two-station and larger physical groups together to avoid assuming that a method with no event links knows the event size class.
+
+Report the number of true pairs, the total numbers suggested by label and by band, their true overlaps, and the number of true pairs whose label occurs in only one eligible event in that partition. Count a record at most once per station per event in a part. No label values, identifiers or row-level summaries leave the machine. Use the original folds and all budgets, collapsing over appearances within each fold and stage. Repeated appearances across outer fits are not independent.
+
+This diagnostic does not fit a model. The real paired tree does not take labels as feature inputs. The shuffled control uses bands to choose assignments and trains with its synthetic groups. Theoretical uniform hidden matching, explicitly permuted groups and an unrestricted method allowed to compare labels are different experiments.

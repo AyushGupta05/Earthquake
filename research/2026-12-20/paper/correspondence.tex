@@ -1,0 +1,578 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{122C3C}
+\definecolor{slate}{HTML}{496274}
+\definecolor{rulec}{HTML}{CAD7DF}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{jade}{HTML}{00766A}
+\definecolor{rust}{HTML}{A84424}
+\definecolor{paper}{HTML}{EDF5F4}
+\definecolor{paler}{HTML}{FCF1E9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={When do training links improve rare-target regression?},pdfauthor={Earthquake research project},pdfsubject={Comparison of information with fixed MAE requirements and a hidden matching example}}
+\setlength\parindent{0pt}
+\setlength\parskip{5.7pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{.3pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}DECISION THEORY\quad\textcolor{slate}{/}\quad\textcolor{ink}{TECHNICAL REPORT}}
+\fancyhead[R]{\sffamily\small\color{slate}26 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}RARE-TARGET REGRESSION\quad\textcolor{teal}{/}\quad WORKING DRAFT}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\newcommand{\kicker}[1]{\par{\color{teal}\sffamily\bfseries\fontsize{10}{12}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}\fontsize{13}{15}\selectfont #1\par}\vspace{-3pt}}
+\newcommand{\smallnote}[1]{\par{\color{slate}\sffamily\fontsize{9.4}{11.6}\selectfont #1\par}}
+\newcommand{\source}[1]{\vfill{\color{slate}\sffamily\fontsize{9.1}{11.6}\selectfont #1\par}}
+\newcommand{\callout}[3]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\fontsize{10.95}{13.7}\selectfont\textbf{#2}\hspace{.5em}#3}}\par\endgroup}
+\newcommand{\doclink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/c7bbfd47ad8149ed47a19b27c6a6fba0d7c5b7d6/research/2026-12-20/docs/#1.md}{#2}}
+\newcommand{\csvlink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/c7bbfd47ad8149ed47a19b27c6a6fba0d7c5b7d6/research/2026-12-20/results/wave/#1.csv}{#2}}
+\newcommand{\ok}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{rust}{\textbf{#1}}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\enote}[2]{\textcolor{teal}{\sffamily\bfseries #1}\quad #2}
+\newcommand{\sect}[2]{\kicker{#1}\titleline{#2}}
+\newcommand{\citeurl}[2]{\href{#1}{#2}}
+\newcommand{\repolink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/c7bbfd47ad8149ed47a19b27c6a6fba0d7c5b7d6/research/2026-12-20/#1}{#2}}
+\linespread{1.065}
+\begin{document}
+\color{ink}\raggedbottom
+
+\kicker{TRAINING INFORMATION\quad / \quad A SINGLE OBSERVATION AT PREDICTION}
+{\sffamily\bfseries\fontsize{26.5}{30}\selectfont When do training links improve\\rare-target regression?\par}
+\vspace{5pt}
+
+{\fontsize{12.3}{15.5}\selectfont
+Can we reduce mean absolute error (MAE) on the highest 1\% of targets by 5\% without increasing error overall? Two learners see the same training records. One also knows which measurements came from the same event. Both must forecast from one record.\par}
+
+\sub{Two results}
+\textbf{A comparison of information.} In a symmetric two-population model, the ability to match every success at this single target characterizes Blackwell dominance. This remains true for smooth, positive densities with a uniform scalar input and one fixed response distribution. We bound the size of a violation using the gap between two posterior curves.
+
+\textbf{A separation with identical records.} Under a specified change of population, a centered estimator with links succeeds with 32 high events. Every learner without the high links misses at least one goal in at least one population, even if it knows both laws. The separation in expectation persists for any two high-label counts of at least 16 each.
+
+\sub{Why the two requirements must be checked together}
+\smallnote{Population risks in the constructed experiment. Points left of the vertical line protect overall error. Points below the horizontal line reach the high-target goal.}
+\vspace{1pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[paper] (0,0) rectangle (2.81388,1.72909);
+\draw[rulec] (0,0) rectangle (12.5,3.85);
+\foreach \x/\txt in {0.625/0.0337,3.75/0.0342,6.875/0.0347,10/0.0352,12.5/0.0356}{
+\draw[rulec] (\x,0)--(\x,3.85);
+\node[below,font=\sffamily\scriptsize,text=slate] at (\x,-0.05) {\txt};}
+\foreach \y/\txt in {0.7/0.76,1.75/0.79,2.8/0.82,3.85/0.85}{
+\draw[rulec] (0,\y)--(12.5,\y);
+\node[left,font=\sffamily\scriptsize,text=slate] at (-0.04,\y) {\txt};}
+\draw[dashed,teal] (0,1.72909)--(12.5,1.72909);
+\draw[dashed,teal] (2.81388,0)--(2.81388,3.85);
+\node[above left,text=teal,font=\sffamily\footnotesize] at (12.45,1.72909) {5\% high-MAE target};
+\node[rotate=90,text=slate,font=\sffamily\footnotesize] at (-1.22,1.95) {High MAE};
+\node[text=slate,font=\sffamily\footnotesize] at (6.25,-0.72) {Overall MAE};
+\fill[ink] (2.81388,3.18326) circle (2.3pt);
+\node[right,font=\sffamily\small] at (2.96,3.18) {Reference median};
+\fill[teal] (1.53281,1.10582) circle (2.3pt);
+\node[above left,font=\sffamily\footnotesize,text=teal] at (1.85,1.16) {Right sign};
+\fill[jade] (2.38642,1.04521) circle (2.5pt);
+\draw[jade] (2.38642,1.04521)--(3.55,1.04521);
+\node[right,font=\sffamily\small,text=teal] at (3.55,1.04521) {Linked, averaged over fits};
+\fill[rust] (12.04902,0.35915) circle (2.5pt);
+\node[left,font=\sffamily\small,text=rust] at (11.86,0.36) {Wrong sign};
+\end{tikzpicture}\vspace{-8pt}
+\end{center}
+\callout{paper}{The wrong sign gives the lowest high error.}{It raises overall MAE. Averaging over training with correct links reduces high error by 7.35\% and overall error by about 0.20\% at 32 events.}
+
+\sub{How to read the comparison}
+Pages 2--6 ask which training experiment could support a successful forecast, allowing any learner. Pages 7--13 ask how much information is lost when two sets of records cannot be linked by event. Page 14 distinguishes the benefit of an extra measurement from the benefit of knowing which measurements belong together.
+
+\source{This is a population calculation with a known relationship between training and deployment. The earthquake experiments use different models. \csvlink{match_risk}{Risk inputs} \quad / \quad \csvlink{mean_check}{Certified averages}}
+
+\newpage
+
+\sect{01\quad / \quad DECISION PROBLEM}{What can a training signal buy?}
+An unknown sign $\theta\in\{-1,1\}$ indexes two possible populations. A training experiment $\EE$ yields $D$ with law $P_\theta$. A prediction task supplies a fresh pair $(X,Y)$, independent of $D$ given $\theta$. Only $X$ is observed at prediction time. The laws and their relationship are known, but the sign is hidden. There is no deployment sample for calibration.
+
+Initially $Y\in[0,1]$. The high flag $H=\ind_{\{Y\ge1/2\}}$ has probability $p>0$ at each sign. A predictor $f(D,X)$ may be clipped to $[0,1]$. Define
+\[
+ R_\theta=\E_\theta|Y-f(D,X)|,\qquad
+ T_\theta=\E_\theta[|Y-f(D,X)|\mid H=1].
+\]
+Both average over training. Take $f_0(X)$ to be the lower conditional median under the equal mixture of signs, before seeing $D$. Assume standard Borel spaces and measurable involutions on $D$ and $X$ separately exchanging the sign laws, leaving $Y$ unchanged. The reference risks $R_0,T_0$ are then common to the signs. For a relative improvement $c$, write
+\[
+ V_{\EE}=\inf_f\max_{\theta=\pm1}\max\{R_\theta-R_0,\ T_\theta-(1-c)T_0\}.
+\]
+A pass means $V_{\EE}\le0$. Averaging a rule with its reflection cannot increase either fair-average loss and equalizes the signs. We may thus optimize the two fair averages.
+
+\sub{An exact one-dimensional optimization}
+Under the fair prior let $W=\E[\theta\mid D]$. For $u\in[0,1]$ put $b_u=1-u+uH/p$. Let $\E_w$ denote the prediction-task mixture with sign mean $w$. Define
+\[
+ J_u(w)=\inf_h \E_w[b_u|Y-h(X)|]-(1-u)R_0-u(1-c)T_0.
+\]
+\enote{Proposition 1.}{The minimum is attained and $V_{\EE}=\max_{0\le u\le1}\E J_u(W)$.}
+
+\textit{Proof.} The larger of two numbers maximizes their convex combinations. The set of actions taking values in $[0,1]$ is convex and weakly compact in $L^2$ of the mixture input law. Each risk is convex and norm continuous by bounded weights, hence weakly lower semicontinuous. The expression is continuous affine in $u$. The minimax theorem exchanges the extrema. Conditioning on $D$ leaves only the posterior $W$. A measurable lower weighted median attains the conditional infimum, with zero chosen on zero mass. Weak compactness also gives a minimizing rule for the original problem. \hfill$\square$
+
+\textbf{Example.} A learner may occasionally make a large improvement at the cost of many small failures. Another may usually succeed but occasionally fail by a wide margin. The expected-risk formulation accounts for the size of both gains and losses. We separately evaluate the probability that a randomly fitted rule passes on page 8.
+
+\callout{paper}{What depends on the task?}{The reference is recomputed on each task. A rule can depend on the two possible laws, including the change from training to prediction. Matching an entire class of decisions is a stronger property than passing on one dataset.}
+\source{\doclink{wave-order}{Full derivation} \quad / \quad \citeurl{https://www.jmlr.org/papers/v12/reid11a.html}{Reid and Williamson on binary risk} \quad / \quad \citeurl{https://arxiv.org/abs/0912.0902}{Gneiting on point forecasts}}
+
+\newpage
+
+\sect{02\quad / \quad COMPARISON OF EXPERIMENTS}{Where information is valuable}
+For $t\ge0$ define $C_{\EE}(t)=\E[(W-t)_+]$. The posterior mean $W$ has a symmetric law. Large $t$ measures the contribution of unusually confident training observations. Two signals can be ordered differently at different levels of confidence.
+
+\sub{The posterior curve and the loss}
+Let $\nu$ be the mixture law of $X$. At threshold $z$ let $d_\pm(x,z)$ be densities relative to $\nu$ of the signed measures $\E_\pm[b_u(2\ind_{\{Y>z\}}-1)\ind_{\{X\in dx\}}]$. Regular conditional kernels give jointly measurable versions. Put $m=(d_++d_-)/2$ and $v=(d_+-d_-)/2$.
+
+Absolute loss is the integral of classification error over all cuts of the response. A weighted median chooses a cheaper side at every cut up to ties. Since $\E_\theta b_u=1$, the optimized weighted risk at $w$ is $(1-\int|m+wv|\,d\nu\,dz)/2$. Symmetry gives $\E|m+Wv|=\E\max(|m|,|Wv|)$. Therefore
+\[
+ J_u(0)-\E J_u(W)=\int_{\{v\ne0\}} |v|\,C_{\EE}(|m|/|v|)\,\nu(dx)\,dz. \tag{1}
+\]
+Where both signs favor the same side, $|m|\ge|v|$ and the integrand is zero. The signal is valuable only for specific disagreements. The total weight $\int |v|\,d\nu\,dz$ is at most one.
+
+\sub{From one task to all tasks}
+The classical order $\EE\succeq\FF$ means that a random transformation of $\EE$ can reproduce $\FF$ without knowing $\theta$. In this symmetric binary case it is equivalent to $C_{\EE}\ge C_{\FF}$ on $[0,1]$. One direction follows by Jensen. For the converse, positive parts generate convex order by piecewise linear approximation, using $\E W=0$ and $C(-t)=C(t)+t$. Martingale coupling gives a less informative posterior as the conditional mean of the other. Simulate it and then its data conditional on that posterior. The sign-specific densities relative to the mixtures are $1\pm W$, so this recovers the required laws.
+
+Define $\delta=\max_{t\in[0,1]}(C_{\FF}(t)-C_{\EE}(t))$. This nonnegative gap is zero exactly at dominance. Let $\Gamma$ be the supremum of $[V_{\EE}]_+$ over tasks for which $V_{\FF}\le0$, with value zero if there are none. Equation (1) and Proposition 1 give $\Gamma\le\delta$.
+
+\callout{paper}{Theorem 1.}{Fix $0<p\le1/4$, $0<c\le1/2$ and a smooth positive response density on $[0,1]$ with high probability $p$. Even restricting to smooth positive joint densities with this marginal, uniform $X$ and reflection $X\mapsto1-X$, we have $dpc\,\delta/2\le\Gamma\le\delta$. Here $d$ is the high mean minus the low mean.}
+\textbf{Consequence.} The first experiment can reproduce every success of the second on this class of tasks exactly when it dominates in the classical sense. Even the two marginal distributions can be specified before comparing experiments. What varies between tasks is how the response depends on the observed input. This freedom matters in the proof.
+
+\source{\citeurl{https://doi.org/10.1525/9780520411586-009}{Blackwell} \quad / \quad \citeurl{https://www.vmsta.org/journal/VMSTA/article/99/read}{Gushchin and Borzykh} \quad / \quad \citeurl{https://arxiv.org/abs/1404.0999}{Leskel\"a and Vihola} \quad / \quad \citeurl{https://arxiv.org/abs/1312.3876}{Alsan}}
+
+\newpage
+
+\sect{03\quad / \quad PROOF OF THEOREM 1}{Encoding a crossing in two MAEs}
+Suppose $\delta>0$. Choose a maximizing cut $t$ and define
+\[
+ a=\Prb(W_{\FF}>t),\qquad \eta=\delta/2,\qquad
+ r=t+\frac{C_{\FF}(t)+C_{\EE}(t)}{2a}.
+\]
+Here $0<a\le1/2$, $0<\eta\le1/4$ and $t<r<1$, since $C_{\FF}(t)\le(1-t)a$. Set $\alpha=c/2$, $\beta=c-\alpha(1+r)a$, $\gamma=1-\alpha-\beta$ and $s=p\alpha\eta=pc\delta/4$. Thus $\beta>\alpha>0$ and $\gamma>0$.
+
+\sub{An intermediate binary task}
+Use $H$ itself as the response. Draw category $J$ independently of $\theta$ and $D$. Define $N=2p\beta+s$, $M=2p\alpha(1+r)$ and $L=1-M-N$. There are two challenge categories, indexed by $P=\pm1$.
+\begin{center}\vspace{-3pt}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Observed category & Probability & $\Prb_\theta(H=1\mid J)$ & Mixture probability of high\\
+\midrule
+Near tie & $N$ & $p\beta/N$ & $p\beta/N$\\
+Challenge, each $P$ & $M/2$ & $(1+\theta P)/[2(1+r)]$ & $1/[2(1+r)]$\\
+Remaining & $L$ & $p\gamma/L$ & $p\gamma/L$\\
+\bottomrule
+\end{tabular*}\vspace{-3pt}
+\end{center}
+The total high mass is $p$. We have $L-2p\gamma(1+r)=1-2p[1+r(1-\beta)]-s>1-4p+2p\beta-s>0$. All mixture high probabilities are strictly below half. The reference is zero with $R_0=p$, $T_0=1$. Reflection interchanges the challenge categories.
+
+\sub{A rule and an impossibility bound}
+Under the fair mixture put $x=\E[f\ind_{\{J\ne\mathrm{near\ tie}\}}]/M$ and $b=\E[PWf\ind_{\{\mathrm{challenge}\}}]/M$. With $\FF$ predict one on the near tie, one on a challenge when $PW>t$, and zero elsewhere. Then $x=a$ and $b=ta+C_{\FF}(t)=ra+\eta$. The near tie costs $s$ overall and saves $\beta$ on high outcomes. The challenge adds $2p\alpha(rx-b)$ overall and saves $\alpha(x+b)$ on high outcomes. Thus the two excesses are $-s$ and $-s/p$ at each sign by symmetry.
+
+For any rule using $\EE$, the near tie costs at least zero and saves at most $\beta$. On the remaining input the high probability is at most $1/[2(1+r)]$. Also $b\le tx+C_{\EE}(t)=t(x-a)+ra-\eta$ by the positive-part inequality. Consequently
+\[
+\begin{aligned}
+ R-p&\ge 2p\alpha(rx-b)\ge 2p\alpha[(r-t)(x-a)+\eta],\\
+ T-(1-c)&\ge\alpha[(1+r)a-x-b]\ge\alpha[(1+t)(a-x)+\eta].
+\end{aligned}
+\]
+At $x\ge a$ the first excess is at least $2s$. At $x\le a$ the second is at least $s/p\ge2s$.
+\smallnote{The positive-part step uses $t\ge0$ and $0\le f\le1$. Conditional on a challenge, $PW$ has the same distribution as $W$. The only positive contribution to $(PW-t)f$ is bounded by $(PW-t)_+$.}
+
+\source{\doclink{wave-order}{Full construction}\quad / \quad \repolink{experiments/wave_order.py}{Rational examples}\quad / \quad \repolink{tests/test_wave_order.py}{Exhaustive checks}}
+
+\newpage
+
+\sect{04\quad / \quad PROOF OF THEOREM 1}{Keeping both marginals fixed}
+Let $g$ be the specified positive response density, $G$ its distribution function and $Q=G^{-1}$. In the first half of a uniform scalar input $X$ place intervals of lengths $N/2,M/2,L/2$ for the near tie, positive challenge and remaining category. Reflect them into the second half and switch the challenge sign. Take the within-interval rank $U$ in the first half and its reflection in the second. It is uniform given any category. Draw $H$ as on the previous page independently of the rank given the category and sign.
+
+\sub{Quantile coupling}
+Set $\ell(u)=Q((1-p)u)$, $h(u)=Q(1-p+pu)$ and
+\[
+ Y=\ell(U)+[h(U)-\ell(U)]H .
+\]
+The response rank $G(Y)$ is uniform, since the two intervals have masses $1-p$ and $p$. The high flag is preserved almost surely. The mixture median is $m(X)=\ell(U)$. Clip any action to the interval between the two endpoints and express it as a fraction of that interval. The loss is then $[h(U)-\ell(U)]$ times binary absolute loss for the fractional action.
+
+Given $D,J$, average the action over the residual input randomness with weight $[h(U)-\ell(U)]/d$, whose mean is one. This averaging is identical under both signs and flags. Binary absolute loss is affine on $[0,1]$, so both clipped risks equal $d$ times the binary risks, as do the benchmarks. Conversely use the same binary fraction at every rank. The success slack is at least $ds$ and the opposing violation at least $2ds$.
+
+\sub{A smoothing operation that adds no signal}
+For each uniform coordinate $v$ of $(X,G(Y))$ independently draw a replacement from $\mathrm{Beta}(k+1,n-k)$ where $k=\lfloor nv\rfloor$. With probability $1/n$ instead redraw both uniformly and independently. Every marginal stays uniform by the binomial formula, and reflection maps cell $k$ to $n-1-k$. After inverting the response rank, $(X_n,Y_n)$ has joint density at least $g(y)/n$. This density is smooth, and polynomial if $g$ is polynomial.
+
+Both coordinates converge in probability as $n\to\infty$ by the beta moments. Any new rule can be simulated from the old input by generating $X_n$ given $X$. Its losses change uniformly by $o(1)$ since $\E|Y_n-Y|\to0$ and the flag changes with vanishing probability. The successful explicit rule evaluated at $X_n$ converges by continuity inside the six cells.
+
+\sub{The benchmark must converge too}
+Let $\kappa>0$ be the smallest $1-2\Prb(H=1\mid J)$ in the mixture. The old conditional excess risk is at least $\kappa$ times the distance from $m$. Given $X$, the input randomization is independent of $Y$. By optimality of the new mixture median $m_n$,
+\[
+ \kappa\E|m_n(X_n)-m(X)|\le 2\E|Y_n-Y|+\E|m(X_n)-m(X)|\to0.
+\]
+Hence the new risks give $V_{\FF}\le-ds+o(1)$ and $V_{\EE}\ge2ds-o(1)$. Taking the supremum proves Theorem 1. \hfill$\square$
+\source{\doclink{wave-margins}{Error estimates and finite examples}\quad / \quad \citeurl{https://doi.org/10.1017/S026646660420305X}{Sancetta and Satchell on Bernstein copulas}}
+
+\newpage
+
+\sect{05\quad / \quad TWO OPPOSITE DECISIONS}{Accuracy alone cannot rank signals}
+One experiment supplies a sign that is right 75\% of the time. A second reveals the truth perfectly on 20\% of training draws and gives no information otherwise. With a fair coin on erasures, its sign accuracy is only 60\%. Yet on some tasks it alone can achieve the joint MAE goal. The reason is the 20\% of observations with complete certainty.
+
+\begin{center}\vspace{-3pt}
+\begin{tikzpicture}[x=12cm,y=15cm]
+\foreach \y/\lab in {0/0,0.05/0.05,0.10/0.10,0.15/0.15,0.20/0.20,0.25/0.25}{
+\draw[rulec] (0,\y)--(1,\y);
+\node[left,text=slate,font=\sffamily\scriptsize] at (0,\y) {\lab};}
+\foreach \x in {0,0.25,0.50,0.75,1}{
+\node[below,text=slate,font=\sffamily\scriptsize] at (\x,0) {\x};}
+\draw[slate] (0,0)--(0,.25);
+\draw[rust,very thick] (0,.1)--(1,0);
+\draw[teal,very thick] (0,.25)--(.50,0)--(1,0);
+\node[text=teal,font=\sffamily\small,right] at (.18,.198) {Noisy sign};
+\node[text=rust,font=\sffamily\small,right] at (.53,.087) {Occasional reveal};
+\draw[slate,densely dotted] (.375,0)--(.375,.0625);
+\fill[ink] (.375,.0625) circle (1.9pt);
+\node[above right,text=ink,font=\sffamily\scriptsize] at (.375,.0625) {$t=3/8$};
+\node[rotate=90,text=slate,font=\sffamily\footnotesize] at (-.118,.125) {$C(t)$};
+\node[text=slate,font=\sffamily\footnotesize] at (.5,-.048) {Posterior cut $t$};
+\end{tikzpicture}\vspace{-6pt}
+\end{center}
+The noisy posterior is equally likely to be $-1/2$ or $1/2$, giving $(1/2-t)_+/2$. The reveal has mass $0.1$ at each of $-1,1$ and the remaining mass at zero, giving $0.1(1-t)$. The two maximum vertical gaps occur at $0$ and $1/2$. Construct the task on pages 4--5 separately at each cut.
+
+\sub{Same marginal, same performance requirement}
+Choose $p=1/100$, $c=1/20$ and $g(y)=[1+1568(1-y)^6]/225$. Its high mass is exactly $p$, its mean separation $d=191/396$. The table gives conservative bounds after smoothing, in millionths of MAE. Negative maximum excess indicates success.
+\begin{center}\vspace{-2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Signal that can pass & Cut & Its maximum excess & Other signal, best possible\\
+\midrule
+Noisy sign & $0$ & $\le-6.55$ & $\ge15.59$\\
+Occasional reveal & $1/2$ & $\le-2.25$ & $\ge5.26$\\
+\bottomrule
+\end{tabular*}\vspace{-3pt}
+\end{center}
+\smallnote{The construction needs only sufficiently fine smoothing. The loose numerical certificates use $10^{60}$ and $10^{64}$ cells. These are bounds on a polynomial construction. They give no sample-size recommendations. There is no common derivative bound over all these tasks.}
+\sub{Relation to classical testing}
+At positive-sign prior $\pi=(1-t)/2$, optimal sign error equals $\pi-C(t)$. This follows by integrating $\min\{\pi(1+W),(1-\pi)(1-W)\}$ under the fair mixture. Thus $\delta$ is the largest directed gap in testing error over priors. The new restriction examined here is whether a single fixed MAE pass criterion can detect this gap with the marginals prescribed.
+\source{\doclink{wave-margins}{Proof with fixed marginals}\quad / \quad \repolink{experiments/wave_margins.py}{Numerical certificate}\quad / \quad \repolink{tests/test_wave_margins.py}{Kernel checks}}
+
+\newpage
+
+\sect{06\quad / \quad A SPECIFIC TRAINING EXPERIMENT}{When event correspondence matters}
+The first theorem allows a different task for every comparison. We now keep one fixed task and ask about one concrete learning rule. The two experiments differ only in whether the high-event links are disclosed. This example uses the response scale $[-0.1,1.1]$. An affine rescaling to $[0,1]$ preserves the threshold at $1/2$ and both requirements.
+
+\sub{Prediction at one station}
+Let $H$ have probability $p=1/100$ of being one. Draw $Y$ uniformly on $[-0.1,0]$ if $H=0$ and equally from $\{1,1.1\}$ otherwise. The observation contains a fair sign $Z$ and an amplitude
+\[
+ A=aH+\theta bZ+\epsilon,\qquad a=5/2,\quad b=1/4,\quad \epsilon\sim N(0,1).
+\]
+Here $Z$ and $\epsilon$ are independent of each other and of $(Y,H)$. Both learners know the two possible laws and have the same input $(A,Z)$. Neither may use a deployment sample or retain information across predictions.
+
+\sub{Training with two stations per event}
+There are $m_1$ and $m_2$ independent high events at the two labels, with these counts fixed. At a high event draw independent fair signs $Z_1,Z_2$ and independent standard normal errors. Observe
+\[
+ A_1=a-\theta bZ_2+\epsilon_1,\qquad A_2=a-\theta bZ_1+\epsilon_2 .
+\]
+At any number of independent low events take $Z_1=Z_2$ a fair sign and $A_i=bV+\epsilon_i$ for a shared independent fair sign $V$. Both stations carry the event label. All measurement errors are fresh. Labels and low links are disclosed. For the learner missing the high links, apply an independent uniform permutation to the second list in each high-label group. No other keys are available.
+
+\textbf{The shift.} Training amplitudes admit the form $A_i=S+\theta bZ_i+\epsilon_i$ with a common term $S=a-\theta b(Z_1+Z_2)$ at high events and $S=bV-\theta bZ_1$ at low events. At deployment $S=aH$. Differencing removes the confounded training term. The direction of the local effect survives that change. Its transport is an assumption.
+
+\callout{paper}{Theorem 2.}{For every $m_1,m_2\ge16$, the centered estimator on page 8 reduces expected high MAE by at least 5\% without increasing expected overall MAE at either sign. Every learner missing the high links violates at least one requirement at some sign. The comparator is the exact amplitude-only median.}
+
+\smallnote{This median is also the median given both inputs under the fair mixture of signs. The study is about the information needed to improve on it. The reference, the training allocation and the change of population are specific to this example.}
+\source{\doclink{wave-match}{Construction}\quad / \quad \doclink{wave-mean}{Expected risks}\quad / \quad \doclink{wave-uniform}{Uniform finite-sample proof}}
+
+\newpage
+
+\sect{07\quad / \quad PROOF OF THEOREM 2}{The estimator with correct links}
+Let $z$ be the posterior log odds of the high flag. The median is $m(z)=(e^z-1)/20$ below zero and $1$ above zero, with $1$ chosen at a tie. This follows from the uniform body and two equal high atoms. Set $c_0=\log(1/99)$. Dividing the two Gaussian mixtures gives the reference
+\[
+ f_0(x)=m\!\left(c_0+a(x-a/2)+\log\cosh(b(x-a))-\log\cosh(bx)\right).
+\]
+The log odds increase with derivative at least $a-2b>0$, so ties have probability zero.
+
+\sub{Fit by differences, predict from one record}
+Take the sign $v$ of $\sum_e(Z_{e1}-Z_{e2})(A_{e1}-A_{e2})$, using a fair coin at zero. This minimizes the squared within-event contrasts over slopes $\{-b,b\}$. At prediction use
+\[
+ f_v(A,Z)=m\!\left(c_0+0.20+a(A-vbZ-a/2)\right).
+\]
+Low contexts are identical in a pair. Among $n=m_1+m_2$ high events the number with unequal contexts is $K\sim\mathrm{Bin}(n,1/2)$. Given $K>0$ the score is $N(4K\theta b,8K)$. The exact sign error is $e_n=\E[\Phi(-b\sqrt{2K})]$, including the randomized tie. It decreases with $n$ by coupling additional independent events.
+
+\begin{center}\vspace{-3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Predictor & Overall MAE & High MAE & High reduction\\
+\midrule
+Amplitude median & 0.03405022 & 0.83095022 & ---\\
+Correct sign & 0.03384525 & 0.77159495 & 7.14\%\\
+Reversed sign & 0.03552784 & 0.75026130 & 9.71\%\\
+Linked, 16 events & 0.03411896 & 0.76812452 & 7.56\%\\
+Linked, 32 events & \ok{0.03398183} & \ok{0.76986328} & \ok{7.35\%}\\
+Linked, 64 events & 0.03388536 & 0.77108637 & 7.20\%\\
+\bottomrule
+\end{tabular*}\vspace{-4pt}
+\end{center}
+The two errors are affine in $e_n$. Both requirements hold at $e_{32}\approx0.08117$ and zero, so they also hold for every larger training size. The risks include incorrect fits. The integral calculation and error bounds are on page 9.
+
+\sub{A successful fit and an average over fits}
+This particular estimator succeeds with probability $1-e_n$. No single forecast function of $(A,Z)$ after fitting can pass under both signs. Protecting overall risk at both would force agreement almost surely with the unique median in their equal mixture. The two sets of successful forecasts are disjoint, so any successful fit reveals the sign. A testing lower bound controls the probability of success. Proving failure in expectation requires a separate argument.
+\source{\csvlink{match_sign}{Nine budgets and simulation checks}\quad / \quad \csvlink{match_risk}{Individual risk components}\quad / \quad \doclink{wave-match}{Testing argument}}
+
+\newpage
+
+\sect{08\quad / \quad PROOF OF THEOREM 2}{A lower bound for any predictor}
+Condition on the observations $D$ without high links. Write $W=\E[\theta\mid D]$ under the fair prior and $\lambda=0.01(e^{0.20}-1)$. For a posterior mean $w$ let
+\[
+ J(w)=\inf_f \E_w[R_\theta(f)+\lambda(T_\theta(f)-0.95T_0)]-R_0,
+ \qquad g(w)=\frac{3w^2}{4-w^2}.
+\]
+Here the infimum ranges over all one-station predictors, with risks evaluated on a fresh observation. A successful learner has $\E J(W)\le0$. We prove a contradiction by combining an inequality for $J$ with an upper bound on the information about $\theta$.
+
+\sub{An inequality specific to this prediction law}
+\enote{Lemma.}{For every $|w|\le1$, $10^6J(w)\ge59.8-305g(w)$.}
+
+\textit{Calculation.} Put $s=wZ$ and let $f_s$ be the mixture of $N(b,1)$ and $N(-b,1)$ with weights $(1+s)/2$ and $(1-s)/2$. Write $F_s$ for its CDF. The weighted high odds at amplitude $x$ are $h(x)=\rho f_s(x-a)/f_s(x)$ with $\rho=e^{0.20}/99$. The log derivative lies in $[a-2b,a+2b]$. Let $k$ be the unique crossing $h(k)=1$ and set $G=\int_{-\infty}^k h(x)f_s(x-a)\,dx$.
+
+The minimizing action below $k$ is $(h(x)-1)/20$. Its body and high losses are $(1+h^2)/40$ and $1.10-h/20$. Above $k$ they are $1.05$ and $0.05$. Using $h^2f_s=\rho h f_s(\cdot-a)$ gives the two conditional risks
+\[
+ C_s=1.05-1.025F_s(k)+\rho G/40,\qquad
+ T_s=0.05+1.05F_s(k-a)-G/20.
+\]
+Average $0.99C_s+0.01T_s+\lambda(T_s-0.95T_0)-R_0$ over $s=\pm w$. For the reference use $s=0$ and $\rho=1/99$. For the two signed actions on page 8 the adjusted amplitude is Gaussian with a symmetric extra displacement of size $0$ or $2b$. For each Gaussian component $B$ of mean $\mu$ and unit variance, completing the square gives the truncated moments of the tilted odds,
+\[
+ \E[(\rho e^{a(B-a/2)})^j\ind_{\{B<k_*\}}]=
+ \rho^j e^{ja(\mu-a/2)+(ja)^2/2}\Phi(k_*-\mu-ja),
+ \qquad k_*=a/2-\log(\rho)/a.
+\]
+Use powers zero and two for the body and zero and one for the high stratum.
+
+\sub{Bounding the numerical error}
+The code uses outward-rounded integer intervals. For $G$ it brackets the crossing by bisection on $[2,4]$ and uses 8,192 midpoints from $-11$ to the lower bracket, bounding the second derivative by six and adding the omitted mass. In detail, below $k$ we have $h\le1$, $|h'|\le3$, $|h''|\le9+b^2$ from the mixture scores. Density derivatives of orders zero through two are bounded by $0.4,0.25,0.4$, so the product rule gives the stated bound.
+
+At the 41 points $j/40$, $0\le j\le40$, the lower bound on $10^6J+305g$ is $60.11793$. The infimum of affine risks is concave and $J$ is even by reflection. Between grid points $J$ is above its chord. Since $g''\le56/9$, the loss from interpolation is at most $305(56/9)/(8\cdot40^2)<0.149$. \hfill$\square$
+\source{\doclink{wave-mean}{Detailed quadrature and truncation bounds}\quad / \quad \repolink{experiments/wave_mean_risk.py}{Interval arithmetic}\quad / \quad \csvlink{mean_check}{Enclosures}}
+
+\newpage
+
+\sect{09\quad / \quad PROOF OF THEOREM 2}{How much sign information survives?}
+Use natural logarithms. For the two high-list laws $P_\theta$ let $\bar P=(P_++P_-)/2$. Let $Q$ make the four station lists independent while preserving their individual marginals. Low pairs are independent of these lists and carry no sign information. Then
+\[
+ I(\theta;D)=\E\psi(W)=\tfrac12\sum_{\theta=\pm1}\KL(P_\theta\Vert Q)-\KL(\bar P\Vert Q),
+ \qquad \psi(x)=\tfrac12\sum_{\pm}(1\pm x)\log(1\pm x).
+\]
+We will bound the first divergence term above by $0.1348$ and the second below by $0.0100$. Some dependence persists after averaging over the sign. Counting all dependence as information about the sign gives too weak a result.
+
+\sub{An erasure comparison within one high label}
+Fix the sign and a label with $m$ events. Each residual $u=a-A_i$ is a noisy observation of a bit $V=\theta Z_{\rm other}$. Given $|u|$, its sign is a binary symmetric channel of reliability $s=|\tanh(bu)|$. The absolute value is independent of the latent inputs and other observations. For a chain $B\to V\to Y'$ through this channel,
+\[
+ I(B;Y')\le s^2 I(B;V).
+\]
+Indeed $s^2\psi(x)-\psi(sx)$ is convex by its power series. Apply Jensen to the conditional input mean given $B$. Replacing the channel by revealing $V$ with probability $e\ge\E s^2$ and erasing otherwise can only increase mutual information between the lists. Condition on the rest of the same list and take the opposite list for $B$. The independent errors justify the conditional channel at every replacement, including those on the other side. Revealing the bit at rate $e$ carries exactly $eI(B;V)$ under each conditioning.
+
+We take $e=0.0591$. By the fair-bit posterior identity, $\E s^2=\E\tanh(b^2+b\epsilon)$. For $x\ge0$ one has $\tanh x\le x-x^3/3+2x^5/15$. To see this, integrate the derivative using $\tanh x\le x$ to get $\tanh x\ge x-x^3/3$, then compare derivatives, squaring the latter bound for $x^2\le3/2$. Both functions are odd and the Gaussian density is larger on the positive side at equal distance from zero. With $z=b^2=1/16$,
+\[
+ \E s^2\le z-\frac{z^3+3z^2}{3}+\frac{2(z^5+10z^4+15z^3)}{15}<e .
+\]
+
+\sub{Two dependence terms}
+Write $X,Y$ for the context lists here and $A',B'$ for erased observations including masks. Given the sign, a revealed bit reads a uniformly sampled opposite context without replacement. It supplies information about the opposite list only through its count of plus signs. Conditional on the reveals, the remaining count is a fair binomial on the unseen positions. The chain rule yields
+\[
+ I(X,A';Y,B')=2\Delta_m+I(A';B'\mid X,Y),\quad
+ \Delta_m=H_m-\E H_{\mathrm{Bin}(m,1-e)}
+\]
+where $H_j$ denotes entropy of a fair binomial count with $j$ trials.
+\source{\doclink{wave-uniform}{Uniform proof}\quad / \quad \citeurl{https://arxiv.org/abs/1508.06025}{Polyanskiy and Wu}\quad / \quad \citeurl{https://arxiv.org/abs/1911.12263}{Roozbehani and Polyanskiy}}
+
+\newpage
+
+\sect{10\quad / \quad PROOF OF THEOREM 2}{Entropy and hidden assignments}
+Put $a_j=j(H_j-H_{j-1})$ for $j\ge1$ and $a_0=0$. For a sum $S_j$ of $j$ independent fair signs, conditioning one bit on that sum gives $a_j=j\E\psi(S_j/j)$. For $M\sim\mathrm{Bin}(m,1-u)$, differentiating the finite binomial sum gives
+\[
+ \frac{d}{du}\E H_M=-m\,\E[H_{B+1}-H_B]
+ =-\frac{\E a_M}{1-u},\qquad B\sim\mathrm{Bin}(m-1,1-u).
+\]
+The endpoint follows by continuity. Integrating gives
+\[
+ \Delta_m=\int_0^e \frac{\E a_{\mathrm{Bin}(m,1-u)}}{1-u}\,du .
+\]
+A nonincreasing upper envelope for $a_j$ is $0.694$ through 10, $0.527$ at 11--12, $0.522$ at 13--14 and $0.519$ thereafter. The rational checks evaluate the first 19 terms by a logarithm series with geometric remainder. For $j\ge20$ bound the terms of $\psi$ from degree six onward by their sum at one times $|x|^6$. The fourth and sixth moments of $S_j$ are at most $3j^2$ and $15j^3$. Thus
+\[
+ a_j\le1/2+1/(4j)+15(\log2-7/12)/j^2 <0.519 .
+\]
+For $m\ge16$ and $u\le e$ the thinned count dominates $\mathrm{Bin}(16,1-e)$ stochastically. The latter's mean envelope is below $0.5198271$. Multiplying by $-\log(1-e)$ gives $\Delta_m<0.0317$.
+
+\sub{What remains after conditioning on both context lists?}
+Suppose the two lists have $x$ and $y$ pluses. Before erasure, the opposite pluses assigned to the left occupy a uniform $y$-subset $U$. Those on the right occupy a uniform $x$-subset $V$. Conditional on the number $T$ of true plus-plus pairs these assignments are independent. Indeed every compatible pair of assignments has the same number of permutations, the product of the four factorials of the matching table's cell sizes.
+
+On the uniform $y$-subset let $V_j$ be the span of inclusion indicators of sets of at most $j$ positions. For a fixed mask $R$ let $P_R$ project by conditional expectation on $U\cap R$. On the layer $V_j\ominus V_{j-1}$ for $1\le j\le\min(y,m-y)$, the average $K=\E_R P_R$ acts by a scalar
+\[
+ 0\le\lambda_j\le\frac{\binom mj e^j}{\binom mj-\binom m{j-1}}
+ =\frac{m-j+1}{m-2j+1}e^j .
+\]
+
+\textbf{Dimension.} Size-$j$ indicators span $V_j$ by summing over supersets. They are independent. In a vanishing combination, compare two $y$-subsets differing by an exchange of two positions. Induction at degree $j-1$ on the other $m-2$ positions gives equal coefficients for neighboring $j$-sets. Connectivity makes all coefficients equal and hence zero. The base case is the constant. Thus $\dim V_j=\binom mj$.
+\smallnote{This degree decomposition separates the shared table count into orthogonal components. The next step bounds how much of each component survives revealing individual positions with probability $e$.}
+\source{\repolink{experiments/wave_uniform.py}{Rational estimates}\quad / \quad \citeurl{https://arxiv.org/abs/1507.02713}{Filmus and Mossel on the Boolean slice}}
+
+\newpage
+
+\sect{11\quad / \quad PROOF OF THEOREM 2}{What the erased records share}
+\textbf{Degree.} To condition a size-$j$ indicator, multiply the observed membership indicators by the probability that all $h$ unobserved positions belong to $U$. The probability is
+\[
+ \frac{(y-|U\cap R|)_h}{(m-|R|)_h}
+\]
+with falling factorials. Thus $P_R$ preserves degree at most $j$. By self-adjointness it preserves the orthogonal layers.
+
+\textbf{Symmetry.} The operator $K$ commutes with permutations. Its action on the inclusion indicator of a fixed $j$-set $J$ is a function of $|J\cap U|$. Expand in binomial coefficients of that count up to degree $j$. Modulo $V_{j-1}$ only the original size-$j$ indicator remains, times a coefficient independent of $J$. This proves scalar action on the layer.
+
+\textbf{Trace.} After removing the lower degrees, the image of $P_R$ on this layer is spanned modulo $V_{j-1}$ by at most $\binom{|R|}j$ observed monomials. The trace of a projection is its rank. Average this rank bound and divide by the layer dimension on page 11 to obtain the stated inequality.
+
+\sub{Sharing just one hidden table count}
+The count $T$ has a hypergeometric distribution on $d+1$ values, $d=\min(x,m-x,y,m-y)$. Let $p_0,\ldots,p_d$ be orthonormal polynomials in $T$ in order of degree with $p_0=1$. The degree-$j$ polynomial lies on the same degree layer of both subsets. Indeed $T$ is linear in either set of indicators. The conditional expectation of any lower-degree monomial given $T$ is a product of two sampling-without-replacement probabilities, a polynomial of lower degree.
+
+Given $X,Y$, the two assignments and their independent masks are conditionally independent given $T$. Expand their posterior density ratios on $T$ in this basis. Their inner product gives
+\[
+ \frac{\Prb(A',B'\mid X,Y)}{\Prb(A'\mid X,Y)\Prb(B'\mid X,Y)}
+ =\sum_{j=0}^d \E[p_j(T)\mid A',X,Y]\,\E[p_j(T)\mid B',X,Y] .
+\]
+The conditional means on each side are orthogonal across degrees. Their squared norms are the corresponding eigenvalues $\lambda_{j,L}$ or $\lambda_{j,R}$, by averaging the projection inner products. The KL divergence is bounded above by the Pearson divergence
+\[
+ \chi^2=\sum_{j=1}^d\lambda_{j,L}\lambda_{j,R}\le
+ (16e/15)^2+(15e^2/13)^2+\sum_{j\ge3}(j+1)^2e^{2j}<0.004 .
+\]
+Use $m\ge16$ for degrees one and two, then $m\ge2j$. The bound survives averaging over contexts. For the two independent blocks, each fixed-sign divergence to $Q$ is less than $2(2\cdot0.0317+0.004)=0.1348$.
+\source{\doclink{wave-uniform}{Projection argument}\quad / \quad \repolink{tests/test_wave_uniform.py}{Enumeration of small masks and hidden matchings}}
+
+\newpage
+
+\sect{12\quad / \quad PROOF OF THEOREM 2}{Dependence that survives averaging}
+Return to the original Gaussian observations. Let $v$ collect the four context sums, each divided by its block's $\sqrt m$. Let $z$ collect the opposite residual sums of $a-A$ divided by $\sqrt{m(1+b^2)}$. A permutation preserves sums. Under each sign
+\[
+ z=\theta\sqrt\mu\,v+\sqrt{1-\mu}\,G,\qquad \mu=b^2/(1+b^2)=1/17,
+\]
+where $G$ has independent standard normal coordinates and is independent of $v$. Under $Q$, $z$ is independent of $v$ with independent coordinates whose moment generating functions are bounded by those of standard normals, since $\cosh(t)\le e^{t^2/2}$.
+
+\sub{A lower bound for the mixture divergence}
+Set $S=\|v\|^2$ and $H=(S-1)_+$, using $H$ locally for this excess. For $S>1$ the square $B=(v^\top z)^2/S$ has conditional expectation $1+\mu H$ under $\bar P$. Under $Q$, $\E[e^{tB}\mid v]\le(1-2t)^{-1/2}$ for $0\le t<1/2$, by representing the exponential of a square as a Gaussian average of exponentials of a linear form.
+
+Apply the variational KL bound conditionally at $t=\mu H/[2(1+\mu H)]$, using zero if $S\le1$. The $v$ marginals coincide. Data processing and the chain rule give
+\[
+ \KL(\bar P\Vert Q)\ge\tfrac12\E[\mu H-\log(1+\mu H)]
+ \ge\frac{\mu^2}{4}\frac{(\E H^2)^2}{\E H^2+(2\mu/3)\E H^3}.
+\]
+The second step uses $x-\log(1+x)=x^2\int_0^1 u/(1+ux)\,du$, Jensen under density $2u$, then Cauchy--Schwarz. For $n=(m_1,m_1,m_2,m_2)$ put $u=\sum_i1/n_i$, $u_2=\sum_i1/n_i^2$. A normalized sign sum of size $m$ has fourth and sixth moments $3-2/m$ and $15-30/m+16/m^2$. Expanding gives
+\[
+ \E(S-1)^2=17-2u,\qquad \E(S-1)^3=131-42u+16u_2 .
+\]
+The negative part of $S-1$ is bounded by one. Thus $\E H^2\ge15.5$, $\E H^3\le132$ and the divergence exceeds $0.01005$.
+
+\sub{Returning to the two MAEs}
+Consequently $I(\theta;D)<0.1348-0.0100=0.1248$. Also $g(x)\le1.56\psi(x)$. Indeed for $y=x^2$ the positive-series bound on $(4-y)\psi(\sqrt y)/y$ is $2-y/6+y^2/20+4y^3/105+67y^4/2520$. All later coefficients are positive. This polynomial is convex and its tangent at $0.7$ exceeds $1.926>3/1.56$ on $[0,1]$. By page 9,
+\[
+ 10^6\E J(W)\ge59.8-305\,\E g(W)>59.8-305\cdot0.194688=0.42016 .
+\]
+This contradicts simultaneous expected success and completes Theorem 2. \hfill$\square$
+\source{\repolink{experiments/wave_uniform.py}{Exact constants}\quad / \quad \doclink{wave-mean}{Separate, stronger bound at 16 plus 16 events}}
+
+\newpage
+
+\sect{13\quad / \quad MATCHED RECORDING BUDGET}{Another view or another event?}
+A second model separates the benefit of repeated measurements from the benefit of knowing their links. Suppose we can buy 16 observations of known high events. The choice is how many independent events to measure and how many times to measure each one.
+
+For event $e$ with observed loadings $d_{ei}\in\{-1,1\}$, let
+\[
+ A_{ei}=d_{ei}(\theta m+U_e)+V_e+\epsilon_{ei}.
+\]
+The independent centered Gaussian disturbances have variances $\tau^2,\nu^2,\sigma^2$ that sum to one. The disturbance $U_e$ follows the source signal and remains after differencing. A balanced pair cancels $V_e$. Fresh observations reduce the private component $\epsilon_{ei}$. This is a separate experiment with known status and a new strength $m=0.35$.
+
+\sub{The information in a group}
+For a singleton the information for the mean $\theta m$ is one. In a group of $n$ balanced loadings the common disturbance is orthogonal to $d$. The Gaussian information $d^\top\Sigma^{-1}d$ equals $n/(\sigma^2+n\tau^2)$. The minimax sign error is $\Phi(-m\sqrt{W})$ with $W$ the sum of event information. A balanced pair beats two independent singletons exactly when $\nu^2>\tau^2$. This comparison assumes both choices are available at equal record cost.
+
+\smallnote{Exact sign errors at 16 observations. Private variance is 0.20. Each entry in the first column gives the number of events times the number of views. Repeated views use balanced loadings.}
+\begin{center}\vspace{-3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+ & Mostly removable & Equal variances & Mostly irreducible\\
+Events $\times$ views & $(\nu^2,\tau^2)=(.65,.15)$ & $(.40,.40)$ & $(.15,.65)$\\
+\midrule
+$16\times1$ & 8.08\% & \ok{8.08\%} & \ok{8.08\%}\\
+$8\times2$ & \ok{2.39\%} & \ok{8.08\%} & 12.65\%\\
+$4\times4$ & 5.88\% & 14.84\% & 20.14\%\\
+$2\times8$ & 11.84\% & 22.38\% & 27.34\%\\
+$1\times16$ & 19.26\% & 29.29\% & 33.36\%\\
+\bottomrule
+\end{tabular*}\vspace{-4pt}
+\end{center}
+In this model every event contributes at most $1/\tau^2$ when $\tau^2>0$. With $K$ events, failure is bounded below by $\Phi(-m\sqrt K/\tau)$ even with unlimited views. At equal balanced group sizes, adding the signed records already forms the sufficient statistic without knowing the exact links.
+
+\callout{paper}{Why the distinction matters.}{In the separate prediction model linked below, sign error equals the chance of failing the two population goals. This measures the probability that a fit passes. Theorem 2 instead bounds the errors averaged across fits.}
+\source{\doclink{wave-theory-proof}{Model and unknown-status extension}\quad / \quad \csvlink{theory_information}{Allocation table}\quad / \quad \citeurl{https://pmc.ncbi.nlm.nih.gov/articles/PMC3137383/}{Zhang and Ahn}}
+
+\newpage
+
+\sect{14\quad / \quad PRIOR WORK AND BOUNDARIES}{What is left to claim?}
+\sub{Decision theory}
+\citeurl{https://doi.org/10.1525/9780520411586-009}{Blackwell's comparison of experiments} is the starting point. For binary states, \citeurl{https://link.springer.com/content/pdf/10.1007/BF00534598.pdf\#page=14}{Torgersen's Theorem 15 and Corollary 16} reduce deficiency to testing. The posterior curve in this report is a re-expression of an existing one. For $t\ge0$ the $\beta$ curve of \citeurl{https://people.lids.mit.edu/yp/homepage/data/2022_bpuniq.pdf\#page=9}{Yu and Polyanskiy, Definition 17}, is $t+2C(t)$. \citeurl{https://arxiv.org/pdf/1511.08893\#page=9}{Buscemi's Corollary 3} compares channels through optimal guessing with varying encodings. \citeurl{https://doi.org/10.1257/aer.20230430}{Brooks, Frankel and Kamenica} allow arbitrary correlated supplementary signals. Here conditional independence given the sign is essential.
+
+The part of Theorem 1 worth independent scrutiny is the lower bound with one pass threshold, one relative gain and fixed input and response marginals. Its scope allows sharply concentrated conditional densities. A well-behaved marginal histogram does not rule out such conditionals.
+
+\sub{Hidden links and repeated measurements}
+\citeurl{https://doi.org/10.1007/s00440-004-0384-5}{Bai and Hsing} established the broken sample phenomenon. \citeurl{https://arxiv.org/abs/2503.14619}{Jiao, Wu and Xu} and \citeurl{https://arxiv.org/abs/2311.05874}{Paslev and Huleihel} analyze hidden matching and dependence. Theorem 2 specializes these questions to two repeated labels and a fixed pair of regression requirements. Its proof uses classical information inequalities, harmonic layers and a calculation specific to the change of population on page 7. The certified margin is small.
+
+Several changes break the interpretation. A growing number of label groups supplies additional independent signals. Exact timestamps or unique shared labels can reveal the links. Unlabeled deployment records can identify the sign from $\E[AZ]=\theta b$. Reversing the local effect at deployment makes the consistent training estimate choose the harmful action.
+
+\sub{What this says about earthquake records}
+Multiview training with single-view deployment already appears in \citeurl{https://proceedings.mlr.press/v37/wangb15.html}{Wang et al.} Peer-derived supervision and cross-station learning have precedents in \citeurl{https://doi.org/10.1093/gji/ggz416}{M\"unchmeyer et al.} and the \citeurl{https://www.alphaxiv.org/abs/2611.seisloc-fm-single-station-seismic-sensing}{SeisLoc-FM posting}. The latter addresses localization and phase picking. Its peer-review status is unverified. A repeated-measurement theorem cannot establish priority for the setup.
+
+The project uses real station descriptors, historical magnitude labels and a shuffle with station and magnitude restrictions. Some groups can be reconstructed from exact labels. Some rare links must survive the shuffle. Neither theorem supplies the sign model, the relationship across populations, or a lower bound for that empirical control.
+
+\callout{paler}{Evidence required.}{Test true links against ordinary and shuffled training with equal budgets. Measure both MAEs on the same recordings, and test dependence on rare sequences. Only a separate evaluation can establish gains on new data.}
+\source{\doclink{wave-priority}{Literature audit}\quad / \quad \doclink{wave-labels}{Label recovery}\quad / \quad \doclink{wave-overlap}{Shuffle audit}\quad / \quad \doclink{wave-controls}{Frozen comparisons}}
+
+\newpage
+
+\sect{15\quad / \quad REPRODUCIBILITY}{How to check the two results}
+The proofs and numerical calculations use synthetic observations and probability laws. They require no waveform files. The linked source is pinned to the research revision used in this report. Run the commands from \texttt{research/2026-12-20} with the \repolink{requirements-decision.txt}{pinned Python dependencies} and a single numerical thread.
+
+\sub{Checks that can be run with the standard library}
+\begin{verbatim}
+python -B -W error -m experiments.wave_order
+python -B -W error -m experiments.wave_margins
+python -B -W error -m experiments.wave_uniform
+python -B -W error -m experiments.wave_mean --verify
+\end{verbatim}
+The first two compare finite experiments and bound the smooth construction by rational arithmetic. The third recomputes the uniform proof constants. The fourth verifies directed numerical bounds for the posterior-risk inequality and an independent, stronger count at $m_1=m_2=16$. The displayed decimals are rounded for reading.
+
+\begin{center}\vspace{-3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Quantity & Bound used & What it controls\\
+\midrule
+Squared channel reliability & $<0.0591$ & Erasure comparison\\
+Entropy increment & $<0.0317$ & Opposite context totals\\
+Residual Pearson divergence & $<0.004$ & Shared matching table\\
+Fixed-sign divergence & $<0.1348$ & Both independent blocks\\
+Sign-mixture divergence & $>0.0100$ & Dependence to subtract\\
+Sign information in nats & $<0.1248$ & Remaining direction evidence\\
+$\E g(W)$ from page 9 & $<0.194688$ & Posterior-risk inequality\\
+Weighted excess & $>4.2016\cdot10^{-7}$ & Incompatibility of both goals\\
+\bottomrule
+\end{tabular*}\vspace{-4pt}
+\end{center}
+\sub{Checks that use the numerical environment}
+\begin{verbatim}
+python -B -W error -m experiments.wave_match
+python -B -W error -m experiments.wave_theory_checks --verify
+python -B -W error -m unittest discover -s tests -p 'test_wave_*.py'
+\end{verbatim}
+The sign example includes 200,000 synthetic trials at each of nine budgets. The decision uses the finite sum over the number of disagreeing contexts. The tests compare small-state calculations with direct enumeration and compare analytical integrals with independent numerical routines.
+
+\smallnote{This working draft is intended for mathematical and priority review. It establishes results for stated experiments. Independent mathematical review and field validation are still needed.}
+\source{\doclink{wave-reproduce}{Reproduction guide}\quad / \quad \doclink{wave-order-plan}{Scope of the comparison}\quad / \quad \doclink{wave-margins-plan}{Smooth extension}\quad / \quad \doclink{wave-mean-plan}{Matching example}}
+\end{document}
