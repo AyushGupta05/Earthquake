@@ -1,0 +1,26 @@
+# Finite follow-up protocol, 27 December 2026
+
+## What is and is not new
+
+The [original study](../PROTOCOL.md) is closed. Its settings, controls, uncertainty bands and negative finite verdicts stand. This protocol follows inspection of the reported results. It specifies an explanatory analysis of **the same eight seeded samples** and a separate, deterministic calculation on the limiting experiment evaluated at finite sample sizes. The frozen decisions will not be rescored or replaced. No new benchmark sizes, draws, predictors or operating points. No waveform files, held-out labels, GPU use or paid compute.
+
+The question is whether the proposed replacement of uncertain files by linked samples is accurate enough to transfer a joint MAE decision at these sizes. A positive result on a replacement model does not establish the same result for the original files.
+
+## Fixed comparisons
+
+Use m in {31, 127, 509, 2039}, four blocks and the previous Selective and Broad settings, including their true finite category probabilities and continuous response bands. Keep a 5% tail MAE reduction and zero overall increase relative to the original reference, separately under both signs, with risks averaged over training randomness. Keep the exact same scalar objective V and definition of strict signs as in the original study.
+
+* **Files.** Reuse only the archived posterior magnitudes for Global and Split, after verifying all eight hashes. Keep all 16 panels regardless of their signs.
+* **Replacement.** Use exactly the random subset laws predicted by the original asymptotic theory without fitting to the observations. Global delivers all four or no correctly linked blocks with equal probabilities. Split independently delivers each pair of blocks with probability one half. Keep m rows per delivered block. The number of delivered blocks is observed. Do not substitute Gaussian observations for the finite task.
+* **Decision.** Report both designs under both operating points in every row. A reversal for the replacement requires both opposite strict pairs at the same m. Mark a bound containing zero unresolved. Never pool sizes or count a replacement result as an observed-file result.
+
+## Numerical checks specified before this calculation
+
+1. Bound the finite replacement experiment between two independent binary-sign experiments per delivered record. With V=2H−1 the observed product XV alone has reliability ε. Given V it has reliability ε/(1−aεV), at most ε/(1−aε). A random sign flip conditional on V gives the comparison. Use the resulting binomial laws. Report a lower bound on the optimum from a scalar dual decision for the more informative channel, and an achievable upper bound from one or a mixture of two actions for the less informative channel. Use deterministic rounding bounds for any certified signs. Keep unresolved cells if the bracket straddles zero.
+2. Compute directional distances between each file and its own replacement using the maximum gap in posterior call values for symmetric sign experiments. Use both binomial channels to bracket the replacement curve. Propagate the original simultaneous DKW bands for the files. Report the two directions separately and give a decision threshold for each maximal empirical lower gap. Check the distance identity against an independently computed finite randomized simulation problem. This is a secondary use of the original simultaneous event.
+3. For each of the 16 file panels, also check infeasibility by testing the full null V≤0 with a **single** uniform mixture of nonnegative products. Set t=0,0.01,…,1 and use 19 fractions j/20, j=1,…,19. For Z equal to the absolute posterior mean, let ψ_t(Z) be the minimized scalar cost conditional on Z after integrating both deployment input signs and the outside stratum. Write c=ψ_t(1). For c<0 the factor per observation is 1+(j/20)ψ_t(Z)/(−c). Average the products over all grid pairs, using product one for c≥0. Check against 16/0.05=320 in log space. Verify the integrated costs against an independent calculation and use a conservative numerical buffer. The product test is one-sided. A small value is inconclusive. It has a repeated-sampling bound for fixed choices, but the choice to run this analysis was informed by the results. It provides no new independent confirmation and cannot overrule the prespecified intervals.
+4. Verify monotonicity, posterior symmetry, count laws and risk calculations using finite small examples, independent checks and an isolated replay. Show assumptions and numerical uncertainty explicitly. Keep the mathematical work on comparing random counts separate from these measurements. No new search contingent on outcomes. If the finite replacement and file decisions disagree, investigate the mathematical reason and stop at that boundary.
+
+## Scope and stopping rule
+
+The deliverables are a finite comparison theorem, a reproducible audit of the 16 panels, a check of the closest published results and a publication recommendation. A proof gap, priority overlap or failed check must be reported. Keep the earlier report and its protocol accessible. Require actual independent proof review and evidence from an appropriate system before practical use. No submission, no merge and no release of raw trial arrays or private data.
