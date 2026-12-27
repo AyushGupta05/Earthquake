@@ -1,0 +1,1259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{122C3C}
+\definecolor{slate}{HTML}{496274}
+\definecolor{rulec}{HTML}{CAD7DF}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{jade}{HTML}{00766A}
+\definecolor{rust}{HTML}{A84424}
+\definecolor{paper}{HTML}{EDF5F4}
+\definecolor{paler}{HTML}{FCF1E9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Can one station learn from its peers?},pdfauthor={Earthquake research project},pdfsubject={Five historical earthquake catalogues, three deadlines, and the simultaneous MAE constraints}}
+\setlength\parindent{0pt}
+\setlength\parskip{5.7pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{.3pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ONE-STATION MAGNITUDE\quad\textcolor{slate}{/}\quad\textcolor{ink}{RESEARCH DECISION}}
+\fancyhead[R]{\sffamily\small\color{slate}26--27 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}EARLY MAGNITUDE\quad\textcolor{teal}{/}\quad FIVE HISTORICAL CATALOGUES}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\newcommand{\kicker}[1]{\par{\color{teal}\sffamily\bfseries\fontsize{10}{12}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}\fontsize{13}{15}\selectfont #1\par}\vspace{-3pt}}
+\newcommand{\smallnote}[1]{\par{\color{slate}\sffamily\fontsize{10}{12.0}\selectfont #1\par}}
+\newcommand{\source}[1]{\vfill{\color{slate}\sffamily\fontsize{10}{12.0}\selectfont #1\par}}
+\newcommand{\callout}[3]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\fontsize{10.95}{13.7}\selectfont\textbf{#2}\hspace{.5em}#3}}\par\endgroup}
+\newcommand{\doclink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/cdb7315124ea84a4000f40448ac91f677ecd2b54/research/2026-12-20/docs/#1.md}{#2}}
+\newcommand{\csvlink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/cdb7315124ea84a4000f40448ac91f677ecd2b54/research/2026-12-20/results/wave/#1.csv}{#2}}
+\newcommand{\ok}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{rust}{\textbf{#1}}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\enote}[2]{\textcolor{teal}{\sffamily\bfseries #1}\quad #2}
+\newcommand{\sect}[2]{\kicker{#1}\titleline{#2}}
+\newcommand{\citeurl}[2]{\href{#1}{#2}}
+\newcommand{\repolink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/cdb7315124ea84a4000f40448ac91f677ecd2b54/research/2026-12-20/#1}{#2}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\law}{\mathcal M}
+\newcommand{\Q}{Q^{[n]}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\finish}{\hfill$\square$}
+\linespread{1.045}
+\newcommand{\pairval}[2]{#1\,/\,#2}
+\newcommand{\vwin}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\vloss}[1]{{\color{rust}\bfseries #1}}
+\newcommand{\mini}[1]{{\sffamily\small\color{slate}#1}}
+\newcommand{\smalltab}{\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}}
+\newcommand{\smend}{\endgroup}
+\newcommand{\sat}[1]{{\color{teal}\sffamily\bfseries #1}}
+\newcommand{\wlink}[2]{\href{https://github.com/AyushGupta05/Earthquake/blob/cdb7315124ea84a4000f40448ac91f677ecd2b54/research/2026-12-20/artifacts/#1.pdf}{#2}}
+\begin{document}
+\color{ink}\raggedbottom
+
+\pdfbookmark[0]{Research decision}{section1}
+
+\kicker{RESEARCH REPORT\quad / \quad WAVEFORM STUDY}
+{\sffamily\bfseries\fontsize{31}{35}\selectfont\color{ink}Can one station learn\\from its peers?\par}
+\medskip
+{\sffamily\large\color{slate}Estimating the magnitude of rare large earthquakes at 1, 3 and 5 seconds after a recorded P arrival\par}
+\medskip
+
+\callout{paler}{Decision\quad / \quad Stop the model search.}{Neither approach clears the requirements for a NeurIPS or ICML methods submission. The fallback and its matched control give the same historical pass counts.}
+
+\sub{What improved?}
+Across five historical catalogues, we ask for lower mean absolute error (MAE) on true high magnitudes with no increase in MAE across all recordings. A pass requires this against the expanded CatBoost MAE model and both original neural references in the same case. A material pass requires at least 5\% less high MAE against all three.
+\begin{center}\begingroup\normalsize\setlength{\tabcolsep}{2.7pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+
+Required comparison & Target & Paired A & Fallback B\\
+\midrule
+Historical passes & 15 / 15 & 10 / 15 & 14 / 15\\
+Material passes & $\geq$10 / 15 & 4 / 15 & 7 / 15\\
+All matched readouts & $\geq$9 / 15 & 0 / 15 & 0 / 15\\
+All representation controls & $\geq$9 / 15 & 0 / 15 & 2 / 15\\
+Catalogues with representation wins & $\geq$4 / 5 & 0 / 5 & 2 / 5\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+
+\enote{A\quad Paired training.} The encoder learned from stations recording the same event. It never achieved a protected 2\% gain over both ordinary and shuffled training. Removing rare training sequences did not produce the prespecified pattern.
+
+\enote{B\quad Single-station fallback.} A temporal network used a positive amplitude slope. It improved overall MAE in every case. High MAE rose 3.83\% on STEAD at one second. Allowing either sign produced the same 14 passes and seven material gains. The positive model beat that control on both criteria twice.
+
+\noindent\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,text=ink,font=\sffamily\bfseries\small] at (0,1.49) {Fallback B\quad / \quad High MAE reduction versus CatBoost};
+\node[font=\sffamily\bfseries\footnotesize,text=slate] at (3.35,1.02) {N. Chile};
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=slate] at (.20,0.58) {1 s};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (3.35,0.58) {+0.16\%};
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=slate] at (.20,0.09999999999999998) {3 s};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (3.35,0.10) {+7.98\%};
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=slate] at (.20,-0.38) {5 s};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (3.35,-0.38) {+16.43\%};
+\node[font=\sffamily\bfseries\footnotesize,text=slate] at (6.25,1.02) {GEOFON};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (6.25,0.58) {+3.16\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (6.25,0.10) {+3.46\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (6.25,-0.38) {+1.33\%};
+\node[font=\sffamily\bfseries\footnotesize,text=slate] at (9.15,1.02) {INSTANCE};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (9.15,0.58) {+1.50\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (9.15,0.10) {+17.27\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (9.15,-0.38) {+17.14\%};
+\node[font=\sffamily\bfseries\footnotesize,text=slate] at (12.049999999999999,1.02) {STEAD};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paler,text=rust,font=\sffamily\bfseries\footnotesize] at (12.05,0.58) {-3.83\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (12.05,0.10) {+11.86\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (12.05,-0.38) {+12.57\%};
+\node[font=\sffamily\bfseries\footnotesize,text=slate] at (14.95,1.02) {Taiwan};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (14.95,0.58) {+1.16\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=paper,text=teal,font=\sffamily\bfseries\footnotesize] at (14.95,0.10) {+4.61\%};
+\node[rounded corners=1pt,minimum width=2.81cm,minimum height=.44cm,inner sep=0pt,fill=teal,text=white,font=\sffamily\bfseries\footnotesize] at (14.95,-0.38) {+6.19\%};
+\end{tikzpicture}\par
+\callout{paper}{The strongest descriptive result.}{Both variants of B passed all ten 3- and 5-second comparisons, even after removing any one sequence. At one second neither had a single protected 5\% gain. B missed more high recordings than CatBoost in nine cases.}
+
+\smallnote{The evaluation panels are reused. The reserved Chile test stayed closed. The 12-hour window expired with 199 of 200 fallback jobs finished. The last readout, scoring of B and this report followed a later instruction to continue. The rules stayed fixed. Page 20 records the timing.}
+
+\source{\doclink{wave-decision}{Decision record} \quad / \quad \doclink{wave-protocol}{Design} \quad / \quad \doclink{wave-controls}{Five experiments} \quad / \quad \doclink{wave-completion}{Timing} \quad / \quad \doclink{wave-public}{Public checks}}
+
+\newpage
+
+\pdfbookmark[0]{The fifteen comparisons}{section2}
+
+\sect{01\quad / \quad PRIMARY RESULTS}{Every catalogue and deadline}
+\smallnote{Entries give overall / high MAE in magnitude units. Smaller is better. Gain is the percentage reduction in high MAE relative to the expanded CatBoost MAE tree. Positive is better. A and B use the same final rule D, defined on page 6.}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+
+Catalogue & s & Tree & Paired A & Gain \% & Pass & Fallback B & Gain \% & Pass\\
+\midrule
+N. Chile & 1 & 0.238 / 1.443 & 0.235 / 1.474 & \bad{-2.13} & \vloss{no} & 0.233 / 1.441 & \ok{+0.16} & \vwin{yes}\\
+ & 3 & 0.204 / 0.966 & 0.196 / 1.038 & \bad{-7.47} & \vloss{no} & 0.192 / 0.888 & \ok{+7.98} & \vwin{5\%}\\
+ & 5 & 0.197 / 1.199 & 0.182 / 1.240 & \bad{-3.39} & \vloss{no} & 0.178 / 1.002 & \ok{+16.43} & \vwin{5\%}\\
+\addlinespace[3pt]
+GEOFON & 1 & 0.492 / 1.518 & 0.487 / 1.462 & \ok{+3.73} & \vwin{yes} & 0.487 / 1.470 & \ok{+3.16} & \vwin{yes}\\
+ & 3 & 0.420 / 1.197 & 0.416 / 1.147 & \ok{+4.14} & \vwin{yes} & 0.415 / 1.155 & \ok{+3.46} & \vwin{yes}\\
+ & 5 & 0.391 / 1.002 & 0.386 / 0.973 & \ok{+2.97} & \vwin{yes} & 0.386 / 0.989 & \ok{+1.33} & \vwin{yes}\\
+\addlinespace[3pt]
+INSTANCE & 1 & 0.379 / 1.260 & 0.369 / 1.289 & \bad{-2.33} & \vloss{no} & 0.365 / 1.241 & \ok{+1.50} & \vwin{yes}\\
+ & 3 & 0.355 / 1.159 & 0.338 / 1.052 & \ok{+9.29} & \vwin{5\%} & 0.326 / 0.959 & \ok{+17.27} & \vwin{5\%}\\
+ & 5 & 0.333 / 0.993 & 0.315 / 0.939 & \ok{+5.37} & \vwin{5\%} & 0.301 / 0.823 & \ok{+17.14} & \vwin{5\%}\\
+\addlinespace[3pt]
+STEAD & 1 & 0.293 / 0.830 & 0.288 / 0.860 & \bad{-3.56} & \vloss{no} & 0.286 / 0.862 & \bad{-3.83} & \vloss{no}\\
+ & 3 & 0.269 / 0.802 & 0.258 / 0.721 & \ok{+10.09} & \vwin{5\%} & 0.249 / 0.707 & \ok{+11.86} & \vwin{5\%}\\
+ & 5 & 0.251 / 0.788 & 0.239 / 0.709 & \ok{+10.04} & \vwin{5\%} & 0.228 / 0.689 & \ok{+12.57} & \vwin{5\%}\\
+\addlinespace[3pt]
+Taiwan & 1 & 0.498 / 0.952 & 0.488 / 0.944 & \ok{+0.90} & \vwin{yes} & 0.486 / 0.941 & \ok{+1.16} & \vwin{yes}\\
+ & 3 & 0.430 / 0.763 & 0.416 / 0.738 & \ok{+3.30} & \vwin{yes} & 0.411 / 0.728 & \ok{+4.61} & \vwin{yes}\\
+ & 5 & 0.407 / 0.718 & 0.391 / 0.693 & \ok{+3.42} & \vwin{yes} & 0.384 / 0.673 & \ok{+6.19} & \vwin{5\%}\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\smallnote{Pass uses all three historical references. A 5\% mark denotes a material pass. A yes denotes a smaller protected gain. A no denotes a failure. Decisions use unrounded paired errors. Page 3 gives the original neural errors.}
+
+\sub{What changes with time?}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{2.7pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+
+Prefix & A passes & A material & A stable & B passes & B material & B stable\\
+\midrule
+1 s & 2 / 5 & 0 / 5 & 2 / 5 & 4 / 5 & 0 / 5 & 2 / 5\\
+3 s & 4 / 5 & 2 / 5 & 4 / 5 & 5 / 5 & 3 / 5 & 5 / 5\\
+5 s & 4 / 5 & 2 / 5 & 4 / 5 & 5 / 5 & 4 / 5 & 5 / 5\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\smallnote{Stable requires a pass on the full sample and after every single-sequence omission. It checks the two signs again without a 5\% requirement.}
+
+For both forecasts, overall error falls in all 15 comparisons with the tree. The high error decides which cases fail. The largest relative B improvements occur in INSTANCE at three and five seconds. Only eleven high sequences contribute there. A one-second win in Chile corresponds to just 0.00232 magnitude units on 103 high recordings.
+
+\source{\doclink{wave-a}{Paired results} \quad / \quad \doclink{wave-b}{Fallback results} \quad / \quad \csvlink{a_cells}{A case table} \quad / \quad \csvlink{b_cells}{B case table} \quad / \quad \doclink{wave-inference}{Definitions}}
+
+\newpage
+
+\pdfbookmark[0]{What earlier methods achieved}{section3}
+
+\sect{02\quad / \quad PRIOR RESULTS}{Why a stronger reference matters}
+Two earlier project methods, P248 and P274, each improved high MAE while protecting overall MAE in all 15 cases against the original neural mixture and pool. Each did so just \textbf{four times} against the expanded CatBoost MAE model, which also received the additional training labels. That model remains a required reference.
+
+\sub{Earlier forecasts on the same evaluation records}
+\smallnote{Each entry is overall / high MAE. Mixture combines three networks, Pool uses 15. RMSE labels the tree's training objective. All entries here are evaluated by MAE. The MAE-trained tree is on page 2.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Catalogue & s & Mixture & Pool & Tree RMSE & P248 & P274\\
+\midrule
+N. Chile & 1 & 0.249 / 2.268 & 0.250 / 2.103 & 0.240 / 1.489 & 0.245 / 1.612 & 0.240 / 1.372\\
+ & 3 & 0.221 / 2.151 & 0.218 / 1.760 & 0.204 / 1.071 & 0.210 / 1.044 & 0.207 / 0.885\\
+ & 5 & 0.218 / 2.136 & 0.215 / 1.694 & 0.197 / 1.133 & 0.206 / 0.776 & 0.202 / 0.645\\
+\addlinespace[4pt]
+GEOFON & 1 & 0.575 / 1.717 & 0.576 / 1.670 & 0.493 / 1.412 & 0.546 / 1.376 & 0.564 / 1.351\\
+ & 3 & 0.511 / 1.526 & 0.511 / 1.477 & 0.418 / 1.116 & 0.476 / 1.128 & 0.477 / 1.088\\
+ & 5 & 0.483 / 1.432 & 0.480 / 1.367 & 0.388 / 0.943 & 0.448 / 1.003 & 0.440 / 0.896\\
+\addlinespace[4pt]
+INSTANCE & 1 & 0.377 / 1.774 & 0.375 / 1.661 & 0.370 / 1.399 & 0.363 / 1.243 & 0.371 / 0.853\\
+ & 3 & 0.349 / 1.614 & 0.343 / 1.500 & 0.341 / 1.246 & 0.327 / 1.077 & 0.340 / 0.680\\
+ & 5 & 0.337 / 1.573 & 0.328 / 1.456 & 0.322 / 1.128 & 0.308 / 1.073 & 0.320 / 0.530\\
+\addlinespace[4pt]
+STEAD & 1 & 0.321 / 1.376 & 0.322 / 1.255 & 0.286 / 0.911 & 0.301 / 0.737 & 0.298 / 0.609\\
+ & 3 & 0.284 / 1.298 & 0.279 / 1.131 & 0.263 / 0.864 & 0.262 / 0.588 & 0.269 / 0.418\\
+ & 5 & 0.270 / 1.292 & 0.263 / 1.107 & 0.245 / 0.876 & 0.244 / 0.551 & 0.250 / 0.398\\
+\addlinespace[4pt]
+Taiwan & 1 & 0.511 / 1.094 & 0.512 / 1.095 & 0.489 / 0.999 & 0.502 / 1.052 & 0.497 / 0.965\\
+ & 3 & 0.452 / 0.873 & 0.452 / 0.891 & 0.423 / 0.797 & 0.437 / 0.839 & 0.432 / 0.770\\
+ & 5 & 0.434 / 0.829 & 0.434 / 0.845 & 0.400 / 0.750 & 0.418 / 0.773 & 0.410 / 0.725\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\sub{Why stop adjusting the forecasts?}
+Even choosing the best fraction of the move from CatBoost toward P274 separately in each case with knowledge of the outcomes gave only 8 of 15 protected gains of at least 5\% against all three references. Separate fractions for upward and downward moves raised this to 9 of 15. No overall protection for the latter optimum survived every sequence deletion. These are hindsight limits for two specific families.
+
+A proposed sample bound for the old pair also failed a necessary condition in 10 of 15 cases. Seven showed excessive ordinary deterioration and three improved more than the absolute range assumed by the bound. That finding limits the theorem's scope. It does not rule out another feature set.
+
+On four chronological UCI tasks, both finalists improved high MAE relative to CatBoost in all four and harmed overall MAE in three. The new study asks whether training on several views of one event can improve a single-station estimate.
+
+\source{\doclink{wave-history}{Historical audit} \quad / \quad \doclink{correction-results}{Hindsight bounds} \quad / \quad \doclink{correction-scope}{Theorem limits} \quad / \quad \repolink{results/decision/tables/earthquake_metrics.csv}{Prior forecast scores}}
+
+\newpage
+
+\pdfbookmark[0]{Evaluation population and timing}{section4}
+
+\sect{03\quad / \quad WHO ENTERED THE STUDY}{How rare is a large earthquake?}
+One evaluation case is a catalogue and a time after the supplied P arrival. We pool predictions for five sequence-disjoint outer folds in original recording order. A high record is one whose actual magnitude is at or above the cutoff, regardless of the prediction. The target is a magnitude, and a smaller mean absolute error (MAE) is preferable.
+
+\sub{The same support at each deadline}
+\smallnote{The rightmost range gives high sequences available in the encoder training sample E across the five refits. Other counts describe the pooled evaluation set. Taiwan refers to CWA.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & & & & & \multicolumn{2}{c}{High} & High in E\\
+\cmidrule(lr){6-7}
+Catalogue & Cut & Records & High & High \% & Events & Sequences & Sequences\\
+\midrule
+N. Chile & 6 & 505,666 & 103 & 0.020 & 12 & 8 & 2--5\\
+GEOFON & 7 & 31,020 & 562 & 1.812 & 50 & 46 & 27--28\\
+INSTANCE & 5 & 1,159,249 & 1,757 & 0.152 & 31 & 11 & 3--9\\
+STEAD & 5 & 996,894 & 1,676 & 0.168 & 718 & 456 & 35--50\\
+Taiwan & 5 & 1,189,768 & 82,763 & 6.956 & 317 & 103 & 58--64\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\callout{paper}{Three deadlines do not triple the evidence.}{Each deadline covers 3,882,597 recordings with 86,861 high labels. Taiwan supplies 95.28\% of the latter. A single pooled high MAE across catalogues would mostly measure performance in Taiwan. We judge each of the 15 cases separately.}
+
+\sub{What the network may see}
+A forecast uses one station's three-component waveform up to 1, 3 or 5 seconds after the supplied P pick, plus the permitted station and sensor descriptors. It never receives a second station, the event ID, the magnitude, the true source distance or the earthquake's location. No sample after that prefix enters the new feature extraction at inference.
+
+Earlier processing matters. In the \doclink{wave-exposure}{Chile timing audit}, pick refinement required samples beyond the one-second prefix on 91.43\% of records and 83.50\% of high records. INSTANCE uses archive-level station information to impute missing gains. STEAD and Taiwan require a five-second quality screen even for the shorter deadlines. These archived comparisons cannot establish live latency or account for missed detections and non-earthquake inputs.
+
+\sub{Where uncertainty comes from}
+Recordings of one earthquake share a source. Related earthquakes can also be dependent, so we treat the supplied sequence as the unit for omissions and resampling. Independence across sequences remains an assumption. Eight high sequences in Chile or eleven in INSTANCE leave limited information about new large earthquakes. The same records and overlapping training sets recur across comparisons.
+
+\source{\doclink{protocol-67}{Original splits} \quad / \quad \doclink{wave-history}{Catalogue and label audits} \quad / \quad \csvlink{inputs}{Input identities} \quad / \quad \csvlink{fixed}{Support by fold}}
+
+\newpage
+
+\pdfbookmark[0]{Ordinary, paired and shuffled learning}{section5}
+
+\sect{04\quad / \quad EXPERIMENTS 1--3}{What the paired encoder learns}
+A station's early amplitude depends on the source, path and receiver. During training the same event is often recorded by several stations. The hypothesis is that predicting how much one station would disagree with its unseen peers helps the final magnitude predictor.
+
+\sub{An ordinary predictor with the same input}
+The original features X use 32 spectral and 22 motion descriptors plus station context. F adds 104 relative shape measurements of velocity, integrated motion and first differences. They capture growth, peaks, lag correlations and three-component polarization over four blocks. The encoder receives this shape, the sensor type and station descriptors as $Z$. Write $a$ for log RMS velocity.
+
+The ordinary encoder uses event-balanced squared error to predict $a$ from $Z$. With centered prediction $h$, let $r=a-h(Z)$. A second fit predicts the positive and negative parts of $r$ relative to a fixed training mean. It uses the same eligible rows, number of features and tree budget as the paired procedure. Eligibility and weights can use group membership.
+
+\sub{True groups}
+For each eligible event $e$ with $m_e\ge2$ distinct stations, minimize the average squared deviation of $r_i$ from its event mean. This eliminates a common additive event offset. On a separate set of events with $m_e\ge3$, predict the distances of $r_i$ below and above an interval formed by two other stations. For anchor $i$ the targets are
+\[
+ L_i=\operatorname{avg}_{j<k}\,[\min(r_j,r_k)-r_i]_+,\qquad
+ U_i=\operatorname{avg}_{j<k}\,[r_i-\max(r_j,r_k)]_+
+\]
+with $j,k\ne i$ from the same event. Fit the two outputs jointly using $Z_i$ alone, then append $h(Z_i)$, $r_i$, $\hat L_i$ and $\hat U_i$ to F. The center ablation keeps only the first two additions. The true tree encoder receives no magnitude response. Its final readout uses labels.
+
+\callout{paper}{At inference.}{All four additions are functions of information already in F and the fitted parameters. A gain would show that the training structure helps a finite learner use those inputs. No other station is required when a forecast is made.}
+
+\sub{Shuffled groups}
+Reassign the same eligible rows within half-magnitude bands aligned to the high cutoff. Retain group sizes and the station inventory and forbid repeated stations inside a group. Conduct separate exchanges for two-station and larger groups. Only the shuffle uses magnitude bands for group construction. The reassignment may leave physical pairs intact and can change individual weights.
+
+\source{\doclink{wave-controls}{Five controls} \quad / \quad \doclink{wave-theory-peers}{What contrasts identify} \quad / \quad \repolink{experiments/wave_features.py}{Shape features} \quad / \quad \repolink{experiments/wave_pairs.py}{Encoder code}}
+
+\newpage
+
+\pdfbookmark[0]{Training roles and readouts}{section6}
+
+\sect{05\quad / \quad EXPERIMENT 4}{Who fits each part of the predictor?}
+Each outer fold separates the encoder sample E, the additional readout panel P and the test recordings by earthquake sequence. E has up to 32,768 uniform training recordings. P has up to 24,000 stratified recordings, with inverse sampling weights normalized to mean one. P is training data. No reported result chooses a setting using P errors.
+
+\sub{Tree encoder with out-of-part predictions}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\foreach \x/\lab in {1.35/E partition,5.03/Fit amplitude,8.75/Fit distances,12.45/Encode}{
+\node[text=slate,font=\sffamily\footnotesize\bfseries] at (\x,3.08) {\lab};}
+\foreach \y/\k/\one/\two/\three in {2.43/1/2/3/1,1.51/2/3/1/2,.59/3/1/2/3}{
+\node[text=ink,font=\sffamily\small] at (1.35,\y){Rotation \k};
+\foreach \x/\v in {5.03/\one,8.75/\two,12.45/\three}{
+\path[fill=paper,draw=rulec,rounded corners=2pt] (\x-1.42,\y-.34) rectangle (\x+1.42,\y+.34);
+\node[text=teal,font=\sffamily\bfseries\small] at (\x,\y) {Part \v};}
+\foreach \x in {6.6,10.32}{
+\draw[slate,->] (\x,\y)--(\x+.56,\y);}}
+\end{tikzpicture}\vspace{-5pt}
+\end{center}
+\smallnote{Parts are balanced by sequence size. Each E row receives features from the rotation in which its sequence is excluded from both fits. Use the mean across all three rotations on P and on the outer test rows.}
+
+Amplitude and distance stages use depth-six trees with 240 and 200 iterations. The final CatBoost models use E followed by P, depth eight and 512 trees. With $p$ the high share of training weight, multiply high weights in one fit by $1+\min(15,0.025/p)$ and renormalize. When $p=0$, fall back to ordinary weights. The head definitions are
+\[
+ C=\tfrac13(\mathrm{MAE}_1+\mathrm{RMSE}_1+\mathrm{MAE}_2),
+ \qquad D=\tfrac13(\mathrm{MAE}_1+\mathrm{RMSE}_1+\mathrm{weighted\ MAE}_2).
+\]
+Here each term is a prediction, subscripts indicate seeds and D alone is primary. A same-representation win requires both signs against ordinary MAE, RMSE and C simultaneously. A new representation can help even if this head fails to improve on simpler readouts.
+
+\sub{A second backbone and a separate probe}
+The 32-channel temporal encoder uses three convolutions with dilations 1, 2 and 4, 0.1-second shape tokens and station context. All arms fit three ordered quantiles jointly across deadlines, over eight epochs on E, with a shared training amplitude origin. All losses update the network. The auxiliary task predicts centered amplitude in the ordinary arm and removes the group mean residual in the paired arms. The tree and neural approaches share only the first-stage contrast.
+
+Compare direct medians and a separate 192-tree MAE probe. The latter fits P alone on F and 35 frozen outputs from the E model. No P or test label enters that encoder. Each inference call sees just the requested prefix.
+
+\source{\doclink{wave-protocol}{Frozen design} \quad / \quad \repolink{experiments/wave_heads.py}{Tree heads} \quad / \quad \repolink{experiments/wave_network.py}{Temporal network} \quad / \quad \repolink{experiments/wave_neural.py}{Probe roles}}
+
+\newpage
+
+\pdfbookmark[0]{How many real links changed?}{section7}
+
+\sect{06\quad / \quad MANIPULATION CHECK}{Which rare links did the shuffle break?}
+The pairing comparison needs genuine changes to the relationship between the stations. The prespecified screen counts all eligible pairs. Here we ask how much changed specifically at high magnitudes. A physical pair survives if both rows remain in one group, even if the group itself changes.
+
+\sub{Percent of original groups of records separated}
+\smallnote{The first percentage uses all station pairs in the amplitude fit. All other percentages concern only high tuples. Distances count triples. The temporal model uses pairs in the larger unsplit E sample.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{All training sequences}&\multicolumn{2}{c}{Quarter}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+& All \% & High pairs & Pairs \% & Triples \% & Neural \% & Pairs \% & Triples \%\\
+\midrule
+N. Chile & 99.16 & 20 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0\\
+GEOFON & 94.08 & 11,313 & 70.2 & 81.5 & 89.6 & 36.8 & 48.5\\
+INSTANCE & 99.16 & 529 & 24.6 & 20.6 & 64.5 & 15.9 & 9.8\\
+STEAD & 96.57 & 55 & 14.5 & 25.9 & 41.8 & 0.0 & 0.0\\
+Taiwan & 98.83 & 64,930 & 93.3 & 98.7 & 97.6 & 81.4 & 92.6\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\callout{paler}{The global count obscures the rare cases.}{In Northern Chile, exchanges separated 99.16\% of pairs overall and zero of the 20 high pairs. At quarter support, both Chile and STEAD kept every observed high pair and high triple in the tree comparison.}
+
+Changes on high evaluation records in those conditions could arise from how smaller events were used. The exchange is most informative about rare groups in Taiwan. Even there, comparisons with a shuffled arm can reflect altered weight per recording or changes to the neural training batches. Counts sum appearances over five refits. They do not represent independent pairs.
+
+\sub{The label can also reveal group identity}
+Within each eligible training partition, exact label equality alone identifies every eligible high group in Chile and GEOFON if the pool is known. In Taiwan, 539 of 945 high-event appearances have an unshared label in the tree amplitude partitions. The partner relationships could be recoverable in principle. Whether a particular model uses them is a different question.
+
+STEAD has label disagreements in the larger archive. In each sampled E and P role, after retaining one visit per station, the prepared target was constant within each selected event. An earlier check initialized a maximum at zero and reported an artificial range of 0.42 for negative labels. The corrected check uses the actual extrema. Consistent assigned labels alone cannot verify physical identity.
+
+\source{\doclink{wave-overlap}{Overlap and attainable swaps} \quad / \quad \doclink{wave-labels}{Label precision} \quad / \quad \doclink{wave-exposure}{Changes in weight} \quad / \quad \csvlink{overlap}{Counts}}
+
+\newpage
+
+\pdfbookmark[0]{Test of correspondence}{section8}
+
+\sect{07\quad / \quad EXPERIMENTS 1--3}{Did true correspondence help?}
+\callout{paler}{0/15 cases met the pairing signal criterion.}{Two cases had both favorable signs against both controls. Neither reached the required 2\% high MAE gain against each. Advancement required nine signals across four catalogues, with six stable under sequence deletion.}
+
+\sub{Hold the final tree ensemble D fixed}
+\smallnote{Overall change is paired minus control MAE. A negative change protects overall error, as does zero. High gain is the percentage reduction in high MAE. Positive values indicate an improvement.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrccc@{}}
+\toprule
+&&\multicolumn{2}{c}{vs.\ ordinary}&\multicolumn{2}{c}{vs.\ shuffled}&\multicolumn{3}{c}{Against both}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Catalogue & s & Overall & Gain \% & Overall & Gain \% & Joint & Signal & Stable\\
+\midrule
+N. Chile & 1 & -0.0002 & -4.0 & +3.0e-5 & -0.5 & \vloss{no} & -- & --\\
+ & 3 & +0.0001 & -10.1 & -0.0002 & -2.6 & \vloss{no} & -- & --\\
+ & 5 & +0.0005 & -12.2 & -3.8e-5 & -2.3 & \vloss{no} & -- & --\\
+\addlinespace[4pt]
+GEOFON & 1 & +0.0008 & +0.6 & +0.0009 & +0.4 & \vloss{no} & -- & --\\
+ & 3 & +0.0004 & +0.3 & +0.0003 & -0.5 & \vloss{no} & -- & --\\
+ & 5 & +0.0009 & +0.3 & +0.0009 & +0.1 & \vloss{no} & -- & --\\
+\addlinespace[4pt]
+INSTANCE & 1 & -0.0004 & -1.0 & -0.0009 & -1.0 & \vloss{no} & -- & --\\
+ & 3 & +0.0002 & +0.8 & -0.0007 & -0.2 & \vloss{no} & -- & --\\
+ & 5 & +0.0015 & -0.2 & +0.0004 & -0.4 & \vloss{no} & -- & --\\
+\addlinespace[4pt]
+STEAD & 1 & -0.0004 & -1.0 & +0.0001 & +0.4 & \vloss{no} & -- & --\\
+ & 3 & -0.0019 & +1.0 & -0.0003 & +0.2 & \vwin{yes} & -- & --\\
+ & 5 & -0.0017 & +0.8 & -0.0010 & +1.3 & \vwin{yes} & -- & --\\
+\addlinespace[4pt]
+Taiwan & 1 & +0.0005 & +0.7 & -0.0003 & -4.9e-2 & \vloss{no} & -- & --\\
+ & 3 & +0.0005 & +1.1 & -0.0009 & +0.3 & \vloss{no} & -- & --\\
+ & 5 & +0.0006 & +0.9 & -0.0007 & +0.2 & \vloss{no} & -- & --\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\smallnote{Joint means lower high MAE and no higher overall MAE against each control. Signal also requires at least 2\% high gain over each and sufficient exchanges. Stable requires a signal and both signs after each single-sequence omission, without reapplying the 2\% margin. A dash means the condition failed.}
+
+\textbf{Where the two signs aligned.} Both cases were in STEAD. The smaller gain against the two controls was 0.215\% at 3 seconds and 0.838\% at 5 seconds. Only eight of 55 high training pairs were separated in this catalogue. Neither gain met the required size.
+
+\sub{How to read a difference}
+Both controls use the same input rows and tree budget. The ordinary encoder has no paired response. The shuffled encoder keeps training label bands and station counts but can retain true links. The effect of using real groups may include changes in the weights of individual stations. A gain against just one control cannot establish a benefit from actual correspondence.
+
+\source{\doclink{wave-a}{Full A tables and intervals} \quad / \quad \csvlink{a_cells}{Case decisions} \quad / \quad \doclink{wave-controls}{Rules} \quad / \quad \doclink{wave-overlap}{Surviving links}}
+
+\newpage
+
+\pdfbookmark[0]{Feature and readout controls}{section9}
+
+\sect{08\quad / \quad EXPERIMENT 4}{What did the learned features add?}
+\smallnote{Each entry is overall / high MAE. X contains the earlier inputs. F adds fixed shape features. Center adds the estimated correction and residual. Pair also adds directional distances. All use D.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Catalogue & s & X & F & Center & Pair\\
+\midrule
+N. Chile & 1 & 0.237 / 1.429 & 0.235 / 1.421 & 0.235 / 1.470 & 0.235 / 1.474\\
+ & 3 & 0.203 / 0.958 & 0.195 / 0.885 & 0.195 / 1.017 & 0.196 / 1.038\\
+ & 5 & 0.196 / 1.106 & 0.182 / 1.032 & 0.182 / 1.223 & 0.182 / 1.240\\
+\addlinespace[4pt]
+GEOFON & 1 & 0.490 / 1.468 & 0.487 / 1.481 & 0.487 / 1.459 & 0.487 / 1.462\\
+ & 3 & 0.416 / 1.157 & 0.415 / 1.159 & 0.416 / 1.140 & 0.416 / 1.147\\
+ & 5 & 0.387 / 0.972 & 0.385 / 0.987 & 0.386 / 0.971 & 0.386 / 0.973\\
+\addlinespace[4pt]
+INSTANCE & 1 & 0.373 / 1.283 & 0.369 / 1.279 & 0.370 / 1.274 & 0.369 / 1.289\\
+ & 3 & 0.347 / 1.150 & 0.337 / 1.036 & 0.338 / 1.052 & 0.338 / 1.052\\
+ & 5 & 0.327 / 0.999 & 0.313 / 0.912 & 0.315 / 0.932 & 0.315 / 0.939\\
+\addlinespace[4pt]
+STEAD & 1 & 0.290 / 0.849 & 0.288 / 0.857 & 0.288 / 0.865 & 0.288 / 0.860\\
+ & 3 & 0.266 / 0.799 & 0.260 / 0.718 & 0.258 / 0.722 & 0.258 / 0.721\\
+ & 5 & 0.248 / 0.797 & 0.240 / 0.692 & 0.239 / 0.705 & 0.239 / 0.709\\
+\addlinespace[4pt]
+Taiwan & 1 & 0.492 / 0.963 & 0.487 / 0.953 & 0.488 / 0.948 & 0.488 / 0.944\\
+ & 3 & 0.424 / 0.769 & 0.415 / 0.751 & 0.416 / 0.742 & 0.416 / 0.738\\
+ & 5 & 0.402 / 0.723 & 0.389 / 0.702 & 0.390 / 0.696 & 0.391 / 0.693\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\sub{Changing one part of the predictor}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Forecast & Compared with & Overall & High & Both & At 5\% & Stable\\
+\midrule
+F / D & X / D & 15 & 11 & 11 & 6 & 9\\
+Pair / D & F / D & 5 & 6 & 0 & 0 & 0\\
+Pair / D & Center / D & 3 & 6 & 2 & 0 & 0\\
+Pair / D & Ordinary / D & 5 & 9 & 2 & 0 & 2\\
+Pair / D & Shuffled / D & 9 & 7 & 4 & 0 & 4\\
+Pair / D & Pair / MAE & 15 & 9 & 9 & 2 & 7\\
+Pair / D & Pair / RMSE & 4 & 12 & 3 & 0 & 3\\
+Pair / D & Pair / C & 5 & 15 & 5 & 0 & 3\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+\smallnote{All counts are out of 15. Overall counts nonincreases and High counts strict reductions. At 5\% and Stable each require a joint win. Stable retains both signs after every single-sequence omission.}
+
+In the six cases where the paired encoder lowered high MAE compared with F, overall MAE rose in every one. The fixed shape bank by itself held overall error against X in all 15.
+
+\callout{paper}{Two separate tests.}{Pair D passed against F, ordinary and shuffled D together in 0/15, spanning 0 catalogues. It passed against all three readouts on its own features together in 0/15. The extra four columns did not earn a place over F on these criteria.}
+
+\source{\doclink{wave-a}{All matched readouts} \quad / \quad \doclink{wave-inference}{Definitions} \quad / \quad \repolink{experiments/wave_heads.py}{Readout code}}
+
+\newpage
+
+\pdfbookmark[0]{The second backbone}{section10}
+
+\sect{09\quad / \quad EXPERIMENT 4}{Does the result depend on the readout?}
+\smallnote{High gain for paired training relative to each alternative, in percent. A positive value favors pairing. Joint requires strict improvement on high records and no overall deterioration against both alternatives. This column uses the exact losses.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrcrrc@{}}
+\toprule
+&&\multicolumn{3}{c}{Direct median}&\multicolumn{3}{c}{Frozen network plus tree}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Catalogue & s & Ordinary & Shuffled & Joint & Ordinary & Shuffled & Joint\\
+\midrule
+N. Chile & 1 & -0.9 & +2.3 & no & -2.1 & -3.7e-2 & no\\
+ & 3 & -1.5 & +1.4 & no & -3.0 & -3.7 & no\\
+ & 5 & +0.9 & -0.6 & no & +3.4 & +0.8 & \vwin{yes}\\
+\addlinespace[4pt]
+GEOFON & 1 & +0.5 & +2.0 & no & -0.4 & -0.7 & no\\
+ & 3 & -0.8 & +1.6 & no & +1.3 & +0.3 & no\\
+ & 5 & -1.2 & +2.8 & no & -1.4 & -2.3 & no\\
+\addlinespace[4pt]
+INSTANCE & 1 & -0.1 & -1.0 & no & +0.1 & +2.2e-2 & no\\
+ & 3 & -2.5 & -3.6 & no & -0.6 & +1.7 & no\\
+ & 5 & -2.0 & -5.4 & no & -2.3 & -1.0 & no\\
+\addlinespace[4pt]
+STEAD & 1 & -1.0 & -6.0 & no & +0.4 & +1.1 & \vwin{yes}\\
+ & 3 & +2.3 & -7.0 & no & -0.8 & -1.4 & no\\
+ & 5 & +2.9 & -6.4 & no & -0.2 & +0.3 & no\\
+\addlinespace[4pt]
+Taiwan & 1 & +4.5e-2 & -0.6 & no & +0.2 & +0.1 & \vwin{yes}\\
+ & 3 & +1.4 & -0.1 & no & +0.2 & -0.3 & no\\
+ & 5 & +1.7 & +0.4 & no & +0.2 & +0.2 & no\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\sub{Four separate tests of the pairing hypothesis}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Paired readout & Tree & Hist. & Joint & Signal & Sets & Stable\\
+\midrule
+Tree ensemble D & 10 & 10 & 2 & 0 & 0 & 0\\
+Ordinary MAE tree & 7 & 6 & 1 & 0 & 0 & 0\\
+Direct neural median & 0 & 0 & 0 & 0 & 0 & 0\\
+Frozen neural probe & 2 & 0 & 3 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+\smallnote{Tree counts joint wins over expanded CatBoost MAE. Hist.\ requires the two earlier neural references as well. Joint, Signal and Stable refer to both pairing controls as on page 8. Sets counts catalogues with a signal. The primary readout is D. The other rows cannot replace it.}
+
+\callout{paper}{No readout met the 2\% test in any case.}{The three joint wins of the neural probe were relative to its own ordinary and shuffled controls. The paired probe never passed all three historical references together.}
+
+The direct network, frozen probe and full tree representation use different exposures to labels. Only the comparisons within a row hold those training roles fixed. Neural training also shares the supervised magnitude objective across all arms. The auxiliary contrast is just one part of that loss.
+
+\source{\doclink{wave-a}{Neural MAEs and intervals} \quad / \quad \csvlink{a_decision}{Mechanism checks} \quad / \quad \doclink{wave-exposure}{Batch composition}}
+
+\newpage
+
+\pdfbookmark[0]{Independent events at equal record count}{section11}
+
+\sect{10\quad / \quad EXPERIMENT 5}{Fewer rare events or fewer records?}
+If several stations can help replace information lost when independent rare events are scarce, we should see a larger pairing advantage when entire high sequences disappear. A second check holds the number of recordings fixed but spreads them over more sequences.
+
+\sub{Four budgets, one fixed evaluation}
+In E and P separately, mark a training sequence rare if any sampled record is high. Fix one seeded random ordering of rare sequences per role. Retain all, half or one quarter, rounding up. Keep every sampled record of every retained sequence. Remove all records of each dropped sequence, including those with lower magnitudes, from every fit. Always keep nonrare sequences.
+
+For the fourth training panel, sample exactly the quarter budget of high and other recordings separately in each role from full support. Spread high recordings across as many sequences as possible. Sample other rows uniformly without replacement.
+
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{High sequences in E and P}&\multicolumn{2}{c}{High pairs in E}&\multicolumn{2}{c}{Lower removed \%}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& Full & Half & Q & R & Q & R & E & P\\
+\midrule
+N. Chile & 26 & 15 & 11 & 19 & 5 & 0 & 22.4 & 19.0\\
+GEOFON & 184 & 95 & 50 & 184 & 2,938 & 456 & 3.2 & 2.9\\
+INSTANCE & 41 & 23 & 14 & 41 & 214 & 107 & 29.5 & 1.9\\
+STEAD & 668 & 336 & 170 & 447 & 19 & 0 & 3.2 & 8.5\\
+Taiwan & 408 & 206 & 105 & 408 & 18,980 & 11,025 & 60.9 & 69.9\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+\smallnote{Q retains a quarter of rare sequences. R spreads the same record count. High pairs refer to the first tree stage. The last columns measure the loss of below-threshold records at Q relative to Full. All counts sum appearances across five refits and therefore repeat some events.}
+
+\callout{paper}{The record-count comparison worked as designed.}{All 25 outer assignments had more high sequences across E and P in R than in Q, with identical high and other record counts per role. In Chile and STEAD, dispersing the records left no high training pairs in that encoder stage.}
+
+\sub{Why this is a sensitivity test}
+Record matching can also change the number of stations per event, the distribution just below the cutoff and the weights of individual examples. Taiwan's near-high training weight share differed by as much as 3.871 percentage points. Removing entire sequences in Taiwan also removed most of the lower recordings.
+
+For affordability and comparability, every budget uses a smaller MAE tree with 192 trees and depth six on the three encoders. The scarce runs compare to this full-budget control. There is one nested training draw per role. The exercise cannot establish a causal exchange rate between visits and events.
+
+\source{\doclink{wave-controls}{Frozen allocation} \quad / \quad \doclink{wave-exposure}{Actual exposure} \quad / \quad \csvlink{composition}{Training counts} \quad / \quad \csvlink{overlap}{High station pairs}}
+
+\newpage
+
+\pdfbookmark[0]{Did scarcity help?}{section12}
+
+\sect{11\quad / \quad EXPERIMENT 5}{Did pairing help more under scarcity?}
+\smallnote{Percent reduction in high MAE from pairing, relative to each control. Positive values favor pairing. Q and R give the same-record-count comparison. All four columns per control use the same pilot tree specification.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{vs.\ ordinary}&\multicolumn{4}{c}{vs.\ shuffled}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Catalogue & s & Full & Half & Q & R & Full & Half & Q & R\\
+\midrule
+N. Chile & 1 & -4.7 & -3.8 & -2.3 & -6.0 & +3.0 & +0.1 & +0.3 & +1.4\\
+ & 3 & -21.9 & -19.1 & -29.8 & -14.6 & +0.3 & +1.6 & -0.2 & +2.6\\
+ & 5 & -13.1 & -15.2 & -9.6 & -11.9 & -5.7 & -2.2 & -1.9 & +2.3\\
+\addlinespace[4pt]
+GEOFON & 1 & +0.7 & +0.1 & +0.5 & -2.6e-2 & -4.2e-2 & +0.3 & +0.5 & +2.3e-2\\
+ & 3 & +1.3 & +0.5 & +0.7 & +0.2 & +0.3 & -0.8 & -0.6 & -0.2\\
+ & 5 & +1.0 & +0.4 & -3.7e-2 & +0.4 & +0.7 & +0.2 & -0.3 & -0.3\\
+\addlinespace[4pt]
+INSTANCE & 1 & -1.4 & -2.0 & -2.6 & -2.1 & +0.2 & +1.1 & -2.2 & +0.2\\
+ & 3 & +0.5 & -3.4 & -1.0 & -4.7 & -3.8e-2 & +0.9 & +0.1 & -0.4\\
+ & 5 & -2.0 & -1.7 & -2.6 & -4.1 & -2.0 & -2.5 & -0.5 & -1.6\\
+\addlinespace[4pt]
+STEAD & 1 & -4.5 & -2.8 & -2.6 & -3.6 & -1.1 & +0.8 & +1.5 & -4.1e-2\\
+ & 3 & -1.3 & -3.0 & -2.3 & -4.0 & +2.0 & +1.9 & +3.4 & +3.0\\
+ & 5 & -4.4 & -7.3 & -2.9 & -4.0 & +1.9 & +0.3 & +2.3 & +0.4\\
+\addlinespace[4pt]
+Taiwan & 1 & +0.7 & +0.9 & +0.9 & +0.6 & +0.2 & +0.2 & +0.4 & +0.3\\
+ & 3 & +1.8 & +1.9 & +1.8 & +0.9 & +0.2 & +0.6 & +0.1 & +0.3\\
+ & 5 & +1.6 & +2.0 & +1.7 & +1.4 & +0.2 & +0.5 & +0.3 & +0.5\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\sub{What counted as evidence}
+The gain had to rise or stay level at each thinning step against both controls (2/15), grow by at least two percentage points from Full to Q against both (1/15), and retain the two MAE signs against both at Q (2/15). These conditions must hold in the same case.
+
+\callout{paler}{0/15 met all three conditions.}{We required nine cases across four catalogues. At least six of those cases had to show positive lower endpoints for both changes from Full to Q. At least six had to match or exceed both gains at R, where more rare sequences were available.}
+
+\textbf{A larger relative gain can still be a loss.} Only Northern Chile at 5 seconds cleared both two-point increases. At Q, paired high MAE there remained 9.58\% higher than ordinary and 1.95\% higher than shuffled.
+
+Only Taiwan at 1 and 3 seconds passed both controls at Q. Neither met the growth requirement. This sample offers no evidence that more views can compensate for missing independent rare events under the registered test.
+
+\source{\doclink{wave-a}{Paired changes, intervals and decisions} \quad / \quad \csvlink{a_cells}{Per-case flags} \quad / \quad \doclink{wave-inference}{Growth definition}}
+
+\newpage
+
+\pdfbookmark[0]{Prespecified slope fallback}{section13}
+
+\sect{12\quad / \quad THE ONE FALLBACK}{Does the slope restriction matter?}
+A temporal network fits three ordered quantiles from one prefix. It uses the network shape and training budget on page 6, with no peer loss. It trains on two parts of E at a time and predicts the third. Append the three quantiles and the amplitude slope to F, then fit the same trees. For centered log amplitude $a$ and shape and station context $z$ at a given time,
+\[
+ \widehat m=b(z)+\beta(z)a,\qquad
+ \beta_{+}=2\,\mathrm{sigmoid}(t(z)),\qquad \beta_\pm=2\tanh(t(z)).
+\]
+\smallnote{The direct median is increasing in $a$ for fixed $z$ in the positive model. The final trees have no such restriction. Both slopes start at one. Their derivatives with respect to $t$ start at 0.5 and 1.5, so optimization also differs.}
+
+\sub{Positive D versus signed D}
+\smallnote{Each entry gives overall / high MAE. The overall difference is positive minus signed, with smaller values better. High gain uses signed as the reference, with larger values better. Stable requires both signs after every omission.}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{2.7pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+
+Catalogue & s & Signed & Positive & Overall $\Delta$ & Gain \% & Pass & Stable\\
+\midrule
+N. Chile & 1 & 0.233 / 1.438 & 0.233 / 1.441 & -0.00012 & -0.168 & \vloss{no} & \vloss{no}\\
+ & 3 & 0.192 / 0.886 & 0.192 / 0.888 & -0.00012 & -0.298 & \vloss{no} & \vloss{no}\\
+ & 5 & 0.178 / 0.989 & 0.178 / 1.002 & +0.00002 & -1.266 & \vloss{no} & \vloss{no}\\
+\addlinespace[3pt]
+GEOFON & 1 & 0.488 / 1.473 & 0.487 / 1.470 & -0.00108 & +0.147 & \vwin{yes} & \vwin{yes}\\
+ & 3 & 0.416 / 1.155 & 0.415 / 1.155 & -0.00029 & -0.065 & \vloss{no} & \vloss{no}\\
+ & 5 & 0.386 / 0.988 & 0.386 / 0.989 & -0.00003 & -0.102 & \vloss{no} & \vloss{no}\\
+\addlinespace[3pt]
+INSTANCE & 1 & 0.365 / 1.242 & 0.365 / 1.241 & -0.00003 & +0.114 & \vwin{yes} & \vloss{no}\\
+ & 3 & 0.325 / 0.941 & 0.326 / 0.959 & +0.00103 & -1.955 & \vloss{no} & \vloss{no}\\
+ & 5 & 0.300 / 0.832 & 0.301 / 0.823 & +0.00073 & +1.161 & \vloss{no} & \vloss{no}\\
+\addlinespace[3pt]
+STEAD & 1 & 0.286 / 0.859 & 0.286 / 0.862 & +0.00013 & -0.388 & \vloss{no} & \vloss{no}\\
+ & 3 & 0.248 / 0.703 & 0.249 / 0.707 & +0.00053 & -0.475 & \vloss{no} & \vloss{no}\\
+ & 5 & 0.227 / 0.685 & 0.228 / 0.689 & +0.00011 & -0.507 & \vloss{no} & \vloss{no}\\
+\addlinespace[3pt]
+Taiwan & 1 & 0.486 / 0.942 & 0.486 / 0.941 & +0.00028 & +0.090 & \vloss{no} & \vloss{no}\\
+ & 3 & 0.410 / 0.729 & 0.411 / 0.728 & +0.00007 & +0.134 & \vloss{no} & \vloss{no}\\
+ & 5 & 0.384 / 0.673 & 0.384 / 0.673 & +0.00011 & -0.019 & \vloss{no} & \vloss{no}\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\callout{paper}{Two wins, one stable.}{At one second, GEOFON and INSTANCE show high gains of 0.147\% and 0.114\%. Both descriptive 95\% intervals cover zero. Signed beats positive on both criteria six times. Each passes in exactly the same 14 historical cases.}
+
+The signed model produced negative slopes in 75,116 of 15,426,087 entries across fitting, readout and evaluation roles. All 75 fold and time combinations included some. Records recur, so this fraction cannot estimate a deployment rate. Direct medians favor positive on both metrics just once, with no stable win.
+
+\source{\doclink{wave-b-review}{Slope audit} \quad / \quad \doclink{wave-b}{Intervals and controls} \quad / \quad \csvlink{slopes}{Signed counts} \quad / \quad \repolink{experiments/wave_network.py}{Model}}
+
+\newpage
+
+\pdfbookmark[0]{Uncertainty and deletion checks}{section14}
+
+\sect{13\quad / \quad SAMPLING UNCERTAINTY}{Which gains depend on the sequence?}
+We resample sequences with replacement within each test fold, pairing the forecasts and holding the fitted models fixed. The same 2,000 draws serve all three deadlines in a catalogue. One Chile draw contains no high records. Joint percentages condition on a nonempty high set.
+
+\sub{Resampled differences against expanded CatBoost MAE}
+\smallnote{Each bracket gives the 2.5th and 97.5th percentiles. Overall is the MAE difference in thousandths of a magnitude unit. Negative favors the candidate. High is the percentage reduction in high MAE. Positive favors the candidate. Joint is the percentage of eligible draws satisfying both signs.}
+\begin{center}\begingroup\footnotesize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Paired A} & \multicolumn{3}{c}{Fallback B}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Catalogue & s & Overall $\Delta$ & High \% & Joint \% & Overall $\Delta$ & High \% & Joint \%\\
+\midrule
+N. Chile & 1 & [-3.4,\,-1.8] & [-7.3,\,+1.2] & 9.9 & [-5.4,\,-3.8] & [-4.3,\,+3.8] & 52.2\\
+ & 3 & [-9.4,\,-6.8] & [-17.3,\,-2.5] & 0.4 & [-14.1,\,-9.8] & [+1.7,\,+17.8] & 98.9\\
+ & 5 & [-16.0,\,-12.0] & [-12.8,\,+5.6] & 20.6 & [-22.4,\,-15.7] & [+8.5,\,+31.1] & 100.0\\
+\addlinespace[3pt]
+GEOFON & 1 & [-6.7,\,-2.7] & [+2.5,\,+5.0] & 100.0 & [-7.3,\,-3.2] & [+2.2,\,+4.1] & 100.0\\
+ & 3 & [-6.0,\,-2.6] & [+3.1,\,+5.2] & 100.0 & [-6.7,\,-2.6] & [+2.0,\,+4.9] & 100.0\\
+ & 5 & [-7.2,\,-2.8] & [+0.9,\,+4.8] & 99.6 & [-7.5,\,-2.4] & [-0.6,\,+3.0] & 91.1\\
+\addlinespace[3pt]
+INSTANCE & 1 & [-11.0,\,-9.0] & [-3.6,\,-0.5] & 0.8 & [-15.2,\,-13.3] & [-1.1,\,+4.6] & 86.2\\
+ & 3 & [-19.7,\,-15.1] & [+4.8,\,+14.2] & 100.0 & [-31.6,\,-27.5] & [+11.4,\,+23.7] & 100.0\\
+ & 5 & [-21.6,\,-15.5] & [+0.6,\,+10.8] & 98.7 & [-35.9,\,-29.8] & [+11.8,\,+23.4] & 100.0\\
+\addlinespace[3pt]
+STEAD & 1 & [-5.7,\,-4.7] & [-5.2,\,-2.0] & 0.0 & [-8.4,\,-6.6] & [-6.1,\,-1.6] & 0.2\\
+ & 3 & [-11.6,\,-9.5] & [+7.4,\,+12.7] & 100.0 & [-21.1,\,-18.6] & [+8.0,\,+15.5] & 100.0\\
+ & 5 & [-13.0,\,-10.7] & [+7.9,\,+12.1] & 100.0 & [-24.7,\,-21.8] & [+9.1,\,+15.8] & 100.0\\
+\addlinespace[3pt]
+Taiwan & 1 & [-11.0,\,-8.8] & [+0.5,\,+1.3] & 100.0 & [-14.7,\,-10.0] & [+0.8,\,+1.5] & 100.0\\
+ & 3 & [-15.3,\,-12.4] & [+2.6,\,+4.1] & 100.0 & [-22.1,\,-16.3] & [+3.8,\,+5.3] & 100.0\\
+ & 5 & [-19.1,\,-15.0] & [+2.5,\,+4.2] & 100.0 & [-26.7,\,-19.9] & [+5.0,\,+7.3] & 100.0\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\sub{What changes if we remove a sequence?}
+For each comparison, drop each observed sequence once and recompute both signs. A retains all ten historical passes. B retains twelve of fourteen. Northern Chile and INSTANCE each lose their one-second pass under at least one omission. On STEAD at one second, even the most favorable omission leaves B's high MAE about 0.0292 worse than the tree's.
+
+\callout{paler}{Omission stability and sampling uncertainty differ.}{For GEOFON at five seconds, B keeps its win under every omission. The resampled high gain still crosses zero because multiple sequences can change weight together.}
+
+These summaries describe the observed earthquakes and fixed fits. They omit model refitting, selection across earlier experiments, future distribution shifts and dependence across nominal sequences. They cannot give a simultaneous guarantee for all 15 cases.
+
+\source{\doclink{wave-inference}{Estimator} \quad / \quad \doclink{wave-resample-check}{Independent check} \quad / \quad \csvlink{resample_a}{A} \quad / \quad \csvlink{resample_b}{B} \quad / \quad \doclink{wave-b}{Paired changes}}
+
+\newpage
+
+\pdfbookmark[0]{Misses and false crossings}{section15}
+
+\sect{14\quad / \quad THRESHOLD CONSEQUENCES}{Smaller errors can hide more misses}
+A magnitude estimate can move closer to a high true value while remaining below the threshold. An estimate just above the threshold can also fall below it. MAE measures distance and gives no special weight to crossing a cutoff.
+
+\smallnote{A miss is a true high recording assigned a magnitude below the cutoff. A false crossing is a lower recording assigned a magnitude at or above it. High gives the number of eligible high recordings. Cutoffs and full sample sizes are on page 4. Tree is the expanded MAE model. Smaller counts are better.}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Misses} & \multicolumn{3}{c}{False crossings}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Catalogue & s & High & Tree & A & B & Tree & A & B\\
+\midrule
+N. Chile & 1 & 103 & 90 & 99 & 96 & 10 & 6 & 5\\
+ & 3 & 103 & 72 & 86 & 73 & 20 & 5 & 8\\
+ & 5 & 103 & 91 & 99 & 89 & 8 & 1 & 8\\
+\addlinespace[3pt]
+GEOFON & 1 & 562 & 560 & 553 & 553 & 2 & 3 & 4\\
+ & 3 & 562 & 542 & 545 & 552 & 14 & 15 & 15\\
+ & 5 & 562 & 506 & 507 & 512 & 24 & 20 & 20\\
+\addlinespace[3pt]
+INSTANCE & 1 & 1,757 & 1,581 & 1,666 & 1,696 & 182 & 64 & 47\\
+ & 3 & 1,757 & 1,562 & 1,586 & 1,587 & 150 & 88 & 90\\
+ & 5 & 1,757 & 1,453 & 1,512 & 1,457 & 176 & 123 & 127\\
+\addlinespace[3pt]
+STEAD & 1 & 1,676 & 1,403 & 1,425 & 1,494 & 149 & 104 & 74\\
+ & 3 & 1,676 & 1,315 & 1,260 & 1,328 & 217 & 134 & 119\\
+ & 5 & 1,676 & 1,349 & 1,273 & 1,332 & 240 & 131 & 92\\
+\addlinespace[3pt]
+Taiwan & 1 & 82,763 & 58,464 & 58,590 & 57,221 & 17,095 & 14,881 & 16,407\\
+ & 3 & 82,763 & 48,672 & 46,994 & 45,485 & 16,658 & 15,655 & 17,001\\
+ & 5 & 82,763 & 46,838 & 45,079 & 42,848 & 16,153 & 14,779 & 16,487\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\callout{paler}{STEAD at one second.}{B corrects 34 misses and creates 125, for a net increase of 91. Of 1,676 high recordings, only 182 now cross the threshold. The number of false crossings drops by 75.}
+
+\sub{A separate decision about harm}
+A has more misses than the tree in ten cases. B has more misses in nine and more false crossings in four. In INSTANCE at one second, B improves high MAE by 1.50\% and misses 115 more high recordings. In Taiwan at five seconds, B avoids 3,990 misses and generates 334 more false crossings.
+
+Only Northern Chile at five seconds, STEAD at five seconds and Taiwan at one second pass historically for B without increasing either count. The registered screen uses the two MAEs. A warning system would also need criteria for detection, alert timing and the relative costs of mistakes. These counts describe already detected earthquake recordings.
+
+\source{\doclink{wave-a}{All A counts} \quad / \quad \doclink{wave-b}{All B counts} \quad / \quad \csvlink{stress_a}{A transitions} \quad / \quad \csvlink{stress_b}{B transitions}}
+
+\newpage
+
+\pdfbookmark[0]{Sensitivity to sequence weights}{section16}
+
+\sect{15\quad / \quad CHANGING THE OBSERVED MIX}{What protects the overall average?}
+Let $p$ be the observed high fraction. Write $L,H$ for the changes in MAE below and above the cutoff, with equality in the high group. Then $(1-p)L+pH\leq 0$ requires $L\leq -pH/(1-p)$. When large events are scarce, a small improvement on lower records can absorb a large increase on high records.
+
+\smallnote{Against the tree, Better counts high sequences with lower high error, $L$ gives the change on lower records and Limit gives its maximum allowed value. Both are in thousandths. Mix checks all three historical references together, with sequence weights in $[1,1.25]$ and an extra multiplier on the odds of high records.}
+\begin{center}\begingroup\footnotesize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Paired A} & \multicolumn{4}{c}{Fallback B}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Catalogue & s & Better & $L$ & Limit & Mix & Better & $L$ & Limit & Mix\\
+\midrule
+N. Chile & 1 & 3 / 8 & -2.8 & -0.006 & \bad{none} & 4 / 8 & -4.8 & +4.7e-4 & \bad{none}\\
+ & 3 & 2 / 8 & -8.1 & -0.015 & \bad{none} & 6 / 8 & -11.9 & +0.016 & \ok{all}\\
+ & 5 & 3 / 8 & -14.1 & -0.008 & \bad{none} & 8 / 8 & -18.9 & +0.040 & \ok{all}\\
+\addlinespace[3pt]
+GEOFON & 1 & 35 / 46 & -3.8 & +1.045 & \ok{all} & 33 / 46 & -4.5 & +0.885 & \ok{all}\\
+ & 3 & 34 / 46 & -3.4 & +0.915 & \ok{all} & 30 / 46 & -3.9 & +0.765 & \ok{all}\\
+ & 5 & 32 / 46 & -4.5 & +0.549 & \ok{all} & 29 / 46 & -4.7 & +0.245 & \ok{all}\\
+\addlinespace[3pt]
+INSTANCE & 1 & 3 / 11 & -10.0 & -0.044 & \bad{none} & 5 / 11 & -14.2 & +0.029 & \ok{all}\\
+ & 3 & 6 / 11 & -16.8 & +0.163 & \ok{all} & 7 / 11 & -29.0 & +0.304 & \ok{all}\\
+ & 5 & 7 / 11 & -17.9 & +0.081 & \ok{all} & 7 / 11 & -32.2 & +0.258 & \ok{all}\\
+\addlinespace[3pt]
+STEAD & 1 & 188 / 456 & -5.3 & -0.050 & \bad{none} & 162 / 456 & -7.5 & -0.054 & \bad{none}\\
+ & 3 & 274 / 456 & -10.4 & +0.136 & \ok{all} & 264 / 456 & -19.7 & +0.160 & \ok{all}\\
+ & 5 & 295 / 456 & -11.6 & +0.133 & \ok{all} & 280 / 456 & -23.0 & +0.167 & \ok{all}\\
+\addlinespace[3pt]
+Taiwan & 1 & 72 / 103 & -10.2 & +0.639 & \ok{all} & 76 / 103 & -12.5 & +0.825 & \ok{all}\\
+ & 3 & 86 / 103 & -12.8 & +1.881 & \ok{all} & 86 / 103 & -18.1 & +2.633 & \ok{all}\\
+ & 5 & 74 / 103 & -16.1 & +1.833 & \ok{all} & 87 / 103 & -21.6 & +3.324 & \ok{all}\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\smallnote{\ok{All} means both signs hold for every allowed choice of sequence weights and every positive high multiplier. \bad{None} means no multiplier guarantees both signs for all such choices. Intermediate thresholds were possible, though none occurred in this comparison.}
+
+\sub{How the check works}
+For sequence $g$, let $l_g,h_g$ be lower and high sums of paired error changes. For a given multiplier $x>0$, the worst overall numerator is $\sum_g f(l_g+xh_g)$, where $f(t)=t+0.25\max(t,0)$. Each positive term can receive the largest weight. The high sign also requires $\sum_g f(h_g)<0$. We check these conditions separately for each reference.
+
+At $x=1$, all ten A wins and thirteen B wins survive. Chile at one second loses its B win. Equal weighting of events gives a different answer. B passes in twelve cases because Chile's high error and GEOFON's overall error rise at one second, and STEAD still fails. The original quality screen leaves the 14 recording-weighted passes unchanged. These checks cannot represent unseen events or new sensors.
+
+\source{\doclink{wave-stress}{Derivation} \quad / \quad \csvlink{stress_a}{Paired comparisons} \quad / \quad \csvlink{stress_b}{Fallback comparisons} \quad / \quad \doclink{wave-b-review}{Event weights}}
+
+\newpage
+
+\pdfbookmark[0]{Training diagnostics}{section17}
+
+\sect{16\quad / \quad LEARNING WITHIN THE TRAINING DATA}{What can the encoder predict about peers?}
+The training-only check holds out one E partition from both fits. It measures variation of residuals within real earthquakes and how well one recording predicts distances from the other stations. Each event receives equal weight within this comparison.
+\smallnote{Full budget. An event needs three distinct stations for this check. Counts sum appearances over refits. Percentages measure reductions in within-event variance, then error relative to the constant fit for the paired encoder on its two distances and their difference. Larger values are better.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&&&\multicolumn{3}{c}{Variance reduction \%}&\multicolumn{2}{c}{Paired skill \%}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Catalogue & s & Events & Ordinary & Shuffled & Pair & Distances & Signed\\
+\midrule
+N. Chile & 1 & 9,625 & +53.6 & +57.7 & +57.5 & +2.1 & +2.7\\
+ & 3 & 9,625 & +73.1 & +73.7 & +73.9 & +4.3 & +4.3\\
+ & 5 & 9,625 & +75.4 & +73.9 & +73.8 & +5.2 & +5.4\\
+\addlinespace[4pt]
+GEOFON & 1 & 6,147 & +58.5 & +56.5 & +57.8 & +7.9 & +7.9\\
+ & 3 & 6,147 & +54.1 & +54.3 & +55.3 & +8.5 & +8.4\\
+ & 5 & 6,147 & +52.1 & +53.4 & +55.5 & +9.2 & +9.0\\
+\addlinespace[4pt]
+INSTANCE & 1 & 19,708 & +45.0 & +43.7 & +43.1 & +1.8 & +1.4\\
+ & 3 & 19,708 & +59.8 & +57.8 & +57.8 & +6.7 & +5.9\\
+ & 5 & 19,708 & +67.2 & +65.8 & +65.7 & +6.6 & +6.2\\
+\addlinespace[4pt]
+STEAD & 1 & 1,202 & +22.2 & +36.9 & +34.1 & -3.0 & -3.3\\
+ & 3 & 1,202 & +28.6 & +48.2 & +46.4 & -1.3 & -2.2\\
+ & 5 & 1,202 & +36.2 & +53.0 & +51.5 & -1.5 & -1.7\\
+\addlinespace[4pt]
+Taiwan & 1 & 18,166 & +58.9 & +59.5 & +60.1 & +9.3 & +7.7\\
+ & 3 & 18,166 & +61.8 & +63.8 & +64.7 & +13.1 & +10.8\\
+ & 5 & 18,166 & +65.9 & +67.8 & +68.8 & +13.9 & +11.4\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\callout{paper}{A useful auxiliary prediction can leave the final error unchanged.}{Paired correction reduced variance in 15/15 cases. Distance predictions improved on their own training constants in 12/15. Only six cases showed greater variance reduction than both controls. The three negative distance results are in STEAD, including both of D's joint wins over ordinary and shuffled.}
+
+\sub{When are station differences supported?}
+For a model with one free offset per station, differences are identifiable within connected components of the graph that joins stations observing the same training events. At full support the physical graph connects 99.97\% of held station pairs in Chile, 96.90\% in GEOFON, 67.95\% in INSTANCE, 67.69\% in STEAD and 99.50\% in Taiwan.
+
+Our model shares features across stations and may extrapolate beyond this graph. Physical support alone gives no guarantee of accuracy. Each arm also predicts distances built from its own residuals. Its skill relative to its constant cannot rank that arm against another with a different target.
+
+\source{\csvlink{auxiliary}{All budgets and arms} \quad / \quad \doclink{wave-diagnostic-plan}{Definition} \quad / \quad \doclink{wave-stations}{Station checks} \quad / \quad \doclink{wave-theory-peers}{Identifiability}}
+
+\newpage
+
+\pdfbookmark[0]{What the theory establishes}{section18}
+
+\sect{17\quad / \quad WHAT THE THEORY ESTABLISHES}{Can a link change the answer?}
+\callout{paper}{Yes, under explicit assumptions.}{Two learners see the same training values and the same single-station inputs at prediction. Only the learner given the links can meet both expected error requirements in both populations of this constructed example.}
+
+\sub{The value of training information}
+In the \wlink{correspondence}{first technical report}, a station's context predicts the other station's amplitude residual on high training events. Within a single training record the association vanishes. At deployment the same unknown sign controls how context affects the station's own amplitude. We assume this transfer, with no deployment calibration data.
+
+With 32 independent high events in two label blocks and training coefficient $1/4$, a rule using linked differences lowers expected high MAE by about 7.35\% and overall MAE by 0.20\% against the amplitude-only median. With links hidden uniformly within each label, no rule achieves a 5\% high gain without overall harm in both populations.
+
+What the learner keeps matters. With the weaker training coefficient on page 26, full linked records still suffice. Keeping only the contexts and within-event differences discards too much information.
+
+
+\sub{How much evidence can a shuffle leave?}
+The \wlink{hidden-links}{second paper} uses independent pairs with a weak signed association and identical individual marginals. We see indexed lists under a known random matching independent of sign and data. We impose the \doclink{wave-permutation}{stated moment assumptions}.
+
+\enote{1.} Under independent uniform permutations within blocks, each occupied block contributes the first-order strength of one known link. This count has close precedents.
+
+\enote{2.} Cap every assignment of $k$ distinct inputs to distinct outputs at twice its uniform probability. Linked information is the divergence from independent lists if links are known, asymptotic to $n\delta^2/2$ for association strength $\delta$. A fixed fraction below $k\log n$, all admissible laws lose sign evidence. A fixed fraction above, some permit recovery. Exact uniformity on $k$ assignments is a stronger requirement.
+
+\enote{3.} At the transition, an experiment that reveals the sign or returns a blank can asymptotically simulate any admissible law. Reveal rates can differ by sign, so a blank can itself be informative. With $H=\log(n)_k$, laws of log support size at most $H+o(\sqrt H)$ also simulate this experiment.
+
+The earthquake shuffle uses labels and constrained exchanges. These results cannot certify the empirical controls. A \doclink{wave-blocks}{finite example} shows why matching all assignment triples can still hide differences in the information available.
+
+\callout{paper}{Why the distinction matters.}{With 16 rare training recordings, the example on page 25 gives a 2.39\% failure probability from eight pairs when views cancel most noise. With mainly source-like noise the same allocation gives 12.65\%. Sixteen different events give 8.08\% in both settings. The comparison uses known noise components, which have not been established for the five catalogues.}
+
+\source{\doclink{wave-order}{Decision comparison} \quad / \quad \doclink{wave-permutation}{Assignment bounds} \quad / \quad \doclink{wave-boundary}{Transition proof} \quad / \quad \doclink{wave-cycle}{Numerical limitations}}
+
+\newpage
+
+\pdfbookmark[0]{Publication decision}{section19}
+
+\sect{18\quad / \quad RESEARCH POSITION}{What is still worth pursuing?}
+\callout{paler}{No methods submission on this evidence.}{The original goal required every case to pass, ten gains of at least 5\%, and wins over strong controls with the inputs and fitting budgets held fixed. The proposed training signal and the amplitude restriction both missed their tests. Reuse of the five panels also leaves generalization unresolved.}
+
+\sub{Where earlier work overlaps}
+\enote{Learning with extra views.} \citeurl{https://proceedings.mlr.press/v37/wangb15.html}{Wang et al.\ (ICML 2015)} already study multiple views at training and one at prediction. \citeurl{https://www.alphaxiv.org/abs/2611.seisloc-fm-single-station-seismic-sensing}{SeisLoc-FM} reports training on other stations of the same earthquake and testing with one trace at different label budgets. Its tasks concern location and arrival. We treat this posting as a preprint.
+
+\enote{Estimating magnitude.} \citeurl{https://doi.org/10.1093/gji/ggz416}{M\"unchmeyer et al.} trained trees on single-station features with a network-derived magnitude in Northern Chile. \citeurl{https://doi.org/10.1093/gji/ggad187}{SeismAmp} uses network-derived site targets. The \citeurl{https://doi.org/10.1785/0120250071}{SymAE family} separates shared and receiver-specific variation. Their inputs and targets differ. None of their published scores supplies a matched comparison here.
+
+\enote{Feature design.} \citeurl{https://doi.org/10.1029/2023JB026575}{E3WS} uses related time, energy and polarization features with trees. The earlier project already explored amplitude response. Within-event centering removes a group intercept, and the sum of the two peer distances has an existing ensemble-score identity. These facts narrow what a methods claim could cover.
+
+\sub{A finite research decision}
+\textbf{Stop these two models.} The useful empirical result is a stronger historical benchmark at three and five seconds, with explicit one-second and threshold failures. Preserve it for future comparison. Keep the reserved Chile outcomes closed.
+
+\textbf{Allow one independent theory review.} Ask whether the comparison of whole statistical experiments on page 18 follows from existing results on broken samples, critical detection or channel resolvability. Check both the uniform bound with reused endpoints and the reverse construction. A proof gap or direct implication ends that claim. Even a sound result needs a separate novelty assessment.
+
+\textbf{Require new evidence for a new empirical claim.} Before testing a different mechanism, verify independent rare-event counts and matched inputs without seeing outcomes. A fresh, dated seismic split and unrelated grouped domains would then need one locked study with adequate power. No such run is planned in this study.
+
+\source{\doclink{wave-priority}{Prior art} \quad / \quad \doclink{wave-shape}{Feature overlap} \quad / \quad \doclink{wave-boundary}{Theory precedents} \quad / \quad \doclink{wave-prospective}{Future feasibility}}
+
+\newpage
+
+\pdfbookmark[0]{Reproducibility}{section20}
+
+\sect{19\quad / \quad AUDIT RECORD}{Can the numbers be checked?}
+The design and the five-test amendment preceded the new fits. Forecast digests bound each complete panel before its error calculation. The \doclink{wave-reproduce}{reproduction guide} describes the CPU environment, controls, earlier file identities and archived predictions.
+
+\sub{A timing exception}
+The 12-hour window ran from 26 December at 13:54:17 UTC to 27 December at 01:54:17 UTC (07:24:17 IST). The paired study finished. B had 199 of 200 jobs recorded, including all 50 encoder jobs. The original reporting deadline was missed.
+
+After the instruction to continue, only the signed INSTANCE readout at five seconds for outer fold 4 (zero-based) was completed. Its settings were byte-identical to the original ones. The last job finished at 05:35:19 UTC and the B ledger was sealed at 05:35:36 UTC, before scoring. No further candidate was fitted. Both the deadline and the late completion remain on record.
+
+\sub{Independent calculations on the same data}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{2.7pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+
+Quantity & A & B\\
+\midrule
+Saved states checked & 8,185 & 750\\
+Learned feature entries replayed & 2,093,733,333 & 123,408,696\\
+New forecast entries replayed & 456,285,707 & 116,477,910\\
+Reused forecast entries & 21,273,724 & 0\\
+Method and case scores & 1,110 & 615\\
+Paired comparisons & 1,290 & 855\\
+Scarcity contrasts & 150 & 0\\
+Single-sequence omissions checked & 45,053,508 & 29,861,046\\
+Interval checks & 5,760 & 3,420\\
+Changed decision signs & 0 & 0\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+The replay reloads saved models and checks newly computed forecast arrays byte for byte. Separate arithmetic recomputes the results from the predictions. A numerical test caught an early variable-packet normalization issue. One GEOFON fit was stopped and excluded. Admitted models use a fixed divisor. Two launcher versions were reconciled against archived identities. The guide details both changes.
+
+\callout{paper}{What is public?}{The public code checks decisions, forecast ledger identities and aggregate arithmetic. Run \texttt{python3 -B -S experiments/wave\_public.py B} from the study folder. The offline ZIP also checks its manifest. Rebuilding individual forecasts requires private authorized recordings, model states and assignments. No replay creates a new test.}
+
+\smallnote{Pre-score releases\quad A \href{https://github.com/AyushGupta05/Earthquake/commit/038ebeaa033cc10144dcc3554c60ab989f72c6c0}{038ebeaa} \quad B \href{https://github.com/AyushGupta05/Earthquake/commit/5e597eb05ded76f0e0de015fadfbc93a8eff93e9}{5e597eb0}. \quad \doclink{wave-decision}{Full digests and verification commands}.}
+
+\source{\doclink{wave-completion}{Timeline} \quad / \quad \doclink{wave-public}{Checks} \quad / \quad \csvlink{replay_a}{A replay} \quad / \quad \csvlink{replay_b}{B replay} \quad / \quad \doclink{wave-resample-check}{Resampling}}
+
+\newpage
+
+\pdfbookmark[0]{A1 - All eligible controls}{section21}
+
+\sect{A1\quad / \quad APPENDIX}{How the controls performed}
+\smallnote{Every count uses 15 cases. Overall, Joint, 5\% and Stable use all three historical references. Overall checks only overall MAE. Tree checks both signs against expanded CatBoost MAE alone. Joint checks both signs together against all three. Stable adds all individual sequence omissions. The three time counts split Joint by deadline. Miss counts cases with more high misses than the tree. Held requires Joint and no increase in either threshold mistake relative to the tree.}
+
+\sub{A\quad Training with peers}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{2.1pt}\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+
+Forecast & Overall & Tree & Joint & 5\% & Stable & 1 / 3 / 5 s & Miss & Held\\
+\midrule
+Fixed F, D & 15 & 12 & 12 & 6 & 11 & 2 / 5 / 5 & 6 & 8\\
+Fixed F, MAE & 12 & 10 & 8 & 5 & 8 & 1 / 3 / 4 & 4 & 7\\
+Original X, D & 14 & 8 & 7 & 1 & 5 & 2 / 3 / 2 & 8 & 4\\
+Center, D & 15 & 10 & 10 & 4 & 10 & 2 / 4 / 4 & 10 & 5\\
+Ordinary, D & 15 & 13 & 13 & 5 & 11 & 3 / 5 / 5 & 8 & 6\\
+\ok{Paired, D} & 15 & 10 & 10 & 4 & 10 & 2 / 4 / 4 & 10 & 4\\
+Paired, MAE & 12 & 7 & 6 & 2 & 6 & 1 / 2 / 3 & 9 & 2\\
+Shuffled, D & 15 & 10 & 10 & 4 & 9 & 2 / 4 / 4 & 10 & 4\\
+Paired neural median & 0 & 0 & 0 & 0 & 0 & 0 / 0 / 0 & 10 & 0\\
+Paired neural probe & 0 & 2 & 0 & 0 & 0 & 0 / 0 / 0 & 11 & 0\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\sub{B\quad Amplitude response}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{2.1pt}\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+
+Forecast & Overall & Tree & Joint & 5\% & Stable & 1 / 3 / 5 s & Miss & Held\\
+\midrule
+Positive, C & 15 & 12 & 12 & 6 & 10 & 3 / 5 / 4 & 10 & 3\\
+\ok{Positive, D} & 15 & 14 & 14 & 7 & 12 & 4 / 5 / 5 & 9 & 3\\
+Positive median & 1 & 1 & 1 & 1 & 0 & 0 / 0 / 1 & 12 & 1\\
+Positive, MAE & 15 & 10 & 10 & 8 & 10 & 2 / 4 / 4 & 8 & 3\\
+Positive, RMSE & 15 & 11 & 11 & 8 & 11 & 1 / 5 / 5 & 10 & 4\\
+Positive, weighted MAE & 12 & 12 & 12 & 10 & 12 & 4 / 4 / 4 & 3 & 2\\
+Signed, D & 15 & 14 & 14 & 7 & 12 & 4 / 5 / 5 & 9 & 3\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\callout{paler}{The same forecast must pass every test.}{The high-weighted tree on positive features has ten material gains. It also worsens overall MAE in GEOFON at three and five seconds and STEAD at one second. Its ten gains cannot be combined with D's fifteen overall improvements.}
+
+Ordinary D passes 13 historical cases and the fixed waveform features with D pass 12. The paired method passes 10, as do shuffled and centered D. Comparing counts alone does not establish a difference between models. The paired tests compare the forecasts on the same recordings. The two designated rows are highlighted.
+
+\source{\csvlink{reference_a}{All 150 A rows} \quad / \quad \csvlink{reference_b}{All 105 B rows} \quad / \quad \doclink{wave-a-review}{A interpretation} \quad / \quad \doclink{wave-b-review}{B interpretation}}
+
+\newpage
+
+\pdfbookmark[1]{A2 - Fixed measurements}{section22}
+
+\sect{A2\quad / \quad APPENDIX}{Isolating the fixed waveform summaries}
+\smallnote{Keep the tree settings and training roles fixed. Refit with 104 measurements added to X. Overall is the change in MAE, with negative values favorable. High gives the percent reduction in high MAE and its middle 95\% over the sequence resamples. Stars mark joint passes surviving every single-sequence omission.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrlrrl@{}}
+\toprule
+&&\multicolumn{3}{c}{One ordinary MAE tree}&\multicolumn{3}{c}{Tree ensemble D}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Catalogue & s & Overall & High \% & Range & Overall & High \% & Range\\
+\midrule
+N. Chile & 1 & -0.0020 & -1.32 & [-7.7, +1.8] & -0.0022 & +0.59 & [-2.2, +3.6]\\
+ & 3 & -0.0076 & +5.48$^{*}$ & [-3.6, +16.4] & -0.0078 & +7.58$^{*}$ & [+0.5, +24.2]\\
+ & 5 & -0.0136 & +7.83$^{*}$ & [-1.2, +19.7] & -0.0138 & +6.73$^{*}$ & [+0.3, +14.5]\\
+\addlinespace[4pt]
+GEOFON & 1 & -0.0011 & -1.69 & [-3.0, -0.6] & -0.0022 & -0.84 & [-2.0, +0.3]\\
+ & 3 & +0.0003 & -1.73 & [-3.2, -0.3] & -0.0012 & -0.18 & [-1.4, +1.1]\\
+ & 5 & -0.0016 & -3.25 & [-4.8, -1.9] & -0.0024 & -1.57 & [-2.9, -0.3]\\
+\addlinespace[4pt]
+INSTANCE & 1 & -0.0036 & +0.64 & [-3.3e-2, +1.4] & -0.0042 & +0.31 & [-0.5, +1.2]\\
+ & 3 & -0.0107 & +10.86$^{*}$ & [+7.2, +14.7] & -0.0097 & +9.96$^{*}$ & [+7.0, +13.3]\\
+ & 5 & -0.0132 & +7.84$^{*}$ & [+3.9, +12.7] & -0.0132 & +8.74$^{*}$ & [+4.5, +14.0]\\
+\addlinespace[4pt]
+STEAD & 1 & -0.0017 & -1.10 & [-2.3, +0.2] & -0.0020 & -0.83 & [-1.7, +0.1]\\
+ & 3 & -0.0067 & +11.07$^{*}$ & [+9.0, +13.2] & -0.0061 & +10.13$^{*}$ & [+8.1, +12.1]\\
+ & 5 & -0.0085 & +11.58$^{*}$ & [+9.6, +13.3] & -0.0080 & +13.17$^{*}$ & [+11.1, +14.9]\\
+\addlinespace[4pt]
+Taiwan & 1 & -0.0046 & +0.83$^{*}$ & [+0.5, +1.1] & -0.0048 & +1.08$^{*}$ & [+0.8, +1.3]\\
+ & 3 & -0.0088 & +2.21$^{*}$ & [+1.8, +2.6] & -0.0088 & +2.34$^{*}$ & [+1.9, +2.8]\\
+ & 5 & -0.0124 & +2.39$^{*}$ & [+1.7, +3.0] & -0.0121 & +2.80$^{*}$ & [+2.2, +3.4]\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\callout{paper}{The same six cases cleared 5\% with either predictor.}{They were the 3- and 5-second windows for Northern Chile, INSTANCE and STEAD. F passed against X in 10/15 with an MAE tree and 11/15 with D. Nine passes survived every omission for each predictor.}
+
+\sub{The limit at one second}
+Only Taiwan retained a joint pass at one second after every deletion with each predictor. At all three deadlines in GEOFON, adding F raised high MAE with both predictors. Together these results caution against treating shape as an invariant improvement across regions.
+
+\sub{Why the baseline matters here too}
+The X controls were refitted once per catalogue and reused elsewhere after identity checks. Comparing F with that tree while also switching to D changes two parts of the model. For example, in GEOFON at 5 seconds F with D beat the archived tree by 1.49\% on high MAE. Holding D fixed, adding F raised high MAE by 1.57\%. Both comparisons use the same recordings.
+
+The two predictors share data and features, and D includes the very same MAE tree. This is a consistency check within the study. These controls were examined after the primary comparison.
+
+\source{\doclink{wave-a-review}{Control analysis} \quad / \quad \doclink{wave-inference}{Resample limits} \quad / \quad \repolink{experiments/wave_features.py}{Feature definitions} \quad / \quad \doclink{wave-protocol}{Frozen protocol}}
+
+\newpage
+
+\pdfbookmark[1]{A3 - Recorded S arrivals}{section23}
+
+\sect{A3\quad / \quad POST-EVALUATION CHECK}{Do gains require a recorded S arrival?}
+Later windows can contain the S wave. Here we examine the unchanged forecasts on records with a positive S delay at or beyond five seconds. No S pick enters the model.
+
+\sub{How many high recordings qualify?}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Catalogue & High & Inside & Unknown & Later & Events & Sequences & Records\\
+\midrule
+N. Chile & 103 & 0 & 103 & 0 & 0 & 0 & 0\\
+GEOFON & 562 & 0 & 556 & 6 & 3 & 3 & 2,372\\
+INSTANCE & 1,757 & 248 & 1,117 & 392 & 31 & 11 & 328,005\\
+STEAD & 1,676 & 45 & 0 & 1,631 & 709 & 451 & 517,194\\
+Taiwan & 82,763 & 1,670 & 21,712 & 59,381 & 314 & 101 & 675,802\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+\smallnote{Inside, Unknown and Later partition the high recordings by S timing relative to the five-second window. Events and Sequences count high units in Later. Records also includes lower magnitudes in Later. Restriction requires ten high records from at least three sequences.}
+
+\sub{Same later-S subset at every deadline}
+\smallnote{All three windows use exactly the same subset with a pick outside the first five seconds. Changes compare F with X on that subset. Negative overall change and positive high gain favor F. Stable keeps the two signs after each single-sequence omission.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrcrrc@{}}
+\toprule
+&&\multicolumn{3}{c}{Single MAE tree}&\multicolumn{3}{c}{Ensemble D}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Catalogue & s & Overall & Gain \% & Stable & Overall & Gain \% & Stable\\
+\midrule
+INSTANCE & 1 & -0.0027 & +1.29 & yes & -0.0027 & +0.46 & no\\
+ & 3 & -0.0062 & +13.56 & yes & -0.0049 & +11.74 & yes\\
+ & 5 & -0.0069 & +8.33 & yes & -0.0061 & +8.38 & yes\\
+STEAD & 1 & -0.0003 & -1.36 & no & -0.0003 & -0.99 & no\\
+ & 3 & -0.0042 & +11.39 & yes & -0.0040 & +10.35 & yes\\
+ & 5 & -0.0039 & +11.71 & yes & -0.0034 & +13.33 & yes\\
+Taiwan & 1 & -0.0047 & +1.56 & yes & -0.0044 & +1.77 & yes\\
+ & 3 & -0.0069 & +2.89 & yes & -0.0064 & +2.97 & yes\\
+ & 5 & -0.0086 & +2.84 & yes & -0.0086 & +3.25 & yes\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\callout{paper}{The gains persist in two catalogues.}{In INSTANCE and STEAD, both readouts gain 8.33--13.56\% at 3 and 5 seconds and improve overall MAE. Taiwan gains less. No assessed case reaches 5\% at one second. The STEAD high error still increases there.}
+
+This check weakens an explanation based solely on including an annotated S arrival. It cannot establish P-only physics. Recorded delays can be wrong and availability varies sharply with site, distance and quality. INSTANCE retains just 392 of 1,757 high recordings across 11 sequences.
+
+\smallnote{E3WS uses seven seconds before P and first estimates magnitude three seconds after P. Its score would require a separate input-matched comparison.}
+
+\source{\doclink{wave-phase}{Subset rules and inside-S results} \quad / \quad \csvlink{phase}{Both errors} \quad / \quad \doclink{wave-shape}{Measurement precedents} \quad / \quad \citeurl{https://doi.org/10.1029/2023JB026575}{E3WS}}
+
+\newpage
+
+\pdfbookmark[1]{A4 - Best-case sequence mix}{section24}
+
+\sect{A4\quad / \quad POST-EVALUATION CHECK}{Could the sequence mix hide a gain?}
+\smallnote{Minimum ratio of largest to smallest sequence weight needed for a protected 2\% high gain against both ordinary and shuffled. Each readout in each case gets its own best possible weights. The last four columns separately bound successes in the 2,000 recorded resamples.}
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Least weight ratio}&\multicolumn{4}{c}{At most this many draws}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Catalogue & s & D & MAE & Direct & Probe & D & MAE & Direct & Probe\\
+\midrule
+N. Chile & 1 & 138.63 & 605.30 & 3.111 & 10.816 & 0 & 0 & 19 & 43\\
+ & 3 & 103.15 & 32.098 & 2.300 & 6.406 & 0 & 0 & 16 & 49\\
+ & 5 & $\infty$ & 221.34 & 2.674 & 1.484 & 0 & 0 & 19 & 560\\
+\addlinespace[4pt]
+GEOFON & 1 & 6.699 & 3.804 & 3.865 & 7.790 & 0 & 0 & 0 & 0\\
+ & 3 & 12.849 & 7.346 & 8.361 & 2.345 & 0 & 0 & 0 & 0\\
+ & 5 & 7.171 & 4.468 & 7.856 & 10.895 & 0 & 0 & 0 & 0\\
+\addlinespace[4pt]
+INSTANCE & 1 & $\infty$ & 67.123 & 4.785 & 17.287 & 0 & 0 & 0 & 0\\
+ & 3 & $\infty$ & 3.913 & 9.906 & 6.197 & 0 & 0 & 0 & 0\\
+ & 5 & 10.317 & 15.006 & 5.877 & 3.063 & 0 & 0 & 0 & 0\\
+\addlinespace[4pt]
+STEAD & 1 & 4.135 & 2.774 & 5.633 & 1.633 & 0 & 0 & 0 & 3\\
+ & 3 & 1.905 & 1.619 & 5.290 & 2.680 & 0 & 3 & 0 & 0\\
+ & 5 & 1.439 & \vwin{1.127} & 4.461 & 1.598 & 26 & 382 & 0 & 5\\
+\addlinespace[4pt]
+Taiwan & 1 & $\infty$ & 1012.49 & 15.475 & 540.10 & 0 & 0 & 0 & 0\\
+ & 3 & 88.105 & 31.301 & 4.263 & 111.63 & 0 & 0 & 0 & 0\\
+ & 5 & 131.18 & 73.370 & 3.948 & 23.729 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+
+\callout{paler}{A favorable 1.25-to-1 range works just once in 60 comparisons.}{With D it never suffices. Four D cases admit no finite ratio ($\infty$). Even the ninth most favorable D case requires a ratio above 103 to one. The D limits persist if overall protection is dropped.}
+
+\sub{Two different ways of varying the sample}
+\textbf{Positive weights.} Every sequence stays in the panel and all its recordings receive the same weight. Within a case, one set of weights must satisfy four inequalities. We checked lower and upper bounds on the best achievable ratio using exact arithmetic. The calculation ignores the extra shuffle and deletion rules and grants access to the observed outcomes.
+
+\textbf{Resampling.} A draw may leave sequences out. Each of the two marginal success counts bounds how many draws could succeed against both controls. The table gives the smaller count. Actual overlap may be zero. Chile has 1,999 draws with any high record, all other catalogues have 2,000. The figures say nothing about unobserved earthquake sequences.
+
+\smallnote{This analysis followed inspection of A. It explains the failure on these fixed predictions and cannot qualify a method. It is separate from the worst-case check on page 16.}
+
+\source{\doclink{wave-favorable}{Formulation and checks} \quad / \quad \csvlink{favorable}{All ratios} \quad / \quad \repolink{experiments/wave_favorable.py}{Solver} \quad / \quad \repolink{experiments/wave_favorable_check.py}{Second calculation}}
+
+\newpage
+
+\pdfbookmark[1]{A5 - How many independent events?}{section25}
+
+\sect{A5\quad / \quad DESIGNING A CONFIRMATION}{When can two views beat two events?}
+\sub{A controlled example with the same record budget}
+Suppose a rare event produces several measurements. Each has private variance $\sigma^2$ and two shared disturbances. A common offset with variance $\nu^2$ cancels when we difference two views with opposite signal responses. A source-like error with variance $\tau^2$ follows the same signs as the signal and cannot be canceled. Normalize the three variances to sum to one.
+
+For the Gaussian sign experiment in the \doclink{wave-theory-proof}{model and proof}, a single high measurement supplies one unit of information. A balanced set of $n$ measurements on a high event supplies
+\[
+  w_n=\frac{n}{\sigma^2+n\tau^2}.
+\]
+With two records, taking a balanced pair beats two independent singletons exactly when $\nu^2>\tau^2$. Even infinitely many views of one event supply at most $1/\tau^2$ units if $\tau^2>0$. These statements assume known opposite responses and independent events.
+
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Known high records & Removable dominates & Equal & Source-like dominates\\
+\midrule
+16 events $\times$ 1 & 8.08\% & 8.08\% & 8.08\%\\
+8 events $\times$ 2 & 2.39\% & 8.08\% & 12.65\%\\
+4 events $\times$ 4 & 5.88\% & 14.84\% & 20.14\%\\
+1 event $\times$ 16 & 19.26\% & 29.29\% & 33.36\%\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+\smallnote{Minimum worst-sign probability over training draws of failing either population target. Here $m=\mu=0.35$, $p=0.01$, $\gamma=0.05$, $\sigma^2=0.20$ and $(\nu^2,\tau^2)$ equal to $(0.65,0.15)$, $(0.40,0.40)$ and $(0.15,0.65)$. Pages 18 and 26 instead average the errors over training. No variances were estimated from earthquakes.}
+
+\sub{An independent check needs more than many records}
+For a new bounded-error study, take independent sequences with at least one high record. Let $D$ be the high absolute error sum of a candidate minus that of its reference. Assume $|D|\le U$ by design. Define the normalized expected margin $g=-\E[D]/U$. The \doclink{wave-feasibility}{planning calculation} shows that at $g=0.05$, even 80\% power in the most favorable case requires at least 57 such iid sequences for one level-0.05 test valid for all laws within this bound. A uniform 80\% guarantee takes 2,471.
+
+\callout{paler}{Five percent has two meanings here.}{A 5\% relative high MAE gain gives $g=0.05$ times the expected baseline loss sum divided by $U$. At exactly 5\% gain the margin to prove a gain \emph{beyond} 5\% is zero. No enrollment target follows from the 57 alone.}
+
+Use a separate outcome custodian, a fixed forecast and an audit of eligible rare sequences before committing to new training. Related events, incomplete links or repeated tuning can invalidate a nominal sample size.
+
+\source{\doclink{wave-theory}{Allocation results} \quad / \quad \csvlink{theory_information}{Numerical example} \quad / \quad \doclink{wave-feasibility}{Testing assumptions} \quad / \quad \doclink{wave-prospective}{Prospective design}}
+
+\newpage
+
+\pdfbookmark[1]{A6 - What centering discards}{section26}
+
+\sect{A6\quad / \quad THE PRICE OF CENTERING}{What can a station difference lose?}
+\callout{paper}{A finite counterexample.}{With 32 rare events and a weaker training signal, a learner can meet both goals by combining station differences with group means that require no links. Neither source alone suffices.}
+
+\sub{An example with two possible populations}
+A rare training event has two stations with independent fair context signs $Z,Z'$. Its amplitude residuals are $u=\theta\beta Z'+\xi$ and $u'=\theta\beta Z+\xi'$, with independent standard Gaussian noises. The unknown sign $\theta$ also determines how the station's own context affects its amplitude at deployment. Assume this transfer is known. The new record is independent given $\theta$.
+
+Fix eight keys of four independent events each, with $\beta^2=1/128$. Labels are constant within keys. Keys and metadata are identical across populations and give no further links. Keep the \doclink{wave-gaussian}{same test law} as on page 18, with 1\% high prevalence. Against the amplitude-only median, both populations require at least 5\% lower expected high MAE and no overall increase.
+
+\begin{center}\smalltab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrc@{}}
+\toprule
+Training information & Limiting strength & At 32 events\\
+\midrule
+Full records, links hidden uniformly within keys & $1/\sqrt8$ & \vloss{fails}\\
+Linked contexts and residual differences & $1/2$ & \vloss{fails}\\
+Differences, contexts and one mean per key & $\sqrt5/4$ & \vwin{passes}\\
+Complete records with links & $1/\sqrt2$ & \vwin{passes}\\
+\bottomrule
+\end{tabular*}\smend
+\end{center}
+\smallnote{An impossibility applies to every rule with the specified information. A pass means at least one rule can meet both targets. Each key mean uses its eight residuals, so it survives any within-key permutation. The middle two observations discard the original residuals after forming their summaries.}
+
+\sub{Why a mean can matter}
+Equal context signs cancel the effect from a difference. Their sum still carries it. For $n$ events and $K$ unequal pairs, the full and difference-only strengths, conditional on the contexts, are
+\[
+  s_{\rm full}=\beta\sqrt{2n},\qquad
+  s_{\rm differences}=\beta\sqrt{2K},\qquad K\sim {\rm Binomial}(n,1/2).
+\]
+As the number of four-event keys grows with $n\beta^2=1/4$, the limiting strength is the mean shift in a unit-variance normal experiment. Both goals are attainable above 0.556 and impossible below 0.555. The last column uses a separate finite calculation.
+
+Keeping $n$ event differences and $r$ linearly independent summaries of the sums gives limiting strength $\sqrt{1+\rho}/2$ when $r/n\to\rho$. Fix the summaries independently of the population, contexts and noise. The critical ratio lies between 0.2321 and 0.236544. Eight means for 32 events give a quarter.
+
+\sub{A separate calculation at finite size}
+An exact enumeration reduces $2^{64}$ context arrangements to 120 energies. The \doclink{wave-centering}{combined rule} meets the overall limit by at least $3.88\cdot10^{-7}$ and the high limit by at least $5.51\cdot10^{-5}$. The impossibilities use separate weighted risk bounds. These margins prove a distinction in this model. The earthquake readout retains raw amplitude features, so this calculation cannot identify the cause of its failure.
+
+\source{\doclink{wave-centering}{Finite proof} \quad / \quad \csvlink{centering}{Certificate} \quad / \quad \repolink{experiments/wave_centering.py}{Arithmetic} \quad / \quad \repolink{tests/test_wave_centering.py}{Numerical checks} \quad / \quad \doclink{wave-blocks}{Hidden links}}
+
+\newpage
+
+\pdfbookmark[1]{A7 - All archived references}{section27}
+
+\sect{A7\quad / \quad APPENDIX}{The full historical comparison}
+\smallnote{For each reference, count the cases in which the designated primary prediction holds overall MAE, lowers high MAE, meets both signs, meets both with a 5\% high gain, and keeps the signs after each individual sequence omission. Each column is out of 15. The first, third and fourth rows constitute the historical screen. Every row here is a separate comparison.}
+\begin{center}\begingroup\small\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Paired A} & \multicolumn{5}{c}{Fallback B}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Reference & All & High & Both & 5\% & Stable & All & High & Both & 5\% & Stable\\
+\midrule
+Expanded CatBoost MAE & 15 & 10 & 10 & 4 & 10 & 15 & 14 & 14 & 7 & 12\\
+Expanded CatBoost RMSE & 14 & 11 & 10 & 8 & 9 & 15 & 12 & 12 & 11 & 11\\
+Original neural mixture & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15\\
+Equal neural pool & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15\\
+\addlinespace[3pt]
+P248 correction & 12 & 8 & 6 & 4 & 5 & 14 & 9 & 8 & 7 & 6\\
+P274 selection & 15 & 3 & 3 & 0 & 3 & 15 & 3 & 3 & 2 & 3\\
+P248 ordinary control & 12 & 14 & 11 & 11 & 11 & 14 & 15 & 14 & 14 & 13\\
+\addlinespace[3pt]
+Neural MAE on X & 13 & 10 & 8 & 6 & 8 & 15 & 10 & 10 & 9 & 10\\
+Neural MSE on X & 14 & 7 & 6 & 4 & 6 & 15 & 9 & 9 & 8 & 8\\
+Neural LDS on X & 15 & 0 & 0 & 0 & 0 & 15 & 0 & 0 & 0 & 0\\
+Neural FDS on X & 15 & 12 & 12 & 10 & 12 & 15 & 12 & 12 & 11 & 12\\
+Neural LDS + FDS on X & 15 & 7 & 7 & 6 & 7 & 15 & 7 & 7 & 5 & 7\\
+Neural Balanced MSE on X & 15 & 1 & 1 & 0 & 0 & 15 & 1 & 1 & 0 & 1\\
+\addlinespace[3pt]
+Plain histogram tree & 15 & 13 & 13 & 12 & 13 & 15 & 13 & 13 & 12 & 12\\
+Histogram tree with LDS & 15 & 4 & 4 & 4 & 4 & 15 & 8 & 8 & 5 & 6\\
+Tree with DenseWeight & 15 & 9 & 9 & 8 & 9 & 15 & 9 & 9 & 9 & 9\\
+Empirical selector & 15 & 8 & 8 & 8 & 8 & 15 & 8 & 8 & 8 & 8\\
+Bonferroni selector & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15\\
+Pareto Testing selector & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15\\
+\addlinespace[3pt]
+MagNet adaptation & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15\\
+AMAG adaptation & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15\\
+CREIME adaptation & 15 & 11 & 11 & 11 & 11 & 15 & 11 & 11 & 11 & 11\\
+\bottomrule
+\end{tabular*}\endgroup\end{center}
+\sub{How to use this table}
+These are archived project predictions on aligned historical recordings. They include different training objectives, label budgets and adaptations of published ideas. They cannot rank the original papers. Some methods trade large high-error reductions for worse overall error, which can make them difficult to beat on both metrics.
+
+Both A and B clear the original neural comparisons in all 15 cases, including the 5\% margin. The stronger MAE tree and the matched controls materially change that conclusion. Complete losses and paired changes are available alongside the protocols.
+
+\source{\doclink{wave-history}{Origin of forecasts} \quad / \quad \doclink{competitor-audit}{Literature} \quad / \quad \repolink{results/decision/tables/earthquake_metrics.csv}{Earlier scores} \quad / \quad \doclink{wave-decision}{Final decision}}
+
+\end{document}

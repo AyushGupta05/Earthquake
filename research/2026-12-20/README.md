@@ -4,6 +4,29 @@ Can a station report a more accurate magnitude for large earthquakes without inc
 
 This directory extends the [original experiments](../../tailrisk/README.md) at commit [fa20323](https://github.com/AyushGupta05/Earthquake/tree/fa20323025f8ff9c94b0fde744bf6b30f0d8f03f). The first deposit records development decisions and working code before inspecting any California prediction errors. The method choices on the original five catalogues are **exploratory**. Earlier protocols were saved locally as the work progressed. A local hash or date does not amount to external preregistration.
 
+## Waveform study · 26–27 December 2026
+
+**[Read the 27-page report (PDF)](artifacts/wave-study.pdf)** · [Decision and verification](docs/wave-decision.md) · [Training with other stations](docs/wave-a.md) · [Single-station fallback](docs/wave-b.md) · [Run the checks](docs/wave-reproduce.md)
+
+**The search ended without a qualifying method.** A pass means lower MAE on true high magnitudes and no increase overall against the expanded CatBoost MAE tree, the neural mixture and the neural pool. Five catalogues at three deadlines give 15 cases.
+
+| Predictor | Passes | Passes with ≥5% high gain | Signs survive each sequence omission |
+|---|---:|---:|---:|
+| Fixed waveform features | 12 | 6 | 11 |
+| Ordinary training | 13 | 5 | 11 |
+| Shuffled training | 10 | 4 | 9 |
+| Paired training A | 10 | 4 | 10 |
+| Positive amplitude slope B | 14 | 7 | 12 |
+| Signed slope control | 14 | 7 | 12 |
+
+All six rows use the same final ensemble. Pairing produced no protected 2% gain over both ordinary and shuffled training. The fallback passed every three- and five-second case. Its one-second error on high STEAD recordings increased 3.83% while overall MAE fell 2.54%. It beat the signed control on both criteria in only two cases. Nine cases had more missed high recordings than the historical tree.
+
+The [five experiments](docs/wave-controls.md) and the [one fallback](docs/wave-protocol.md) are complete. The original reporting deadline passed with 199 of 200 fallback jobs finished. The [late completion](docs/wave-completion.md) used unchanged settings. These are historical results. The reserved Chile evaluation stayed closed.
+
+- [Pairing and scarcity](docs/wave-a-review.md) · [Slope control and threshold harms](docs/wave-b-review.md) · [Closest precedents](docs/wave-priority.md)
+- [When links can help under explicit assumptions (PDF)](artifacts/correspondence.pdf) · [Hidden links and statistical information (PDF)](artifacts/hidden-links.pdf) · [Limits and precedents](docs/wave-boundary.md)
+- [Previous correction study (PDF)](artifacts/earthquake-decision.pdf) · [Why the earlier approach stopped](docs/correction-decision.md)
+
 ## Decision study · 23 December 2026
 
 **[Read the working paper (PDF)](artifacts/decision.pdf)** · [Decision and evidence](docs/decision-report.md) · [Reproduction](docs/decision-release.md) · [Protocol](docs/decision-protocol.md) · [Prior work](docs/decision-related.md)
