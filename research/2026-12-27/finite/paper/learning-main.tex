@@ -33,7 +33,7 @@ Our asymptotic rule also sends information through the flag count.
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
 \fill[mist,rounded corners=2pt] (0,-.16) rectangle (13.7,1.29);
-\foreach \y/\name/\avg/\pos in {2.54/Fixed quota with or without flags/$m^\gamma$/$m^\gamma$,1.82/Variable count without flags/$\log m$/$\log m$,1.1/Variable count with flags/$\log\log m$/$\log m$,.38/Original positions and draws/$\log\log m$/$\log m$}{
+\foreach \y/\name/\avg/\pos in {2.54/Fixed $k$ with or without flags/$m^\gamma$/$m^\gamma$,1.82/Variable count without flags/$\log m$/$\log m$,1.1/Variable count with flags/$\log\log m$/$\log m$,.38/Original positions and draws/$\log\log m$/$\log m$}{
  \node[anchor=west,text=ink,font=\sffamily\small] at (.10,\y) {\name};
  \node[text=sea] at (8.04,\y) {\avg};
  \node[text=rust] at (11.8,\y) {\pos};
@@ -305,11 +305,13 @@ $2^{i-t}\binom{t-1}{i-1}$. Adjacent coefficients again cancel. The
 learner can recover $j$ from the number of flagged pairs. Drop fewer
 than $t$ of them to make the count zero or congruent to $j$ modulo $t$.
 The resulting cost is $O_c(1/m)$ because all secondary weights are at
-most $2/(t-1)$. Appendix~\ref{app:flag} proves the bound. Sending a
-public level separately would avoid dropping any pairs. If the sender
-controlled order, two runs and a boundary could replace the flags.
-Under a private shuffle even a description of the full draw history
-without any alignment to the released slots cannot do that.
+most $2/(t-1)$. Appendix~\ref{app:flag} proves the bound.
+
+\heading{What if every row must be paired?}
+Any binary annotation of a full matching costs order $\log m$ in
+draws. The intact first draw with a bit for unanimity attains the
+same order. A third symbol for ignored pairs recovers the one-extra-draw
+guarantee (Theorem~\ref{th:literal} and discussion).
 
 \heading{How many ones are needed?}
 Let $B$ cap their number. The lower bound allows any meaning for a bit.
@@ -527,37 +529,41 @@ $r\ge m/4$ (Theorem~\ref{th:saturation}). Leave one whole block
 in the two unused lists to save a label. At one draw a single
 label suffices.
 
-\heading{When choosing a classifier.}
-Given two fixed binary classifiers that disagree in both directions,
-select the one with lower error on fresh data. Their errors differ
-by $c/\sqrt m$. The draw thresholds on page one hold if labels
-are balanced or both classifiers predict positive equally often.
-Without either promise both direct costs rise to order $\sqrt m$.
-A plain file suffices by using unused observations to reduce variance.
-For $c=1$ at the fixed $25\%$ target, if the mean loss difference
-on an unrelated pair is at most $\lambda$ in magnitude,
-all three variable costs have order $1+\lambda\sqrt m$
-(Theorem~\ref{th:scale}). At $c=1$ and $m\ge10^6$ even full access with $t\le\sqrt m/500$
-has unrestricted worst-case selection error above $26\%$
-(Theorem~\ref{th:selection}). Strictly nested prediction sets with
-balanced labels need only one draw eventually (Proposition~\ref{prop:nested}).
+\heading{What if the task is choosing a classifier?}
+Take two fixed classifiers with both directions of disagreement
+and risk gap $c/\sqrt m$. Bound the absolute mean loss difference
+on unrelated pairs by $\lambda$. A balanced label or equal rates
+of positive predictions give $\lambda=0$ and the page-one orders.
+At a fixed target between $\Phi(-c/\sqrt2)$ and chance, all
+three flexible formats cost order $1+\lambda\sqrt m$
+(Theorem~\ref{th:scale}). At $c=1$, $m\ge10^6$ and
+$t\le\sqrt m/500$ even direct worst-case selection error exceeds
+$26\%$ with no balance promise. When $\lambda=O(1/\sqrt m)$,
+calibrating with the flag count recovers the one-draw comparison
+at shrinking tolerance (Theorem~\ref{th:localmargin}).
 
-\heading{Three exact checks at $\eta=1/4$.}
-At eight rows and eight draws on this swap design, a binary file
-attains direct error $27.7607\%$. The best unflagged error is
-$28.6832\%$ (Appendix~\ref{app:exactlabels}).
-In the six-row deletion example, a different binary rule at two draws
-gives $31.3794\%$ against $31.3874\%$ for the best unflagged
-selection even given the law (Theorem~\ref{th:erase}).
+If any predictor is allowed, charge its excess over the better
+candidate divided by the gap. The fixed-target order persists if
+the two classifiers agree on any input. For complementary
+classifiers a switch to a constant prediction cuts the worst-case
+cost to order one (Theorem~\ref{th:prediction}).
 
-Now take sixteen rows and eight draws with eight permanent diagonals.
-All eight others appear together with probability $1/3$ independently
-per assignment. The rounded rule in Section 5 gives
-$24.2999\%$ error. Unit voting on those pairs gives $24.3156\%$.
-For that selection, given the law and both arrays the optimum is $23.7513\%$ with flags
-and $23.7911\%$ without. Raw frequencies using all draws win at $23.0818\%$.
-Appendix~\ref{app:checks} includes these calculations and a second
-task with known regression means.
+\heading{If no link is certain.}
+With the same clean target the fixed-target order survives if
+the mean failure probability of some $k$ links is at most
+a sufficiently small multiple of $1/(1+\lambda\sqrt m)$.
+A sufficiently large multiple can make the target impossible
+even given the law. At $m=10^6,c=1$ two laws agree on every
+edge probability, with $.97900075$ on the diagonal. Under
+one, one draw gives selection error below $19.4\%$. Under the
+other, even knowing the law leaves worst-case error above
+$36.4\%$ (Proposition~\ref{prop:sameprob}).
+
+\heading{Raw frequencies can win.}
+At sixteen rows with eight permanent diagonals and the rest
+appearing together with probability $1/3$, take $\eta=1/4$ and
+eight draws. The binary rule gives $24.2999\%$ and raw frequencies
+$23.0818\%$ (Appendix~\ref{app:checks}).
 
 \heading{Limits.}
 Real samplers can be dependent or miscalibrated. Private shuffling

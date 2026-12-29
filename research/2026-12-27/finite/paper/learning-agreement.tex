@@ -238,3 +238,278 @@ and use $1/m=o(m^{-\gamma})$. The lower envelope decreases,
 so it rules out every smaller budget even though adding a draw
 can change eligibility.
 \end{proof}
+
+\subsection{Must the provider be able to discard pairs?}\label{app:literal}
+Keep the entire first assignment. Mark each pair absent in at
+least one later draw. At two draws this is exactly the agreement
+flag. At more draws the following result compares it to
+\emph{every} binary annotation of a full file, even when the
+provider may change the matching.
+
+\begin{theorem}[A lower quota and a binary field]\label{th:literal}
+Take $t\ge2$ and either matching class in the fair sign model.
+Let $E_t$ be the minimax mean error above $R_m^0$ in any of
+the following problems.
+\begin{enumerate}
+\item Release the first draw with the literal flags just defined.
+\item Select an arbitrary matching of size $m$ and attach
+arbitrary binary flags.
+\item Select any matching of size at least
+$(1/2+\beta)m$ with arbitrary binary flags, for a fixed
+$0<\beta\le1/2$.
+\end{enumerate}
+For large $m$ there are positive constants depending only on
+$c$ and, in the third problem, on $\beta$, such that
+\[
+ a_0\,4^{-t}/t^2-C/m\le E_t\le b_0\,4^{-t}/t^2+C/m.
+\]
+For fixed $0<\gamma<1$, the least sufficient count at tolerance $m^{-\gamma}$ is
+$(\gamma/2)\log_2 m-\log_2\log m+O_{c,\gamma,\beta}(1)$.
+Both conclusions transfer to selection with a balanced margin
+and both directions of disagreement as in Appendix~\ref{app:choice}.
+\end{theorem}
+In the first problem a partial draw stays partial. In the other
+two, as in Section~2, the preprocessor can pair free endpoints
+even if they never appear together in a sample. The lower bound
+uses permutations throughout.
+
+\begin{proof}
+Set $r_t=2^{-t}/t$. Use unit weight for unanimous links $A$,
+weight $w=32r_t$ for $t\ge4$ (use $1/5$ otherwise) for the others $B$ in the first
+assignment, and independent uniform jitter on $[-1,1]$.
+To send a complete matching, pair the remaining endpoints
+arbitrarily at weight $w$. They add no negative true weight.
+Take $t\ge4$ for the upper bound, increasing the constant
+for smaller $t$. Write $K=2c\phi(0)$. The unanimous-only
+cost is bounded by \eqref{eq:chord} with coefficient $K$
+since the absolute chord slope is at most $\sqrt2 c\phi(0)$.
+In the normal risk \eqref{eq:normal}, adding $B$ increases
+the squared weight fraction by at most $w^2$ and the
+expected true weight fraction by
+$w m^{-1}\sum_e p_e^2(1-p_e^{t-1})$. The latter uses
+independence of truth, inclusion in the first draw and a miss
+in the remaining draws.
+First increase $v$, then $u$. The first derivative is at most
+$K$ since $\alpha+v\ge1/2$ and $\alpha+u\le1$.
+The derivative in $u$ is at most $-c\phi(1)<-K/4$ by Cauchy--Schwarz and
+$\alpha+v\le1$. Thus mean excess is at most
+\[
+ K w^2+\frac Km\sum_e\left[
+ p_e^t(1/2-p_e)_+-\frac w4 p_e^2(1-p_e^{t-1})
+ \right]+O_c(1/m).
+\]
+For $p\le1/2$,
+$p^{t-2}(1/2-p)/(1-p^{t-1})\le2^{2-t}/(t-1)\le8r_t$
+by maximizing the numerator. The brackets are nonpositive.
+
+\paragraph{Two estimates for an arbitrary binary partition.}
+We prove the third lower bound with permutation assignments,
+including the first two problems on this subclass.
+Call the two label classes $A,B$ from now on. After selection
+reveal $M,S,J$, the pre-shuffle flags and selector coins to
+the decoder. Reveal no correspondence to the output slots
+beyond the displayed flags. Condition on these disclosures and
+the locations of the bits. Let $n_i,s_i$ be the size and number
+of true pairs in class $i$. Take ratios with zero denominator as
+zero. Under equal sign priors the best error given this information
+is uniformly
+\begin{equation}
+ \Phi(-c\sqrt I)+o_c(1),\qquad
+ I=\frac{s_A^2}{m n_A}+\frac{s_B^2}{m n_B}.
+ \label{eq:twoclasses}
+\end{equation}
+Indeed, condition for analysis on both sets of correct slots,
+which are independent uniform subsets within the two classes.
+In the residual matching the two off-diagonal squares contribute
+at most two each to the squared Frobenius norm of the mean, and the
+remaining rectangles including the suffix at most one each
+by the argument of Lemma~\ref{lem:hard}. Replacing the residual
+by independent signs costs $O_c(m^{-1/2})$ in TV.
+
+Mixing back gives an anonymous group experiment as in
+\cite[Theorem 3.1]{anonymous}. The following replacement is
+also covered in TV by \cite[Theorem 1.2]{han}. We give the
+direct calculation in the null norm. Replace a uniform
+$s$-subset within each class of size $n>0$ by independent
+retention with probability $s/n$. The squared $L^2$ cost for
+the density against independent signs is
+\[
+ \sum_{l=2}^n\binom nl\eta^{2l}
+ \left(\frac{(s)_l}{(n)_l}-(s/n)^l\right)^2=O_c(m^{-2}),
+\]
+where the factorials are falling. Indeed the subset products
+are orthogonal, and the difference is at most
+$l(l-1)/(2n)$ by coupling sampling with and without replacement.
+Use $(n/m)^l\le(n/m)^2$ in the exponential series.
+For independent products of means $\theta\eta s_i/n_i$ the
+optimal statistic weights each by
+$\operatorname{atanh}(\eta s_i/n_i)$. Its aligned mean and
+variance are both $c^2 I+O_c(1/m)$. If $I$ stays bounded
+below by a positive constant, Berry--Esseen applies since
+every weight is $O_c(m^{-1/2})$. If $I\to0$ each density
+has centered squared norm at most $e^{c^2 I}-1$.
+Subsequences give the uniform conclusion in \eqref{eq:twoclasses}.
+
+We also need a quantitative estimate when $s_A\ge m/4$.
+The advantage over voting on $A$ alone is then at most
+\[
+ O_c(H/m),\qquad H=1+s_B^2/n_B.
+\]
+Use the comparison in Appendix~\ref{app:margin}, with $T$
+the sum of paired products in $A$ alone. In the comparison
+law only the $s_A$ correct slots in $A$ retain genuine pairs,
+uniformly hidden. Conditional on the locations of these slots,
+average over the locations of correct slots in $B$ \emph{before}
+bounding moments. The residual mean matching matrix has squared
+norm at most $11+s_B^2/n_B$. Indeed the residual classes
+are invariant under separate simultaneous relabelings.
+The diagonal in $A$ is empty and that in $B$ contributes
+$s_B^2/n_B$. Each off-diagonal square contributes at most
+two, and each of at most seven remaining rectangles, including
+the suffix square, at most one.
+By Lemma~\ref{lem:hard} with $3\eta$ the squared residual
+likelihood deviation in $L^2$ is $O_c(H/m)$.
+The fourth moment argument in Appendix~\ref{app:margin}
+thus gives, with the same density differences $D,D_0$,
+\[
+ \sup_j\E_0[|D-D_0|^4\ind_{\{T=j\}}]\le
+          C_c m^{-1/2}(H/m)^2.
+\]
+Here the independent tilted sum on $s_A$ true positions still
+has atom bound $O_c(m^{-1/2})$.
+For $|j|\le\sqrt H$ H\"older gives regret $O_c(\sqrt H/m)$
+per atom. Otherwise use $|D_0|\gtrsim_c |j|/\sqrt m$
+on that atom to get $O_c(H^2/(m|j|^3))$. Summing both
+bounds proves the claim.
+
+\paragraph{An unidentified set of almost unanimous links.}
+Fix small $\epsilon>0$. Among the first $k+a$ rows take
+a uniform hidden $a$-subset where
+$a=4\lfloor\epsilon m r_t/4\rfloor$. The other $k$ rows
+there have certain diagonal links. On the subset use identity
+with probability $p=(t-1)/(2t)$ and each nonzero cyclic shift
+in increasing row order with probability $(1-p)/(a-1)$.
+For $a\ge4$ this is at most $p$. On the remaining
+$m-k-a$ rows use a fresh uniform permutation. Generate every
+assignment independently at this design. For $a=0$ simply omit
+the hidden component.
+
+Disclose the hidden set to the preprocessor if any sample
+moves it. Let $P$ contain the $k$ certain rows and also the
+hidden subset if undisclosed, and put $z=|P|-k$. We have
+$\E z=ap^t$. At an undisclosed history the subset is still
+uniform in $P$. Condition for now on all pilot information,
+including the disclosure and selection but excluding truth
+and the subset when undisclosed.
+Each diagonal in $P$ is then true with probability
+$1-(1-p)z/(k+z)$. Every other edge has probability at most
+$p$, and every edge from the final uniform block at most
+$1/(m-k-a)$.
+
+For class $i$ write $x_i$ for the number of diagonals of $P$
+missing from it, and $y_i$ for its number of edges from
+rows of the uniform block. An edge crossing outside a block
+has probability zero. Put $v_i=(n_i-k)/m$, $u_i=(s_i-k)/m$.
+By summing expected contributions,
+\[
+ m\E[v_i/2-u_i\mid\text{pilot}]
+ \ge (1/2-p)z+
+ \left(\tfrac12-\frac{(1-p)z}{k+z}\right)x_i+y_i/4
+ \ge z/(2t)+(x_i+y_i)/4.
+\]
+Here the first two terms combine $k/2$ with the costs of
+the $k+z-x_i$ retained diagonals of $P$. All other contributions
+are nonnegative.
+
+\paragraph{Near a useful partition.}
+Fix small $\delta>0$ depending only on $c,\beta$.
+If some class satisfies $x_i+y_i\le\delta m$, call it $A$
+and put $h=x_A+y_A$. We have $s_A\ge k-x_A\ge m/4$,
+$|v_A|,|u_A|\le(h+a)/m$, and $n_B\ge\beta m/2$ for
+sufficiently small $\delta,\epsilon$ and large $m$.
+The last bound uses $n_A\le k+a+y_A$.
+Also $s_B\le x_A+a+F$, where $F$ counts correct selections
+in the uniform block. Conditional on the pilot $\E F\le1$,
+$F^2\le mF$. Thus $\E[H/m\mid\text{pilot}]$ is at most
+$C_\beta((h+a)^2/m^2+1/m)$.
+
+Apply the quantitative regret estimate and the majority
+approximation in Appendix~\ref{app:margin}. Taylor expansion
+of \eqref{eq:normal} for $A$ at $(0,0)$ has linear term
+$c\phi(c\sqrt\alpha)(v_A/2-u_A)/\sqrt\alpha$.
+Consequently even the best conditional error exceeds $R_m^0$
+by at least
+\[
+ d_c(z/t+h)/m-C_{c,\beta}((h+a)^2/m^2+1/m)
+ \ \ge\ d_c z/(tm)-C'_{c,\beta}((a/m)^2+1/m),
+\]
+taking $\delta$ small enough to absorb the $h^2$ term.
+
+\paragraph{Other partitions.}
+If both $x_i+y_i>\delta m$, conditional error is uniformly
+above $R_m^0$ by a fixed positive amount for sufficiently small
+$\epsilon$ and sufficiently large $m$. To see this, first work
+on $F\le\sqrt m$, whose complement has conditional probability
+at most $1/\sqrt m$. Suppose no uniform gap below $1/2$
+in $I$ were possible as $\epsilon\downarrow0$, $m\to\infty$.
+Pass to a sequence with all normalized counts convergent.
+The total limiting true fraction is at most $1/2$, since
+$s_A+s_B\le k+a+F$. Each term of $I$ is bounded by $s_i/m$
+and is continuous even at zero limiting size because
+$s_i\le n_i$. Equality would require total true fraction
+$1/2$ and every class of positive limiting size to be
+entirely correct or entirely wrong in the limit.
+As the total size fraction is at least $1/2+\beta$, one
+class must be pure correct of size fraction $1/2$.
+But $s_i\le k+z-x_i+a+F$ and $y_i\le n_i-s_i+F$,
+forcing $(x_i+y_i)/m\to0$ in that class, a contradiction.
+Apply \eqref{eq:twoclasses} and average over truth. Reducing
+$\epsilon$ further ensures the last lower bound in the
+near case holds here as well, since $z\le a$.
+
+Finally average over the pilot. Since $p^t\ge2^{-t}/4$,
+mean excess is at least
+\[
+       d_c(a/m)r_t/4-C'_{c,\beta}((a/m)^2+1/m).
+\]
+Choose $\epsilon$ sufficiently small and absorb rounding into
+$O_{c,\beta}(1/m)$. Substitution of the claimed threshold
+plus or minus a large constant proves the count for
+$0<\gamma<1$. At one draw even direct access fails eventually
+by Theorem~\ref{th:few}. The product identity in
+Appendix~\ref{app:choice} transfers the upper bounds to
+selection error with a balanced margin. The fair subclass
+gives the lower bounds.
+\end{proof}
+
+\paragraph{One, two or three symbols on a full matching.}
+Without labels the full-file minimax error is
+$\Phi(-c/2)+O_c(1/m)$ at every $t\ge1$. Complete the first
+draw for the upper bound. For necessity take $k$ known
+diagonals and a uniform permutation elsewhere. Even given
+the draws, the expected true count is at most $k+1$.
+Use a tangent at $1/2$ in Appendix~\ref{app:margin} for
+$s/m$ and average. For $s<m/100$ the fixed slack again
+absorbs the weaker TV remainder. Thus one symbol fails at
+shrinking tolerance and two cost order $\log m$ in mean
+error. A third symbol for silence occurs in sensor testing
+\cite{silence}. Here three suffice for the binary variable-file
+upper bound.
+Complete the binary matching by pairing unused endpoints
+uniformly, tagging them with the third symbol. A joint uniform
+shuffle followed by separating off that symbol gives exactly
+the required independent suffix orders. Direct access supplies
+the converse on draw count. This compares meeting the target,
+without asserting that three symbols preserve all information.
+For expected conditional shortfall both the two-symbol and
+three-symbol full files have order $\log m$ at tolerance
+$m^{-\gamma}$. Direct access gives the lower bound by
+Theorem~\ref{th:short}. Mark all unanimous edges, complete
+arbitrarily, and ignore the other pairs for the upper bound
+from Appendix~\ref{app:criterion}. To implement the mean-risk
+upper bounds, \code{literal\_file} in \code{src/few.py} uses the
+intact first draw by default. Its option \code{complete=True}
+marks all filled pairs as secondary too. Use \code{literal\_vote}
+at the same public $t$. Apply \code{complete\_three} to a
+shuffled variable binary file at the provider and
+\code{unpack\_three} before its usual decoder at the recipient.

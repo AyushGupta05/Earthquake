@@ -47,6 +47,8 @@ X. Hu, J. P. Reiter. \href{https://arxiv.org/pdf/2511.12343}{Regression analysis
 P. T. von Hippel. \href{https://arxiv.org/abs/1608.05406}{How many imputations do you need? A two-stage calculation using a quadratic rule}. Preprint version.
 \bibitem{dewa}
 P. Dewasurendra. \href{https://doi.org/10.5281/zenodo.25516982}{Hidden correspondences: The price of learning a direction and its scale}. \href{https://andotheror.github.io/p/hidden-correspondences-the-price-of-learning-a-direction-and-its-scale.html}{Posted manuscript}, December 2026, Theorems 2, 4, 6, 8, Lemma 7 and Appendix D.
+\bibitem{bags}
+P. Dewasurendra. \href{https://doi.org/10.5281/zenodo.25622423}{The sample complexity of learning from label proportions and a sharp threshold at twice the VC dimension}. 2026 preprint, Theorems 1 and 8 and Corollary 5.
 \bibitem{berend}
 D. Berend, A. Kontorovich. \href{https://jmlr.csail.mit.edu/papers/volume16/berend15a/berend15a.pdf}{A finite sample analysis of the naive Bayes classifier}. JMLR 16, 1519--1545, 2015, Theorem 16.
 \bibitem{schmidt}
@@ -109,17 +111,66 @@ T. B. Berrett. \href{https://arxiv.org/pdf/2409.05729v2}{Efficient estimation wi
 Y. Han, J. Niles-Weed. \href{https://arxiv.org/pdf/2408.09341v3}{Approximate independence of permutation mixtures}. 2025 preprint version, Section 4.2.
 \bibitem{busa}
 R. I. Busa-Fekete, T. Dick, C. Gentile, H. Kaplan, T. Koren, U. Stemmer. \href{https://proceedings.mlr.press/v267/busa-fekete25a.html}{Nearly optimal sample complexity for learning with label proportions}. ICML 2025, Theorem 3.1.
+\bibitem{anonymous}
+W.-N. Chen, I.-H. Wang. \href{https://arxiv.org/pdf/1805.03554v2}{Anonymous heterogeneous distributed detection: Optimal decision rules, error exponents, and the price of anonymity}. 2018 preprint, Theorem 3.1.
+\bibitem{silence}
+N. Maleki, A. Vosoughi. \href{https://arxiv.org/pdf/1906.06408}{On bandwidth constrained distributed detection of a deterministic signal in correlated noise}. 2019 preprint.
+\bibitem{cullina}
+D. Cullina, N. Kiyavash, P. Mittal, H. V. Poor. \href{https://arxiv.org/pdf/1809.03553v2}{Partial recovery of Erd\H{o}s--R\'enyi graph alignment via $k$-core alignment}. 2018 preprint, Appendix A.1.
+\bibitem{gabrielli}
+D. Gabrielli, I. G. Minelli. \href{https://arxiv.org/pdf/1403.3855v3}{Stochastic monotonicity from an Eulerian viewpoint}. 2017 version, Theorem 2.1.
+\bibitem{learntest}
+A. N. Angelopoulos, S. Bates, E. J. Cand\`es, M. I. Jordan, L. Lei. \href{https://arxiv.org/pdf/2110.01052v5}{Learn then Test: Calibrating predictive algorithms to achieve risk control}. 2022 version, p.~8.
+\bibitem{kohli}
+P. Kohli, L. Ladick\'y, P. H. S. Torr. \href{https://www.robots.ox.ac.uk/~lubor/ijcv09.pdf}{Robust higher order potentials for enforcing label consistency}. IJCV 2009, Theorem 1.
+\bibitem{riondato}
+M. Riondato, E. Upfal. \href{https://doi.org/10.1145/2629586}{Efficient discovery of association rules and frequent itemsets through sampling with tight performance guarantees}. TKDD 2014, Definition 4.1.
 \bibitem{supplement}
 Companion supplement. \emph{Simulating training files from sampled matchings}. Working draft, 2026. Separate worst-family comparison with the original results and implementation.
 \end{thebibliography}
 \endgroup
 
-\smallskip
+\clearpage
 {\sffamily\large\bfseries\color{ink}Guide to the proofs}\par
-Read N for model selection, M for two draws, A--F for general budgets and L for sampler errors.
+\medskip
+\noindent
+This paper compares the number of assignment draws needed on
+the \emph{same} records. The results depend on what is sent, the
+population of genuine pairs and how the decision is scored.
+The following paths are independent starting points.
+\smallskip
 
-{\small
-\renewcommand{\arraystretch}{1.07}
+\heading{Comparing two classifiers.}
+For a fixed target start with Appendix~\ref{app:scale}.
+At one million rows with $c=1$ the two classifiers differ in
+fresh error by $0.1$ percentage points. A $25\%$ target concerns
+the probability of choosing the worse one. A promise on the
+unrelated-pair mean can bring the number of required draws down
+from a growing number to a constant. Section~\ref{app:choosecode}
+gives sufficient counts and distinguishes them from necessary ones.
+Section~\ref{app:third} explains why a lower bound for choosing
+between two need not apply to a learner that may return a third.
+
+\heading{Checking a finite separation.}
+Read Appendix~\ref{app:few} and use \code{exact\_groups.py}.
+At two draws, retaining a pair and flagging disagreement
+can beat every rule using a plain matching. The $25\%$ target
+was chosen between the proved bounds. The multiple-draw
+asymptotic advantage in Appendix~\ref{app:flag} uses additional
+information encoded by the number of flags.
+
+\heading{Auditing the assumptions.}
+Under the exact model a known assignment law reveals at least
+$k$ true edges. For sampler errors with those certainties intact
+read Appendix~\ref{app:mismatch}. For imperfect certainties,
+Appendix~\ref{app:robust} changes the benchmark. Section~\ref{app:selectionrobust} keeps the original reference
+for classifier choice. Its last example gives two laws for which
+every proposed matching has identical expected linkage $F$-score,
+but even knowing the law gives very different attainable errors.
+\medskip
+
+{\fontsize{9.6pt}{11pt}\selectfont
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}p{.54\linewidth}p{.32\linewidth}r@{}}
 \toprule
 Question & Where to look & Page\\\midrule
@@ -138,6 +189,11 @@ How sharp is the Gaussian comparison? & Appendix~\ref{app:linear}, two error sca
 What can finite overlap summaries miss? & Appendix~\ref{app:orders}, equal moments & \pageref{app:orders}\\
 How accurate must a sampler be? & Appendix~\ref{app:mismatch}, including \ref{app:joint} on TV & \pageref{app:mismatch}\\
 What can a second draw buy? & Appendix~\ref{app:few}, finite thresholds & \pageref{app:few}\\
-When does class balance matter? & Appendix~\ref{app:choice}, model selection & \pageref{app:choice}\\\bottomrule
+Can every pair be retained? & Section~\ref{app:literal}, full files & \pageref{app:literal}\\
+When does class balance matter? & Appendix~\ref{app:choice}, model selection & \pageref{app:choice}\\
+Can a third predictor help? & Section~\ref{app:third}, excess risk & \pageref{app:third}\\
+Can flags correct local imbalance? & Section~\ref{app:calibrated}, calibration & \pageref{app:calibrated}\\
+How much certainty suffices for selection? & Section~\ref{app:selectionrobust}, robust files & \pageref{app:selectionrobust}\\
+Can the service check a vote without outcomes? & Section~\ref{app:voteaudit}, risk audit & \pageref{app:voteaudit}\\\bottomrule
 \end{tabular}
 }

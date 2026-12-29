@@ -2,7 +2,7 @@
 
 [Research paper](paper/posterior-draws.pdf) · [Proof sources](paper/posterior.tex) · [Prior work](RELATED.md) · [Simulation supplement](paper/simulation-supplement.pdf) · [Earlier companion](paper/finite-links.pdf) · [Parent study](../README.md)
 
-Can a single file of paired records retain enough evidence for learning? The first eight pages of the [new paper](paper/posterior-draws.pdf) give the main results. Page 10 links to the proofs. The new work is mathematical. The [earlier frozen analysis](PROTOCOL.md) remains a separate study.
+Can a single file of paired records retain enough evidence for learning? The first eight pages of the [new paper](paper/posterior-draws.pdf) give the main results. Page 11 links to the proofs. The new work is mathematical. The [earlier frozen analysis](PROTOCOL.md) remains a separate study.
 
 ## What the new paper proves
 
@@ -16,12 +16,23 @@ One draw gives equal minimax risk under all three variable formats. For any fixe
 
 | What the learner sees | Worst-case number of independent matching draws |
 |---|---|
-| Fixed quota, even with quality flags | Order `m^gamma` |
+| Fixed quota of `ceil(m/2)`, even with flags | Order `m^gamma` |
 | Variable quota with no flags | Order `log m` |
 | Variable quota and the proposed binary field | Order `log log m` |
 | Original positions and every draw | Order `log log m` |
 
 For all sufficiently large `m` the last two thresholds differ by **at most one draw**. They need not have equal risks. The sparse theorem quantifies the extra draws if only some positions can be flagged. Its converse allows arbitrary annotations on those positions. It gives no lower bound on general communication in bits. With eligible reference probabilities at least `1-delta` for fixed `0 < delta <= 0.1`, both of the last two orders become `log m` against the best eligible majority. The paper also treats shrinking error probabilities.
+
+**How much does a bit buy if every row is paired?** In Appendix M.8 a full file with no annotation has limiting minimax error $\Phi(-c/2)$ even with unlimited draws. At tolerance $m^{-\gamma}$ the following comparison uses average error and $0<\gamma<1$.
+
+| Required release | Number of draws |
+|---|---|
+| Every row paired, any one bit per pair | $(\gamma/2)\log_2 m-\log_2\log m+O(1)$ |
+| At least $(1/2+\beta)m$ pairs, any one bit, fixed $0<\beta\le1/2$ | Same count to bounded additive error |
+| First assignment intact, flag every disputed link | Same count to bounded additive error |
+| Every row paired, three symbols | Order $\log\log m$, eventually within one of direct access |
+
+The binary excess is bounded on both sides by constants times $4^{-t}/t^2$ with additive $O(1/m)$ allowances. In the intact rule a partial first draw stays partial. For a complete file one can pair unused endpoints and mark these pairs as secondary. Three symbols can instead mark filler pairs to be ignored, leaving the original variable binary rule intact. This explains what the ability to discard pairs adds. It makes no claim about a shrinking quota gap $\beta$, or about preserving every decision. For conditional shortfall, both full binary and full ternary files cost order $\log m$.
 
 **A restriction on agreement has its own cost.** Suppose every published pair must occur in all but at most one draw. A binary mark indicating one absence then suffices with about `gamma log m / log log m` draws. Even arbitrary annotations on eligible pairs cannot improve that leading term while the unused lists remain independently shuffled. Appendix M bounds signed excess above and below by constant multiples of `t^(-t)` up to additive order `1/m` at `t >= 5` draws. These bounds allow the lower bound to be negative for very large `t`.
 
@@ -38,10 +49,10 @@ Appendix N asks which of two fixed classifiers has lower error on a new, correct
 * If labels are balanced or the two classifiers predict positive equally often in the population, the draw orders in the table, the one-draw overhead and the finite 25% comparison all apply. Neither classifier needs to be correct everywhere. One balanced margin suffices to reproduce the fair-sign product distribution on a single selected matching.
 * Without either promise, the worst-case cost for both criteria rises to order `sqrt(m)` even with direct access. At `c=1` the same square-root order is necessary and sufficient at the fixed 25% target. One plain variable-size file attains this order by using some of the unused values to reduce variance. At `c=1`, `m >= 1,000,000` and `t <= sqrt(m)/500`, even the full-data minimax selection error exceeds **26%**. This is a worst-case statement over unrestricted margins. Some unbalanced laws are easy.
 * At one million rows and `c=1` the two fresh errors are only **0.1 percentage points** apart. The difference between the selection bounds does not imply a one-point gain in predictive accuracy. This comparison concerns choosing between two specified rules.
-* Approximate balance can still help. When the product of the two marginal means in Appendix N is bounded in magnitude by a constant divided by `sqrt(m)`, one plain file needs only order `log m` draws at the shrinking tolerance.
+* When the unrelated mean is bounded by a fixed multiple of `1/sqrt(m)`, all three flexible formats retain their balanced draw orders at shrinking tolerance. The binary rule still comes within one draw of direct access for mean selection error, with a wider integer interval. Appendix N.8 uses the number of marked pairs to estimate how much of the weighted vote comes from wrong links. The cancellation is in expectation over draws.
 * If the positive prediction sets are strictly nested and the classifiers agree somewhere, the same order `sqrt(m)` applies over unrestricted laws. With balanced labels, one draw suffices for large lists. There is no 10,000-row cutoff proved in this case. Two opposite constant classifiers only require the labels.
 
-**Between those cases.** Suppose the absolute expected loss difference on an unrelated feature and label is bounded by $\lambda$. The expectation is over the product of their population marginals. For any fixed error target strictly between $\Phi(-c/\sqrt2)$ and a coin flip, all three variable formats require order $1+\lambda\sqrt m$ draws in the worst case. With asymptotically fewer, even full-data minimax error tends to 50%. For example, at $\lambda=m^{-1/4}$ the order is $m^{1/4}$. This result concerns a fixed target. The table of shrinking tolerances above is a separate comparison.
+**Choosing between the candidates at a fixed target.** Suppose the absolute expected loss difference on an unrelated feature and label is bounded by $\lambda$. The expectation is over the product of their population marginals. For any fixed error target strictly between $\Phi(-c/\sqrt2)$ and a coin flip, fixed half-size files, variable files and direct access require order $1+\lambda\sqrt m$ draws in the worst case. With asymptotically fewer, even full-data minimax error tends to 50%. For example, at $\lambda=m^{-1/4}$ the order is $m^{1/4}$. This result concerns a fixed target. The table of shrinking tolerances above is a separate comparison.
 
 At `c=1`, `m=1,000,000`, the sufficient counts for **25% mean selection error** with one plain file illustrate how the promise matters.
 
@@ -54,6 +65,21 @@ At `c=1`, `m=1,000,000`, the sufficient counts for **25% mean selection error** 
 | No promise beyond binary signs | 1,258 |
 
 The last four entries are upper bounds. With unrestricted margins we have ruled out one and two at this size. The exact minimum in that case remains open. The population bound cannot be validated from the sampled assignments alone.
+
+**Can a different predictor do better?** Appendix N.7 lets the learner return any binary classifier. Measure the average fresh risk in excess of the better candidate, divided by the gap. The resulting quantity can be negative. This matters even in the lower bound for selection. In that example predicting positive everywhere has risk 31.25%, beating both candidates.
+
+* When the two models agree on at least one possible input and disagree in both directions, the fixed-target worst-case order remains $1+\lambda\sqrt m$. A new family makes the better candidate optimal among all classifiers on its support. At `c=1`, `m >= 25,000,000` and `t <= sqrt(m)/2500`, even direct minimax normalized excess exceeds 0.27 without a balance promise.
+* If the candidates are complementary everywhere and have both directions of disagreement, the fixed-target order falls to one. For `c=1` at `m >= 10,000`, **55 plain draws suffice** at target 0.25 without any balance assumption. Use the vote on unanimous pairs, switching to a constant when the total label count is sufficiently imbalanced. For shrinking tolerances a randomized switch recovers the one-extra-draw comparison for average excess. Conditional shortfall still costs order `log m`. These orders and the one-draw comparison survive even if we give no credit for beating both candidates, by applying the calibrated vote before the switch.
+
+### Checking a decision when no links are certain
+
+Appendix N.9 holds the clean reference and a fixed selection target unchanged. Let $D=\lceil 1+\lambda\sqrt m\rceil$. Suppose some unidentified set of $k$ disjoint links has mean absence probability at most $\varepsilon$, and the sample law differs from truth by at most $\delta$ in each edge probability. Draws are iid and independent of truth. The order $D$ persists for sufficiently small $D(\varepsilon+\delta)$. For a sufficiently large product even unlimited samples cannot guarantee the target. We do not know the sharp constant. A separate result clips the cost within each draw. It permits dependent corruption affecting a small expected fraction of whole draws, starting from iid draws and without access to truth or task values. A minimum cut gives a variable plain release for this model.
+
+**Identical link probabilities can give different decisions.** At one million rows, unrestricted margins and `c=1`, two permutation laws have the same edge probabilities. Every diagonal has probability 97.900075%. Both laws have full support and give every matching the same expected linkage F-score. Under one law a plain file based on one draw has selection error below **19.4%**. Under the other, even knowing the law and the two means with both lists available leaves minimax error above **36.4%**. Neither law has any certain links. The comparison relaxes the assumption used in the draw-count table.
+
+**What can a provider check on its own?** Appendix N.10 fixes a matching and a nonnegative weighted vote before looking at fresh draws. For each truth, the same two-point population maximizes error over all eligible populations. Simulate signs from that population on independent assignments from the conditional truth law. The number of errors is exactly binomial. No actual labels or features are used.
+
+At the 25% target take one draw as the file. With **400 additional check draws**, certifying on at most 85 simulated errors has false certification probability below 5%. This passes with probability over 95.03% and below 4 in 100 billion respectively on the two laws. A separate shortcut for full unit votes here uses 96 check draws and allows at most five mismatched files. Choose the check and sample count in advance. Failure to certify is inconclusive. This controls false certification for the fixed rule. It cannot verify the sampler, validate a fitted service, or guarantee error on the actual hidden assignment.
 
 ### What if the samples come from the wrong distribution?
 
@@ -117,9 +143,11 @@ python -B -W error src/verify_mismatch.py
 python -B -W error src/verify_few.py
 python -B -W error src/verify_unanimity.py
 python -B -W error src/verify_choice.py
+python -B -W error src/verify_stable.py
+python -B -W error src/verify_vote_audit.py
 ~~~
 
-Leave assertions enabled. These commands require no trial files or network services. `exact_flags.py` sums all 13,327 selections and 4,096 sign arrays per selection, then computes the two risk polynomials. `exact_release.py` computes the eight-draw vote errors and optimal risks on the same selection. `verify_learning.py` uses ordered ballots to reproduce the paper's histogram calculation, checks both signs, the printed numbers, integer coefficient identities and the tilted prior, and enumerates decoder support. It also checks the flagged rule on all 256 ordered ballot patterns and the 128 level tickets. `verify_labels.py` checks the mean matrices, orbit bounds, full and partial cycle identities, identical marginals with different overlap variances, 1,536 exact coefficient and decision calculations, all 1,024 joint relative probabilities for the five-group construction and the printed normal limits. `verify_sampling.py` exercises 1,792 small matching laws and 7,088 quota cases. `verify_mismatch.py` checks 8,000 draw histograms, 85,400 fixed-quota deficit terms and 43,505 flag counts using exact arithmetic. `exact_joint.py` encloses the critical radius for `c=1` and sums the two-design lower bound using integer likelihoods. `verify_few.py` checks the finite inequalities, 1,414 edge laws, 131,966 quotas, 65 shuffle orbits and 185,760 small group configurations. `verify_unanimity.py` checks the polynomial certificates and 11,462 small matching laws. `exact_groups.py` uses integer convolutions on a common family. `verify_choice.py` checks the product law, variance, posterior histories, two likelihood expansions, 1,836 lattice differences and rational certificates for the finite draw budgets and 26% lower bound. Finite checks can expose errors. The asymptotic results depend on the proofs.
+Leave assertions enabled. These commands require no trial files or network services. `exact_flags.py` sums all 13,327 selections and 4,096 sign arrays per selection, then computes the two risk polynomials. `exact_release.py` computes the eight-draw vote errors and optimal risks on the same selection. `verify_learning.py` uses ordered ballots to reproduce the paper's histogram calculation, checks both signs, the printed numbers, integer coefficient identities and the tilted prior, and enumerates decoder support. It also checks the flagged rule on all 256 ordered ballot patterns and the 128 level tickets. `verify_labels.py` checks the mean matrices, orbit bounds, full and partial cycle identities, identical marginals with different overlap variances, 1,536 exact coefficient and decision calculations, all 1,024 joint relative probabilities for the five-group construction and the printed normal limits. `verify_sampling.py` exercises 1,792 small matching laws and 7,088 quota cases. `verify_mismatch.py` checks 8,000 draw histograms, 85,400 fixed-quota deficit terms and 43,505 flag counts using exact arithmetic. `exact_joint.py` encloses the critical radius for `c=1` and sums the two-design lower bound using integer likelihoods. `verify_few.py` checks the finite inequalities, 1,414 edge laws, 131,966 quotas, 65 shuffle orbits and 185,760 small group configurations. `verify_unanimity.py` checks the polynomial certificates and 11,462 small matching laws. `exact_groups.py` uses integer convolutions on a common family. `verify_choice.py` checks the product law, variance, posterior histories, two likelihood expansions, 1,836 lattice differences and rational certificates for the finite draw budgets and 26% lower bound. `verify_stable.py` checks the same-probability example and clipped-loss estimates. `verify_vote_audit.py` checks 3,060,752 increasing-event derivatives and 2,032 path moments, plus a counterexample outside the signal range, the two audit designs and the intact-file weights. Finite checks can expose errors. The asymptotic results depend on the proofs.
 
 To build the learning paper, [supplement](paper/simulation.tex) and earlier companion, run `tectonic posterior.tex`, `tectonic simulation.tex` and `tectonic main.tex` from [paper](paper). The distributed copies are named `posterior-draws.pdf`, `simulation-supplement.pdf` and `finite-links.pdf`. Dates in PDF metadata can change between builds.
 
@@ -148,6 +176,8 @@ PY
 | Two fixed classifiers, fixed 25% target | For `m >= 10,000`, `c=1` use [choice.py](src/choice.py) with `unanimous_draws(m, max_unrelated)` for the plain count. An exact `Fraction` specifies the bound. Omit it to use only the binary support constraint. Use those draws with `hard_file(..., rule="unanimous")` and `choose_unanimous(file, plus, minus, rng)`. |
 | Two fixed classifiers, unrestricted margins, shrinking tolerance | Use `hard_file(..., rule="unanimous")` with the features on the left and binary labels on the right. Compute both prediction vectors on the entire released left array, in that order. Call [choice.py](src/choice.py) with `choose(file, plus, minus, rng)` for `m >= 8`. A positive sign selects the first classifier. |
 | Two fixed classifiers, balanced margin | Use `choose_agreement(file, plus, minus, t, rng)` with `agreement_file`. Use `t=2` for the finite result. For another matching-based decoder use `disagreement(plus, minus, rng)` to replace the released features by signs. Keep the same shuffled labels, count and flags. |
+| Selection with bounded `sqrt(m)*abs(ab)` | Use uncapped `flagged_file` and `choose_calibrated(file, plus, minus, t, rng, scale=K)`. The mixed vote in Appendix N.8 corrects the average bias using the flag count. |
+| Arbitrary prediction with complementary candidates | Use `predict_complements(file, plus, minus, rng)` on the plain unanimous file for the finite 55-draw guarantee. Supplying `product_threshold=H` instead uses the asymptotic rule. For mean excess with uncapped `flagged_file` use `predict_flagged_complements(file, plus, minus, t, rng, scale=K, product_threshold=H)`. Use `clip_excess=True` in the flagged case for loss clipped at zero. Both functions return a pair indicating a candidate index or a constant label. |
 | Strictly nested positive prediction sets with a point of agreement, balanced labels | Use `hard_file(..., draws[:1], rng, rule="unanimous")` and `choose_nested(file, plus, minus, rng)`. The first classifier's positive set must contain the second's. |
 | Half certain, original positions | [learning.py](src/learning.py) supplies `vote` and `responses`. Supply known centered means for prediction. For rational output use `rational=True`. |
 | Half certain, agreement flag | [few.py](src/few.py) supplies `agreement_file` and `agreement_vote` with public draw count `t`. For the three-draw unflagged comparison use `hard_file` with `rule="unanimous"` and prefix majority with fair ties. |
@@ -159,6 +189,9 @@ PY
 | Inaccurate sampler, binary | Use `near_file` and `near_vote` for the small-error signed result. At or above 1/4 under the per-edge promise use `boundary_file` and `boundary_vote` with the same radius and the public draw count. |
 | Whole-law TV below the sharp threshold | Use `joint_file` with a rational `cutoff` strictly between the radius and the threshold and `joint_vote` in [mismatch.py](src/mismatch.py). The default 0.26 covers 1/4 for every allowed signal. The graph test can take quadratic time in the number of ambiguous retained links per draw. |
 | Whole-law TV at or above the threshold | Pair `endpoint_file` with `endpoint_vote` in [endpoint.py](src/endpoint.py) using the same public `c` and draw count. This is proof code. For accessible sample sizes it uses a graph vote on the first group with an adjustment to make any positive flag count odd. Tests check the second vote using integer counts and an artificial small grid, without materializing huge histories. |
+| Intact first draw or all rows paired | `literal_file` and `literal_vote` in [few.py](src/few.py). The optional `complete=True` supplies filler pairs for a full binary file. Only the no-fill two-draw option has the original finite guarantee for partial assignments. Use `complete_three` and `unpack_three` around a shuffled binary file to mark filler separately. |
+| Selection with imperfect links | Pair `stable_choice` in [stable.py](src/stable.py) with `stable_file` for the minimum cut or `clipped_quota_file` for exhaustive fixed-size examples. Under the iid edgewise promise `quota_file` uses empirical frequencies. |
+| Check a fixed vote | [vote_audit.py](src/vote_audit.py) takes the chosen matching in provider order, fresh assignments, the known gap, and independent coins. Supply exact fractions, integer weights and integer jitter width. `audit_vote` returns a one-sided binomial p-value. The two-draw vote uses weights 5 and 1 with jitter width 5. `audit_repeats` is a separate check at one million rows and gap 1/1000. |
 | Deletion model only | Pair `erasure_file` with `erasure_vote` in [erasure.py](src/erasure.py). Give the decoder the permanent count, correlation magnitude and optional count law. It averages over possible completions. |
 
 Compute predictions on the released features after shuffling. With a two-draw `agreement_file` the analyst can use
@@ -170,6 +203,8 @@ plus = classifier_one.predict(file.left)
 minus = classifier_two.predict(file.left)
 decision = choose_agreement(file, plus, minus, 2, analyst_rng)
 ~~~
+
+The parameters `K` and `H` for the asymptotic rules must be sufficiently large and fixed before observing the data. Appendix N gives existence proofs. The implementation checks the weight bounds used for rounding and adjacent counts. Passing these checks does not certify a finite draw guarantee. Use the finite rules above when a certified budget is needed.
 
 Both predictors return either −1 or +1 per input. The analyst uses independent randomness. The sign +1 chooses the first classifier. The unrestricted rule `choose` needs a plain unanimous file and rejects a flagged one.
 

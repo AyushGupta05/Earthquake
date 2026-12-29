@@ -244,6 +244,109 @@ def vote_differences():
     print("Lattice vote differences", count)
 
 
+def prediction_risks():
+    """All binary rules on the two inputs, including the two constant outputs."""
+    for theta, gu, gv in product(SIGNS, repeat=3):
+        eta = Q(1, 5000)
+        mean = Q(1, 6)
+        law = cells(Q(0), mean, -mean+2*theta*eta)
+
+        def risk(model, u, v):
+            return sum(p for (x, y), p in model.items() if (u if x > 0 else v) != y)
+
+        best = min(risk(law, 1, 1), risk(law, -1, 1))
+        assert best == risk(law, theta, 1)
+        assert risk(law, gu, gv)-best == (
+            eta*(gu != theta)+(mean-theta*eta)*(gv != 1))
+        fair = cells(Q(0), Q(0), theta*eta)
+        excess = risk(fair, gu, gv)-(1-eta)/2
+        assert excess == eta*Q((gu != theta)+(-gv != theta), 2)
+        # Earlier lower-bound family for selection. Both lose to a constant.
+        model = cells(Q(3, 8), Q(3, 8), theta*eta)
+        assert risk(model, 1, 1) == Q(5, 16) < risk(model, theta, -theta)
+        assert risk(model, theta, -theta) == (1-eta)/2
+    print("All deterministic two-point prediction risks verified")
+
+
+def prediction_constants():
+    """Universal inequalities on the finite prediction bounds, Appendix N."""
+    from verify_few import ex, root, risk
+    m, b, eta = 25_000_000, Q(1, 6), Q(1, 5000)
+    H, rho, I = Q("1.26"), Q(".17"), Q("1.07")
+    end = b+2*eta
+    assert end < Q(".168") and 1+end/(1-b-end) < H
+    assert end**2 < rho**2*(1-b*b)
+    for u in (end, -end):
+        assert sum(1/(1+b*y+u*x*y) for x, y in product(SIGNS, repeat=2))/4 < I
+    frac = Q(".499999")
+    assert Q(m-1, 2*m) > frac
+    assert 24*eta/frac < Q(".00961")
+    assert 1-(24-eta)*b/4 < Q(".012")
+    assert 6*(b+10*eta)-1 <= Q(".012")
+    assert 6*(b+10*eta)*(1-frac)/frac < Q("1.013")
+    v = Q(24*3, 2500)
+    assert v == Q(".0288")
+    assert 4*I*(Q(".012")**2+Q("1.013")**2*v/(2*(1-v))) < Q(".257")**2
+    z = Q(".02883")
+    assert rho*(2*H*z/(1-z)+root(2*H/(12499999*(1-z)))[1]) < Q(".013")
+    assert rho*(2*H*z/(1-z)+root(2*H*z/(1-z))[1]) < Q(".06")
+    cost = Q(".013")/(2*Q(".94")**2)
+    for arg in [z, z*z/4]:
+        y = Q("2.72")*I*Q(".168")**2*arg
+        assert 0 < y < 1
+        cost += y/(2*root(1-y)[0])
+    assert cost < Q(".01")
+    tv = (1+3*(Q(".257")+2*cost))/4
+    assert (1-tv)/2 > Q(".271125")
+    # H=5 in the finite label switch. Taylor polynomials bound exp(x) below.
+    rare = 1/ex(Q(25, 2), 28)
+    assert rare/2+1/(2*ex(Q(8), 23)) < Q(".0002")
+    assert rare*Q(3, 2) < Q(".00001")
+    assert Q(1, 544)-2*rare > Q(1, 600)
+    assert risk(Q(1, 2))[1]+Q("1.1")/10000+Q(".0092") < Q(".25")
+    print("Agreement lower bound above 0.271125 and complement upper below 0.25")
+
+
+def bias_cancellation():
+    """Independent polynomial and rounding checks for both binary decoders."""
+    from choice import _level_weights
+    count = 0
+    for K, t in [(1, 9), (1, 16), (1, 31), (2, 64), (3, 127), (5, 256)]:
+        m = t*100+1
+        D = [Q(0)]+[Q(comb(t-1, i-1), 2**(t-i)) for i in range(1, t+1)]
+        G = 384*t*m**3
+        for calibrated in (True, False):
+            w, d = _level_weights(t, m, K, calibrated)
+            assert w[0] == d[0] == d[-1] == 0 and w[-1] == 1
+            if calibrated:
+                assert d[t-2] <= K/D[t-2] < d[t-2]+Q(1, G)
+                if t == 9:
+                    assert w[1] > 0
+            for i in range(1, t+1):
+                assert 0 <= d[i] <= w[i] <= 1
+                if calibrated:
+                    assert D[i]*w[i] == D[i]*d[i]+D[i-1]*d[i-1]
+                    if i < t-2:
+                        r = 4*K*D[i+1]*d[i+1]**2/D[i]
+                        assert d[i] <= r < d[i]+Q(1, G)
+                if i < t:
+                    assert K*D[i+1]*w[i+1]**2 <= D[i]*(w[i]+Q(1, G))
+            for p in map(Q, ("0", ".00001", ".01", ".25", ".50", ".87", ".999", "1")):
+                prob = [D[i]*p**i*(1-p)**(t-i) for i in range(t+1)]
+                assert sum(prob) <= p
+                W = sum(x*y for x, y in zip(w, prob))
+                U = p*W
+                F = (1-p)*W
+                V = (1-p)*sum(x*x*y for x, y in zip(w, prob))
+                assert V-U/K <= p*(D[1]*w[1]**2+Q(1, K*G))
+                if calibrated:
+                    assert F == sum(x*y for x, y in zip(d, prob))
+                else:
+                    assert 0 <= V-U/K-D[1]*w[1]**2*p*(1-p)**t+p**(t+1)/K <= p/(K*G)
+                count += 1
+    print("Rounded binary vote and calibration checks", count)
+
+
 def histories():
     # Each sample chooses zero, one, or two positions of a hidden pool.
     # Check posterior symmetry and each effective contamination marginal.
@@ -280,3 +383,6 @@ if __name__ == "__main__":
     nested_laws()
     balance_scale()
     vote_differences()
+    prediction_risks()
+    prediction_constants()
+    bias_cancellation()
