@@ -1,0 +1,238 @@
+"""Exact checks of Appendix N on finite signs, permutations and histories."""
+from collections import Counter
+from fractions import Fraction as Q
+from itertools import combinations, permutations, product
+from math import comb, factorial, prod
+
+SIGNS = (-1, 1)
+
+
+def cells(a, b, s):
+    return {(x, y): (1+x*a+y*b+x*y*s)/4 for x, y in product(SIGNS, repeat=2)}
+
+
+def vector_law(m, a, b, s, matching):
+    """Joint sign array with matched pair law (a,b,s) and independent singles."""
+    p = cells(a, b, s)
+    assert min(p.values()) >= 0 and sum(p.values()) == 1
+    rows = set(range(m)) - {i for i, _ in matching}
+    cols = set(range(m)) - {j for _, j in matching}
+    for x, y in product(product(SIGNS, repeat=m), repeat=2):
+        mass = prod(p[x[i], y[j]] for i, j in matching)
+        mass *= prod((1+x[i]*a)/2 for i in rows)*prod((1+y[j]*b)/2 for j in cols)
+        yield (x, y), mass
+
+
+def moments():
+    # Every pair of partial truth and release matchings. The overlap counted
+    # by this identity is on both endpoint sets, including crossed links.
+    m = 3
+    family = [list(zip(I, J)) for t in range(m+1)
+              for I in combinations(range(m), t) for J in permutations(range(m), t)]
+    assert len(family) == 34
+    count = 0
+    for a, b in [(Q(0), Q(0)), (Q(0), Q(1, 2)), (Q(-1, 2), Q(0)),
+                 (Q(1, 4), Q(1, 2))]:
+        for s, M in product([Q(-1, 4), Q(1, 4)], family):
+            masses = dict(vector_law(m, a, b, s, M))
+            assert sum(masses.values()) == 1
+            for J in family:
+                observed = sum(mass*prod(x[i]*y[j] for i, j in J)
+                               for (x, y), mass in masses.items())
+                rows, cols = {i for i, _ in J}, {j for _, j in J}
+                d = sum(i in rows and j in cols for i, j in M)
+                assert observed == s**d*(a*b)**(len(J)-d)
+                count += 1
+    print("Endpoint-product moments", count)
+
+
+def variance():
+    count = 0
+    for i, j, k in product(range(-5, 6), repeat=3):
+        a, b, s = Q(i, 5), Q(j, 5), Q(k, 5)
+        P = cells(a, b, s)
+        if min(P.values()) < 0:
+            continue
+        assert sum(abs(P[xy]-q) for xy, q in cells(a, b, a*b).items()) == abs(s-a*b)
+        mean = v = 0
+        for x, y, z in product(SIGNS, repeat=3):
+            p = P[x, y]*(1+a*z)/2
+            val = x*y-b*(x-z)/4
+            mean += p*val
+            v += p*(val-s)**2
+        assert mean == s
+        assert v == 1-s*s/2-3*b*b/8-(a*b-2*s)**2/8
+        count += 1
+    print("Feasible marginal triples", count)
+
+
+def blocks():
+    a = Q(1, 3)
+    cases = 0
+    for m, s in product(range(1, 5), [Q(-1, 4), Q(1, 4)]):
+        null = dict(vector_law(m, a, a, s, []))
+        swap = Counter()
+        for p in permutations(range(m)):
+            swap.update(dict(vector_law(m, a, a, s, list(enumerate(p)))))
+        ratio = (s-a*a)/(1-a*a)
+        chi = sum((value/factorial(m)-null[k])**2/null[k] for k, value in swap.items())
+        assert chi == sum(ratio**(2*j) for j in range(1, m+1))
+
+        P, B = cells(a, a, s), cells(a, a, a*a)
+        D = sum((B[k]-v)**2/v for k, v in P.items())
+        for r in range(1, m+1):
+            F2 = FF = FF2 = 0
+            u = Q(r, m)
+            for pair in product(P, repeat=m):
+                law = prod(P[k] for k in pair)
+                L = [B[k]/P[k] for k in pair]
+                F = sum(prod(c) for c in combinations(L, r))/comb(m, r)
+                H = prod(1+u*(v-1) for v in L)
+                F2 += law*F*F
+                FF += law*F*H
+                FF2 += law*H*H
+            assert F2 <= FF == (1+u*D)**r
+            assert FF2 == (1+u*u*D)**m
+            assert F2-2*FF+FF2 >= 0
+            cases += 1
+    print("Hidden block comparisons", cases)
+
+
+def pool_constant():
+    # All m >= 1,000,000, including odd m. Decimal strings denote rationals.
+    from verify_few import root, risk
+    a = Q(3, 8)
+    p = a*a
+    rho, H, I = Q(".165"), Q("1.57"), Q("1.65")
+    eta, m, frac = Q(".001"), 10**6, Q(".499999")
+    assert (p+eta)/(1-p) < rho and (1-a)**2/(1-2*a-eta) < H
+    assert (1+a)**2/(1+2*a-eta) < H and (1-p)/(1-eta) < H
+    assert (Q(1, 2)-Q(1, 2*m)) > frac
+    assert 13*eta/frac < Q(".02601")
+    assert eta+3*Q(".02601")*(p+eta) < Q(".013")
+    for w in [-eta, Q(".013"), p]:
+        assert (1/(1-2*a+w)+1/(1+2*a+w)+2/(1-w))/4 < I
+    assert 1-(13-eta)*p/2 < Q(".087")
+    assert 13*(p+5*eta)*(1-frac)/(2*frac) < Q(".947")
+    assert 13*(p+5*eta)/2 < 1
+    b = Q(3*13, 500)
+    t2 = I*(Q(".087")**2+Q(".947")**2*b/(2*(1-b)))
+    assert t2 < Q(".275")**2
+
+    def mix(cost):
+        y = Q("2.72")*cost
+        assert 0 <= y < 1
+        return y/(2*root(1-y)[0])
+
+    allowances = list(map(Q, ("0", ".0093", ".0201", ".0326")))
+    for j in (1, 2, 3):
+        z = Q(".02601")*j
+        one = rho*(2*H*z/(1-z)+root(2*H/(m*frac*(1-z)))[1])
+        top = rho*(2*H*z/(1-z)+root(2*H*z/(1-z))[1])
+        assert top < 1
+        D = I*Q(".142")**2
+        error = one/(2*(1-top)**2)+mix(D*z*(1-z))+mix(D*z*z/4)
+        assert error < allowances[j]
+    tv = (1+3*Q(".275")+2*sum(allowances)-allowances[3])/4
+    assert tv == Q(".4791") and (1-tv)/2 > Q(".26")
+    print("All margins: wrong-choice probability above", (1-tv)/2)
+    assert 1-2*risk(Q(1, 2))[1] > Q(".52")
+    assert Q(10, 2000)/p < Q(".036")
+    assert I*Q(".036")/(2*(1-Q(".036"))) < Q(".18")**2
+    assert (1-Q(".38"))/2 > risk(Q(1, 2))[1]
+
+
+def hidden_pool():
+    # Enumerate every location, permutation and array on up to five rows.
+    # Use mild correlation so (H) is applicable even in these tiny dimensions.
+    from verify_few import root
+    a = Q(1, 8)
+    p = a*a
+    count = 0
+    for m in range(2, 6):
+        for s in (Q(0), 2*p):
+            P, B = cells(a, a, s), cells(a, a, p)
+            H, rho = max(B[k]/P[k] for k in B), abs((s-p)/(1-p))
+            for k in range(1, m):
+                actual = Counter()
+                hidden = Counter()
+                for subset in combinations(range(m), k):
+                    rest = [(i, i) for i in range(m) if i not in subset]
+                    hidden.update(dict(vector_law(m, a, a, s, rest)))
+                    for perm in permutations(subset):
+                        links = rest+list(zip(subset, perm))
+                        actual.update(dict(vector_law(m, a, a, s, links)))
+                tv = sum(abs(v-actual[j]/factorial(k)) for j, v in hidden.items())
+                tv /= 2*comb(m, k)
+                A = lambda i: rho*(2*H*k/(m-k)+root(2*i*H/(m-k))[1])
+                assert A(k) < 1 and 0 < tv <= A(1)/(2*(1-A(k))**2)
+                count += 1
+    print("Permutation versus independent replacements", count)
+
+
+def nested_laws():
+    """Unequal margins, balanced labels, zero-draw ambiguity, and pool constants."""
+    from verify_few import root
+    b = Q(1, 4)
+    eta = Q(1, 200)
+    cases = 0
+    for m, sign, balance in product(range(1, 5), SIGNS, (False, True)):
+        mean = Q(0) if balance else b
+        u = -mean+2*sign*eta
+        P = cells(Q(0), mean, u)
+        assert min(P.values()) >= Q(49, 400)
+        assert sum(y*v for (x, y), v in P.items() if x == 1) == sign*eta
+        null = dict(vector_law(m, Q(0), mean, u, []))
+        swap = Counter()
+        for perm in permutations(range(m)):
+            swap.update(dict(vector_law(m, Q(0), mean, u, list(enumerate(perm)))))
+        rho2 = u*u/(1-mean*mean)
+        chi = sum((v/factorial(m)-null[k])**2/null[k] for k, v in swap.items())
+        assert chi == sum(rho2**j for j in range(1, m+1))
+        cases += 1
+    for d, step, j in product([50, 51], [1, 2, 5], range(5)):
+        vp = step*(b+(2*j+1)*2*eta)/(4*eta*d)
+        for q in (Q(1), Q(1, 2), Q(0)):
+            plus = (-b+2*eta)*(1-q*j*step/d)
+            minus = (-b-2*eta)*(1-q*(j+1)*step/d)
+            assert plus-minus == 4*eta*(1-q*vp)
+    z = Q(96, 10000)
+    assert 1/Q(".49") < 3
+    assert Q(1, 6)+2*root(3*z/(2*(1-z)))[1] < Q(".42")
+    print("Nested classifier likelihoods", cases)
+
+
+def histories():
+    # Each sample chooses zero, one, or two positions of a hidden pool.
+    # Check posterior symmetry and each effective contamination marginal.
+    count = 0
+    for m in range(4, 8):
+        d = m//2
+        posterior = {}
+        for C in combinations(range(m), d):
+            sets = [s for i in range(3) for s in combinations(C, i)]
+            for A, B in product(sets, repeat=2):
+                posterior.setdefault((A, B), Counter())[C] += Q(
+                    1, 9*comb(d, len(A))*comb(d, len(B)))
+        for (A, B), weights in posterior.items():
+            seen = set(A) | set(B)
+            s = len(seen)
+            assert len(weights) == comb(m-s, d-s)
+            assert len(set(weights.values())) == 1
+            for i in range(m):
+                actual = Q(sum(i in C for C in weights), len(weights))
+                assert actual == (1 if i in seen else Q(d-s, m-s))
+            count += 1
+    print("Sample histories with explicit posterior", count)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("run with assertions enabled")
+    moments()
+    variance()
+    blocks()
+    hidden_pool()
+    histories()
+    pool_constant()
+    nested_laws()

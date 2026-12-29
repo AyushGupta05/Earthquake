@@ -1,0 +1,498 @@
+\section{Sampling from the wrong assignment law}\label{app:mismatch}
+
+Keep at least $k=\lceil m/2\rceil$ certain links in the \emph{truth} and keep
+the clean risk $R_m^0$. Now the service samples independently from a
+possibly different distribution $\nu$. At each fixed design $(\pi,\nu)$
+these samples are independent of truth and the two lists. Write
+$p_e=\pi(e\in M)$, $q_e=\nu(e\in M)$ and impose
+\[
+  d_e=(|p_e-q_e|-\delta)_+,\qquad
+  m^{-1}\sum_e d_e\le\rho .
+  \tag{M}\label{eq:mismatch}
+\]
+At $\rho=0$ every edge probability is accurate to $\delta$.
+At $\delta=0$ this controls an average sum of discrepancies per row.
+Even $\delta=\rho=0$ permits different laws. For instance, independent
+fair swaps and perfectly synchronized swaps have the same edge
+probabilities. Total variation between their laws tends to one.
+The bound counts edges, with no extra coordinate for an unmatched row.
+
+Zhang and Tuoto \cite{zhangtuoto2021} study regression bias under
+approximate linkage models. Here the discrepancy is between a hidden
+assignment and a sampler used to learn a sign. Huber contamination
+of the draws, $\nu=(1-\delta)\pi+\delta Q$ with arbitrary assignment
+law $Q$, implies~\eqref{eq:mismatch} with $\rho=0$. The use of
+indistinguishable contaminated distributions is classical
+\cite{cgr2016}. We also require a lower bound on what survives a
+particular release. Throughout, the test pair law is unchanged.
+Appendix~\ref{app:robust} instead changes the reference and keeps
+the sampler exact.
+
+For each format write $E$ for the minimax signed excess and $Q^+$
+for the minimax average of conditional shortfalls of
+Theorem~\ref{th:short}, now taking the supremum over admissible
+$(\pi,\nu)$ and signs. In particular $E\le Q^+$. The bounds below
+apply separately when both laws are full and when both may be partial.
+Constants can depend on the fixed $c$. Statements about draw counts
+use $0<\gamma<1$ fixed. All rates concern the specified observation
+formats.
+
+\begin{theorem}[Small errors in the sampler]\label{th:mismatch}
+For $0\le\delta,\rho\le1/10$, $t\ge4$ and large $m$ the following hold.
+\begin{enumerate}
+\item With exactly $k$ pairs, even with arbitrary attached labels,
+\[
+ a_c(\delta+\rho+1/t)-C_c/m
+ \le E\le Q^+\le C_c(\delta+\rho+1/t+1/m).
+\]
+\item All formats have $E\ge a_c(\rho+\delta^t)-C_c/m$.
+For a variable number of pairs without flags,
+$Q^+\le C_c(\rho+e^{-bt}+1/m)$ for some $b>0$.
+A variable binary file and direct access both satisfy
+\[
+ E\le C_c\{\rho+\delta^{bt}+\exp(-b2^{t/16})+t/m\}.
+\]
+\item For $\rho=o(m^{-\gamma})$ the signed draw thresholds for
+the variable binary file and direct access are both
+\[
+ \Theta_{c,\gamma}\left(\log\log m+
+               \frac{\log m}{\log(1/\delta)}\right),
+\]
+where the fraction is zero at $\delta=0$. Without flags the variable
+file needs order $\log m$. For conditional shortfall every flexible
+format, including direct access, needs order $\log m$.
+\end{enumerate}
+When $\rho=0$ all lower bounds here hold even under Huber contamination
+of the assignment samples. Given $t$, the upper rules need neither error parameter.
+Choosing a sufficient $t$ may use the promised bounds.
+\end{theorem}
+
+\begin{proof}
+\textbf{Fixed quota.}
+Write $\hat q_e$ for empirical frequencies. A size-$k$ matching
+maximizing the sum of frequencies has expected empirical deficit
+$\E\sum_{e\in J}(1-\hat q_e)\le k\delta+m\rho$, by comparison with
+$k$ certainties. An elementary version takes up to $k$ of the largest
+strict majorities and pads arbitrarily. This costs at most twice that
+bound. Indeed strict majorities are disjoint, and any reference edge
+outside them already pays at least $1/2$. For $q_e<1$ the square
+inequality
+\[
+ 1-q_e\le 2(1-\hat q_e)+(\hat q_e-q_e)^2/(1-q_e)
+\]
+has last term of expectation $q_e/t$. Use zero for that term
+at $q_e=1$. Sum it over \emph{all} edges and use $\sum q_e\le m$.
+Since $1-p_e\le1-q_e+\delta+d_e$, the expected number of misses is
+$O(m(\delta+\rho+1/t))$. The fixed-count majority bound of
+Appendix~\ref{app:hard} holds conditionally on the samples, proving
+the assertion also for shortfalls.
+
+For the matching lower bound on $\delta$, divide rows into groups of
+four as in Appendix~\ref{app:fixedtag}. A single fair bit $h$ chooses
+which two-row unit can switch in every group. Let $I$ be point mass
+at identity and $W_h$ swap each such unit independently with probability
+$1/2$, leaving all other rows fixed. Put $s=\delta/(1-\delta)$,
+\[
+ \pi_h=(1-s)I+s W_h,\qquad
+ \nu=(1-\delta)\pi_h+\delta W_{1-h}=(1-2\delta)I+\delta W_0+\delta W_1 .
+\]
+The law of the samples reveals nothing about $h$. Disclose $h$,
+the truth component and all prefix identities to the classifier after
+selection. Under $W_h$ an incomplete switchable unit with $a,b$
+selected endpoints on its two sides has expected internal hit count
+$ab/2$ after revealing its routing. This costs at least $w/3$ of
+the available mass $w=(a+b)/2$, since $ab/2\le2w/3$ for
+$(a,b)\ne(2,2)$. In a complete switchable unit, keep the routing
+hidden. The equal-left-sign calculation in Appendix~\ref{app:fixedtag}
+gives one informative product in expectation, costing one of two.
+Averaged over $h$, at least $(k-3)/2$ endpoint mass is switchable.
+The independent suffixes and the clean-product augmentation in that
+appendix now give excess at least $a_c s-C_c/m$ after averaging
+over components. On identity the same argument bounds possible gain
+by $C_c/m$. The $1/t$ lower bound already holds when $\nu=\pi$.
+
+\paragraph{Two other obstructions, even with direct access.}
+Take a fixed but unknown uniform favorite bijection on the first $k$
+positions. Truth uses it always, and uses an independent uniform
+permutation on the remainder. With probability $\delta$ per call
+replace the sample by independent uniform permutations on both blocks.
+Disclose the replacement indicators. If all $t$ samples are replaced,
+the posterior predictive matching on both blocks is uniform independently.
+Its mean has squared norm two. Lemma~\ref{lem:hard}'s second moment
+argument gives error at least $1/2-O_c(m^{-1/2})$. Otherwise even
+knowing the favorite gives improvement at most $C_c/m$ over $R_m^0$
+by Appendix~\ref{app:criterion}. This proves the $\delta^t$ lower bound.
+
+For $\rho$ take $b=\lfloor m\rho/2\rfloor$ of the $k$ certain
+positions and hide just their bijection under a uniform prior. Keep
+the other $k-b$ fixed with known identities. The sampler uses a fresh
+uniform permutation on those $b$ rows at every draw. Truth and sampler
+both use fresh uniform permutations on the remaining $m-k$ rows.
+The total absolute edge discrepancy is $2(b-1)_+\le m\rho$.
+After any number of draws the learner has $k-b\ge .45m$ known clean
+pairs plus at most two independent uniform blocks. The latter improve
+balanced error by $O_c(1/m)$ by the posterior gain argument in
+Appendix~\ref{app:lower}. The normal approximation to the clean vote
+therefore gives a gap at least $c\phi(c)b/(2m)-O_c(1/m)$.
+Empty blocks can be omitted. Take maxima of the separate lower
+bounds, adjusting constants.
+
+\paragraph{Unflagged release.}
+Keep all edges with frequency at least $7/8$. Fix a reference set of
+$k$ certain pairs. If $\ell$ of them are missed, insert them and
+delete conflicts for analysis. This changes at most $3\ell$ entries
+and the conditional risk by $O_c((\ell+1)/m)$ by the argument of
+Appendix~\ref{app:robust}. There are at most $100m\rho$ reference
+edges with $q_e<.89$. Each remaining miss has exponentially small
+probability. On the unused square, each additional edge with
+$q_e\ge .8$ has $p_e\ge .7-d_e$, so its term $1-3p_e/2$
+in~\eqref{eq:credit} is at most $3d_e/2$.
+For $q_e<.8$ the selection probability is at most $Cq_e e^{-bt}$,
+by designating one successful draw and using a binomial tail on the
+rest. All these bounds control the conditional positive part before
+averaging.
+
+\paragraph{Binary release.}
+Use the rounded $7/8$ rule from Appendix~\ref{app:robust}.
+On reference edges with $d_e\ge\delta/10$, Markov's inequality bounds
+the probability of a miss by $8(\delta+d_e)\le88d_e$.
+Otherwise $1-q_e\le1.1\delta\le.11$, so the miss probability is
+at most $\delta^{bt}$ by the relative entropy bound there.
+For each additional edge in that proof replace the truth probability
+by $(q_e-\delta)_+$ in the credit, at total normalized cost at most
+$3\rho/2$ since weights are at most one. The hit count now has law
+$\mathrm{Bin}(t,q_e)$. The following three cases control its contribution.
+\begin{itemize}
+\item For $q_e\ge .8$ the credit is at least $3(.7)/2>1$ per
+unit of weight, so the contribution is nonpositive.
+\item For $q_e\ge15\delta$ the credit is at least $(7/5)q_e$.
+The same polynomial cancellation as in Appendix~\ref{app:robust}
+leaves coefficients below $r$ at most
+$D_i[x_i(x_i-2/5)+e_i]\le D_i/H$ since $x_i\le2/5$.
+At and above $r$ we use $(t-i)/(i+1)\le1/7<2/5$.
+The summed allowance on this edge is at most $q_e(\epsilon_t^2+1/H)$.
+\item For $q_e<\min(.8,15\delta)$ the terms up to $13t/16$
+have squared weights at most $C\exp(-b2^{t/16})$ for $t\ge64$
+by the backward recursion. The sum of their inclusion probabilities
+is at most $q_e$ since they require occurrence in the first draw.
+For more hits, designating one success bounds the tail by
+\[
+ (16q_e/13)\Prob(\mathrm{Bin}(t-1,q_e)\ge \lfloor13t/16\rfloor)
+ \le C q_e\delta^{bt}.
+\]
+Indeed $\lfloor13t/16\rfloor\ge .81(t-1)$ and
+$\mathrm{kl}(.81,\min(.8,15\delta))/\log(1/\delta)$
+is bounded away from zero on $0<\delta\le.1$.
+\end{itemize}
+Conflicts and count adjustment retain their analysis in
+Appendix~\ref{app:robust}. Summing using $\sum q_e\le m$ gives the
+stated bound, enlarging constants for bounded $t$. Use this file
+also for direct access. The draw orders follow since $t/m$ is
+negligible for $t=O_{c,\gamma}(\log m)$, and the original lower
+bounds for $\nu=\pi$ still apply.
+\end{proof}
+
+\subsection{A boundary at one quarter}\label{app:quarter}
+We now set $\rho=0$ and allow any entrywise discrepancy
+$0\le\delta\le1$. The number $1/4$ below refers to an absolute
+probability difference. It bounds the error on each edge separately.
+An edge that might be certain needs sampler probability at least
+$1-\delta$. The same edge could have truth probability as low as
+$(1-2\delta)_+$. These two constraints meet the half-precision criterion
+at $\delta=1/4$. That heuristic by itself does not prove an obstruction
+to arbitrary classifiers.
+
+\begin{theorem}[Critical sampler error]\label{th:quarter}
+At any fixed $0<\delta<1/4$, a variable file with or without
+flags and direct access all need order $\log m$ draws for either
+criterion, with constants allowed to depend on $\delta$. Now let $\delta\ge1/4$, $t\ge4$, and write
+$d=\delta-1/4$. For large $m$, both criteria satisfy
+\[
+ a_c(d^2+F(t))-C_c/m
+ \ \le\ E\ \le\ Q^+\ \le\ C_c(d^2+F(t)+1/m),
+\]
+where
+\[
+ F(t)=
+ \begin{cases}
+ (\log t)/t&\text{variable unflagged},\\
+ 1/t&\text{variable binary or direct}.
+ \end{cases}
+\]
+In particular at $1/4$ the respective draw counts are
+$\Theta_{c,\gamma}(m^\gamma\log m)$ and
+$\Theta_{c,\gamma}(m^\gamma)$. For any fixed larger discrepancy
+the original target becomes unattainable even with direct access.
+The rule may use the promised radius. These bounds are for
+\eqref{eq:mismatch} with $\rho=0$. We make no claim of such a boundary
+for Huber contamination.
+\end{theorem}
+
+\begin{proof}
+\textbf{Below the boundary.}
+For $0<\delta<1/4$ fixed, keep edges with empirical frequency
+at least $3/4$. Each certainty is missed with exponentially small
+probability. Extra edges on the unused square with $p_e<1/2$
+have $q_e\le1/2+\delta<3/4$. Their selection probability is at most
+$C_\delta q_e e^{-b_\delta t}$ by designating one hit. After repairing
+the missed certainties for analysis, apply the conditional chord bound
+of Appendix~\ref{app:vary}. Only these low-probability extras can
+increase risk. This gives the logarithmic upper bound on shortfall.
+The direct lower bound in Theorem~\ref{th:mismatch} at
+$\min(\delta,1/10)$ suffices.
+
+For the remaining upper bounds take $0\le d\le1/40$, as the trivial
+risk bound covers larger $d$. Work at sufficiently large $t$.
+Throughout put
+\[
+ a=1-\delta,\quad r=\lfloor\sqrt t\rfloor,\quad
+ h=4\lceil\sqrt{\lceil\log_2 t\rceil}\rceil/r,\qquad
+ z_e=(a-\hat q_e)_+ .
+\]
+Then $h\ge4\sqrt{\log t/t}$ and $h=O(\sqrt{\log t/t})$.
+Keep all edges with $\hat q_e\ge a-h$, requiring a strict majority
+as well. The latter condition is redundant at large $t$.
+Fix $k$ certain edges $J_0$. Let $\ell$ count the missed ones.
+Then $\E\ell/m\le e^{-2th^2}$.
+In analysis insert missing certainties and remove conflicts. Write
+$A$ for the selected edges in the remaining square, $R=|A|/m$.
+The expected number of selected edges with $q_e<a-3h/2$ is
+$O(m/t^2)$ since each has probability at most
+$2q_e e^{-th^2/8}$ by designating one success and applying Hoeffding.
+Every other extra edge satisfies $(1/2-p_e)_+\le2d+3h/2$.
+For the unflagged majority the conditional chord bound now charges
+at most $C_c(2d+3h/2)R-b_c R^2$ apart from the low-$q_e$ edges,
+reference misses and $O_c(1/m)$. Complete the square before taking
+the positive part to obtain the claimed order.
+
+\paragraph{How to use a flag near the boundary.}
+The selection is the same, but a flag permits a small change in
+weight. Let $J=\lfloor\log_2(hr)\rfloor$ and $L=J+1$.
+Choose one integer $j=0,\ldots,J$ with probabilities $2^{-j-1}$
+and choose none with the remaining probability. Split the retained
+pairs into two sets differing in size by at most one using a fixed
+order. An independent fair coin chooses which set may carry flags.
+At level $j$, flag the pairs in that set with $z_e\ge 2^j/r$.
+The decrease in weight for each such pair is
+\[
+ D_j=\min(1/2,512\cdot 4^j/r).
+\]
+All other weights equal one. From a preliminary count $N$ keep the
+largest positive number of flags at most $N$ congruent to $j$ modulo
+$L$ if one exists. Otherwise clear all flags. Clearing changes
+a bit to zero and keeps the pair. This clears fewer than $L$ flags.
+The decoder infers $j$ whenever any flags remain. Use the same
+independent uniform score perturbation as in Section~\ref{sec:weight}.
+For large $t$, $D_*=\max_jD_j=O((\log t)/\sqrt t)=o(1)$ and
+$L D_*=O(1)$. These asymptotic constants need not be practical.
+
+Write $D_e$ for the preliminary weight decrease, set to zero on
+missing edges. For a selected edge with $z_e\ge1/r$, take
+$j=\lfloor\log_2(r z_e)\rfloor$. For large $t$ the cap is inactive
+and this level alone gives
+\[
+ \E[D_e\mid S]\ \ge\ 2^{-j-2}\,512\cdot4^j/r\ \ge\ 64 z_e .
+\]
+For each certain edge the unconditional second moment satisfies
+\[
+ \E D_e^2\le \frac{C}{r^2}
+       \sum_{j\ge0} 8^j e^{-2t4^j/r^2}\le C'/t
+\]
+by Hoeffding since $q_e\ge a$. The same choice therefore yields
+a first-order correction for uncertain pairs and a small quadratic
+cost on certain ones.
+
+\paragraph{Risk bound for the binary vote.}
+Use the normal approximation only on the actual transmitted file.
+When $\ell\le k/2$ at least $\lfloor k/4\rfloor$ selected columns have
+unit weight by the split. This suffices in Appendix~\ref{app:direct}.
+Changing the normalized hit weight and squared weight for cleared
+flags, missed certainties and conflicts costs
+$O((LD_*+\ell)/m)$ in the two traces, hence also in conditional
+normal risk by bounded derivatives. For $\ell>k/2$ use the trivial
+bound by enlarging the constant. We may thus analyze the corrected
+sums with preliminary weights at cost $O_c((1+\ell)/m)$.
+
+Put $w_e=1-D_e$, $x=\sum_{J_0}D_e/m$, $y=\sum_{J_0}D_e^2/m$,
+$v=\sum_A w_e^2/m$ and $u=\sum_{A\cap M} w_e/m$.
+The normalized signal before multiplying by $c$ is
+\[
+ (\alpha-x+u)/\sqrt{\alpha-2x+y+v}.
+\]
+Replacing $x,y$ by zero changes normal risk by $O_c(y+xR)$ since
+$x^2\le y$, $u,v\le R$ and the derivative of this signal in $x$
+has numerator $u-v+x-y$ over the denominator cubed.
+For the remaining risk apply the chord of
+$f(v,\cdot)$ on $[0,v]$. Its slope is $-\lambda(v)$ with
+$c\phi(1)\le\lambda(v)\le c/\sqrt{\pi}$ and its midpoint is at
+most $f(0,0)-b_c v^2$. If $u>v$, extending that line to
+$u\le R$ incurs an upward error at most $C_c R(R-v)$ by a bounded
+second derivative. Since $R-v\le2D_* R$, this is $o_c(R^2)$
+uniformly. Also $v\ge(1-D_*)^2R$. Absorb the cross term in $xR$
+using $x^2\le y$, preserving a negative multiple of $R^2$.
+When $R=0$ the extra term is zero.
+
+Given $S$ and the selection coins, take expectation over truth. Each
+summand in $m(v/2-\E u)$ is
+\[
+ w_e^2/2-w_ep_e\le (a-q_e)_++2d-D_e/4 .
+\]
+This follows from $p_e\ge q_e-\delta$ and $w_e\ge1/2$.
+Absorb $O_c(dR)$ into another fraction of the negative term plus
+$O_c(d^2)$. As $\phi(1)/4>.06$ and $1/\sqrt\pi<.57$, after averaging
+the coins the conditional excess is at most
+\[
+ C_c\big((1+\ell)/m+\E[y\mid S]+d^2\big)-b'_cR^2
+ +\frac{c}{m}\sum_{e\in A}
+   \left[.57(a-q_e)_+-.06\,\E[D_e\mid S]\right].
+ \tag{B}\label{eq:criticalbit}
+\]
+
+\paragraph{Taking the positive part in the right order.}
+Edges with $q_e<a-3h/2$ have already been bounded in count.
+For $a-3h/2\le q_e<a-h/2$, the bracket is nonpositive when
+$z_e\ge h/4$ because $.06\cdot64/4>.57\cdot1.5$.
+The exceptional probability is at most $e^{-th^2/8}\le t^{-2}$
+per edge and at most $m$ such edges have to be considered since
+$q_e>1/2$ at large $t$.
+
+Let $G$ be the edges outside the reference rows and columns with
+$q_e\ge a-h/2$, $B=|G|/m\le1$ and $b(S)=|A\cap G|/m$.
+Then $\E[B-b(S)]\le e^{-th^2/2}$. For an edge in $A\cap G$ the
+bracket is at most $.57(1/r+|\hat q_e-q_e|)$ by the conditional
+decrease bound. Set
+\[
+  Z(S)=1/r+\frac1{|G|}\sum_{e\in G}|\hat q_e-q_e|
+\]
+with empty average zero. At \emph{each} history the remaining
+sum with the negative term in~\eqref{eq:criticalbit} costs at most
+\[
+ C_c B Z(S)-b'_c b(S)^2
+ \le C'_c Z(S)^2+2b'_c(B-b(S)).
+\]
+By Jensen's inequality $\E Z(S)^2=O(1/t)$ without any independence
+across edges. The resulting envelope is nonnegative history by history.
+This proves the binary upper bound even for $Q^+$.
+
+\paragraph{Direct access at the boundary.}
+We give the lower bound for direct access first. The unflagged
+lower bound, under an even stronger restriction on the two laws,
+is proved in Appendix~\ref{app:joint}.
+Let $0<s\le1/20$, $0<\lambda\le1$, $g=\lfloor m\lambda s/4\rfloor$,
+$l=4g$, $v=l/m$, $n_0=k+l$. Reserve $b\ge\lfloor m/8\rfloor$
+certain diagonal positions, increasing $b$ by at most three so that
+$k-b$ is divisible by four. Split the other $n_0-b$ active rows
+into $N=(n_0-b)/4$ units of four. A uniform $g$-subset of the units
+is suspect, fixed once for the design. All active nonsuspects have
+true diagonal links. Each suspect unit uses identity with probability
+$1/2-s$ and otherwise a uniform nonidentity cyclic shift.
+On the remaining $m-n_0$ rows use a fresh uniform permutation.
+Units are independent conditionally on the design.
+
+In each assignment sample the reserved positions remain fixed.
+Use the same shift alternatives with identity probabilities $.75$
+on nonsuspect units and $.75-s$ on suspects. All units and calls
+are conditionally independent. The residual block again has a fresh
+uniform permutation. Every edge probability differs from truth by
+at most $1/4$. We allow the learner to know the locations of the
+units and the counts. If $g=0$, the known-law lower bound
+$-O_c(1/m)$ suffices wherever $\lambda s<4/m$.
+
+Let $w_i$ be the posterior probability of suspicion for unit $i$
+given all draws. Write $\xi=g/N=O(v)$. Under suspicion and its
+complement let the entire sample laws be $P_1,P_0$, with
+$Z=dP_1/dP_0$. To compare them choose a common uniform set of
+$g-1$ suspects outside $i$ and then an extra unit uniformly from
+the remaining units outside $i$. Use $i$ as last suspect under
+$P_1$ and the extra unit under $P_0$. Given this random choice
+only two units differ. For a single indicator with identity probabilities $u,u'$
+in $[.7,.75]$ at distance $s$, the second likelihood moment under
+the denominator law is $1+s^2/(u(1-u))\le 1+6s^2$. Conditional
+shifts cancel. By Jensen on marginalizing the common random choice,
+$\E_{P_0}Z^2\le e^{12ts^2}$. Hence
+\begin{equation}\label{eq:postmom}
+ \E w_i^2=\E_{P_0}\frac{\xi^2 Z^2}{1-\xi+\xi Z}
+       \le C v^2 e^{12ts^2}.
+\end{equation}
+
+\paragraph{The gain from a better decision.}
+Take $s=1/(16\sqrt t)$ and choose a sufficiently small fixed
+$\lambda>0$ below. Consider majority on \emph{all} active diagonal
+products. Its expected hit count given the draws is exactly $k+(1/2-s)l$.
+Use the fixed-matching majority approximation of Appendix~\ref{app:margin}
+and its tangent~\eqref{eq:tangent} before averaging over truth.
+Its balanced excess is at least
+\begin{equation}\label{eq:tiltgap}
+ c\phi(c\sqrt\alpha)
+ \left(\sqrt\alpha-\frac{\alpha+(1/2-s)v}{\sqrt{\alpha+v}}\right)
+ -C_c/m .
+\end{equation}
+The parentheses equal
+$[sv-(\sqrt{\alpha+v}-\sqrt{\alpha})^2/2]/\sqrt{\alpha+v}
+\ge3sv/4$ since $v\le s$ and $\alpha\ge1/2$. We show that
+the best classifier given all positions and the entire sample history
+can improve this rule by only $O_c(v^2+1/m)$ in prior average.
+
+Condition on the history and take the null of independent fair values.
+On positions outside the reserve let $G_\theta$ denote the actual
+posterior predictive likelihood. Let $A_\theta$ be the likelihood
+with just the nonreserved active diagonals linked, with matrix $J_*$.
+For a posterior routing $M_*$ on these positions put $P_*=\E[M_*\mid S]$.
+We claim
+\[
+ \E_0(G_\theta-A_\theta)^2\ \le\
+ C_c\left(\frac{\|P_*-J_*\|_F^2}{m}+v^2+\frac1m\right).
+\]
+Indeed for each of the three inner products, the cycle calculation
+of Appendix~\ref{app:overlap} gives the expectation of
+$\exp(c^2 U)$ up to $O_c(1/m)$ for the corresponding normalized
+overlap $U$ of two independent routings, one or both possibly
+deterministic. Expand at $\|J_*\|_F^2/m$. The deviation is at most
+$2v$ plus the residual overlap, bounded by one with expectation
+at most $1/m$. Thus the quadratic remainder is $O_c(v^2+1/m)$.
+The linear combination of expected overlaps is
+$\|P_*-J_*\|_F^2/m$, proving the claim.
+The squared norm is at most $C\sum_i w_i^2+1$ since the residual
+block contributes one and each unit differs from identity by a fixed
+matrix times $w_i$. By~\eqref{eq:postmom} the mean squared likelihood
+difference is $O_c(v^2+1/m)$ averaged over histories.
+
+\paragraph{Why squared likelihood error suffices.}
+Let $X$ and $Y$ here denote $\operatorname{atanh}(\eta)$ times
+the sums of diagonal products in the reserve and the other active
+positions, respectively. Write $D$ for the full likelihood difference
+between signs and $D_0$ for its counterpart using $A_\theta$.
+Then
+\[
+ D_0=2(1-\eta^2)^{n_0/2}\sinh(X+Y),\quad
+ |D_0|\gtrsim |X+Y|,\quad |D-D_0|\le e^{|X|}W,\quad
+ W=\sum_{\theta=\pm1}|G_\theta-A_\theta| .
+\]
+The baseline decision uses the sign of $D_0$.
+Under the null condition on every value outside the reserve, fixing
+$W,Y$. As in Appendix~\ref{app:margin}, the balanced regret integrand
+is bounded by $C e^{|X|}W$ and vanishes unless
+$|X+Y|\le C e^{|X|}W$. On $j\le|X|<j+1$, for integers $j\ge0$,
+each null atom of $X$ is at most $C_c e^{-3j}/\sqrt m$ by exponential
+tilting by $\exp(\pm3X)$. The tilting normalizer is bounded since
+$m\operatorname{atanh}^2(\eta)=O(1)$, and the tilted binomial has
+success probability bounded away from zero and one. At most
+$C_c(1+\sqrt m e^j W)$ atoms meet the condition by the lattice spacing.
+Summing gives $O_c(W^2+W/\sqrt m)$, hence the averaged regret is
+$O_c(v^2+1/m)$.
+
+The net lower bound is $a_c sv-C_c(v^2+1/m)$ with constants uniform
+in $\lambda$. Since $\lambda s-4/m\le v\le\lambda s$, fix $\lambda$
+small enough to obtain $a'_c/t-C'_c/m$. The supremum over designs
+and signs dominates the prior average for every decision rule.
+
+\paragraph{Beyond one quarter.}
+For $d>0$ use $s=\min(d,1/20)$ and set the sampler identity
+probability to $.75-s$ on \emph{every} unit. This has discrepancy
+at most $1/4+d$ and $w_i=\xi$ on every history, so the same argument
+gives $a'_c d^2-C'_c/m$ for any $t$. Combine with the boundary lower
+bounds by nesting. The finitely many small $t$ cases follow by
+monotonicity of the signed minimax risk and a change in constants.
+\end{proof}
+
+\input{learning-radius}

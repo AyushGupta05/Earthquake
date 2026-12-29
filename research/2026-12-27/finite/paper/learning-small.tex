@@ -1,0 +1,392 @@
+\section{What can a second draw buy?}\label{app:few}
+The following comparison uses a flag with a literal interpretation.
+It does not encode a level in the count. Throughout this appendix
+the samples are exact, the quota is variable, and error is averaged
+over samples at each law and sign. Write $P_t,B_t,D_t$ for the
+minimax sign errors at list size $m$ for an unflagged file, a
+binary file and direct access. Take $w=1/\sqrt2$ and
+$f_c(z)=\Phi(-cz)$.
+
+\begin{theorem}[A finite draw threshold]\label{th:few}
+Take either the permutation or the partial matching class.
+\begin{enumerate}
+\item $P_1=B_1=D_1$ at every $m$. For each fixed $0<c\le1$,
+the common limit is $f_c(1/2)$, and
+$\liminf_{m\to\infty}(P_t-B_t)>0$ for every fixed integer $t\ge2$.
+\item For $c=1$ and every $m\ge10{,}000$,
+the fewest draws giving worst-case error at most $1/4$ are
+\emph{two} with a binary field or direct access and \emph{three}
+without a field. In particular,
+\[
+ D_1>.29,\quad D_2\le B_2<.24997,\quad P_2>.2502,\quad P_3<.2451 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The constant target illustrates a separation between two proved
+bounds. We chose it after deriving them. These bounds need not be
+tight. All results refer to the fair binary model of Theorem~\ref{th:learning}.
+
+\subsection{Why one draw is special}
+Give the analyst the first assignment as the selected matching.
+The analyst can reconstruct it in shuffled coordinates, with
+the paired prefix on the diagonal, and apply independent uniform row
+and column permutations to it and the values. Composing with the
+private shuffles gives exactly two independent uniform relabelings
+of the original input. Run any direct rule. Each relabeled law is
+admissible, so worst-case risk cannot increase. Direct access can
+simulate the file. This standard symmetry argument proves equality
+of minimax values, without preserving a named design.
+
+At least $k$ edges coincide with truth, so prefix majority gives
+the limiting upper bound by Appendix~\ref{app:margin}.
+For the lower bound choose a uniform permutation and a uniform
+$k$-set of rows independently. Keep those rows fixed to the permutation
+and draw a fresh uniform bijection of the remaining rows to the
+remaining columns in truth and each sample. The first sample is uniform
+given the set, so the set stays hidden and uniform conditional on
+the sample. Align by this sample. Replacing the residual by independent
+signs costs $O_c(m^{-1/2})$ in TV by Lemma~\ref{lem:hard}, applied to
+that residual with squared mean norm one. After mixing over the
+hidden set this is the comparison experiment with $n=m,s=k$.
+Its optimal balanced error tends to $f_c(1/2)$. At $c=1$ and the
+sizes in part 2, the TV cost is at most $\sqrt{2e/m}/2$ by the
+same calculation. The explicit normal bound below gives
+$D_1\ge f_1(k/m)-2/m-\sqrt{2e/m}/2>.29$.
+
+\subsection{A lower bound on every unflagged choice}
+Use $r=5$ when $t=2$ and $r=3$ when $t\ge3$. Write $m=2rG+d$,
+$0\le d<2r$. In each of $G$ independent groups use two sets of $r$
+rows and corresponding columns. A fair hidden orientation decides
+which set uses a fixed, uniformly chosen cyclic shift. The other
+uses fresh uniform cyclic shifts, independently across all samples
+and truth. Fix the $d$ remaining rows. This is a prior on admissible
+full designs.
+
+A group is unresolved when each set has the same shift in all draws.
+The common shifts of the two sets may differ. The probability of
+this event is $r^{1-t}$, and on it the two orientation likelihoods
+agree. Let $U$ count unresolved groups, $b=rU/m$, $a=(m+d)/(2m)$.
+Conditional on the entire history, the row maxima of true link
+probabilities, in decreasing order, are
+\[
+\begin{array}{c|ccc}
+\text{fraction of rows}&a-b&2b&1-a-b\\
+\text{maximum}&1&(1+1/r)/2&1/r .
+\end{array}
+\]
+For any selection of size $n$, upper bound its expected hits by
+summing the $n$ largest maxima, ignoring column constraints.
+Divide by $\sqrt{mn}$ to bound the conditional mean of
+$z=s/\sqrt{mn}$, with $z=0$ at $n=0$. On each piece the bound
+has form $(A+Bx)/\sqrt x$ in $x=n/m$, with $A,B\ge0$, so only
+endpoints can maximize it. The three candidates are
+\[
+ \sqrt{a-b},\qquad H_a(b)=\frac{a+b/r}{\sqrt{a+b}},\qquad
+ a+(1-a)/r .
+\]
+The middle dominates by squaring for the first and by
+$H_a(b)\ge H_a(1-a)$ for the last, since $b\le (r-2)a$.
+
+Reveal the pre-shuffle selection and truth after selection, leaving
+the private permutations hidden. Apply the tangent bound
+\eqref{eq:tangent}. For $n<m/100$ the small-prefix bound there
+suffices since $H_a\ge.6$. For $H=H_{1/2}$,
+$b$ has mean $r^{1-t}/2+O(1/m)$ and variance $O(1/m)$.
+With $L_c=c\phi(cw)$, bounded derivatives give
+\[
+ P_t\ge f_c(w)+L_c\{w-H(r^{1-t}/2)\}-O_c(1/m).
+ \tag{F}\label{eq:fewlower}
+\]
+In particular $w-H(.1)>.0357$ for two draws. For $r=3$ and
+$b=3^{1-t}/2\le1/18$ the gap in braces is at least $13wb/45$.
+Indeed rationalizing $1-(1+2b/3)/\sqrt{1+2b}$ gives numerator
+$2b/3-4b^2/9$ and denominator at most $2.21$.
+
+\subsection{A flag whose weight is fixed in advance}
+\label{app:fewvote}
+At two draws keep the first matching and flag every pair absent
+from the second draw. At $t\ge3$ retain all pairs seen at least
+$t-1$ times, automatically disjoint since $t-1>t/2$. Flag the
+pairs missing once. Use weight one on unanimous pairs and
+$1/\max(5,t)$ on flagged pairs. Add the independent uniform
+perturbation on $[-1,1]$.
+
+\paragraph{Two draws.}
+Use the normal term of \eqref{eq:normal}. Replacing $\alpha$ by
+$1/2$ at fixed $v,u$ only increases the error, since
+$\alpha+2v\ge u$. Indeed the extra pairs use at most $m/2$ rows.
+At $c=1$ put
+\[
+ F(v,u)=f_1\left(\frac{1/2+u}{\sqrt{1/2+v}}\right),\quad
+ x=.08,\quad C=F_v(x,0)=\frac{\phi(1/(2\sqrt{.58}))}{4(.58)^{3/2}}.
+\]
+Here $v,u$ are squared weight and genuine weight beyond the $k$
+certainties, divided by $m$. We use
+\[
+ F(v,u)\le F(x,0)+C(v-x-1.9u).
+ \tag{A2}\label{eq:twoaffine}
+\]
+On each retained edge the weight $b$ satisfies $b^2=1.2b-.2$,
+so $0\le u\le(v+.1)/1.2$. By convexity in $u$ check both
+endpoints. At zero use concavity in $v$. At the upper endpoint
+the signal $z(v)=(v+.7)/(1.2\sqrt{.5+v})$ satisfies
+$z'(v)=(v+.3)/(2.4(.5+v)^{3/2})\le .359$ with maximum at $.1$.
+Also $\phi(z(v))\le\phi(z(0))<.284$. The left side minus the right
+side increases in $v$ because $C(1.9/1.2-1)>.106>.359\cdot.284$.
+At $v=.5$ the right side exceeds $f_1(1)$ by over $.000617$.
+
+For an extra edge of probability $p$, its expected contribution to
+$m(v-1.9u)$ is
+\[
+ p\{p(1-1.9p)+(1-p)(.04-.38p)\}=p(.04+.58p-1.52p^2).
+\]
+The bracket is maximized at $29/152$ and the extra probabilities
+sum to at most $m/2$. Thus $\E(v-1.9u)\le1449/30400$ and
+\[
+ \E F(v,u)\le F(x,0)+C(1449/30400-x)<f_1(w)+.010106 .
+\]
+For every signal $z\ge0$,
+\[
+ \frac{f_c(z)-f_c(w)}{L_c}=\int_z^w e^{c^2(w^2-y^2)/2}\,dy
+\]
+is nondecreasing in $c$, including when the limits are reversed. Hence
+the normalized upper excess is at most $.010106/\phi(w)<.0326$
+up to $O_c(1/m)$, strictly below the lower limit in~\eqref{eq:fewlower}.
+
+\paragraph{Three or more draws.}
+Use \eqref{eq:credit}. The expected contribution of an extra edge to
+$m(v-1.5u)$, divided by its probability $p>0$, is
+\[
+ W_t(p)=p^{t-2}\{p(1-1.5p)+t(1-p)(b_t^2-1.5b_t p)\},
+ \qquad b_t=1/\max(5,t).
+\]
+We have $W_t(p)\le 3^{1-t}/5$. At $t=3$ use
+$p(.12-.02p-.6p^2)\le .08/\sqrt{15}$. At $t=4$ use
+$p^2(.16-.36p-.3p^2)\le256/54675$. At $t\ge5$,
+\[
+ W_t(p)=p^{t-2}\{(1-p)/t-p/2\}
+ \le\frac{(2/(t+2))^{t-2}}{t(t-1)}
+\]
+by maximizing at $p=2(t-2)/((t+2)(t-1))$. Multiplying the bound
+by $3^{t-1}$ gives at most $3(6/7)^{t-2}/(t(t-1))$.
+Since $C_0/L_c=w$ at $\alpha=1/2$, summing gives normalized
+excess at most $wb/5+O_c(1/m)$ for $b=3^{1-t}/2$.
+Compare with $13wb/45$ in \eqref{eq:fewlower}. This proves part 1.
+
+\subsection{An explicit approximation for the finite comparison}
+\label{app:finiteclt}
+We give constants so the second part of Theorem~\ref{th:few}
+can be checked at $10{,}000$ rows. Fix $c=1$, $m\ge10{,}000$,
+$\eta=1/\sqrt m$, a true matching $M$ and a selected matching $J$
+with weights in $[0,1]$. Write $Q$ for the sum of squared weights,
+$n_1$ for the number of unit weights, $h$ for the sum of weights
+on $M\cap J$ times $\eta$. The error of the perturbed vote
+differs from $\Phi(-h/\sqrt Q)$ by at most $2/m$ when
+$n_1\ge m/4$. Its \emph{upper} error allowance is $1.1/m$
+when $n_1\ge m/2$.
+
+As in Appendix~\ref{app:direct}, sign the score by $\theta$
+and condition on all left signs. Each term is a weight times an
+independent sign of mean $\mu$ with $|\mu|\le\eta$. Variance $V$
+is deterministic since $\mu^2$ depends only on the right endpoint
+being matched in truth. With $r_0=.9999$,
+$r_0 Q\le(1-1/m)Q\le V\le Q$. The conditional mean has expectation
+$h$ and variance at most $2Q/m$ since each unordered pair of
+left signs occurs at most twice. Taylor's formula using
+$\sup_z|z|\phi(z)<.242$ costs at most $.243/m$ when replacing
+the conditional mean by $h$ in the Gaussian error. Increasing
+$V$ to $Q$ increases this error by at most
+$.121\log(Q/V)\le .122/m$, charged only on the lower side.
+
+For the conditional Fourier bound of Appendix~\ref{app:direct},
+let $\psi$ denote the centered characteristic function. On $0\le s\le.2$,
+put $x$ equal to a weight times $s$, $a=1-\mu^2$.
+The centered log factor is
+$\log(\cos x+\ii\mu\sin x)-\ii\mu x$. Its real part is
+$\frac12\log(1-a\sin^2x)$. For $0\le z\le.04$ use
+$-z-z^2/(2\cdot.96)\le\log(1-z)\le-z$ and
+$.33x^4\le x^2-\sin^2x\le x^4/3$ for $0\le x\le.2$ by Taylor.
+Hence the real error from $-ax^2/2$ is at most $.17x^4$.
+The imaginary derivative has magnitude
+$|\mu|a\sin^2x/(1-a\sin^2x)\le\eta x^2/.96$.
+Since $r_0(1-.2^2/6)^2/2>.49$, both the Gaussian and actual
+logarithms have real part at most $-.49 Qs^2$. Interpolate
+between them and use $1-\sin s/s\le s^2/6$. The initial contribution
+to the inversion bound is at most
+\[
+ \frac1\pi\int_0^\infty e^{-.49 Qs^2}
+  \big[Q(.17s^4+.35\eta s^3)+s^2/6\big]\frac{ds}{s}
+ <.17/Q+.15/\sqrt{mQ}.
+\]
+The unit weights give $|\psi(s)|\le e^{-r_0 n_1\sin^2s/2}$.
+On $|s-j\pi|\le .2$ for $j\ge1$, use $s\ge j(\pi-.2)$ and
+$|\sin s|\le |s-j\pi|$. Summing the perturbed terms costs at most
+\[
+ \frac{\sum_{j\ge1}j^{-2}}{\pi(\pi-.2)^2}
+ \int_{\mathbb R}|x|e^{-.49n_1x^2}\,dx < .124/n_1 .
+\]
+Away from these intervals and the initial segment, integrate
+$e^{-.019 n_1}/(\pi s^2)$ from $.2$ to infinity. The Gaussian
+tail from $.2$ is at most
+$e^{-.02V}/(.04\pi V)$ by $1/s\le s/.04$ there. These last
+two costs total less than $.006/n_1$ for $n_1\ge2500$.
+The asserted bounds follow using $Q\ge n_1$.
+
+We will also use an atom bound. A sum of $s\ge 1000$ independent
+signs of means bounded by $\eta$ in magnitude has maximal mass at most
+$.81/\sqrt s$. Fourier inversion on the lattice bounds it by
+$(2/\pi)\int_0^{\pi/2}e^{-r_0s\sin^2 x/2}\,dx$. Splitting at $.2$
+as above gives $1/\sqrt{.49\pi s}+e^{-.019s}$.
+
+\subsection{A finite bound against the best unflagged decoder}
+\label{app:finiteanon}
+We must control the gain from using everything in the two arrays.
+Use the full designs in the lower bound above. Fix the selection
+and truth before shuffling. Write $S$ for the hidden set of $s$
+correct slots among $n$ pairs. First work under the comparison
+law $\mathcal Q$ of Lemma~\ref{lem:hard}, with fair prior on the
+sign, genuine pairs on $S$ and independent fair signs elsewhere.
+Given $S,\theta$, denote the actual residual density against
+independent signs by $R_\theta$.
+
+\paragraph{A second moment.}
+Two independent residual permutations given $S$ have $F$ common
+edges. With $\rho=1/m$ the cycle identity of
+\cite[Lemma 8]{chen} gives
+\[
+ \E_0 R_\theta^2
+ =\E\bigg[(1+\rho)^F\prod_{j\ge2}(1+\rho^j)^{N_j}\bigg]
+ \le e^{1/(2m)}\E (1+\rho)^F ,
+\]
+where $N_j$ counts relative cycles of length $j$, and the subscript
+zero denotes independent fair signs. Indeed the edge subsets
+surviving the product expansion must agree on both endpoint sets,
+so their rows are unions of cycles.
+
+Here $\E F\le3$ and $\E F(F-1)\le12$.
+Fix the first permutation. For the other, sum the probabilities of
+hitting its specified edges. On the $x=n-s$ residual paired columns,
+each such probability is at most $1/(x-1)$ for $x\ge2$ since
+columns are exchangeable except for a possible forbidden diagonal.
+Thus this part contributes at most two, also at $x\le1$.
+The suffix columns are exchangeable, contributing at most one.
+Next condition on hitting one specified edge and delete its endpoints.
+In the residual paired block, set aside both indices of that edge
+which lie in the block. There is at most one distinguished column
+left over, namely the one with the index of the deleted row.
+The ordinary paired indices retain simultaneous permutation symmetry
+and the suffix retains separate symmetry. The same bound of three
+plus one for the distinguished column bounds the expected remaining
+hits. Summing over the first hit proves the factorial moment bound.
+Taylor gives $(1+\rho)^F\le 1+F\rho+e\binom F2\rho^2$. Thus
+\[
+ \E_0(R_\theta-1)^2
+ \le e^{1/(2m)}(1+3/m+6e/m^2)-1<3.51/m .
+ \tag{B2}\label{eq:secondmomentfew}
+\]
+
+\paragraph{Using a tie to localize the possible gain.}
+Let $D$ be the released data, $T$ the prefix product sum and
+$d=\E_{\mathcal Q}(\theta\mid D)$.
+For $n>0$ this posterior mean satisfies $dT\ge0$, with $d=0$
+when $s=0$ or $T=0$. Also
+\[
+ |d|\ge \tanh\!\left(\eta\frac{1-\eta}{1+\eta}
+                  \frac sn |T|\right).
+\]
+To see this, the positive-sign likelihood averages
+$\exp(\lambda\sum_{i\in S}X_iY_i)$ over $S$, up to a constant,
+where $\lambda=\operatorname{atanh}\eta$. Under the tilted subset
+law every index has inclusion probability at least
+$e^{-2\lambda}s/n$ by interchanging any two indices and averaging.
+Changing a negative product to positive therefore raises the log
+likelihood by at least $2\lambda e^{-2\lambda}s/n$, by Jensen.
+For positive $T$ the sorted reflected product vector requires $T$
+such flips to give the observed sorted vector. Take half the log
+odds, use $\lambda\ge\eta$, and reflect for negative $T$.
+
+Put $V=\theta(R_\theta-1)$. The true majority regret relative to
+the best classifier, with $\operatorname{sign}(0)=0$, is
+\[
+ \tfrac12\E_{\mathcal Q}
+ \left[|d+\E_{\mathcal Q}(V\mid D)|
+ -\operatorname{sign}(T)\{d+\E_{\mathcal Q}(V\mid D)\}\right].
+\]
+Indeed the signed measure of the two classes relative to the
+comparison data measure has density $\E_{\mathcal Q}(\theta R_\theta\mid D)$.
+Jensen bounds this regret by the expectation under $\mathcal Q$
+of $(-\operatorname{sign}(T)V-|d|)_+$ off ties and $|V|/2$ at a tie.
+
+Only now condition on $S,\theta$ and the residual endpoints.
+This fixes $V$ and the contribution of the residual to $T$. The $s$
+correct products remain independent. Suppose their sum has maximal
+atom $A/\sqrt m$ or smaller, and $g>0$ satisfies $|d|\ge g\min(|T|/\sqrt m,1)$.
+Clip $v=|V|$ at $g$, paying at most $(v-g)_+\le v^2/(4g)$.
+On the paying side of zero the remaining triangle of heights on the
+lattice of step two has sum at most
+$v^2\sqrt m/(4g)+g/(4\sqrt m)$, counting a half-weight tie.
+Indeed for $a=g/\sqrt m$ and $j$ positive terms away from zero the
+sum is at most $(j+1/2)v-aj(j+1)$ for even parity or $jv-aj^2$
+for odd parity. Complete the square. Using~\eqref{eq:secondmomentfew}
+we obtain the following bound on the regret,
+\[
+ \frac{1}{m}\left\{\frac{3.51(1+A)}{4g}+\frac{Ag}{4}\right\}.
+ \tag{C2}\label{eq:regretfew}
+\]
+
+\paragraph{Putting the constants together.}
+Take $z=s/\sqrt{mn}$ and write
+$z_*=.52/\sqrt{.6}$,
+$\ell(z)=f_1(z_*)+\phi(z_*)(z_*-z)$.
+At $n\ge m/4$ actual majority costs at most $2/m$ relative to
+$f_1(z)$ in either direction by Appendix~\ref{app:finiteclt}.
+For $z\ge z_0$ use $s\ge z_0^2m$, $s/n\ge z_0$, so we may take
+$A=.81/z_0$ and $g\le\tanh(99z_0/101)$ by concavity of $\tanh$.
+\[
+\begin{array}{c|ccc|c}
+ z&z_0&A&g& m\text{ times the bound in }\eqref{eq:regretfew}\\\hline
+ {[.6,1]}&.6&1.35&.52&<4.15\\
+ {[.36,.6)}&.36&2.25&.33&<8.84
+\end{array}
+\]
+The second row gains at least $f_1(.6)-\ell(.6)>.000532$
+by convexity. For $z<.36$ use the comparison experiment directly.
+Its optimal majority error is at least $f_1(z)-2/m$.
+The TV cost is at most $\sqrt{3.51/m}/2<.0094$ and
+$f_1(.36)-\ell(.36)>.00927$.
+As $\sqrt{3.51/m}/2-4.15/m$ decreases from below $.00927$
+for $m\ge10{,}000$, the actual optimum is at least
+$\ell(z)-6.15/m$ throughout.
+
+For $n<m/4$ the comparison experiment, even disclosing $S$,
+is no better than $\lceil m/4\rceil$ genuine pairs. Subtracting
+the same TV cost from that risk leaves more than $.29$ by the
+normal bound, above $\ell(H_a(b))$ since $H_a(b)\ge.6$.
+In both size ranges, conditional on the history and the choice
+of matching, the risk is consequently at least
+$\ell(H_a(b))-6.15/m$. Write $y=d/m$ in $m=10G+d$.
+Here $a=(1+y)/2$, $\E b=.1(1-y)$ and
+$\operatorname{Var} b=.4(1-y)/m$. We have
+\[
+ H_a''(b)=\frac{.55a-.05b}{(a+b)^{5/2}}\le1.56,\qquad
+ H_a(\E b)=\frac{.52+.48y}{\sqrt{.6+.4y}}
+ \le\frac{.52}{\sqrt{.6}}+.4y
+\]
+by differentiation. Taylor's formula and $0\le d\le9$ now give
+\[
+ P_2\ge f_1(z_*)-7.4/m>.2502692 .
+\]
+The binary upper bound is $f_1(w)+.010106+1.1/m<.24997$.
+At three draws release all unanimous pairs without flags and take
+majority. The midpoint chord argument of Appendix~\ref{app:vary}
+gives excess above $f_1(w)$ of at most
+\[
+ \frac{1}{m\sqrt\pi}\sum_{\rm extras}(.5-p_e)_+p_e^3+1.1/m
+ \le \frac1{108\sqrt\pi}+1.1/m
+\]
+since the slope magnitude is at most $1/\sqrt\pi$ and
+$(.5-p)_+p^2\le1/54$. This gives $P_3<.2451$. Extra draws can be ignored in
+these unrestricted formats, proving Theorem~\ref{th:few}.
+For rational checks of the constants and exhaustive small
+shuffle orbits see \code{src/verify\_few.py}.

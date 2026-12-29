@@ -2,33 +2,33 @@
 \medskip
 
 {\color{ink}\LARGE\bfseries What should a matched file remember?\par}
-{\color{muted}\large How many sampled assignments does a learner need?\par}
+{\color{muted}\large Predicting the sign of an association from sampled record linkages\par}
 \medskip
 
 \textbf{Abstract.}
-How many samples of a hidden matching does a learner need?
-Two lists of $m$ binary values carry a correlation of unknown sign
-and magnitude $c/\sqrt m$ on true links. Truth and the sampled
-assignments are independent draws from one law. At least half the
-links are certain, but their identities are unknown. We compare
-sign error with a clean half-sample. This matches the worst-case
-error with the law known up to $O(1/m)$. At tolerance $m^{-\gamma}$ for fixed
-$0<\gamma<1$, one variable-size anonymous matching with a binary
-field comes within \emph{one draw} of unrestricted access for all
-sufficiently large $m$. Both need order $\log\log m$ draws.
-This saving requires gains on some draw histories to offset losses
-on others. Charging only shortfalls forces even unrestricted access
-to use order $\log m$. We bound the cost of limiting the number
-of flags and exhibit a family where optimal binary files retain a
-permanent accuracy gap even with unlimited draws.
+How many draws of a matching suffice to predict a weak association?
+Two binary lists of size $m$ have true-link correlation of unknown
+sign and magnitude $c/\sqrt m$, $0<c\le1$ fixed. Truth and samples
+are iid assignments. At least half the links are certain but unidentified.
+For $c=1$ and $m\ge10{,}000$, reaching $25\%$ worst-case sign error
+takes three draws with a variable-size shuffled matching
+and two with an agreement flag per pair. Full access also takes two.
+At tolerance $m^{-\gamma}$ above the clean half-sample error, with
+$0<\gamma<1$, a binary rule using its flag count comes within one draw of
+full access for all sufficiently large $m$. Both need order
+$\log\log m$ draws. Charging only shortfalls at each draw history
+raises both costs to order $\log m$. With inaccurate sampling a flag
+can determine whether the target is attainable at all.
+In choosing between two classifiers, removing a balance assumption
+can raise the cost even with all draws to order $\sqrt m$.
 
 \section{A choice faced by a data provider}
 A service links measurements to outcomes and sends an analyst one file.
-The CenSoc codebook, for instance, indicates whether each link also
-passed a stricter rule \cite{censoc,breen}. Official guidance recommends
-retaining quality information \cite{quality}. We ask what a field
-of this form can buy. Our construction uses both the positions of
-the flags and their count.
+CenSoc-Numident v2.0 flagged links that also passed a stricter rule
+\cite{censoc,breen}. Version 3.0 kept only those stricter matches
+\cite{censoc}. Official guidance recommends retaining quality information
+\cite{quality}. What can such a field buy? Our two-draw rule uses agreement alone.
+Our asymptotic rule also sends information through the flag count.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -60,9 +60,9 @@ uncertainty \cite{average} and choosing links from posterior samples
 Chen et al.\ \cite{chen} and Dewasurendra \cite{dewa} study learning
 given a graph guaranteed to contain truth. For permutations the exact
 support reveals certain links by degree one. Sampled edges can omit
-true links and suggest false certainties. Even a small fixed chance
-of error on reference links can force order $\log m$ draws against
-an informed vote (Section~\ref{sec:criteria}).
+true links and suggest false certainties. Even small errors in the sampler can
+change the rate. Section~\ref{sec:criteria} separates errors in
+individual link probabilities from errors in the entire distribution.
 
 \topic{A sign decision with an unknown linkage law}
 Fix $m\ge2$, $k=\lceil m/2\rceil$, $\alpha=k/m$. An unknown law $\pi$
@@ -76,9 +76,9 @@ class of partial matchings separately. Truth $M$ and samples
 $S=(M_1,\ldots,M_t)$ are iid from $\pi$, for instance given fixed
 external linkage information. $S$ alone carries no sign information.
 
-As in \cite[Section 7.2]{chen}, given $M$ draw independent binary pairs
+As in \cite[Section 7.2]{chen}, given $M$ draw independent pairs for $(i,j)\in M$
 \[
- \Prob_\theta(X_i=x,Y_j=y\mid (i,j)\in M)
+ \Prob_\theta(X_i=x,Y_j=y\mid M)
  =\tfrac14(1+\theta\eta xy),\quad
  \eta=c/\sqrt m,\quad 0<c\le1,\quad x,y,\theta\in\{-1,1\}.
 \]
@@ -119,6 +119,8 @@ Positive constants may differ and depend only on $c$.
 \end{theorem}
 We seek the least $t$ with $R_{m,t}\le R_m^0+m^{-\gamma}$. The
 known-law minimax benchmark differs from $R_m^0$ by at most $C_c/m$.
+The partial class includes just $k$ true pairs. A fresh uniform
+permutation on the other rows gives the full-class bound (Appendix~\ref{app:criterion}).
 Set $H=\log\log\log m$, $T=\log_2\log m-\log_2 H$ and
 $x=T+\log_2\gamma$. Eventually the last two thresholds satisfy
 \[
@@ -134,9 +136,12 @@ file, even with truth and selection disclosed before shuffling, is
 \[
  \Phi\left(-c\,\frac{s}{\sqrt{mn}}\right)+O_c(m^{-1/2}).
 \]
-The count $s$ can even be omitted from the input of the achieving rule.
-Majority on the paired prefix suffices. Why can a more powerful learner
-not recover the wrong links from the full arrays? After conditioning on
+The squared signal uses $s^2/n$, retained count times squared
+precision. O'Brien et al.\ and Solomon \cite{obrien2020,solomon2020}
+use this criterion for small effects. Solomon's Lemma 2.5.1 gives
+the benefit of adding pairs above half precision. Here $s$ is realized
+overlap, and the bound covers every classifier on the shuffled file.
+Majority on the paired prefix suffices without knowing $s$. After conditioning on
 which slots are correct, the remaining edges are spread over rectangles
 by the shuffles. Their matrix of probabilities has squared Frobenius
 norm at most five. A likelihood second moment shows that removing them
@@ -172,17 +177,22 @@ the chord endpoints $u=0,v$. This is why only candidates with probabilities
 slightly below one half create the worst problem. Unanimity costs at most
 order $2^{-t}/t$ plus the approximation error.
 
-To gain the remaining factor $\sqrt t$, occasionally allow a lower
-threshold. With probability $2^{-t}/\lceil\sqrt t\rceil$, keep edges
-with at least $\lceil t/2+2^{-j}\sqrt t\rceil$ hits, where $j$ has
-probability proportional to $16^{-j}$ on the integers from zero to
-$\lfloor\log_2\sqrt t\rfloor-2$. Otherwise keep all unanimous edges.
-Use unanimity for $t<16$. Lower thresholds capture enough simultaneous
-near-half links to exploit the quadratic gain. The converse hides two
-nearby probabilities on a fraction of order $t^{-1/2}$ of the rows.
-Bounded likelihood ratios in second moment limit what can be learned
-about them. Appendix~\ref{app:vary} supplies both arguments. The small
-randomization probability is part of a worst-case proof.
+Occasionally lowering the threshold saves a further factor
+$\sqrt t$. The converse hides nearby probabilities on a fraction
+of order $t^{-1/2}$ of the rows. See Appendix~\ref{app:vary}.
+
+\heading{What can a second draw buy?}
+One draw gives equal minimax error in all three variable formats.
+At $c=1$ and every integer $m\ge10{,}000$, two draws
+give worst-case error below $24.997\%$ with an agreement flag and
+above $25.02\%$ without flags, even with the best choice of file.
+To attain the upper bound, keep the first matching, give each pair absent
+from draw two a weight of $1/5$, and use the perturbation on
+page four. Three draws suffice without flags by unanimity.
+We chose $25\%$ between the bounds of Theorem~\ref{th:few}.
+At two draws unanimity is minimax among unflagged files up to
+$O_c(1/m)$. Its limiting cost at $c=1$ is $25.10093\%$
+(Proposition~\ref{th:plain2}).
 
 \topic{A nonlinear rule for the original lists}\label{sec:weight}
 Let $Z_{ij}$ count how often $(i,j)$ appears in the sampled matchings.
@@ -245,6 +255,9 @@ $O_c(1/m)$. A uniform residual permutation gives the lower bound.
 The frequency matrix and $t$ still determine our weights.
 
 \heading{Does the difference show up at finite size?}
+On the ten-row groups of Appendix~\ref{app:plain2} at $m=10{,}000$,
+$t=2,c=1$, errors are $24.73207\%$ with the agreement flag,
+$25.09997\%$ for unanimity and $25.11717\%$ for raw frequencies.
 At $m=64,t=8,c=1$, keep half the pairs fixed and draw a uniform
 permutation on the rest. Raw frequency error is $24.7965\%$.
 Our rounded rule, the binary rule below and simple unanimity are
@@ -274,9 +287,9 @@ additional \emph{hit count} across the entire file.
 \node[font=\sffamily\scriptsize,muted] at (10.52,-.43) {Bits sent with pairs};
 \end{tikzpicture}
 \end{center}
-\notes{An illustration before the count adjustment. A zero means all
-draws agreed. A one means the pair came from the selected secondary
-level. Neither bit verifies the link.}
+\notes{An excerpt at level six. Of eight secondary pairs keep six,
+including the one shown. Their count recovers the level. Zeros denote
+unanimous matches. Neither bit verifies the link.}
 
 \heading{How to use the bit.}
 For $t\ge8$ choose level $j$ with probability $2^{j-t}$ for each
@@ -302,14 +315,16 @@ without any alignment to the released slots cannot do that.
 Let $B$ cap their number. The lower bound allows any meaning for a bit.
 For $L=\log((m+1)/(B+1))$ the extra draws above $T$ remain bounded
 exactly when $L=O(\log T)$. Keeping the order $\log\log m$ needs only
-$L=O(T)$, which is also necessary. For example, flagging at most
-$m/\log m$ pairs permits that order but costs an unbounded number of
-additional draws. With $B=\lfloor m e^{-\sqrt{\log m}}\rfloor$ the
-draw count is asymptotic to $\sqrt{\log m}/\log 2$. Ignoring flags
-would cost order $\log m$. Theorem~\ref{th:sparse} gives the leading
-overhead throughout the transition. Even arbitrary annotations
-on the flagged positions leave this threshold unchanged. This result
-gives no minimum bit length for unrestricted messages.
+$L=O(T)$, which is also necessary. Theorem~\ref{th:sparse} gives the leading
+overhead even allowing arbitrary annotations on flagged positions.
+
+\heading{Without coding a level.}
+Keep only pairs missing at most once for $t\ge5$. One flag for
+a single miss, with weight $1/t$, gives worst-case signed excess
+of order $t^{-t}$ up to $O_c(1/m)$. Even revealing all retained
+identities cannot improve this order under the same restriction.
+It costs asymptotically $\gamma\log m/\log\log m$ draws
+(Theorem~\ref{th:onemiss}).
 
 \begin{center}
 \begin{tikzpicture}[x=2.18cm,y=.82cm,font=\sffamily\scriptsize]
@@ -464,8 +479,19 @@ binary and unrestricted access the draw order becomes
  \Theta_{c,\gamma}\left(\log\log m+
                  \frac{\log m}{\log(1/\delta)}\right).
 \]
-A fixed error probability can force order $\log m$ draws. Theorem~\ref{th:robust}
-uses a $7/8$ threshold without knowing $\delta$.
+Theorem~\ref{th:robust} uses a $7/8$ threshold without knowing $\delta$.
+
+\heading{What if the sampler is wrong?}
+Keep the original certainties and benchmark. This rate still holds
+if every sampler link probability differs from truth by at most
+$\delta\le .1$. At $\delta=1/4$ the binary and direct costs rise to
+order $m^\gamma$, versus $m^\gamma\log m$ without flags. If the
+\emph{joint} law is within $1/4$ in TV, the first two need just order
+$\log m$. At $c=1$ their critical joint TV radius is about
+$.27053$. Between $1/4$ and this radius a binary file
+needs order $\log m$ draws while every unflagged file retains
+a positive limiting gap. At the radius the binary costs are
+$m^\gamma$ and $m^{2\gamma}$ in order (Theorem~\ref{th:joint}).
 
 \topic{Where a binary flag loses information}\label{sec:finite}
 A one-draw overhead for reaching the clean benchmark can coexist
@@ -501,18 +527,20 @@ $r\ge m/4$ (Theorem~\ref{th:saturation}). Leave one whole block
 in the two unused lists to save a label. At one draw a single
 label suffices.
 
-\heading{Why a Gaussian?}
-For any known law of partial matchings let $U$ count the links shared
-by two independent assignments, divided by $m$. Put $J=\E U$. With
-correlation $h/\sqrt m$ for $|h|\le1$, one observation from
-$\mathcal N(h\sqrt J,1)$ can replace the lists in both directions
-with vanishing worst-case total variation error exactly when
-$\operatorname{Var} U\to0$ (Theorem~\ref{lem:overlap}). We apply this
-to the conditional law after shuffling. Why require concentration?
-If all blocks share one fair swap coin, their marginal link probabilities
-are unchanged. Yet $\operatorname{Var}U=1/16$ instead of $1/(4m)$
-for independent coins. The limiting balanced sign error stays the same.
-The obstruction concerns the full experiment (Appendix~\ref{app:overlap}).
+\heading{When choosing a classifier.}
+Given two fixed binary classifiers that disagree in both directions,
+select the one with lower error on fresh data. Their errors differ
+by $c/\sqrt m$. The draw thresholds on page one hold if labels
+are balanced or both classifiers predict positive equally often.
+On a wrong link the expected difference in losses is then zero.
+With arbitrary margins it can be constant. Even with direct access
+both costs rise to order $\sqrt m$. The same order is necessary
+and sufficient at the fixed $25\%$ target for $c=1$, even with a
+plain file using unused observations to reduce variance.
+At $c=1$ and $m\ge10^6$ even full access with $t\le\sqrt m/500$
+has worst-case probability of a wrong choice above $26\%$
+(Theorem~\ref{th:selection}). Strictly nested prediction sets with
+balanced labels need only one draw eventually (Proposition~\ref{prop:nested}).
 
 \heading{Three exact checks at $\eta=1/4$.}
 At eight rows and eight draws on this swap design, a binary file

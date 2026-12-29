@@ -229,6 +229,17 @@ small sizes and compares decoder acceptance with enumeration.
 label bounds, the finite equality construction, limiting errors and
 coefficient identities in Appendix~\ref{app:linear}. Run
 \code{src/exact\_swap.py} for the eight-row swap optimum.
+\code{src/few.py} implements the agreement flag in Appendix~\ref{app:few}.
+\code{src/verify\_few.py} encloses the finite two-draw risk bounds
+and enumerates small shuffle and group-permutation cases.
+\code{src/mismatch.py} implements the new rules in Appendix~\ref{app:mismatch}.
+\code{src/verify\_mismatch.py} checks finite constructions and counting bounds.
+\code{src/exact\_joint.py} reproduces the shared-sampler example in
+Appendix~\ref{app:joint} and encloses the critical radius at $c=1$.
+\code{src/endpoint.py} implements the calibrated rule at the critical radius.
+\code{src/test\_endpoint.py} checks the hidden level, both perturbation
+widths and large-grid moments using counts. Its small active grid is
+artificial, since the proof constants preclude a practical full-size run.
 \code{src/verify\_sampling.py} independently exercises the more general
 simulation algorithms, including enumeration on tiny designs, posterior
 transcripts and quota choices. The release guide specifies separate tests
@@ -250,15 +261,17 @@ of the law in the full case would identify certain links by degree one.
 The question is how fast performance improves with sampling access.
 
 \heading{What is already known.}
-Posterior decision rules for selecting links \cite{sadinle,bai},
-propagating linkage uncertainty \cite{average}, probability-weighted
-regression \cite{lahiri}, Monte Carlo permutation averages \cite{wang}
-and frequencies across imputations \cite{hu} all predate our comparison.
+Sadinle \cite{average} proposes sharing posterior draws with a
+separate analyst. Bayesian decisions for linkage \cite{sadinle,bai}
+include optimizing the matching size for expected $F$-score.
+Other precedents include regression on probability-averaged covariates
+\cite{lahiri}, Monte Carlo permutation averages \cite{wang} and
+the suggestion to use pair frequencies across imputations \cite{hu}.
 Some permutation samplers condition on task data \cite{wang}.
 The number of imputations needed for reproducible standard errors
 \cite{hippel} is a different criterion. Slawski et al.\ \cite{slawski}
 model mismatches using auxiliary scores.
-CenSoc already supplies a binary quality field \cite{censoc}. We quantify
+CenSoc-Numident v2.0 included a binary quality field \cite{censoc}. We quantify
 a draw threshold for a particular construction and prove lower bounds
 even for arbitrary classifiers. Merely adding a flag to any given
 matching has no such guarantee.
@@ -272,23 +285,38 @@ aligned observations. Here the preprocessor's draws are independent of
 both value lists jointly for fixed design and sign. Both lists reach the
 classifier through a constrained reordering. Preserving
 the sign decision is also weaker than preserving an entire statistical
-experiment \cite{blackwell,lecam,cao}. The latter problem is developed
+experiment \cite{blackwell,lecam}. Cao et al.\ \cite{cao} distinguish
+certifying a particular test from preserving the full experiment
+using stored linkage counters. The latter problem is developed
 separately in the technical supplement \cite{supplement}.
 
 \paragraph{Approximate sampling.}
 For independent draws from an approximation to the true law at TV
 distance $\epsilon$, a coupling gives an error allowance of at most
 $\min(1,t\epsilon)$ in bounded sign risk. Couple each assignment and
-keep the actual truth law fixed. More generally the joint sampler
-law matters. Repeating one draw $t$ times preserves its single-draw
+keep the actual truth law fixed. This allowance can dwarf the target.
+Appendix~\ref{app:mismatch} gives sharper results by analyzing the
+votes directly. Robust quantization \cite[Theorem 4.6]{pensia}
+compresses individual observations carrying signal. Our service
+jointly processes draws with identical laws at both signs.
+Likelihood-free testing \cite[Theorem 3]{gerber} uses simulation
+samples from two candidate laws. A shared sampler is a familiar
+indistinguishability argument, related to corrupted training
+\cite[equation (90)]{barni}. The values still carry information
+here. Bounding its contribution gives the sharp radius.
+Importance weighting threshold bits has precedents with shared
+randomness \cite[equations (6)--(7)]{jiang}. Our second vote
+in Appendix~\ref{app:joint} instead makes the scale decodable
+from the number of retained flags.
+
+Independence across calls still matters. Repeating one draw $t$ times preserves its single-draw
 marginal while destroying the additional information. Conditional on
 fixed design and sign the distribution of the samples must also be
 independent of the actual assignment and task values. A fitted model
 may violate these assumptions. No calibration guarantee follows.
 
 \paragraph{Limits and responsibility.}
-Private shuffling is an assumption on the observations, not a mechanism
-for protecting personal data. Mislinkage can systematically harm
+The model assumes private shuffling. No privacy guarantee follows. Mislinkage can systematically harm
 subpopulations. The guarantees do not address fairness or safety.
 This working paper and its research software were developed with
 substantial generative AI assistance in derivation, drafting, literature

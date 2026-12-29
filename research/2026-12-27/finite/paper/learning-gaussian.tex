@@ -8,8 +8,8 @@ Write
  P=\E M,\quad U=m^{-1}\langle M,M'\rangle,\quad
  J=\E U=m^{-1}\|P\|_F^2,\quad v=\operatorname{Var}(U).
 \]
-The identity for $J$ and the use of binary sign tests appear in prior work
-\cite{dewa,chen}. Paslev and Huleihel \cite[Section 6]{paslev}
+Dewasurendra \cite{dewa} identifies $J$ with expected overlap.
+Both \cite{dewa,chen} use binary sign tests. Paslev and Huleihel \cite[Section 6]{paslev}
 ask about structured permutations in testing database dependence.
 Concentration of independent inner products is already central to
 Gaussian limits for random projections \cite{duembgen,wee}. For
@@ -51,9 +51,10 @@ Let $g_h$ denote the density relative to the independent null, and put
 We prove $\E_0(g_h-e_h(S))^2=O(v+1/m)$.
 In the product of two likelihoods only whole alternating cycles survive
 averaging the fair signs. A nonempty path leaves a sign to the first
-power. This is the binary cycle identity of Chen et al.\
-\cite[Lemma 8]{chen}, with paths discarded for partial matches.
-See also \cite{paslev,elimelech,jiao}. With $|D|$ counting edges
+power. Chen et al.\ \cite[Lemma 8]{chen} derive this binary cycle
+identity for permutations. Jiao et al.\ \cite[Section 4]{jiao}
+already eliminate paths for uniform injections. See also
+\cite{paslev,elimelech}. With $|D|$ counting edges
 of one matching in cycle $D$, including one for a common edge,
 \begin{equation}\label{eq:cycle}
  \E_0g_h^2=\E_{M,M'}\prod_D(1+(h^2/m)^{|D|})
@@ -162,8 +163,9 @@ can describe the distance on different sequences of full matchings
 with half the links certain.
 
 \paragraph{A distinction for a single decision.}
-For the shared fair coin in Section~\ref{sec:finite}, the two
-possible routings $M_1,M_2$ are equally likely. The sign of the
+Modify the swap example of Section~\ref{sec:finite} to use one fair
+coin shared across all the two-row blocks. The two possible routings
+$M_1,M_2$ are equally likely. The sign of the
 likelihood difference is the sign of
 $\sinh(b_* X^\top M_1Y)+\sinh(b_* X^\top M_2Y)$ with
 $b_*=\operatorname{atanh}(c/\sqrt m)$. This equals the sign of
