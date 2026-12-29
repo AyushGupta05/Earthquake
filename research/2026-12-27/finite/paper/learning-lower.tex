@@ -1,0 +1,154 @@
+\section{A lower bound allowing every learner}\label{app:lower}
+The obstacle is to make ambiguity costly without giving the learner enough
+information on \emph{other} observations to offset that cost. One fixed
+probability need not work. We use a distribution on several scales.
+
+\subsection{A hidden subset of one permutation}\label{app:subset}
+Let $t\ge3$ and give $\theta$ a fair prior. Take $2\le l\le m/4$, $n=k+l$.
+On the first $n$ rows draw a uniform favorite permutation $F$ once.
+Independently choose a uniform $l$-subset $H$ of these rows and
+$q\sim\nu$ on $[0,1)$. In each sample and in truth put
+$F$ on the $k$ rows outside $H$ in this block. On $H$ use
+the restriction of $F$ with probability $q$ and otherwise a fresh
+uniform bijection from $H$ to $F(H)$. The remaining $m-n$ rows
+always use a fresh uniform permutation of the remaining columns.
+All choices are independent across samples and truth for each design
+$(F,H,q)$. These are full designs with exactly $k$ certainties for
+large $m$.
+
+Call a sample marked when it uses the favorite component. An unmarked
+sample may happen to use the same permutation. Write $N$ for the
+number of marks and $h_j=\E_\nu q^j$, with $h_t>0$. Give the learner the following
+additional information, always leaving the truth's mark hidden.
+Reveal whether $N=t$. If $N<t$, always reveal $H$. Also disclose the mark
+locations when there are at least two, using a common symbol for
+zero and one. A lower bound on this Bayes error applies to any original rule.
+
+\subsection{A cost on indistinguishable transcripts}\label{app:ambiguous}
+On $N=t$, of probability $h_t>0$, the common prefix permutation $F$
+is observed. The hidden set $H$ is still uniform and the probability
+of the favorite component in truth is $q_*=h_{t+1}/h_t$.
+Align the first $n$ entries by $F$. Conditional on the number $s$ of
+true aligned pairs, their locations are uniform, the permutation on
+the other $n-s$ entries is a uniform derangement, and the last
+$m-n$ entries have a fresh independent uniform permutation. Indeed,
+on the uniform component any specified nonfixed set must lie in $H$,
+and all derangements on that set have the same probability.
+
+This is the hidden-routing law of Appendix~\ref{app:hard}. The
+symmetry comes from the prior even though the unrestricted learner
+has the original positions. For example, condition further on prefix cycle
+type and use uniform conjugation on the first $n$ slots to generate
+the corresponding orbit. We can give $s$ and cycle type to the
+learner. Since $\E s=k+l q_*+1-q_*$, the tangent~\eqref{eq:tangent}
+gives, writing $v=l/m$,
+\begin{equation}\label{eq:subset}
+ R_{\rm Bayes\mid N=t}-R_m^0\ge
+ c\phi(c\sqrt\alpha)
+ \left(\sqrt\alpha-\frac{\alpha+q_*v}{\sqrt{\alpha+v}}\right)-C_c/m.
+\end{equation}
+The bracket equals
+\[
+ \frac{(1-2q_*)\alpha v-q_*^2v^2}
+ {\sqrt{\alpha+v}\,(\sqrt{\alpha(\alpha+v)}+\alpha+q_*v)}.
+\]
+The denominator is at most two. Whenever $q_*\le\rho<1/2$ and
+$v\le1-2\rho$, this bracket is at least $(1-2\rho)v/8$.
+For the direct lower bound use $l=\lfloor m/4\rfloor$ and
+$\rho=1/4$. The prior below ensures $q_*\le\rho$, so this branch
+costs at least a constant $D_c>0$ for all large $m$.
+
+\subsection{Bounding the benefit on all remaining transcripts}
+For $N<t$ the $k$ certain edges are known. Conditional on the enlarged
+transcript the two independent experiments given $\theta$ are $k$
+clean pairs and the remaining data. Let $P$ be the conditional mean
+permutation matrix on $H$, indexed by those rows and their corresponding
+columns. Write $g_\theta$ for the remaining data density against
+independent signs. By the second-moment calculation in
+Lemma~\ref{lem:hard}, with $\|P\|_F^2+1$ in place of five
+(the last block contributes one),
+\begin{equation}\label{eq:extra}
+ \E_0(g_\theta-1)^2\le C_c(\|P\|_F^2+1)/m .
+\end{equation}
+The gain from these data is at most of this order.
+
+To see this, take the two balanced mixtures separately and write $x,z$
+for their respective posterior sign means. Under the product of those
+mixtures, $x,z$ are independent. Each component's sign densities relative
+to its own mixture are $1\pm x$ or $1\pm z$. Taking the absolute
+difference of joint densities and using symmetry of $x$ gives
+\[
+ R^0_m-R_{\rm joint}
+ =\tfrac12\E(|x+z|-|x|)
+ =\tfrac12\E (|z|-|x|)_+ .
+\]
+Here $x=\tanh(a_0T)$ with $a_0=\operatorname{atanh}\eta$ and $T$ a sum of $k$ product signs. Each atom of
+the tilted binomial sum has mass $O(m^{-1/2})$ by Stirling, uniformly for
+large $m$. For $0\le u\le1/2$, $|x|\le u$ requires $|T|\le2u/a_0$.
+Therefore $\Prob(|x|\le u)\le C_c(u+m^{-1/2})$, also at larger $u$ by
+increasing the constant. The gain is bounded by $C_c\E(z^2+1/m)$.
+Finally
+\[
+ \E z^2=\tfrac12\E_0\frac{(g_+-g_-)^2}{g_++g_-}
+ \le\E_0(\sqrt{g_+}-\sqrt{g_-})^2
+ \le2\sum_{\theta=\pm1}\E_0(g_\theta-1)^2.
+\]
+Use zero at a zero denominator. By~\eqref{eq:extra}, the probability-weighted
+gain on $N<t$ is at most
+$C_c(\E[\ind_{\{N<t\}}\|P\|_F^2]+1)/m$.
+Bounding this branch by TV alone would lose the claimed exponent.
+
+\subsection{Balancing the mark probabilities}
+Put $A_j=\E_\nu q^j(1-q)^{t-j}$ and $B_j=\E_\nu q^{j+1}(1-q)^{t-j}$.
+Let $U$ have every entry $1/l$. At $2\le j=N<t$ the revealed marks
+identify the favorite restriction $F_H$ and
+$P-U=(B_j/A_j)(F_H-U)$. In particular
+$\|F_H-U\|_F^2=l-1$. If $N\le1$, then given $H$ and the fixed
+part of $F$ the observed bijections on $H$ are iid uniform for
+both possibilities. With one mark, its index is uniform among the $t$
+observations even conditional on their values as permutations. Thus
+$P-U$ is the centered empirical permutation matrix multiplied by
+$tB_1/(A_0+t A_1)$. Its empirical factor has mean squared Frobenius
+norm $(l-1)/t$, including coincidences. Multiplying the squared norms
+by their branch probabilities gives
+\begin{equation}\label{eq:marks}
+ \frac{\E[\ind_{\{N<t\}}\|P-U\|_F^2]}{l-1}
+ =\frac{t B_1^2}{A_0+t A_1}
+ +\sum_{j=2}^{t-1}\binom tj\frac{B_j^2}{A_j}.
+\end{equation}
+A term with zero branch probability is interpreted as zero. The
+denominator of the first term includes \emph{zero} marks. Disclosing
+a singleton could be substantially more informative.
+
+Let $t\ge3$, $b=B t$ for a constant $B\ge4$ and set
+\[
+ E_i=2^{i+1}-2-i,\qquad F_j=E_{t-1}-E_{t-j}\ (1\le j\le t),
+ \qquad d_j=F_{j+1}-F_j=2^{t-j}-1.
+\]
+For $2\le j<t$ give $q_j=b^{-d_j}$ probability
+$b^{-(F_j-jd_j)}$ in $\nu$. Put the rest at zero.
+The first exponent $F_2-2d_2$ equals one and the exponents increase.
+For every $2\le i\le t$,
+\[
+ b^{-F_i}\le h_i\le3 b^{-F_i},\qquad h_{t+1}\le h_t/b .
+\]
+In fact the $j$th contribution to $h_i$ has exponent
+$F_j+(i-j)d_j$. Since the slopes decrease strictly this supporting line
+meets $F_i$ only at $i=j,j+1$, and otherwise exceeds it by at least
+one. There are at most two contacts and at least one at each $i$.
+
+Use $A_j\ge(1-1/b)^t h_j\ge3h_j/4$ and $B_j\le h_{j+1}$.
+The identities $2F_2=F_t+t-1$ and $2F_{j+1}-F_j=F_t+t-j$ give for
+the right side of~\eqref{eq:marks} the bound
+\[
+ 12t b^{-F_t-(t-1)}+12 b^{-F_t}\sum_{i\ge1}(t/b)^i
+ \le40(t/b)h_t.
+\]
+Since $\|P\|_F^2=\|P-U\|_F^2+1$, combining the branches and
+choosing $B$ sufficiently large depending only on $c$ gives
+\[
+ R^{\rm direct}_{m,t}-R^0_m\ge(D_c/2)(B t)^{-(2^t-t-1)}-O_c(1/m).
+\]
+This proves the claimed lower bound after adjusting constants. The prior
+is a device for a lower bound. The upper algorithm needs no prior
+and each individual design obeys conditional independence.

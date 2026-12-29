@@ -1,0 +1,401 @@
+\section{How close can the Gaussian approximation be?}\label{app:linear}
+The short proof in Appendix~\ref{app:overlap} identifies the criterion
+using the null and two positive strengths. The next result sharpens
+the converse using the null and the two signs of a \emph{single}
+small strength. Neither conclusion follows from balanced sign risk
+alone. We retain the notation of Theorem~\ref{lem:overlap}, in
+particular $v=\operatorname{Var}U$ and $0\le b\le1$.
+
+\begin{theorem}[Quantitative converse]\label{th:linear}
+There is an absolute $h_0\in(0,1)$ such that, writing $d_b$ for
+the Le Cam distance restricted to $0,\pm h_0$,
+\[
+ v+|J-b^2| \ \lesssim\ d_b+1/m \ \le\ \Delta_b+1/m .
+\]
+For full permutations with half the links certain, there are
+sequences with $v\to0$ and $mv\to\infty$ on which
+$\Delta_{\sqrt J}\asymp v$, and others on which
+$\Delta_{\sqrt J}\asymp \sqrt v$. The upper bound
+$O_C(m^{-1/2})$ for $v\le C/m$ is also attained in order on full
+permutations for some fixed $C$.
+\end{theorem}
+
+\begin{proof}
+Write $R=\langle P,M\rangle/m=\E[U\mid M]$, $r=\operatorname{Var}R$.
+The residual $U-R(M)-R(M')+J$ has variance $v-2r\ge0$ by
+conditioning on each copy. We will detect both $r$ and $v-2r$.
+Choose a small strength $h>0$, to be fixed at the end. In addition
+to the alternative $h$ use the equal mixture of $h,-h$. Against the
+null, this second alternative cancels the linear signal.
+
+\paragraph{A bounded decision.}
+For likelihood $g$ under either alternative and $f(u)=(u-1)^2/(1+u)$
+we have the triangular discrimination
+\[
+ \E_0 f(g)=\sup_{|z|\le1}\left\{
+  \E_{\rm alt}(2z-z^2)+\E_0(-2z-z^2)\right\}.
+\]
+Maximize pointwise at $z=(g-1)/(g+1)$. Each reward has range
+length four. Conditional averaging improves both. Thus this
+quantity differs by at most eight times the three-point distance
+between the two experiments. In particular the same simulation
+map transfers the mixture because it transfers both components.
+
+\paragraph{Smooth functions of the score.}
+For $Z$ standard normal independent of $M$ and $F$ with derivatives
+of orders zero through four bounded by $C e^{C|s|}$ we claim
+\begin{equation}\label{eq:smooth}
+ \E_h F(S)=\E F(\sqrt J Z+hR)+O_C(1/m),\qquad |h|\le1 .
+\end{equation}
+Condition on $X,M$. The independent right signs have means
+$\mu_j=h(M^\top X)_j/\sqrt m$. The score has mean $hW$ and variance
+$V'=\sum a_j^2(1-\mu_j^2)$ with $|V'-V|\le1/m$.
+Replace each centered summand $a_j(Y_j-\mu_j)$ by a centered normal
+with matching variance, one at a time. In Taylor expansion through
+order three the lower moments agree. The sum of the absolute values
+of the third moments is at most
+$2\sum_j |a_j|^3|\mu_j|(1-\mu_j^2)\le2/m$.
+The fourth order remainders total $O_C(\sum_j a_j^4)=O_C(1/m)$.
+Indeed complementary sums have bounded exponential moments at
+fixed arguments by independence and bounded centered sign ranges.
+For each old or new increment $D$, $\E |D|^4e^{C|D|}\lesssim_C a_j^4$.
+This justifies the weighted Taylor bounds.
+
+The map $(w,u)\mapsto\E F(hw+\sqrt u Z)$ has bounded first and
+second derivatives on $[-1,1]\times[0,1]$. Gaussian integration
+by parts replaces each variance derivative by half the second
+derivative inside the expectation, with one-sided limits at zero.
+Replace $V'$ by $V$, then expand at $(R,J)$ conditional on $M$.
+The linear terms vanish. The variance bounds for $W,V$ in
+Appendix~\ref{app:overlap} give \eqref{eq:smooth}.
+
+\paragraph{Two likelihood comparisons.}
+Let $g$ stand for $g_h$ or $(g_h+g_{-h})/2$, and correspondingly put
+\[
+ A(s)=e^{hs-h^2J/2}
+ \quad\text{or}\quad A(s)=e^{-h^2J/2}\cosh(hs).
+\]
+With $D=g-A(S)$, $H=(1+g)(1+A(S))^2$ and $F=f'\circ A$,
+an exact division gives
+\begin{equation}\label{eq:triangular}
+ f(g)=f(A(S))+F(S)D+4D^2/H.
+\end{equation}
+The functions $f\circ A,F,AF$ satisfy the conditions of
+\eqref{eq:smooth} with uniform constants. The first term has
+expectation within $O(1/m)$ of the Gaussian discrimination at slope
+$\sqrt J$. For the second term apply \eqref{eq:smooth} and normal
+exponential tilting. In the symmetric case $F$ is even, so in both cases
+\[
+ \E_0 F(S)D=\E\{F(\sqrt J Z+hR)-F(\sqrt J Z+hJ)\}+O(1/m).
+\]
+Since $|A'|\le h A$, $A''=h^2A$, $f''(u)=8/(1+u)^3$ and
+$f'''(u)=-24/(1+u)^4$, we have $\sup |F''|\lesssim h^2$.
+Thus this last display is $O(h^4r+1/m)$ by Taylor expansion about
+$J$. For the symmetric alternative we have more precisely
+\[
+ F''/h^2=A f''(A)+(A^2-e^{-h^2J}) f'''(A).
+\]
+At $s=\sqrt J Z+hx$ the right side tends to one as $h\downarrow0$,
+uniformly in $x,J\in[0,1]$ for each fixed $Z$. It is bounded uniformly
+also in $Z$. Dominated convergence, applied to the supremum of the
+deviation, gives $\E_Z F''(\sqrt J Z+hx)\ge h^2/2$ for all sufficiently
+small $h$. Therefore $\E_0 F(S)D\ge h^4 r/4-O(1/m)$ in that case.
+
+\paragraph{The part of overlap missed by the linear term.}
+Set $T_h=\prod_j(1+h a_jY_j)$. As
+$\sum|a_j|^3\le m^{-1/2}$ and $m\ge2$,
+\[
+ \log(T_h/e_h(S))=-h^2(V-J)/2+O(|h|^3/\sqrt m).
+\]
+This is bounded. The conditional second moment of $e_h(S)$ given
+$X$ is bounded by $e^2$ using $\cosh z\le e^{z^2/2}$. Hence
+$\|T_h-e_h(S)\|_2\lesssim h^2/\sqrt m$ using $\operatorname{Var}V$.
+Here norms are under the null. In $g_h-T_h=\sum_{j=2}^m h^j D_j$
+the constant and first coefficients cancel. The rest are orthogonal
+because every monomial in $D_j$ uses exactly $j$ distinct right signs.
+The proof of Theorem~\ref{lem:overlap} at $h=1$ thus gives
+\[
+ \|g_h-T_h\|_2^2\le h^4\|g_1-T_1\|_2^2\lesssim h^4(v+1/m).
+\]
+In both alternatives $\E_0 D^2/H\le\E_0D^2\lesssim h^4(v+1/m)$.
+
+For a lower bound under the symmetric alternative it suffices to
+project onto $D_2$. For any subpermutation or its mean $B$, define
+$q^B=B^\top X/\sqrt m$ and $K_B=\sum_{j<k}q_j^B q_k^B Y_jY_k$.
+Then $D_2=\E_M K_M-K_P$. At fixed $B,C$ of this type,
+\[
+ \E_0 K_B K_C=
+ \tfrac12 \E_X\left[(X^\top BC^\top X/m)^2-
+ \sum_j (q_j^B q_j^C)^2\right]
+ =\tfrac12(\langle B,C\rangle/m)^2+O(1/m).
+\]
+Indeed the variance in the first square is at most $2/m$ and the
+diagonal sum at most $1/m$. Average over independent copies to get
+\[
+ L^2:=\|D_2\|_2^2=\tfrac12(\E U^2-2\E R^2+J^2)+O(1/m)
+   =(v-2r)/2+O(1/m).
+\]
+By orthogonality and the approximation of $T_{\pm h}$,
+$\E_0 D D_2=h^2 L^2+O(h^2 L/\sqrt m)$. The degree of $D_2$ is at
+most four, so $\|D_2\|_4\le9L$ by Appendix~\ref{app:margin}.
+Also $\|H\|_2=O(1)$ by H\"older and bounded sixth moments of $g,A$.
+For $g$ apply Jensen over routings and signs, then
+$1+x\le e^x$ and $\cosh z\le e^{z^2/2}$ at fixed routing. For $A$
+use the conditional exponential bound as above.
+Thus $\E_0 H D_2^2\lesssim L^2$ and weighted Cauchy--Schwarz gives
+\[
+ \E_0[D^2/H]\ \ge\ c_1 h^4(L-C/\sqrt m)_+^2
+ \ \ge\ c_2 h^4(v-2r)-C'/m .
+\]
+Use nonnegativity when $L=0$.
+
+\paragraph{Recovering both quantities.}
+Write $B_1(u)$ and $B_2(u)$ for $\E f(L_i)$ with
+$L_1=\exp(\sqrt u Z-u/2)$ and $L_2=e^{-u/2}\cosh(\sqrt u Z)$.
+Combining the three terms of \eqref{eq:triangular} proves
+\[
+ \begin{aligned}
+ |\E_0 f(g_h)-B_1(h^2J)| &\le C h^4 v+C/m,\\
+ \E_0 f((g_h+g_{-h})/2)-B_2(h^2J)&\ge c_3 h^4 v-C/m .
+ \end{aligned}
+\]
+Indeed $2r\le v$ and the two lower contributions recover $r$ and
+$v-2r$. Differentiating using the same Gaussian variance identity,
+the drift of each $L_i$ cancels the second spatial derivative term,
+giving on $[0,1]$
+\[
+ B_1'(u)=\tfrac12\E f''(L_1)L_1^2\ge c_4>0,\qquad
+ B_2'(u)=\tfrac12\E f''(L_2)e^{-u}\sinh^2(\sqrt u Z)\le C u.
+\]
+Use continuity and positivity for the first bound, and
+$\E\sinh^2(\sqrt u Z)=(e^{2u}-1)/2$ for the second.
+Put $a_*=|J-b^2|$ and $\epsilon=d_b+1/m$, with the distance at
+$0,\pm h$. Each file discrimination differs from $B_i(h^2 b^2)$
+by at most $8d_b$. The last displays imply
+\[
+ a_*\lesssim h^2v+h^{-2}\epsilon,\qquad
+ v\lesssim a_*+h^{-4}\epsilon .
+\]
+The constants are uniform for small $h$. Fix $h=h_0$ small enough to
+absorb the term in $h^2 v$ after substitution. This proves the converse.
+
+\paragraph{Sharpness with full permutations.}
+Let $m=2n$ and fix the first $n$ diagonals. On the other $n$ slots
+choose identity with probability $p$ and an independent uniform
+permutation otherwise. For $n\ge2$,
+\[
+ J=\tfrac12+[1+(n-1)p^2]/m,\qquad
+ v=(1-p^2)[1+(n-1)^2p^2]/m^2.
+\]
+Indeed the residual overlap is $n$ when both choose identity as
+their component, otherwise it counts fixed points of a uniform
+permutation, with mean and variance one by counting single positions
+and ordered pairs. At $p=1-\varepsilon$ with
+$\varepsilon\to0$, $\varepsilon\sqrt m\to\infty$, we have
+$v\asymp\varepsilon$ and $1-J=O(\varepsilon)$. Compare to the certain
+identity experiment at TV cost at most $\varepsilon$.
+Theorem~\ref{lem:overlap} for that experiment and the change in
+Gaussian slope give $\Delta_{\sqrt J}=O(\varepsilon)$, matching the
+linear converse.
+
+For small $p$ we lower bound the cost of simulating the file from
+the Gaussian. It suffices to simulate both blocks' diagonal products.
+At $h=1,-1,0$ any simulated output laws $Q_+,Q_-,Q_0$ satisfy at
+each output, for any positive weight $w$,
+\[
+ (wQ_++w^{-1}Q_-)/2\ \ge\ e^{-J/2} Q_0.
+\]
+This follows by arithmetic and geometric means on the two Gaussian
+densities before applying the kernel. Write $T_1,T_2$ for the two
+sums of diagonal products, $q=1/\sqrt m$, $t=\operatorname{atanh}q$,
+$A=(1-q^2)^{n/2}$. On the event
+$\max_i |tT_i|\le1/4$ choose $w=e^{-tT_1}$.
+The event has null probability bounded below for large $m$ by the
+central limit theorem.
+
+Let $U_\pm$ denote the residual likelihoods relative to the null for
+the uniform component after retaining just the diagonal products
+$Z_j=X_jY_j$ of that block. Then
+\[
+ U_\pm=\sum_{k=0}^n(\pm q)^k\binom nk^{-1}
+               \sum_{|I|=k}\prod_{j\in I}Z_j .
+\]
+Given the products under the null, the left signs are iid fair.
+An expansion term survives just when the permutation sends its
+index set to itself. Thus $(U_++U_-)/2=1+O(1/m)$ pointwise by
+summing the geometric series starting at $q^2$.
+
+For the actual products the weighted left side divided by null mass
+on the event is
+\[
+ A\{p A\cosh(tT_2)+(1-p)(U_++U_-)/2\}
+ \le e^{-1/4}(1-c_5p)+O(1/m)
+\]
+since $A\le e^{-1/4}$ and $e^{-1/4}\cosh(1/4)<1$. The required
+right side is $e^{-1/4}+O(p^2+1/m)$. Integrating on the event,
+where both weights are bounded, shows that any Gaussian-to-file
+simulation has error at least $c_6 p-C(p^2+1/m)$. For $p\to0$
+and $p\sqrt m\to\infty$ this matches the upper order $\sqrt v$.
+For $p=m^{-1/2}$ it gives order $m^{-1/2}$ at $v=O(1/m)$.
+This last example uses all three parameter values. It does not
+imply an error of that order for balanced sign testing.
+\end{proof}
+
+\subsection{What even the full overlap distribution misses}\label{app:orders}
+For a known law, a typical overlap predicts optimal sign error when
+overlap concentrates. Outside that regime even richer comparisons of
+several independent assignments can fail.
+
+\begin{proposition}\label{prop:fixedorder}
+For every fixed $\ell\ge2$ there are two sequences of laws of full
+permutations with half the links certain and $J=3/4$, along a common
+sequence $m\to\infty$, such that at every size
+\begin{itemize}\setlength\itemsep{0pt}
+\item all joint inclusion probabilities of at most $\ell$ edges agree,
+\item for iid copies the joint law of all relative permutations
+$(M_1^\top M_i)_{2\le i\le\ell}$ agrees.
+\end{itemize}
+Yet the limiting optimal balanced errors at $h=\pm1$ differ between
+the two known laws. The full law of $U$ agrees, as do all mixed
+null likelihood moments $\E_0\prod_{i=1}^a g_{h_i}$ for $a\le\ell$.
+\end{proposition}
+\begin{proof}
+We adapt the character construction for indistinguishable multisets
+on the hypercube \cite[Theorems 8, 10 and Corollary 11]{pebody}.
+The additional step is to show that sign risk detects the difference.
+
+\clearpage
+\textbf{Matching the finite summaries.}
+Take any even $q>\ell+1$. Let $m$ be a multiple of
+$4(q+1)$. Fix half the pairs and split the remaining two-row blocks
+into $q+1$ equal groups indexed by $0,\ldots,q$. In group $i$ use
+one orientation $r_i=\pm1$ for all swaps. Let $A_j$ contain every
+index except $j,j+1$, with cyclic indexing on $1,\ldots,q$.
+For $\chi_A(r)=\prod_{i\in A} r_i$, take
+\[
+ W_s(r)=\sum_{j=1}^{q-1}\chi_{A_j}(r)+s\chi_{A_q}(r),
+ \qquad \pi_s(r)=2^{-q-1}(1+\lambda W_s(r)),\quad
+ s=\pm1,\quad 0<\lambda<1/q .
+\]
+Every $A_j$ has odd size $q-1>\ell$. Thus any $\ell$ orientations
+are independent and fair. Each prescribed edge depends on at most
+one orientation, which proves the inclusion assertion.
+Only the full nonempty family of sets has
+empty symmetric difference. Indeed coordinate zero forces an even
+number of sets, so every vertex of the cycle must be omitted an even
+number of times. Hence every cycle edge or none must be used.
+
+For independent orientations $r^{(i)}$ the relative permutations depend
+only on the coordinatewise products $r^{(1)}r^{(i)}$. At sets
+$B_2,\ldots,B_\ell$ their product vectors have joint Fourier coefficient
+\[
+ \widehat\pi_s(B_2\triangle\cdots\triangle B_\ell)
+ \prod_{i=2}^\ell \widehat\pi_s(B_i),
+ \qquad \widehat\pi_s(B)=\E_{\pi_s}\chi_B(r).
+\]
+Each nonzero product uses every nonconstant coefficient an even
+number of times by the single relation and $\ell<q$. This proves the
+second assertion by Fourier inversion. For the mixed moments, expand
+each likelihood with an independent routing and permute the left
+signs by $M_1^\top$ under the null, conditionally on the routings.
+Then the first routing is identity and only the relative permutations
+enter. The shared fraction is $\operatorname{tr}(M_1^\top M_2)/m$.
+
+Write $M=P+\sum_i r_iD_i$, with $D_i$ half the routing difference
+on group $i$. These matrices including $P$ are mutually orthogonal.
+Their squared norms divided by $m$ are $J=3/4$ for $P$ and
+$d=1/[4(q+1)]$ for each $D_i$. Each uncertain block contributes one
+to each of the two relevant unnormalized squared norms. In particular
+$v=(q+1)d^2$ stays positive.
+
+\textbf{Passing to the optimal decision.}
+Put $T=X^\top P Y/\sqrt m$ and $T_i=X^\top D_iY/\sqrt m$.
+Under the null these scores converge jointly to independent centered
+normals of variances $J,d,\ldots,d$ by the bounded independent block
+central limit theorem. At $h=\theta=\pm1$ the exact likelihood is
+\[
+ g_\theta=(1-1/m)^{m/2}\,
+ \E_{\pi_s}\exp\left\{\theta\sqrt m\operatorname{atanh}(1/\sqrt m)
+ \left(T+\sum_i r_i T_i\right)\right\}.
+\]
+Both likelihoods thus converge jointly under the null. Their second
+moments are at most $(1+1/m)^m\le e$ by Jensen's inequality at fixed
+routing. Therefore $\E_0\min(g_+,g_-)/2$ converges to the balanced
+error in the limiting experiment.
+
+Normal tilting gives $T\sim\mathcal N(\theta J,J)$ independently
+of the remaining scores given $\theta$. For those scores take as
+baseline independent equal mixtures of $\mathcal N(\pm d,d)$.
+With $y_i=\tanh T_i$ their joint density relative to this baseline
+is $1+\theta\lambda W_s(y)$. Indeed under uniform orientations the
+posterior means are $\theta y_i$ independently and all characters
+have odd degree. Writing $\delta=\sqrt J$ and $z=\lambda W_s(y)$,
+the optimal decision is the sign of $T+\operatorname{atanh}z$.
+Its limiting error is $\E G(z)$ under the product baseline, where
+\[
+\begin{aligned}
+ G(z)&=\tfrac12\{(1+z)\Phi(-\delta-a/\delta)
+                   +(1-z)\Phi(-\delta+a/\delta)\},\quad
+ a=\operatorname{atanh}z,\\
+ G''(z)&=-\frac{\phi(\delta)\exp(-a^2/(2J))}
+                         {\delta(1-z^2)^{3/2}} .
+\end{aligned}
+\]
+The second identity follows by differentiation, using
+$(1+z)\phi(\delta+a/\delta)=(1-z)\phi(\delta-a/\delta)$.
+In fact $G^{(q)}(0)\ne0$ at every even $q\ge2$. Set
+$H=G''/G''(0)$. Differentiate
+$(1-z^2)H'=(3z-\tfrac43\operatorname{atanh}z)H$ at zero to order
+$2n-1$. This gives
+\[
+ H^{(2n)}(0)=(2n-1)(2n+1)H^{(2n-2)}(0)
+       -\tfrac43(\operatorname{atanh}\cdot H)^{(2n-1)}(0).
+\]
+All derivatives of $\operatorname{atanh}$ at zero are integers.
+Since $H$ is even with $H(0)=1$, induction by the product rule gives
+an odd numerator and odd denominator for each even derivative.
+
+By symmetry of the independent $y_i$ and the single relation, moments
+of $W_s(y)$ below order $q$ agree. At order $q$ the product of all
+$q$ characters gives the entire difference
+\[
+ \E W_+(y)^q-\E W_-(y)^q
+ =2q!\,\E[y_0^q]\,(\E[y_1^{q-2}])^q>0 .
+\]
+Since $|W_s(y)|\le q$, Taylor expansion now gives distinct risks
+for all sufficiently small fixed $\lambda>0$.
+\end{proof}
+
+\paragraph{How large is the difference?}
+At $\ell=2$ take $q=4$. This also matches the three-draw
+relative law since $3<q$, though three-edge inclusion can differ.
+Here $\lambda=1/8$ works explicitly. Given the magnitudes of the $y_i$,
+the four signed monomials have uniform signs among the eight patterns
+with product $s$ by the single relation. Write $x_j$ for their
+magnitudes times $\lambda$. Subtract the conditional error at $s=-1$ from that at $s=+1$. The result is one eighth of the integral of
+$G^{(4)}(\sum_j t_j)$ over $\prod_j[-x_j,x_j]$ by repeated
+integration. It is negative almost surely, since $|z|\le 1/2$ gives
+\[
+ \frac{G^{(4)}(z)}{G''(z)}
+ =\frac{(4z-\operatorname{atanh}(z)/J)^2+3-4z^2-1/J}{(1-z^2)^2}>0 .
+\]
+This gives a small, explicit example. On this interval
+$1/8<|G^{(4)}(z)|<8$. Indeed the displayed ratio is between $2/3$
+and $11$ since $0\le\operatorname{atanh}(z)/J\le4z$ for $z\ge0$
+in the interval. Use $|\operatorname{atanh}z|<0.6$,
+$1/4<\phi(\delta)<2/5$ and $\delta(1-z^2)^{3/2}\ge9/16$
+in $G''$. The absolute gap is therefore between $1/8$ and $8$
+times $2\lambda^4\E[y_0^4](\E[y_1^2])^4$.
+With $d=1/20$, put $u=d+d^2$, $w=3d^2+6d^3+d^4$, the second and
+fourth moments of $T_i$ under the baseline.
+For $x\ge0$, integrating $0\le\tanh^2 x\le x^2$ gives
+$0\le x-\tanh x\le x^3/3$.
+Multiply by $x+\tanh x\le2x$ and use symmetry to obtain
+$x^2-\tfrac23 x^4\le\tanh^2 x\le x^2$.
+With $\E[y_0^4]\ge(\E[y_0^2])^2$ the gap lies between
+\[
+ \tfrac14\lambda^4(u-2w/3)^6>6\times10^{-13}
+ \quad\text{and}\quad 16\lambda^4 w u^4<2.5\times10^{-10}.
+\]
+This is a distinction about identifiability. The example offers
+no useful practical improvement. The two laws depend on $\ell$.

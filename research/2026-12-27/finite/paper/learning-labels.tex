@@ -1,0 +1,393 @@
+\section{A permanent gap at one linkage law}\label{app:alphabet}
+The one-draw comparison concerns a common tolerance. It is compatible
+with a strictly positive limiting difference in optimal errors on the
+same design. We give a sharp example, including the cost of enriching
+the labels. First we record a criterion for approximating a local
+binary experiment by one Gaussian observation. It will apply to the distribution
+\emph{after} shuffling, whatever the selector does.
+
+\input{learning-gaussian}
+
+\subsection{The number of available labels}
+Suppose $4\mid m$. Let $k=m/2$ pairs be fixed. Divide the other
+rows and columns into $m/4$ disjoint two-by-two blocks. In every
+assignment, including truth, choose one of the two alignments by an
+independent fair coin per block. The learner knows this description,
+but the row and column relabelings are arbitrary and unknown. Take
+$t\ge1$ draws. Also consider an informed experiment with the whole
+law known, denoted $t=\infty$.
+
+The selector can keep any one matching and label each selected pair
+using a common alphabet of size $r$. Both unused lists and the
+private shuffles are as before. The lower bound on error allows a
+global message made from the draws and selector coins before shuffling.
+Only the labels travel with the pairs. The resource $r$ counts
+\emph{distinct possible symbols}. In contrast $B$ in
+Theorem~\ref{th:sparse} restricts how often one symbol can occur.
+
+\begin{theorem}[Alphabet size on the swap design]\label{th:alphabet}
+Write $R_{r,t}$ for the minimax error over relabelings and signs.
+For $u=2^{-t}$ (zero for the informed case) and $a=1/2-u$ put
+\[
+ J_{\rm dir}(u)=\frac{(1/2+u/2)^2}{1/2+u}+\frac a2,\qquad
+ J_r(u)=
+ \begin{cases}
+ 9/16 & r=1,\\
+ J_{\rm dir}(u)-\big(a/4-r/(2m)\big)_+ & r\ge2 .
+ \end{cases}
+\]
+Uniformly over $r,t$,
+$R_{r,t}=\Phi(-c\sqrt{J_r(u)})+O_c(m^{-1/2})$.
+The direct optimum obeys the same formula with $J_{\rm dir}$.
+The achieving procedures need no global messages.
+\end{theorem}
+\begin{proof}
+\textbf{What is known after sampling.}
+Give the signs a balanced prior and the design a uniform prior over
+relabelings. Align the two lists using the first sample. Every observed
+change of partner reveals a block of two. The $l$ rows in blocks that
+never change cannot be distinguished from the $k$ fixed rows.
+In fact $l/2\sim\mathrm{Bin}(m/4,2^{1-t})$. On the $N=k+l$
+unresolved slots the conditional partition into $k$ fixed pairs and
+$l/2$ two-row blocks is uniform. All compatible partitions have the
+same prior weight by relabeling and the same likelihood $2^{-tm/4}$.
+In the informed case use any supported alignment in place of the
+first sample, with $l=0$.
+
+In these coordinates the posterior mean matrix $P_0$ before any
+shuffling has an unresolved block with diagonal
+$d=(k+l/2)/N\ge3/4$ and off-diagonal $(1-d)/(N-1)$. Indeed a row
+belongs to a hidden two-row block with probability $l/N$ and its
+partner in that block is then uniform among all other rows.
+Each identified two-row block has all entries $1/2$. Thus
+\[
+ \|P_0\|_F^2=N d^2+N(1-d)^2/(N-1)+(m-N)/2
+            =m J_{\rm dir}(l/m)+O(1).
+\]
+
+For a lower bound reveal the draws, selector coins, chosen matching
+and labels in their original locations as well as the output pattern
+of labels. Given the draws, these additional variables carry no
+information about truth or sign. Conditional on them, the shuffle
+permutations are uniform within each label class, with the same
+permutation on the two sides of that class. The unused rows and columns
+are permuted independently.
+
+Let $P$ be the conditional mean permutation matrix after the shuffles.
+The overlap variance of two independent replicas of the hidden true
+routing is $O(m)$. To see this, reveal the independent swap coins and
+the successive images of every uniform permutation in the replicas.
+The two replicas draw independent posterior designs given the same
+samples. This includes using a fresh uniform permutation of the $N$ unresolved
+slots to generate their hidden partition in each replica.
+Each coin change alters at most two links. Completions after different
+choices of an image are paired by a transposition. This changes at
+most four links even with a simultaneous row and column permutation.
+Consequently the conditional expected overlap changes by at most four.
+The successive conditional expectation differences are orthogonal,
+bounded by four and number $O(m)$ in total. The same reasoning works
+for the original files without shuffling. Apply Theorem~\ref{lem:overlap}
+to each conditional experiment. The worst-sign risk dominates balanced
+error and reflection of the right signs equalizes errors for the optimal
+symmetric test. It remains to maximize $\|P\|_F^2/m$ to within $O(1/m)$.
+
+\paragraph{One class.}
+For a paired class of size $n$ with $D$ expected true links in its
+chosen alignment, the diagonal contribution to $\|P\|_F^2$ is $D^2/n$
+(take zero for $n=0$). The other entries contribute at most five by
+the rectangular argument in Lemma~\ref{lem:hard}. For $n\le N$ use
+$D\le nd$. For $n\ge N$ use $D\le Nd+(n-N)/2$ and monotonicity of
+$(Nd+(n-N)/2)^2/n$ on $[N,m]$, since $N(d-1/2)=k/2$.
+Thus $D^2/n\le9m/16$, attained by the full first alignment.
+This maximizes the diagonal term. At $m=8,l=0$ the full alignment
+has squared norm $32/7$. Retaining the four fixed pairs and just one
+block raises the total to $26/5$ through the independently shuffled suffix.
+
+\paragraph{A bound for arbitrary labels.}
+By Jensen $\|P\|_F^2\le\|P_0\|_F^2$. We next prove
+\[
+ \|P\|_F^2\le N d^2+N(1-d)^2/(N-1)+(m-N)/4+(r+1)/2 .
+\]
+Count the suffix as one additional class if nonempty, with separate
+left and right shuffles. Write $n_b$ for the size of each nonempty
+class $b$. Fix one output slot in each left class. For original row
+$i$ in that class, let $v_i$ be the distribution of the output location
+of its true partner, conditional on the row being sent to that slot.
+Put $q_{ib}$ equal to its total mass in right class $b$. By symmetry
+the contribution of a class of size $n$ to the squared norm is
+$n\|\bar v\|^2$ for the average of its $v_i$.
+This is the sum of their squared norms minus
+$n^{-1}\sum_{i<j}\|v_i-v_j\|^2$ over the class.
+
+Give row $i$ an allowance
+\[
+ b_i+\sum_b q_{ib}/(2n_b),\qquad
+ b_i=\begin{cases}
+ d^2+(1-d)^2/(N-1)&\text{unresolved},\\
+ 1/4&\text{identified block}.
+ \end{cases}
+\]
+These sum to at most the claimed bound since every column has mass
+one. An unresolved row has squared norm at most its $b_i$ by Jensen
+over permutations of its target probabilities. A row in an identified
+block has two
+possible targets each of mass $1/2$. Each spreads uniformly in its
+right class except in its own \emph{paired} class, where the aligned
+target stays put and any other target spreads over $n-1$ slots.
+
+For distinct target classes at least one target spreads uniformly,
+say in $b$. Hence the squared norm is at most $1/4+1/(4n_b)$.
+For two targets in a single independently permuted class it is
+$1/n_b\le1/4+1/(2n_b)$ since $n_b\ge2$. If both are in the row's
+own paired class with one aligned, it is
+$1/4+1/[4(n-1)]\le1/4+1/(2n)$. With neither aligned it is
+$1/(n-1)$, within the allowance for $n\ge4$.
+
+The only exception has $n=3$ and exceeds its allowance by $1/12$.
+Its two targets are exactly the other two members of the class.
+Two such rows would have supports overlapping in just one target,
+impossible for our blocks. If either remaining row is unresolved with its
+dominant target in this class, its unused allowance is at least
+$d/6\ge1/8$.
+Otherwise both other rows have mass at most $1/2$ on the two
+off-alignment slots where the exceptional $v_i$ has mass one.
+Their squared distances from it are each at least $1/8$ by
+Cauchy--Schwarz. The subtracted pair sum divided by three covers
+the $1/12$ excess. This proves the bound.
+
+\paragraph{Attainment.}
+Direct Bayes error under the prior is attainable in the minimax sense.
+An independent uniform relabeling before applying a Bayes rule makes
+its risk constant over designs. An independent simultaneous reflection
+of the right signs and the answer with probability half equalizes the
+two signs. At known law one simply uses that law in the test.
+
+For one label choose the entire first matching. Under the actual
+design, on each block the alignment in truth agrees with the first
+one by an independent fair coin. The fraction of hits has mean $3/4$
+and variance $O(1/m)$. The majority bound in Appendix~\ref{app:margin}
+therefore achieves the required error.
+
+For $r\ge2$ take the whole first matching. Give one label to all
+unresolved slots, separate labels to
+$h=\min\{r-2,(m-N)/2\}$ whole identified blocks, and one common
+label to any remaining blocks. In the informed case use any possible
+full alignment. The label pattern identifies $N$ and the three kinds
+of classes. For every fixed design and draws, within the unresolved
+class the private permutation makes the latent partition uniform.
+Within the common identified class the pairing into blocks likewise
+becomes uniform. The independent truth swaps are still fair. Hence the
+conditional law of the released values is specified by the label
+pattern, so its balanced Bayes rule is available without any identities.
+Each separate two-row block contributes one to the squared norm.
+The common identified class contributes at least $1/4$ per row from
+its diagonal. Thus
+\[
+ \|P\|_F^2\ge Nd^2+(m-N)/4+h/2 .
+\]
+Together the bounds give $m J_r(l/m)$ up to $O(1)$ in the optimal
+squared norm. All leading normalized norms stay away from zero.
+Finally $\E |l/m-u|\le1/\sqrt m$ by the binomial law, and the maps
+$J_r$ are uniformly Lipschitz. Applying Theorem~\ref{lem:overlap} and averaging proves
+the result.
+\end{proof}
+
+\paragraph{Price of reaching an informed oracle.}
+For $r\ge2$ the gap in normalized information from the direct informed
+optimum $3/4$ is
+\[
+ \frac u2-\frac{u^2}{4(1/2+u)}+
+ \left(\frac18-\frac u4-\frac r{2m}\right)_+
+ \asymp u+\left(\frac14-\frac r m\right)_+ .
+\]
+For example, the first term minus the second is at least $3u/8$.
+The normal error has derivative bounded away from zero in magnitude
+and bounded above on this range for fixed $c$. Thus the same order
+bounds the error gap up to additive $O_c(m^{-1/2})$. For
+$0<\gamma<1/2$, meeting a tolerance $m^{-\gamma}$ above that
+informed oracle therefore requires
+$t\ge\gamma\log_2 m-O_c(1)$ and $r\ge m/4-O_c(m^{1-\gamma})$.
+Increasing the first constant in the sufficient direction and taking
+a sufficiently small deficit constant in the second suffices.
+A binary flag misses this target however many assignments are drawn.
+Both the binary and direct optima still beat the common clean
+benchmark as $t,m\to\infty$. This is an alphabet result for this
+one family. It is not a communication lower bound in bits.
+
+\subsection{Exact equality at finite size}\label{app:exactlabels}
+How many labels are needed to attain direct risk \emph{exactly}?
+One extra class is available for free because the decoder also sees
+both unused lists. That class can carry a whole two-row block.
+
+\begin{theorem}[Exact threshold on the swap design]\label{th:saturation}
+Let $H=(m-N)/2$, so $H\sim\mathrm{Bin}(m/4,1-2^{1-t})$ with
+$H=m/4$ in the informed case. For any positive integer $r$,
+\[
+ 4^{-m}\eta(1-\eta^2)^{m/2-1}\Prob(H>r)
+ \le R_{r,t}-R_{{\rm dir},t}
+ \le\tfrac12\Prob(H>r).
+\]
+Thus at $t=1$ one label suffices. At every $t\ge2$, including known
+law, direct error is attainable exactly if and only if $r\ge m/4$.
+The lower bound establishes strictness. It can be extremely small.
+\end{theorem}
+\begin{proof}
+Under the uniform prior in Theorem~\ref{th:alphabet}, the direct
+conditional balanced Bayes error depends only on the number of
+identified blocks. Denote it by $b_H$, defining $b_j$ from the
+uniform hidden partition with $j$ identified blocks for every
+$0\le j\le m/4$. Symmetrization as above gives
+$R_{{\rm dir},t}=\E b_H$.
+
+Designate $q=\min(H,r)$ identified blocks using the draws alone.
+Use the first alignment, or any supported one if informed. When $q>0$,
+leave one designated block in the two unused lists and give the
+other $q-1$ distinct labels $2,\dots,q$. Give label 1 to all
+remaining pairs. Its count $m-2q$ identifies $q$. Conditional on
+any fixed design, history and pattern of labels, the private joint
+shuffle within label 1 leaves a uniform partition into $k$ fixed
+slots and $(m-2q-k)/2$ blocks. Truth swaps are still independent
+and fair within these blocks and the designated blocks. Independent
+shuffles on the last designated block preserve its fair orientation.
+Thus the file has the canonical conditional law for $q$ identified
+blocks. A symmetric test has risk $b_q$ for either sign. This gives
+the sharper upper bound $\E[b_q-b_H]$.
+
+For necessity condition on the history with $H>r$, so $m\ge8$.
+Give the decoder all selector choices as in Theorem~\ref{th:alphabet},
+including the pre-shuffle labels. These choices are independent of
+the values and truth given the history under the prior.
+At $z=(x,y)$ the direct contrast of the two probability masses is
+\[
+ p_+(z)-p_-(z)=\E_M D(x^\top M y),\quad
+ D(s)=2\,4^{-m}(1-\eta^2)^{m/2}\sinh(s\,\operatorname{atanh}\eta).
+\]
+A block with opposite left signs contributes an independent symmetric
+score. Integrating it out multiplies the remaining contrast by the
+expected hyperbolic cosine of the scaled score, at least one.
+The same holds for opposite right signs.
+
+Inputs connected by allowed within-class shuffles have identical
+output laws. Balanced Bayes error is $1/2-\|p_+-p_-\|_1/4$.
+Two such inputs with opposite contrasts of magnitude at least
+$D(2)/2$ therefore increase error by at least $D(2)/4$. Indeed
+the smaller absolute contrast cancels against the larger over their
+common output law. This avoids any penalty for the number of shuffles.
+We exhibit these inputs for every possible selection. Write $F$
+for the chosen partial matching, $A,B$ for identified blocks and
+use the first alignment to index both lists.
+
+\paragraph{Two blocks in one class.}
+If rows of distinct blocks $A,B$ share a class, exchange one row
+from each, together with their selected columns if paired.
+Initially set $x,y$ positive throughout $A$ and negative throughout
+$B$. Outside these blocks take every $x$ positive and choose the
+$y$ signs with sum $-2$. Keep the two exchanged columns equal in
+sign unless they come one from each of $A,B$. This is possible.
+There are $m-4\ge4$ outside slots, so a single prescribed sign
+fits and two prescribed outside columns can both be negative.
+Before exchange the score is 2. Afterwards both blocks have
+opposite left signs and the outside score is $-2$. The contrasts
+are therefore at least $D(2)$ and at most $-D(2)$.
+
+Otherwise the $H$ blocks occupy at least $H$ left classes. There
+are at most $r+1\le H$ classes including the suffix. Hence each
+class contains both rows of exactly one identified block. We show
+that adding the $N\ge2H$ unresolved rows forces another conflict.
+
+\paragraph{An unresolved row and a block.}
+Consider an unresolved row $f$ sharing a class with block
+$A=\{a,b\}$. Set $y$ positive except at $f$, take $x_f=-1$
+and $\sum_i x_i=0$. The score is $-2x_R$ where $R$ is the row
+linked to the negative column. Its mass at $f$ is $d\ge3/4$.
+The contrast is at least $D(2)/2$.
+
+In a suffix, transpose $f,a$ on the left alone. In a paired class
+with $F(f)\ne f$, transpose $f$ with one of $a,b$ whose selected
+column differs from $f$, together with the two selected columns.
+In either case the negative column stays at $f$. Set the exchanged
+block row positive initially. The resulting contrast is at most
+$-D(2)/2$. We may therefore suppose that every such class is paired
+and $F(f)=f$ for its unresolved rows.
+
+If $F(a)$ lies outside $A$, exchange $f,a$ and their selected
+columns. The negative column moves to $F(a)$. Its preimage is
+either a different unresolved row with probability at least $3/4$,
+or one of two rows of a different block with probability one.
+Set the corresponding one or two $x$ signs positive and balance the
+others. They are untouched by the exchange, so the new contrast is
+again at most $-D(2)/2$. The argument applies to $b$ as well.
+It remains to consider classes in which $F$ respects the block.
+
+\paragraph{A double exchange.}
+Some paired class must contain a block $A=\{a,b\}$ and two unresolved
+rows $f,g$, since no unresolved row can remain in the suffix.
+Exchange $a,b$ with $f,g$ respectively, together with their selected
+columns. Set
+\[
+ x_f=y_f=1,\quad x_g=y_g=-1,\quad x_a=-x_b,\quad
+ y_{F(a)}=-x_a,\quad y_{F(b)}=-x_b .
+\]
+Take the remaining $y$ positive and the remaining $x$ balanced.
+Before and after, $A$ contributes an independent symmetric score.
+Outside $A$ the left sum is zero and there is one negative unresolved
+column. Its dominant row has negative sign before and positive sign
+after. This gives the required opposite contrasts of magnitude at
+least $D(2)/2$.
+
+These cases exhaust the selections. Average the conditional penalty
+$D(2)/4$ on $H>r$ and use the uniform prior lower bound. The binomial
+law gives the equality statement.
+\end{proof}
+
+An argument using a strict drop in $\|P\|_F^2$ alone could miss ties.
+At $m=4$ with one identified block, retain that block and one fixed
+pair with a common label, leaving a singleton suffix. The squared norm
+drops from $3$ to $5/2$, yet balanced error stays unchanged. For block
+positions $a,b$, the Bayes action is the sign of
+$\sum_i x_i y_i-(x_a-x_b)(y_a-y_b)/2$, by averaging the two
+equiprobable scores inside $D$. Within the three paired positions,
+two nonzero corrections share an endpoint and have the same sign.
+When the correction varies between zero and magnitude two the total
+integer score is even. No orbit contains both strict actions.
+
+\paragraph{An exact size for the gap.}
+At $m=8,\eta=1/4$ we can also calculate the optimal errors directly.
+The two blocks are identified independently with probability
+$p=1-2^{1-t}$ each. The conditional direct errors have common
+denominator $2^{25}$ and numerators
+\[
+ (2^{25}b_0,2^{25}b_1,2^{25}b_2)=(10014291,9624447,9310032).
+\]
+Two labels attain all three. With one label the construction above
+attains $(b_0,b_1,b_1)$. To certify optimality it suffices to check
+$H=2$ after giving the decoder the true law and choice of matching.
+The minimum unflagged risk is then $b_1$ at quota six, retaining the
+four fixed pairs and one block. Thus for every draw count the exact
+penalty is
+\[
+ R_{1,t}-R_{{\rm dir},t}=p^2\frac{314415}{33554432}.
+\]
+
+Here is the finite enumeration in \code{src/exact\_swap.py}.
+For each $H$ enumerate all hidden partitions and truth coins with
+equal weight. For each of the $2^{16}$ sign arrays and a true routing
+with $j$ negative products, its two probabilities are
+$5^{8-j}3^j/16^8$ and $3^{8-j}5^j/16^8$. Average over the routing,
+then sum the absolute contrast for the direct decision. For a single
+label aggregate the contrast \emph{before} taking absolute values,
+by the two list totals and the $2\times2$ contingency table in the
+paired prefix. These counts specify exactly a shuffle orbit.
+
+At $H=2$ the number of partial matchings is
+$\sum_{n=0}^8\binom8n^2n!=1{,}441{,}729$. Fix how many selected
+rows come from the four fixed pairs and each block. By symmetry use
+initial segments in each group and order the two block counts.
+Enumerate all injections into the columns. Within that enumeration
+group choices by simultaneous permutations of fixed pairs preserving
+the selected subset, permutations of the selected rows of each block
+and permutations of each block's columns. These operations preserve
+the prior predictive law and hence risk. This gives $4{,}638$ choices
+to score. The code checks the total multiplicity at every quota.
+Randomizing these choices cannot improve the minimum with the
+choice disclosed.

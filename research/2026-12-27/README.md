@@ -8,6 +8,8 @@ Imagine knowing half the links between two files. That could mean receiving ever
 
 [Finite companion, proofs and replay](finite/README.md) · [Companion PDF](finite/paper/finite-links.pdf)
 
+**Follow-up on learning from sampled links.** [What should a matched file remember?](finite/paper/posterior-draws.pdf) studies the number of independent linkage draws needed by a learner. A suitably chosen binary field comes within one draw of direct access for the specified tolerance, yet can leave a permanent accuracy gap. The [separate supplement](finite/paper/simulation-supplement.pdf) considers replacing training files for unspecified future decisions. [Related work and limits](finite/RELATED.md) · [Reproduce the comparisons](finite/README.md)
+
 ## Claims and evidence
 
 | Question | Main result | Where to check |
@@ -15,8 +17,10 @@ Imagine knowing half the links between two files. That could mean receiving ever
 | How much can whole-block selection cost? | Matching upper and lower bounds for the worst-case decision loss measured by two-way simulation, under a local dependence budget, known marginals and a known parameter-free model for the links. | Theorem 1, pp. 2–4 and Appendix A |
 | Can a learner use this result? | Two independent draws of a matching given the auxiliary data suffice to select blocks. Randomize pair order in each retained block. | Proposition 4, p. 5 and [implementation](src/select_blocks.py) |
 | Can the learner keep individual rows? | A different necessary and sufficient condition for vanishing error. Its finite rate bounds differ. | Theorem 8, Appendix E and [finite checks](src/test_rows.py) |
-| Do the link patterns matter for a 5% improvement in rare-target MAE without increasing overall MAE? | Two constructed problems give opposite answers for two designs in the limit. Raw overall margins shrink. | Theorems 6–7, pp. 6–7 and [rational limit bounds](results/limit.csv) |
+| Do the link patterns matter for a 5% improvement in rare-target MAE without increasing overall MAE? | The normalized limiting values give opposite feasibility decisions at two operating points for all sufficiently large prime block sizes. Raw overall margins shrink. | Theorems 6–7, pp. 6–7 and [rational limit bounds](results/limit.csv) |
 | Is the predicted reversal established at a tested finite size? | **No. Zero of four sizes met the prespecified criterion** in 458,752 synthetic trials. Seven of eight Selective intervals straddle zero. Both designs pass Broad at all four sizes. | [Protocol](PROTOCOL.md), [verdicts](results/verdict.csv), [32 panels](results/finite.csv) and [figure](paper/chart.tex) |
+
+**Reading the original paper.** The phrase “in the limit” in the abstract refers to the signs of the normalized limits. Setting the signal perturbation literally to zero makes the denominator vanish. Under the stated reference both raw targets can then be met without data. In the mask proof the symbol ℓ again means λ². The four dimensions in the witness describe each observation on each side. The sign parameter has one coordinate per block. These clarifications leave the frozen protocol, proofs and tables intact.
 
 The weak signal restriction, independence assumptions and fixed number of blocks matter. The theorem applies to a specified class of bounded decisions. It cannot certify a benefit on a particular real dataset. The [historical seismic comparison](https://github.com/AyushGupta05/Earthquake/blob/faed6cf9c2c47ce4f2df09be9125b090ff645688/research/2026-12-20/docs/wave-decision.md) is separate. Earlier, the paired method missed its control test. There was no further predictor search.
 

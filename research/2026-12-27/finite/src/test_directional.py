@@ -53,3 +53,18 @@ class Directional(unittest.TestCase):
         np.testing.assert_allclose(plan.sum(0), q)
         self.assertEqual(transport(4, [[4]], [1], [[0]], [1])[0], 1)
         self.assertEqual(transport(4, [[0]], [1], [[4]], [1])[0], 2)
+
+    def test_numpy_scalars(self):
+        m, k = 21, np.uint8(5)
+        v = np.arange(m)
+        for n in (6, 15):
+            file = convert(File(n, v, v), k, np.random.default_rng(5))
+            np.testing.assert_array_equal(file.left[:5], file.right[:5])
+        self.assertEqual(cost(300, 20, np.uint8(2)), 18/298)
+        for bad in (True, np.timedelta64(2, 'D')):
+            with self.assertRaises(ValueError):
+                cost(3, 2, bad)
+        with self.assertRaises(ValueError):
+            best([[.5000000000001]*2, [0., 0.]], 1)
+        with self.assertRaises(ArithmeticError):
+            best([[5e-324]], 0)

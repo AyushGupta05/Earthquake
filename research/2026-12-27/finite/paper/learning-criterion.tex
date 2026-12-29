@@ -1,0 +1,384 @@
+\section{What changes when gains cannot offset losses?}\label{app:criterion}
+\subsection{The benchmark and the integer draw thresholds}
+If the selector and learner knew $\pi$, every format could use $k$
+guaranteed pairs. In the partial class the design with just those
+pairs gives the opposite inequality. In the full class take a fresh
+uniform permutation on the residual positions. By~\eqref{eq:extra}
+and the posterior gain argument of Appendix~\ref{app:lower}, even
+the unrestricted improvement there is at most $C_c/m$. Thus the
+known-law minimax value equals $R_m^0$ for partial designs and lies
+in $[R_m^0-C_c/m,R_m^0]$ for full ones. This comparison is global.
+An oracle on a single design can be substantially better.
+
+Let $T_{\rm dir},T_{\rm bit},T_{\rm plain}$ be the least sufficient
+draw counts in Theorem~\ref{th:learning} for direct access, a
+variable-size flagged file and a variable-size unflagged file,
+respectively. Fix $0<\gamma<1$. Put
+$H=\log\log\log m$ and $x=T+\log_2\gamma$, so
+$2^x=\gamma\log m/H$.
+
+\begin{corollary}[At most one extra draw]\label{cor:one}
+For some constant $A=A(c,\gamma)>0$ and all sufficiently large $m$,
+\[
+ \lceil x-A/H\rceil\le T_{\rm dir}\le T_{\rm bit}
+ \le\lceil x+A/H\rceil,\qquad
+ T_{\rm plain}=\gamma\log_2 m-\tfrac32\log_2\log m+O_{c,\gamma}(1).
+\]
+The first two integer thresholds therefore differ by at most one.
+They agree whenever $x$ is farther than $A/H$ from every integer.
+\end{corollary}
+\begin{proof}
+For real $t=x+O(1)$, $\log t=H-\log\log 2+o(1)$.
+At $t=x-A/H$ we have
+\[
+ 2^t\log(Kt)=\gamma\log m\left(1+
+ \frac{\log K-\log\log 2-A\log 2+o(1)}H\right).
+\]
+At $x+A/H$, replace $K$ by $1/7$ and $-A$ by $A$ for the binary upper
+exponent. Choose $A$ large so the first correction is negative and the
+second positive, both bounded away from zero in their numerators.
+Rounding the first argument down and the second up only strengthens
+these inequalities. The resulting margins in the exponents diverge
+and $1/m=o(m^{-\gamma})$. The direct lower and binary upper bounds
+then give the display by monotonicity, since surplus draws can be
+ignored. The last threshold follows by substituting
+$t=\gamma\log_2 m-\frac32\log_2\log m+u$ into $2^{-t}t^{-3/2}$.
+For fixed $u$ the ratio to $m^{-\gamma}$ tends to
+$2^{-u}(\log 2/\gamma)^{3/2}$. Take large constants of opposite signs.
+\end{proof}
+
+\subsection{Charging shortfalls conditional on the assignment draws}
+Write $S=(M_1,\ldots,M_t)$ and let $r_A(\pi,\theta,S)$ be the
+conditional sign error of procedure $A$ at a fixed design and sign,
+averaging over truth, values, procedure coins and shuffles. Compare
+two minimax criteria,
+\[
+ \inf_A\sup_{\pi,\theta}\E_S(r_A-R_m^0)
+ \qquad\text{and}\qquad
+ Q_{m,t}=\inf_A\sup_{\pi,\theta}\E_S[(r_A-R_m^0)_+] .
+\]
+G\"opfert et al.\ \cite{gopfert} already take a positive part in
+minimax learning to exclude offsets from improper decisions. Here the
+random input being conditioned on consists solely of the sampled
+assignments. The first expression is the excess in Theorem~\ref{th:learning}. The second
+charges each conditional shortfall without credit for beating the
+benchmark at a different $S$. It still integrates over $S$. It gives
+no guarantee for each transcript or for each realized set of values.
+
+\begin{theorem}[Conditional shortfall]\label{th:short}
+For either design class, $t\ge4$ and large $m$, positive constants
+depending only on $c$ give the following bounds on $Q_{m,t}$.
+\[
+\begin{array}{lcc}
+ \text{Procedure}&\text{Lower bound}&\text{Upper bound}\\[2pt]\hline
+ \text{Fixed, with or without flags}&a/t-C/m& b/t+C/m\\
+ \text{Variable, no flags}&a\,2^{-t}/t-C/m& b\,2^{-t}/t+C/m\\
+ \text{Variable, binary flags or direct}&a\,2^{-t}/t^2-C/m&
+ b\,2^{-t}/t^2+C/m .
+\end{array}
+\]
+\end{theorem}
+Consequently, at tolerance $m^{-\gamma}$ both binary and direct draw
+counts are $\gamma\log_2 m-2\log_2\log m+O_{c,\gamma}(1)$.
+The variable count without flags requires
+$\gamma\log_2 m-\log_2\log m+O_{c,\gamma}(1)$ draws.
+These follow by substitution as in Corollary~\ref{cor:one}. A fixed
+quota still costs order $m^\gamma$ and all flexible procedures now
+cost order $\log m$.
+
+\paragraph{Fixed size and unanimity.}
+The signed fixed-size lower bound applies unchanged, while the
+unanimous fixed-size upper bound is nonnegative conditionally, using
+the expected number of misses given $S$ plus the absolute remainder.
+For variable size, keep every unanimous edge. In the chord argument of
+Appendix~\ref{app:vary} retain only the positive terms before taking
+expectations. For extra edges these are bounded by
+$C_c m^{-1}\sum_e(1/2-p_e)_+\ind_{\{Z_e=t\}}+C_c/m$.
+Use $\sup_{p\le1/2}p^{t-1}(1/2-p)\le 2^{-t}/t$.
+
+\paragraph{Lower bound with all draws available.}
+Use the prior of Appendix~\ref{app:subset} at a single
+$q=(1-1/t)/2$ with $l=\lfloor m/(2t)\rfloor$.
+Assume first $m\ge8t$. On the all-marked event, $q_*=q$ and
+$1/(4t)\le l/m\le 1/(2t)$. By~\eqref{eq:subset} the conditional
+balanced error exceeds $R_m^0$ by at least $a_c/t^2-C_c/m$.
+At fixed design and $S$ the sample marks carry no further information
+about truth, values, or rule coins. Hence
+\[
+ \E [(r_A-R_m^0)_+]\ge
+ \E[\ind_{\{N=t\}}(r_A-R_m^0)]\ge q^t(a_c/t^2-C_c/m)
+\]
+under the prior and fair signs. The supremum dominates the prior
+average, and $q^t\ge 2^{-t}/4$. For $m<8t$ increase the remainder
+constant. This proof needs no control of gains on the other branches.
+
+\subsection{A single secondary weight suffices}\label{app:singleweight}
+Choose $I$ uniformly in $\{1,\ldots,t\}$ independently of $S$.
+Retain all unanimous pairs at weight one and all other pairs in
+$M_I$ with at least $\tau t$ hits at weight $\lambda$, distinguishing
+them by a binary flag. Use the perturbed vote with
+\[
+ \tau=7/16,\qquad \lambda=1/128 .
+\]
+This is a different rule for a different loss criterion. The weight is
+constant, so there is no count adjustment. The choice of $I$ is a
+procedure coin averaged \emph{inside} the positive part.
+
+Set aside $k$ fixed certainties as before. Let $U$ denote the
+other unanimous edges, $v=|U|/m$ and $\delta_e=(1/2-p_e)_+$.
+Write $W=\{e:\tau t\le Z_e<t\}$. By~\eqref{eq:normal}, the
+conditional chord bound before~\eqref{eq:chord} and the derivative
+estimate in Appendix~\ref{app:skip},
+\[
+ r_A-R_m^0\le
+ \frac{C_c}{m}\sum_{e\in U}\delta_e-b_cv^2
+ +\frac{K_c}{m}\sum_{e\in W}\frac{Z_e}{t}
+      (\lambda^2-p_e\lambda/4)+C_c/m .
+\]
+The factor $Z_e/t$ is the chance of selecting $e$ from $M_I$ given
+$S$. For $p_e\ge 1/28$ the new term per retained secondary is bounded above
+by a strictly negative constant in the parentheses. The expected
+total positive charge for the remaining edges is exponentially small.
+Indeed $\Prob(Z_e\ge\tau t)\le 2^t p_e(1/28)^{\tau t-1}$ there,
+$\sum p_e\le m$, and $2(1/28)^\tau<1/2$.
+
+Take $G=\{e:0.48\le p_e<1/2\}$ and $w=|W\cap G|/m$.
+Unanimous edges with $p_e<0.48$ cost at most
+$O_c(0.48^{t-1})$ in expectation. After setting aside these and
+the preceding nonnegative allowances, the negative terms are at
+most $-b'_c(v^2+w)\le-b'_c v(v+w)$. Allocate this last term equally
+over $U$. By subadditivity of positive parts we need only bound
+\[
+ \frac1m\sum_{e\in G}\E\left[
+ \ind_{\{Z_e=t\}}\big(C_c\delta_e-b'_c(v+w)\big)_+\right].
+\]
+
+For $e\in G$, let $d_e$ be the number of $f\in G$ with
+$\Prob_\pi(e,f\in M)\ge0.225$, counting $e$ itself.
+Then for all $z\ge0$,
+\[
+ |\{e\in G:d_e\le z\}|\le \frac{z}{0.48^2-0.225}.
+\]
+Indeed if this set has size $h$, the number present in a single
+assignment has second moment at least $(0.48h)^2$ by Jensen and
+at most $hz+0.225h^2$ by counting ordered pairs.
+
+Conditional on $Z_e=t$, each counted $f$ has a binomial count with
+success probability at least $0.45>\tau$. By Hoeffding's inequality
+and Markov's inequality on the number falling below $\tau t$, except
+with probability $2\exp(-2t(0.45-\tau)^2)$ at least half qualify.
+Consequently $v+w\ge d_e/(2m)$ on the latter event.
+The exceptional charge is $O_c(2^{-t}e^{-\kappa t})$ for a fixed
+$\kappa>0$ because $|G|\le m/0.48$. No independence across edges was
+used. For $j\le t\delta_e<j+1$ the remaining cost can be positive
+only if $d_e\le C'_c m(j+1)/t$. By the counting inequality there are
+at most $C''_c m(j+1)/t$ such edges. Use
+$p_e^t\le2^{-t}e^{-2j}$ to sum their cost,
+\[
+ O_c\left(\frac{2^{-t}}{t^2}\sum_{j\ge0}(j+1)^2 e^{-2j}\right).
+\]
+This proves the binary upper bound, hence also the direct one.
+
+\subsection{Why unflagged files have larger shortfalls}\label{app:arcs}
+In the all-marked branch of Appendix~\ref{app:ambiguous} a block of
+relative size about $1/t$ can cost order $1/t^2$. To obtain the larger
+lower bound we need about $t$ different costly events while controlling
+what the learner can gain from the other blocks on each one.
+The following construction with three random arcs per group makes these
+gains small. Its within-assignment dependence matters.
+
+\paragraph{The designs.}
+Let $t$ be large and $m\ge24t$. Set
+\[
+ p=(1-1/t)/2,\quad l=\lfloor m/(2t)\rfloor,\quad v=l/m,\quad
+ g=\lfloor\epsilon t\rfloor
+\]
+for a sufficiently small fixed $\epsilon>0$. Uniformly partition the
+first $k+gl$ positions into $k$ certain diagonals and $g$ labeled
+groups of $l$ positions. The remaining suffix always uses a fresh
+uniform permutation. Each group independently receives three arcs
+on three circles of circumference one. Each arc has an independent
+uniform start and length $p-L$, where $L$ is zero with probability
+$1/2$ and otherwise uniform on $[0,p]$, independently for each arc.
+The partition and arcs are fixed once per design.
+
+In each assignment independently choose a uniform circle and a uniform
+point on it, \emph{shared} by all groups. A group whose arc there
+contains the point uses the identity. Call it active. Each inactive
+group uses a fresh independent uniform derangement on its own positions.
+These are full designs and each group's diagonal probability is $p$
+minus the average of its three shortenings $L$.
+
+\paragraph{What the other groups reveal.}
+Let $E_i$ be the event that the three lengths of group $i$ all equal
+$p$ and it is active in all $t$ draws. Its probability is $p^t/8$.
+Conditional on this and its arcs, the circles of the draws are
+independent uniform and the points are uniform on the corresponding
+arcs of $i$. For analysis reveal $i$, its arcs, the positions belonging
+to each other group, the intersection of each of their arcs with
+the corresponding arc of $i$, and the circles and points of the
+sampled assignments. Do not reveal the point of truth or the split
+of the $k+l$ remaining prefix positions between group $i$ and the
+certain diagonals. This split remains uniform given all the revelations
+and sampled assignments. The latter depend on the other arcs only
+through the intersections. Conditioning also on a draws-only selection
+does not change the posterior of their lengths.
+
+Consider one revealed intersection, rotating the arc of $i$ to $[0,p]$.
+Write $d$ for $p$ minus the intersection length. Then, almost surely,
+\[
+ \E[L\mid\text{intersection}]\ge d^2/(4p).
+\]
+Indeed $p<1/2$, so two such arcs intersect in at most one interval.
+If it is interior the shorter arc is observed and $L=d$. If it shares
+just one endpoint of $[0,p]$, the conditional density of $d$ for
+that side at given $L$ is $\ind_{\{L\le d\le p\}}$ by the uniform
+start and a translation or reflection. The posterior mean is then
+$d^2/[2(p+d)]$. If empty, the likelihood is $1-2p+L$, increasing
+in $L$, so the posterior mean is at least the prior mean $p/4$.
+Full overlap has probability zero.
+
+Let $b_j$ be $1/2$ minus the posterior probability of a diagonal in
+another group $j$. With $d_{jh}$ the three deficits and $R_{jh}$
+the circular distances between starts,
+\[
+ b_j=\frac1{2t}+\frac13\sum_{h=1}^3 \E[L_{jh}\mid\text{intersection}]
+ \ge\frac{\sum_h d_{jh}^2}{12p}, \qquad d_{jh}\ge\min(p,R_{jh}).
+\]
+The last inequality follows by extending the second arc to length $p$.
+The probability all three distances are at most $u$ is at most
+$(2u)^3$ for $u\ge0$. Integrating the tail of their maximum to the
+inverse second power gives
+$\E[1/b_j\mid E_i]\le12p(16p+p^{-2})\le72$. Indeed the density of
+the maximum is $24u^2$ up to $1/2$, and $3/8\le p<1/2$. This is why we use three circles.
+
+\paragraph{Disjoint events.}
+Set $V_i=v\sum_{j\ne i}1/b_j$. Its conditional expectation given $E_i$
+is at most $72 g v$. Take $\epsilon=1/512$, so the chance of
+$V_i>1$ is at most $1/4$ by Markov. Given all arcs and $E_i$, group
+$j$ is always active with probability
+\[
+ \left(1-\frac{\sum_h d_{jh}}{3p}\right)^t
+ \le \prod_{h=1}^3\exp(-t\min(p,R_{jh})/(3p)).
+\]
+Averaging over its three independent uniform starts gives $O(t^{-3})$,
+since each factor averages at most $6p/t+e^{-t/3}$. A union bound
+over $j\ne i$ gives $O(t^{-2})$. Restrict $E_i$ to $V_i\le1$ and
+no other always-active group. The resulting events $F_i$ are disjoint
+and each has probability at least $p^t/16$ for large $t$. The two
+restrictions use only the revelations and draws, so the preceding
+conditional calculations still apply.
+
+\paragraph{Risk on a costly event.}
+Given these observations and the selection, write $r$ for the
+number of selected diagonals among the $k+l$ ambiguous positions,
+$y_j$ for those in each other group, and $z$ for all remaining
+selected edges, each divided by $m$. Write $y=\sum_{j\ne i}y_j$,
+$D=\sum_{j\ne i}b_j y_j$. By Cauchy--Schwarz,
+$y^2\le V_i D\le D$ since $y_j\le v$. The conditional expected
+number of true hits divided by $m$ is at most
+\[
+ r\frac{\alpha+pv}{\alpha+v}+y/2-D+z/10 .
+\]
+Use the uniform split for the first term. Every edge in the last term
+is impossible, on the suffix, or off-diagonal within a group.
+Its probability is at most $\max\{1/(l-1),1/(m-k-gl)\}\le1/10$.
+
+For $r+y+z\ge1/100$, apply~\eqref{eq:tangent} conditional on truth
+and selection and then average. To bound the expected normalized
+hits above, divide the preceding expression by $\sqrt{r+y+z}$. It
+can only increase on raising $r$ to $\alpha+v$ since that coefficient
+is the largest. Then set $z=0$, also increasing the bound since
+$(\alpha+v+y+z)/5<\alpha$ using $\alpha+v+y+z<2$.
+The resulting ratio is below $\sqrt\alpha$ by at least $1/(32t^2)$.
+Indeed
+\[
+\begin{split}
+ \alpha(\alpha+v+y)-(\alpha+pv+y/2-D)^2
+ &\ge 2\alpha(v/(2t)+D)-(v+y)^2/4\\
+ &\ge v/(2t)-v^2/2+D-y^2/2\\
+ &\ge v/(4t)\ge 1/(16t^2).
+\end{split}
+\]
+The denominator when rationalizing is at most two because
+$\alpha+v+y\le1$. Smaller selections have a constant gap by
+Appendix~\ref{app:hard}. Thus each $F_i$ has conditional balanced
+excess at least $a_c/t^2-C_c/m$.
+
+Finally $(r_A-R_m^0)_+\ge\ind_{\cup_i F_i}(r_A-R_m^0)$ pointwise.
+The events involve latent variables but use no truth, task values or
+rule coins. Conditional on fixed design and sampled assignments these
+variables have no effect on $r_A$. Averaging over designs and fair
+signs and summing the disjoint events gives the asserted lower bound,
+since $gp^t\gtrsim t2^{-t}$. At $m<24t$ increase the remainder constant.
+Finitely many smaller $t$ follow by monotonicity, since ignoring
+surplus draws leaves conditional error unchanged. This completes
+Theorem~\ref{th:short}.
+
+\subsection{Scarce flags under conditional shortfall}\label{app:shortcap}
+For the same cap on ones as in Theorem~\ref{th:sparse} let
+$\beta=B/m$, and write $Q_B$ for conditional shortfall with a
+variable count. For $t\ge4$ there are positive constants depending
+only on $c$ such that
+\begin{equation}\label{eq:clippedcap}
+ a 2^{-t}\left(t^{-2}+t^{-1}e^{-A t\sqrt\beta}\right)-C/m
+ \le Q_B\le
+ b 2^{-t}\left(t^{-2}+t^{-1}e^{-b' t\sqrt\beta}\right)+C/m .
+\end{equation}
+As $t\to\infty$ with $1/m=o(2^{-t}/t^2)$ the unflagged order persists when
+$\beta=O(t^{-2})$. A sufficiently large constant times
+$(\log t/t)^2$ suffices for the unrestricted order, and a sufficiently
+small constant times that quantity fails. We leave the constants in
+the exponent unmatched.
+
+\paragraph{Upper bound.}
+Of the $N$ eligible secondary edges in Appendix~\ref{app:singleweight}
+keep exactly $\min(B,N)$, in any fixed order. Every retained
+one with $p_e\ge1/28$ contributes a fixed gain in the derivative
+bound. Charge exceptions by a constant times the number of qualifying
+edges with smaller $p_e$ divided by $m$, exponentially negligible in
+expectation as before. In detail, assign cost $-a_0$ inside the sum to
+every retained edge with $a_0=1/114688$, then add back at most
+$a_0+\lambda^2$ per exception, including any displacing good pairs.
+If $N_G$ qualifying edges in $M_I$ belong to
+$G$, then $N_G/m\le w$ and $\E_I N_G/m\ge\tau w$. Hence the expected
+retained fraction conditional on $S$ is at least
+$\E_I\min(N_G/m,\beta)\ge\tau\min(w,\beta)$ by the chord on $[0,w]$.
+
+We can thus use a negative term proportional to
+$v^2+\min(w,\beta)$. On $w<\beta$ the previous argument applies
+unchanged, bounding costs by their unconditional positive parts.
+On $w\ge\beta$ split off the unanimous costs with
+$\delta_e\ge\kappa\sqrt\beta$ for a small constant $\kappa>0$.
+Their expected total is
+$O_c(2^{-t}\exp(-b't\sqrt\beta)/t)$ by
+$p_e^{t-1}\le2^{1-t}e^{-2(t-1)\delta_e}$ at $p_e\le1/2$,
+$\sup_{u\ge0}ue^{-(t-1)u}=O(1/t)$ and $\sum p_e\le m$.
+The remaining cost is at most $C_c\kappa\sqrt\beta\,v$,
+absorbed by a fixed multiple of $v^2+\beta$.
+
+\paragraph{Lower bound.}
+The unrestricted lower bound supplies the first term. For the
+second let $\delta=\max\{1/(2t),K\sqrt\beta\}$ with $K$ large.
+Suppose first $\delta\le\delta_0$, a small constant.
+Use the arcs in Appendix~\ref{app:arcs} with $p=1/2-\delta$,
+$l=\lfloor m\delta\rfloor$, $g=\lfloor\epsilon/\delta\rfloor$.
+Take $\epsilon$ sufficiently small, then
+$\delta_0\le\min(\epsilon/2,1/8)$. We may assume $m\ge K'/\delta^2$
+for a large constant $K'$, since otherwise $m\le4K't^2$ and $C/m$
+absorbs the claim. The intersection bounds still apply with
+$b_j$ starting at $\delta$. We have $gv\le\epsilon$ and $g\le2\epsilon t$,
+so the disjoint events have total probability at least a constant
+times $p^t/\delta$.
+
+Use the lower tangent of Appendix~\ref{app:smargin} on the unflagged
+part, paying $O_c(\beta+1/m)$ on the events themselves. The same
+difference of squares is bounded below by
+$\delta v-v^2/2+D-y^2/2\ge\delta^2/4$ since $\delta/2\le v\le\delta$.
+Large enough $K,K'$ leave a conditional excess of order at least
+$\delta^2$. The resulting lower bound is proportional to
+$\delta p^t\gtrsim 2^{-t}e^{-4Kt\sqrt\beta}/t$, using
+$(1-2\delta)^t\ge e^{-4t\delta}$. For $\delta>\delta_0$ either $t$
+is bounded or $\sqrt\beta>\delta_0/K$, and the second term follows
+from the unrestricted bound by adjusting constants. Taking the
+maximum of the two lower bounds proves~\eqref{eq:clippedcap}.

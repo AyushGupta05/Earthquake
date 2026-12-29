@@ -1,0 +1,239 @@
+\section{Two-way comparison with arbitrary partial matchings}\label{app:reverse}
+We prove Theorem~\ref{th:geometry}. All posterior inequalities below are
+conditional on the anchor. The functional $D$ is a familiar capped support
+function. For $s>0$ it equals $1/s$ times the support function of
+$\{\|z\|_2\le s,\|z\|_\infty\le1\}$ at the edge variances. Such
+intersections also appear in interpolation estimates \cite{cap}.
+Its role here is to measure the price of dispersed link uncertainty.
+
+\subsection{High edges and the cut}
+Let $A_0=\sum_{\rm high}(1-p_e)$ be the deficit on the $H$ entries above
+one half. Other entries are low. If $s=0$ all estimates below are trivial.
+Testing $p/s$ in $D$ gives
+\[
+ A_0\le4sD,\quad \sum_{\rm low}p_e^2\le2sD,\quad
+ |H-s^2|\le2A_0+2sD\le10sD,\quad |\sqrt H-s|\le10D.
+\]
+For $H>0$ also $A_0/\sqrt H\le8D$. This follows directly when $s\le
+2\sqrt H$. Otherwise the low squared mass is at least $3s^2/4$, so
+$D\ge3s/8$ and $A_0\le H$. Write $a=m-H$ and $Y$ for the mass of the
+unused high-matching square. If $a>0$, uniform weights $1/\max(a,s)$
+there give $D\ge Y/(2\max(a,s))$. Thus $C\le1$ and $C\le2\sqrt m D$.
+
+For full matchings $Y\ge a-A_0$ since other mass in high columns
+is at most $A_0$. When $0<a\le2A_0$, buying all $a$ rows costs
+at most $16D$. Otherwise for $a>0$ we have $D\ge a/(4\max(a,s))$.
+This controls $C\le1$ if $a\ge s$ or $s>2\sqrt H$ (then use
+$D\ge3s/8$ and $s\ge1$). In the remaining case buy the rows at
+cost $a/\sqrt H\le2a/s\le8D$. This proves $C\lesssim D$ for full designs.
+
+\begin{lemma}\label{lem:cut}
+For all $k$, $C\le8G(P,k)$. Conversely $G(P,H)\le C+24D$.
+\end{lemma}
+\begin{proof}
+Take any $k$-matching with prices $x,y$ before normalization, and let
+$t_0$ count its nonhigh edges. Then $t_0\le2x$. The case $a=0$ is
+immediate for the first claim. For $k>4H$, $x\ge(k-H)/2$ controls
+$C\le1$. If $k=H=0$, $C=G(P,0)$. Otherwise buy the vertices of
+this candidate in the unused high-matching square. Their cost is at
+most $2t_0/\sqrt H\le8x/\sqrt k$, including the empty purchase at $k=0$.
+The mass remaining is at most $y$. If $m-k\le2a$, this gives the claim,
+also at $k=m$ where no mass remains. Otherwise $d=H-k>a$. When
+$t_0\le d/2$, at least $d-t_0$ high edges have both endpoints unused by
+the candidate, because each nonhigh edge touches at most two high edges.
+Then $y/(m-k)\ge1/8$. When $t_0>d/2$, buying all $a$ unused rows costs
+less than $2t_0/\sqrt H\le4x/\sqrt k$.
+
+For the second claim start with all high pairs. When $H=0$ equality
+with $C$ holds. With $H>0$, an optimal purchase of $z$ vertices satisfies
+$z\le\sqrt H$ since $C\le1$. Exchange their endpoints with the respective
+sides of $z$ uniformly sampled distinct high slots. At most $z$ additional
+misses occur. Every newly unused endpoint still has its high partner
+selected, so expected additional mass is at most $zA_0/H$. If $a>0$ use
+$z\le2a$ to bound the normalized increase by $2A_0/H$. Averaging yields
+$G(P,H)\le C+3A_0/\sqrt H$, also if $a=0$.
+\end{proof}
+
+\subsection{Reconstruction without a full matching}
+We give an upper bound for the reverse direction. It is not asserted
+to be a characterization of that direction alone. For each block mark
+each \emph{existing} edge in a high row, meaning a row with a high entry.
+In all other rows mark only existing edges with $p_e>2D/s$. At $D=0$
+the matching is deterministic and we mark it all. Let $K$ be the marked
+count. For $D>0$, fewer than $s^2$ entries in nonhigh rows exceed the
+threshold. Otherwise, if there are $t_0\ge s^2$ of them, weights
+$1/\sqrt{t_0}$ there yield strictly more than $D\sqrt{t_0}/s\ge D$.
+Weights $1/s$ on these entries then show their mass is at most $2sD$.
+Expected empty high rows number at most $A_0$, whence
+\[
+ \E|K-H|\le6sD,\qquad \E|\sqrt K-s|\le16D.
+\]
+For the set $U$ of possible omissions write $Z=\|p_U\|_2$.
+If $Z>2D$, weights $p_U/Z$ are feasible and give at least $Z/2$, impossible.
+
+First transport ideal counts from $\nu$ to the joint marked-count law.
+By Appendix~\ref{app:geometry} this costs
+$O(\sqrt r(W+\E\sum_i D_i))$, where $W$ denotes the root-count
+transport in Theorem~\ref{th:geometry}. Given marked counts, sample
+the anchor and the entire matching tuple from their true joint law
+conditional on the counts. Place the linked pairs at the marked edges
+and route all other endpoints to remaining slots. Return the anchor
+and lists only. This step uses the design law.
+
+To bound its error, integrate out the counts, then condition on the anchor
+alone. Relative to product marginals expand both densities in centered
+edge factors. The difference retains just subsets containing an omitted
+edge. Square the posterior average using independent posterior tuples
+$S,T$. A cross term vanishes unless both left and right endpoint sets
+agree in every block, by centering. At total size $d$ its absolute
+integral is at most $r^d$ by Cauchy--Schwarz and independence within
+each fixed matching. For any common left set, each tuple has at most
+one corresponding edge subset.
+
+Charge a surviving term to each possible omitted edge $(j,l)$ of $S$
+in its first subset. If $T$ contains the same edge, summing its probability
+over possible omissions gives $Z^2$ in that block, with a forced factor
+$r$. Otherwise $T$ must match both row $j$ and column $l$, using distinct
+edges, forcing $r^2$. Crucially, retain the requirement on row $j$ even
+after dropping that on column $l$. In nonhigh rows write $u_j$ and $w_j$
+for the total omitted and marked probabilities. The coefficient is at most
+\[
+ \sum_j u_j(u_j+w_j)\le mZ^2+\sqrt m Z(2sD)\le8mD^2
+\]
+by row Cauchy--Schwarz and $\sum_j w_j\le2sD$. Summing freely over
+remaining left subsets costs at most $(1+r)^{bm}$. Hence the squared
+$L^2$ norm of the density difference is at most
+\[
+ e^{bL}r(4+8L)\sum_i D_i^2.
+\]
+Half its square root bounds TV. This argument, unlike counting all
+omitted edges, works when most rows can be empty.
+
+The joint law of $H$ is within $10\E\sum_i D_i$ of the score law in
+root-count transport. Use Lemma~\ref{lem:cut} and the directional
+comparison to extract this count, then transport to $\nu$. Together
+with reconstruction this proves the two-way upper bound.
+
+\subsection{A bounded finite witness for the converse}
+For clarity we construct tests for general weights on the $m^2$ candidate
+edges. They need no independence assumption on the matching. Take a field
+of order $q$ a power of two in $[m^2,2m^2]$, using $q=2$ at $m=1$.
+One left observation $X=(I,S)$ consists of a uniform field element and
+an independent fair sign. A right observation $Y=(C_0,A_1,B_1)$ has a
+fair bit and two uniform field elements, all independent under its base
+law. With $\ell$ any nonzero binary linear form set
+\[
+ F_i(Y)=(-1)^{C_0+\ell(A_1 i+B_1 i^3)},\qquad
+ dB/dQ=1+\eta S F_I(Y).
+\]
+Both marginals are preserved. These signs are four-wise independent.
+Odd products vanish by the fair bit. For two distinct indices their sum
+is nonzero. For four distinct indices of sum zero the sum of cubes is
+$(i+j)(j+k)(k+i)\ne0$ in characteristic two. Thus each nontrivial
+product of at most four distinct signs has zero mean.
+
+Use this law in a single block and product laws elsewhere. Given all
+left observations with distinct indices, put $Z_j(Y)=S_j F_{I_j}(Y)$.
+The event has probability $\alpha_0\ge1/2$ independent of the anchor and
+matching. For $V=\sum_j u_j Z_j$ under the right base law we have
+$\E V^2=\|u\|_2^2$, $\E V^4=3\|u\|_2^4-2\sum_j u_j^4$, so
+$\E|V|\ge\|u\|_2/\sqrt3$ by H\"older. The image of the unit sup-norm
+ball under $H'\mapsto(\E H'Z_j)_j$ has support function $\E|V|$.
+Finite convex separation puts the Euclidean ball of radius $1/\sqrt3$
+inside that image.
+
+For a weight matrix $z$ choose for each column $l$ a function $H_l$ of
+$Y$ with $\E H_l Z_j=z_{jl}$ and
+$\|H_l\|_\infty\le\sqrt3\|z_{\cdot l}\|_2$. Require it to be odd under
+flipping $C_0$, possible by antisymmetrization, and hence centered.
+Take the unique minimum second moment solution under these constraints.
+This choice respects permutations of rows and columns. Off collisions let
+\[
+ U(z)=\im\prod_{l=1}^m(1+\ii H_l(Y_l)),\qquad
+ F(t)=\im\prod_e(1+\ii\eta t_e).
+\]
+Set \emph{entire} tests, including constants, to zero on collisions.
+Conditional on the left observations and matching, right columns are
+independent. The mean of $H_l$ is $\eta z_{jl}$ for a column linked to
+$j$, zero otherwise. Thus the conditional mean of $U(z)$ is exactly
+$F(z\ind_M)$, and $|U(z)|\le\exp(3\|z\|_2^2/2)$.
+
+\subsection{Two optimized statistics}
+A choice is made from each menu using the visible anchor alone. Evaluate
+the chosen statistic on the arrays. Both menus allow a core of any $k$
+distinct matrix entries, $0\le k\le m$, without a matching constraint.
+Let $z$ equal $1/\sqrt k$ on the core and zero elsewhere, using zero for
+an empty core. Recall $f(k)$ from Appendix~\ref{app:geometry}.
+\begin{enumerate}
+\item Return $2U(z)-f(k)$.
+\item Return $U(z+w/5)$, with $w\ge0$ supported off the core,
+$\|w\|_2\le1$ and $\sqrt k\|w\|_\infty\le1$.
+\end{enumerate}
+Absolute bounds of 10 hold since $|f(k)|\le1$ and the disjoint weights
+have squared norm at most $1+1/25$. A countable dense choice of $w$ closed
+under permutations suffices by continuity of the conditional means, giving
+measurable near-maximizers. These are restricted statistics, not arbitrary
+decisions. Randomized choices are allowed. Given any realization of the simulated
+anchor and permutations, pull the target choice back by undoing the
+permutations on its weights. This is a valid source choice by the
+minimum-second-moment convention. Its conditional expectation, averaged
+over this randomization, cannot exceed the source optimum. The
+difference between the two experiments' optima on each menu is therefore
+bounded by $20\Delta$ using~\eqref{eq:pos} in both directions. One may
+alternatively use Lemma~\ref{lem:lift}, at cost of a factor four.
+
+On at most $m$ active entries with $\|t\|_2^2\le1+1/25$ every active
+derivative of $F$ lies in $[.95\eta,1.05\eta]$. It is $\eta$ times the
+real part of the product over other indices, of absolute argument
+at most $\eta\sqrt m\|t\|_2<.103$ and modulus between one and
+$\exp(\eta^2\|t\|_2^2/2)$. For $n>k$ interpolate linearly between
+uniform weights on nested supports of sizes $k,n$. The weight gained on
+new coordinates is $(n-k)/\sqrt n$ and the weight lost is
+$\sqrt k-k/\sqrt n\le\sqrt n-\sqrt k$. Hence
+\[
+ .85\eta(\sqrt n-\sqrt k)\le f(n)-f(k)
+ \le1.15\eta(\sqrt n-\sqrt k).
+\]
+
+For an ideal count $n$ both maxima conditional on distinctness are $f(n)$.
+The true core attains it. At $n=0$ all means of $U$ vanish. If $k\ge n>0$
+every active weight is at most $1/\sqrt n$ and $f(k)\ge f(n)$. For
+$k<n$ move all core weights to true positions by exchanging with smaller
+weights. This can only help. The first menu gives $f(k)$ and the second
+adds at most
+\[
+ \frac{1.05\eta}{5}\min((n-k)/\sqrt k,\sqrt{n-k})
+ \le\frac{1.05\eta}5(1+\sqrt2)(\sqrt n-\sqrt k),
+\]
+taking only the square-root bound at $k=0$ and using the first bound
+for $0<k<n\le2k$ and the second for $n>2k$.
+This is below $f(n)-f(k)$.
+
+For the actual files choose a first-menu maximizing core given the anchor.
+Let $a'=k-\sum_{\rm core}p_e$ and let $T$ maximize $\sum_e p_e w_e$
+under the second menu's constraints on this core. The second menu gains
+at least $.95\eta(a'/\sqrt k+T/5)$ conditional on distinctness. Indeed
+restoring missing core weights to reach $f(k)$ and adding the off-core
+weights on true positions are two separate comparisons, each on supports
+of at most $m$ entries. At $k=0$ the missing-core term is zero and $T=s\ge D$. For $0<k\le4s^2$
+the core contributes at most $a'/s\le2a'/\sqrt k$ to $D$, and the rest
+at most $2T$ by halving feasible weights. If $k>4s^2$ then
+$a'/\sqrt k\ge\sqrt k-s\ge s\ge D$ by Cauchy--Schwarz. The gain
+is therefore at least $.095\eta D$. Restoring distinctness and averaging
+gives $40\Delta\ge .095\alpha_0\eta\E D$ in each block.
+
+Lemma~\ref{lem:cut} and the forward comparison control $\E\sum_i C_i$.
+For the remaining transport term compare the joint high count law to
+$\nu$ through the actual files. The two-way upper bound to the high count
+law already proved and the ideal count comparison give
+\[
+ \sqrt r W\lesssim\Delta+\sqrt r\,\E\sum_i(D_i+C_i).
+\]
+This proves Theorem~\ref{th:geometry}. The lower bounds can all be
+witnessed on a single finite family with at most $32bm^6$ names per side.
+Indeed combine the binary and one-block menus before applying
+Lemma~\ref{lem:lift} with $a=2q^2$ and $N=4bm^2a$. For the triangle
+argument take deficiencies on this same family throughout, using the
+binary lower bound also for ideal counts and the uniform upper bound to
+the intermediate law. This bounds alphabet size, not the number of
+parameters or the computational cost of the witness.

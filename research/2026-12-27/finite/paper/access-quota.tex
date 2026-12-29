@@ -1,0 +1,189 @@
+\section{Fixed quota with unknown linkage law}\label{app:quota}
+\subsection{Partial designs}
+\begin{proof}[Proof of Theorem~\ref{th:quota}, partial case]
+For $k=0$ separately shuffle both lists uniformly, attaining the only
+candidate cost. For $h=0$ inequality~\eqref{eq:pilot} suffices with $v=1$.
+If $h\ge\sqrt k>0$, apply~\eqref{eq:pilot} with $v=t$ and
+$y_0\le y_*+x_*+x_0$. This gives expected cost
+$\lesssim (1+h/(t\sqrt k))G(P,k)$.
+
+Let $0<h<\sqrt k$ and $\sigma=\sqrt k/h$. With only the pilot the same
+argument gives $O(1+\sigma)$ times optimum. Otherwise use
+$u=\min(t-1,\lceil\sigma\rceil)$ fresh draws. Given the pilot, the greedy
+scan of Appendix~\ref{sec:algorithm} adds $g$ disjoint edges. Write $Y_u$
+for remaining uncovered mass in the old unused square. As the chosen set
+of vertices increases, remaining mass decreases. The conditional expected
+increment equals the previous mass, because all available edges in any one
+draw are disjoint. The endpoint count proved in
+Proposition~\ref{prop:algorithm} shows
+\[
+ \E[Y_u\mid J_0]\le\E[g\mid J_0]/u,\qquad
+ \E[g\mid J_0]\le2(x_0+x_*+y_*)+u y_* .
+\]
+Indeed an accepted edge uses a new vertex in the comparison purchase or
+is an edge of $U(J_*)$ in its draw. Swapping both endpoints into distinct
+slots adds at most $2g$ misses. Every newly released endpoint has its
+former partner still selected. Its total off-pair mass is bounded by the
+deficit of that pair. The expected extra unused mass is therefore at most
+$2g x_0/k$ given the pilot and scan, by uniform slot choice. As $g\le h$,
+the final expected cost given the pilot is at most
+\begin{equation}\label{eq:scan}
+ \frac{3x_0}{\sqrt k}+
+ \left(\frac2{\sqrt k}+\frac1{uh}\right)
+ [2(x_0+x_*+y_*)+u y_*].
+\end{equation}
+Now $u\le2\sigma$, $\sigma/u\le1+2\sigma/t$ and $\E x_0\le7x_*+y_*$
+by~\eqref{eq:pilot}. Substitution gives $O(1+\sigma/t)G$. All estimates
+condition on the anchor. Average the shuffle bound and apply the lower
+bound of Theorem~\ref{th:dir} to the oracle.
+
+For the converse take the finite binary family from
+Lemma~\ref{lem:lift}. A kernel competitive for all designs gives one
+positional rule, with at most four times its errors, on all the designs
+of Appendix~\ref{app:twocases}. Use the raw supplied draws as input anchor. At fixed quota
+we may assume the reported count equals the quota by postprocessing.
+The binary test in Appendix~\ref{app:geometry} charges the expectation
+of the two nonnegative costs, including any randomization.
+
+In the two-choice construction the oracle error is at most
+$C_0\sqrt r\,d/h$ and some orientation forces at least
+$c_0\sqrt r\,d/(t\sqrt k)$ on the common rule. In the optional-edge
+construction the zero-error transcript forces all certain diagonals to
+remain, by the same test. The optional design has oracle error at most
+$C_0\sqrt r/\sqrt k$ and forces at least $c_0\sqrt r/(th)$.
+Here $c_0,C_0>0$ depend only on $L_0$. These bounds together with
+$\rho_t(k)\ge1$ finish the proof.
+\end{proof}
+
+\subsection{What the promise of a full matching changes}
+\begin{proof}[Proof of Theorem~\ref{th:quota}, full case]
+Use $J_*$ in this proof for a minimum-miss matching only and put
+$a=\min(h,\sqrt k)$. Since $x+y\ge h$ for full designs,
+\[
+ \max(x_*,a)\le\sqrt k G(P,k)\le x_*+2a .
+\]
+For the upper bound use $y\le h$ if $h\ge\sqrt k$.
+When $0<h<\sqrt k$, swap $h$ uniformly chosen prefix right positions
+with all unused right positions. Misses rise by at most $h$, while
+the expected final $y$ is at most $h^2/k$ by the row sums. This works
+for any pilot.
+
+We refine the estimate of empirical misses. With $R_e=(d_e-2\widehat d_e)_+$
+and $Z=t\widehat d_e\sim\mathrm{Bin}(t,d_e)$, for $u\ge0$
+\[
+ \Prob(R_e>u)
+ \le 2\,2^{td_e/2}\E[\widehat p_e2^{-Z}]\ind_{\{d_e>u\}}
+ \le 2\sqrt e\,p_e e^{-ctu},\qquad c=(1-\log 2)/2.
+\]
+In this display $e$ in exponentials denotes Euler's number. On the event
+$\widehat p_e>1/2$ and $Z<td_e/2$. The expectation is
+$p_e(1-d_e/2)^{t-1}$ by designating one success. The total $p$ mass
+off $J_*$ is $h+x_*$. Only the largest $k$ residuals there can contribute
+to the pilot's extra misses. Integrating the expected number above a level,
+capped at $k$, gives
+\[
+ \E x_0\le5x_*+
+ \int_0^1\min\{k,2\sqrt e(h+x_*)e^{-ctu}\}\,du
+ \lesssim x_*+k\min\{1,\log(m/k)/t\}.
+\]
+Use $\int_0^\infty\min(1,z e^{-w})\,dw\le2\log(1+z)$ and
+$\log(1+(h+x_*)/k)\le\log(m/k)+x_*/k$. Divide by the oracle lower
+bound. When $h<\sqrt k$, $k\log(m/k)\le h$ already gives a constant.
+Otherwise this gives the asserted upper bound.
+
+For the lower bound the constant one suffices when $h=1$ or $k=1$.
+Otherwise partition the indices into $q=\lfloor k/2\rfloor$ protected
+two-row groups and $u=\lfloor h/2\rfloor$ distractor two-row groups,
+leaving $a_0=k-2q+h-2u$ fixed singletons. Choose which groups are
+protected uniformly once as a prior on designs. Protected groups are
+identity pairs. In each distractor independently swap the two right
+positions with probability
+\[
+ p=\tfrac14\min\{1,(1+\log(m/k))/t\}
+\]
+in the truth and in each posterior draw. Each design has at least $k$
+certain diagonal edges, so $G\le1$.
+
+The number $Z$ of distractors never observed swapping is binomial with
+parameters $u,\beta=(1-p)^t$. Conditional on the observed draws these
+distractors are exchangeable over the $q+Z$ unexposed groups. Every
+non-singleton row has conditional best edge probability at most
+$1-pZ/(q+Z)$, including an already exposed distractor. The expected
+miss count for any positional choice is at least
+\[
+ (k-a_0)p\,\E[Z/(q+Z)]\ge
+ (k-a_0)p\,\frac{u\beta}{q+1+(u-1)\beta}.
+\]
+The inequality follows by singling out each success and applying Jensen.
+Now $\beta\ge e^{-2pt}\ge e^{-1/2}\sqrt{k/m}$ so the fraction is at least
+a constant times $\min(1,h/k)$, and $k-a_0\ge k/3$. For $h\le k$ use
+$p\ge1/(4t)$ and $\log(m/k)\le h/k$. For $h\ge k$ use the constant
+lower bound on the fraction. This yields
+$\gtrsim k\min(1,\log(m/k)/t)$ misses. The common hidden-name argument
+and binary test give the stated lower bound relative to the oracle.
+\end{proof}
+
+\paragraph{Why we state an order for the factor.}
+For $\sigma=\sqrt k/h\ge2$, use $k$ certain links and one optional extra
+with probability $p$. The minimum scaled cost $\sqrt kG$ is
+$\min(\sigma p,1)$. A candidate with a zero-probability edge pays at least
+one. Selecting the optional diagonal in place of a certain one costs
+$1-p+\sigma$, and crossing one endpoint attains one. For $t\ge\sigma$
+take $p_\pm=(1\pm z)/\sigma$, $z=c\sqrt{\sigma/t}$ with small fixed $c$.
+The $t$-draw KL divergence is at most
+$t(p_+-p_-)^2/[p_-(1-p_-)]\le16c^2$. By Pinsker any test has a
+constant sum of error probabilities. Deciding whether to retain all
+certain links on the wrong side costs at least $z$ in scaled excess.
+Thus on this routing objective the relative excess can be
+$\Omega(\sqrt{\sigma/t})$. Our ratio theorem makes no $1/t$ excess
+claim for routing or for TV.
+
+\subsection{An absolute guarantee for the clean quota}
+\begin{corollary}\label{cor:family}
+Let $\mathcal P$ be the class of all full designs with at least $k$
+fixed certain links, or that of all partial designs with this promise.
+With no auxiliary information, at
+$k=\lceil m/2\rceil$, for $t\ge1$ and large $m$,
+\[
+ \sup_{\mathcal B}\inf_T\sup_{\pi\in\mathcal P}
+ e_{\mathcal B}(T;E_\pi^{[t]},H_k)
+ \asymp \sqrt L\,(1/t+1/\sqrt m).
+\]
+The family class is that of Appendix~\ref{app:files}. Constants depend
+only on $L_0$. The same result holds with a visible anchor when the
+certainty promise holds conditional on it almost surely.
+\end{corollary}
+\begin{proof}
+The common shuffle keeping any $k$ unanimous edges has expected misses
+at most $\sum_e p_e^t(1-p_e)\le m/t$, since $p^{t-1}(1-p)\le 1/t$.
+It always has $y\le m-k$.
+Apply the upper bound in Theorem~\ref{th:dir} with the transcript included
+in the input anchor, or first condition on the design and the draws.
+
+For a fixed full design, knowing the law allows simulating the transcript
+exactly from the anchor. Theorem~\ref{th:dir} and $x+y\ge m-k\ge\sqrt k$
+thus force at least a constant times $\sqrt{L/m}$, even on the identity
+permutation. For the other term divide the rows into groups of four with
+fixed leftovers. In each group select one of the two pairs of rows
+by an independent fair coin once. Its diagonals always stay fixed.
+The other pair swaps with probability $p=1/(2t)$ independently in
+each assignment, including truth. This gives a mixture over full
+designs with at least $k$ certain links. An unresolved group shows no
+swap on any draw, with probability $(1-p)^t\ge1/2$. Every edge there
+has miss probability at least $p/2$ given the observed draws.
+If $U$ groups are unresolved, at least $(2U-2)_+$ of any $k$
+chosen links must pay at least $p/2$, since resolved groups offer
+only two certain rows each and leftover rows number at most three.
+The expected misses are therefore $\gtrsim m/t$.
+Regard the $t$ draws
+as the anchor of a single mixed experiment. For every common kernel
+and every task family, convexity of TV bounds its error on this
+experiment by its worst error over component designs. The target $H_k$
+is identical throughout. The posterior given this new anchor has minimum
+expected misses at least a constant times $m/t$ after averaging over
+the anchor, by the unresolved group argument. Applying the lower bound
+of Theorem~\ref{th:dir} to the mixture gives $\gtrsim\sqrt L/t$. The
+mixture itself need not obey the certainty promise. Both lower examples
+use constant original anchors.
+\end{proof}
+

@@ -1,0 +1,132 @@
+\subsection{How close to certainty is enough?}\label{app:robust}
+Let $q=1-\delta$ vary with $m$, $0\le\delta\le1/10$. Keep the
+design-specific benchmark of Proposition~\ref{prop:noise}. Allow
+a variable number of pairs and binary flags without a cap.
+
+\begin{theorem}[Imperfect reference links]\label{th:robust}
+In either design class, for both direct learning and one binary-flagged
+matching, the number of independent draws for regret at most $m^{-\gamma}$
+is
+\[
+ \Theta_{c,\gamma}\left(
+ \log\log m+\frac{\log m}{\log(1/\delta)}\right),
+ \qquad 0<\gamma<1 ,
+\]
+uniformly in $\delta$, taking the fraction to be zero at $\delta=0$.
+The rule for a given number of draws does not need to know $\delta$.
+\end{theorem}
+\begin{proof}
+The direct lower bound from Theorem~\ref{th:learning} still applies.
+On the subclass with $k$ certainties the reference can always use
+them. The lower proof of Proposition~\ref{prop:noise} is uniform in
+$q\ge.9$. In the unmarked branch the gap is at least a fixed multiple
+of $q$, and in the marked branch the likelihood margin is proportional
+to $q$. It therefore gives $a_c\delta^t-C_c/m$ for $\delta>0$.
+Taking the larger lower bound suffices.
+
+\paragraph{One file for the upper bound.}
+For $t\ge64$ take $r=t-\lfloor t/8\rfloor$. Keep \emph{all} edges with
+at least $r$ hits, even if absent from $M_1$. They are disjoint by
+strict majority. Call them primary, give them weight one and bit zero.
+Choose a secondary level $j<r$ with probability $2^{j-r}$ for each
+$1\le j<r$ and none with the remaining probability. Take the edges
+of $M_1$ with $j$ hits, dropping those touching any primary edge. Give
+these pairs bit one and weight $b_j$. Apply the same count adjustment
+modulo $t$ as in Appendix~\ref{app:flag} and use the perturbed vote.
+Set
+\[
+ D_i=\begin{cases}
+ \binom ti & i\ge r,\\
+ 2^{i-r}\binom{t-1}{i-1}& 1\le i<r ,
+ \end{cases}
+ \quad
+ b_i=1\ (i\ge r),\qquad b_i=(D_{i+1}/D_i)b_{i+1}^2\ (1\le i<r).
+\]
+In particular $b_{r-1}=2t(t-r+1)/(r(r-1))\le2/5$ since
+$r\ge7t/8,\ t\ge64$. All earlier multipliers are $2(t-i)/i$.
+For $\lceil t/2\rceil\le i<r$, those below the first step are at
+most two, so $2b_i\le(4/5)^{2^{r-1-i}}$. For smaller $i$ each
+multiplier is bounded by $2t$ and the weights can only decrease since
+\[
+ b_{\lceil t/2\rceil}\le
+ \epsilon_t:=\tfrac12(4/5)^{2^{r-1-\lceil t/2\rceil}}\le1/(2t).
+\]
+An edge conflicting with a primary has at most $t-r$ hits and thus
+weight at most $\epsilon_t$.
+
+\paragraph{Comparison to a reference.}
+Fix an optimal eligible matching $J_0$ of size $k$ and let $l$ be its
+number of edges absent among the primaries. Each has miss probability
+at most
+\[
+ \Prob(\mathrm{Bin}(t,\delta)\ge t/8)
+ \le\exp[-t\,\mathrm{kl}(1/8,\delta)]\le \delta^{a t}
+\]
+for an absolute $a>0$. Here $\mathrm{kl}$ denotes binary relative entropy.
+Its ratio to $\log(1/\delta)$ extends to $1/8$ at zero and is positive
+on $(0,1/10]$. At zero no misses occur.
+
+For analysis force all $J_0$ edges to weight one, removing every other
+edge touching them from the actual weighted matching. This changes
+at most $3l$ entries. Write $h=|J_0\cap M|/m$, and let $v,u$ be the
+corrected matching's squared weight and true hit weight outside $J_0$
+divided by $m$. For $l\le k/2$ the original rule has at least $k/2$
+unit columns. The proof of~\eqref{eq:normal} applies, with constants
+changed, to any weighted matching with that many unit columns,
+regardless of correct hits. Its normal mean and variance traces are the
+normalized weighted hit count times $c$ and the normalized squared
+weight up to $O_c(1/m)$ in the variance. Both traces change by
+$O_c(l/m)$ under the correction. Thus its conditional error is at most
+\[
+ f_h(v,u)+O_c(l/m+1/m),\qquad
+ f_h(v,u)=\Phi(-c(h+u)/\sqrt{\alpha+v}).
+\]
+For $l>k/2$ use the trivial bound one by increasing the constant.
+The reference's conditional error is $f_h(0,0)+O_c(1/m)$.
+
+Crucially $f_h(v,u)-f_h(0,0)$ is nondecreasing in $h\in[0,\alpha]$.
+Indeed $\phi(ch/\sqrt z)/\sqrt z$ decreases in $z\ge\alpha\ge c^2h^2$,
+and increasing $h$ to $h+u$ in the density can only lower it.
+Differentiate the difference to obtain the claim. Its value at $h=\alpha$
+is bounded by $C_0(v-\tfrac32u)$ by~\eqref{eq:credit} since the corrected
+extra links satisfy $u\le\sqrt{(1-\alpha)v}$. No independence between
+the hits on the reference and on extra pairs was assumed.
+
+\paragraph{Cancellation below and above the threshold.}
+On the square of rows and columns unused by $J_0$, consider first
+the intended edge weights before removing conflicts or adjusting the
+count. The corrected matrix on that square differs only by deleting
+at most $m$ conflicts of weight $\le\epsilon_t$ and fewer than $t$
+secondaries of weight at most one. For the linear expression
+$v-\tfrac32u$ this costs $O(\epsilon_t+t/m)$. Use the normal comparison
+only on actual matchings.
+
+By independence of draws from truth, each intended edge contributes in
+expectation, before division by $m$,
+\[
+ \sum_{i=1}^t D_i p^i(1-p)^{t-i}(b_i^2-\tfrac32p b_i).
+\]
+For $i<r$ the interior coefficients are $D_i b_i(b_i-1/2)\le0$.
+For $r\le i<t$ they are $D_i[-1/2+(t-i)/(i+1)]\le0$.
+The top term is negative. The remaining term is at most
+$p D_1 b_1^2\le p\epsilon_t^2$. For grid rounding take $x_i=1$ at
+$i\ge r$ and $x_i=\lfloor H(D_{i+1}/D_i)x_{i+1}^2\rfloor/H$ below
+$r$, with $H$ as in Appendix~\ref{app:flag}. The coefficient at $i<r$
+becomes $D_i[x_i(x_i-1/2)+e_i]$ for a rounding residual
+$0\le e_i<1/H$, also at $i=r-1$. Since $D_i\le\binom{t-1}{i-1}$
+there, the upper allowance is at most $p^2/H$ per edge. At and above
+$r$ coefficients are unchanged.
+
+Summing and averaging, the regret is at most
+$C_c(\delta^{at}+\epsilon_t+t/m+1/H)$. Taking a sufficiently large
+multiple of the displayed draw order suffices since
+$r-1-\lceil t/2\rceil\ge 3t/8-2$, $H\ge m$, and
+$t=O_{c,\gamma}(\log m)$ makes $t/m=o(m^{-\gamma})$.
+\end{proof}
+The result concerns the smallest sufficient draw count, which can depend
+on $\delta$. With surplus draws one may ignore any above
+$\lceil(\log m)^2\rceil$ and use that effective count throughout.
+The result is an order statement for a comparison against the best
+eligible unweighted vote. It neither recovers a calibrated posterior
+from a misspecified one nor supplies a constant-factor risk guarantee
+for small files.

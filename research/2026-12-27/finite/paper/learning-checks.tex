@@ -1,0 +1,296 @@
+\section{Finite checks, scope and reproducibility}\label{app:checks}
+\subsection{The rounded flagged rule at eight draws}\label{app:actual}
+In the sixteen-row example of Section~\ref{sec:finite} let $J$ count
+activations of the optional half in the eight sampled assignments.
+Put $P_j=\binom8j 2^{8-j}/3^8$. Given $J=j$ for $1\le j<8$, the
+first draw has all eight optional pairs with probability $j/8$.
+The level equals $j$ with probability $2^{j-8}$. When both happen the
+count adjustment retains exactly $j$ of those eight. Write $q_s$
+for the resulting probability of $s$ optional pairs in the prefix.
+Thus $q_s=\binom7{s-1}/6561$ for $1\le s<8$, $q_8=1/6561$ and
+$q_0=6433/6561$. At $s=8$ all pairs are unanimous and no bit is set.
+The chance of using any flags here is only $127/6561$.
+
+At positive sign let $A\sim\mathrm{Bin}(8,5/8)$ count positive
+permanent products. The truth uses the optional block with probability
+$1/3$. Given this activation, separately draw
+$Z\sim\mathrm{Bin}(s,r)$ with $r=5/8$ if active and $1/2$ otherwise.
+For a weight $w$ on each optional pair the error is
+\[
+ F(s,w)=\E\left[\min\left(1,\max\left(0,
+ \frac{1-(2A-8)-w(2Z-s)}2\right)\right)\right] .
+\]
+The same error holds at negative sign by reflection. With denominator
+$H=384\cdot8\cdot16^3$, the numerators in order $0,\ldots,8$ are
+\[
+\begin{array}{ll}
+ \text{Binary } b_s &(0,0,0,0,317,44720,684784,3595117,H),\\
+ \text{Direct } w_j &(0,0,0,0,0,125,56173,1572864,H).
+\end{array}
+\]
+Here the last binary entry is the primary weight. Entries are rounded
+down at each recursion. A flagged pair can have weight zero.
+The two sums are $\sum_s q_s F(s,b_s/H)$ and
+$\sum_j P_j F(8,w_j/H)$. Unit voting replaces all $b_s/H$ by one.
+Raw frequency uses $j/8$ in place of $w_j/H$ and unanimity uses
+$\ind_{\{j=8\}}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Vote & Error & Best decoder given law & Error\\\midrule
+Clean & .24302101 & Prefix, flags erased & .24315596\\
+Unanimous & .24302345 & Prefix, flags visible & .24274776\\
+Unit on selected pairs & .24315596 & Both lists, erased & .23791070\\
+Rounded binary & .24299875 & Both lists, visible & .23751344\\
+Rounded direct & .24299657 & & \\
+Raw direct & .23081757 & & \\\bottomrule
+\end{tabular}
+\end{center}
+
+For the right half use the identical binary selector. The analyst knows
+$s$ from the total count. For either sign let $a=(4+\theta)/8$ and
+$r=a$ on an active truth, $r=1/2$ otherwise. Use independent binomial
+counts as above with probabilities $a,r$ given activation. With the
+flags visible and $1\le s<8$ the analyst sees $(A,Z)$, otherwise
+just $A+Z$. Left signs are fair independently of products and order
+is uniform within each visible class.
+
+For the full lists put $g=8-s$. The left positive count in the suffix
+is $L\sim\mathrm{Bin}(g,1/2)$. The right count conditional on $L$ is
+a sum of independent $\mathrm{Bin}(L,r)$ and $\mathrm{Bin}(g-L,1-r)$.
+The two counts suffice because of the independent shuffles.
+Multiply these masses by the prefix masses \emph{before} averaging
+over the common truth activation. For the resulting mass functions
+$f_\pm$ at fixed $s$, take $\frac12\sum_z\min(f_+(z),f_-(z))$
+and then average against $q_s$. Reflection and fair ties attain this
+balanced risk at both signs. The best erased full-list decoder beats
+the rounded flagged vote, even though preserving the flags improves
+the optimal full-list decoder by about $0.040$ percentage points.
+These optima concern one selector at one design.
+
+\subsection{A uniform residual and three cyclic shifts}
+\paragraph{A finite comparison at 64 rows.}
+In the example on page four let $d=m/2=32$, $t=8$ and $\eta=1/8$.
+Use the first $d$ diagonals and an independent uniform permutation
+on the rest for every assignment. Work at positive sign. The number
+$C$ of positive clean products is $\mathrm{Bin}(d,9/16)$. It is
+independent of the residual positive counts $a,b$ in the two lists.
+Here $a\sim\mathrm{Bin}(d,1/2)$ and conditional on $a$, $b$ is a
+sum of independent $\mathrm{Bin}(a,9/16)$ and
+$\mathrm{Bin}(d-a,7/16)$ variables.
+
+Given $a,b$, let $Z$ count residual positive-positive pairs summed
+over the eight assignments. Independent uniform permutations give
+\[
+ \E[z^Z\mid a,b]=
+ \left(\sum_j\frac{\binom aj\binom{d-a}{b-j}}{\binom db}z^j\right)^8 .
+\]
+For raw frequencies the vote before perturbation is
+$2(C-a-b)+Z/2$. Integrate the clipped loss from Appendix~\ref{app:actual}
+over these counts. Clean risk is $0.240599217495344$ and raw risk
+is $0.247964725868912$, rounded from rational values.
+
+For the other rules the loss after averaging the perturbation is
+$1/2$-Lipschitz in the score. Absolute deviation from clean risk
+is therefore bounded by half the expected sum of residual weights.
+Each edge has hit count $j\sim\mathrm{Bin}(8,1/d)$.
+For the rounded direct vote take $d^2/2$ times its mean weight.
+For the binary vote also multiply the secondary weight at $1\le j<8$
+by $(j/8)2^{j-8}$ for first-draw inclusion and level choice.
+Trimming can only decrease that bound. With both grids using denominator
+$384\cdot8\cdot64^3$, the resulting upper bounds are $7.858\,10^{-8}$
+and $3.823\,10^{-7}$ respectively. Unanimity gives $1/(2d^6)$.
+Reflection gives the same comparison at negative sign.
+The trim in fact makes the rounded binary risk differ from unanimity by
+less than $3.434\times10^{-16}$ in this example. If $N_j$ first-draw
+residual pairs have exactly $j$ hits, at most $8\binom{N_j}{8}$ survive
+at that level. For eight given rows choose $j-1$ repeat positions
+out of seven for each. In any draw with $s\le8$ constraints the
+probability of meeting them is $1/(d)_s\le (d)_8^{-s/8}$, where
+$(d)_s$ is the falling factorial. A union bound gives
+$\E\binom{N_j}{8}\le\binom d8\binom7{j-1}^8/(d)_8^{j-1}$.
+Multiply by $8\cdot 2^{j-8}$ and half the corresponding rounded
+weight, then sum over $1\le j<8$.
+
+See \code{src/exact\_uniform.py}. This example shows how raw
+frequencies can fail. It does not establish a unique benefit for flags.
+These separate mathematical checks use no historical trials.
+
+\paragraph{Why a strict threshold can also fail.}
+For fixed $t\ge2$ and growing $m$, keep $k=\lceil m/2\rceil$ certain
+pairs and choose uniformly among three disjoint cyclic shifts on the
+rest. Accept an edge with at least $a$ hits, where $t/2<a\le t$.
+With probability $3^{1-t}$ all samples agree, so a shift
+passes at least that often. Only one can pass. A
+plain majority vote then uses all rows and the added shift is correct
+with probability $1/3$. With no passing shift it uses exactly the clean
+quota. On the first event the limiting error is
+$\Phi(-c)/3+2\Phi(-c/2)/3>\Phi(-c/\sqrt2)$ by convexity. Thus the
+excess of every such vote is at least a constant times $3^{1-t}$
+for large $m$.
+
+\subsection{Small shift examples and reproducibility}
+\heading{A second task.}
+Suppose fresh features have known centered response means $G_i=g(X_i)$.
+Each genuine link transmits its mean and unpaired responses have mean
+zero. Predict every response from the features and draws. Relative to
+copying along $k$ certain links, per-response squared error for
+$A^\top G$ in units of $\operatorname{Var}(G_i)$ has excess
+\[
+ \alpha+\E\big(\|A\|_F^2-2\langle A,M\rangle\big)/m .
+\]
+The $m^\gamma,\log m,\log\log m$ orders persist for fixed and
+variable copying along one matching and unrestricted prediction,
+respectively (Theorem~\ref{th:square}). The first two restrict the
+predictor to copying and filling zeros. No regression is fitted.
+
+\heading{When raw frequencies win.}
+Here is an exact check at $m=8,t=4$. Keep four fixed pairs and sample
+uniformly among the first $j$ cyclic shifts on the other four. For the
+sign task use $\eta=1/4$. The table reports sign error, then normalized
+quadratic excess, rounded from exact fractions.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}crrrr@{\hspace{.46cm}}rrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Sign error, clean $0.3164$}
+&\multicolumn{4}{c}{Quadratic excess, clean $0$}\\
+\cmidrule(r){2-5}\cmidrule(l){6-9}
+$j$& Raw & $>1/2$ & All & Ours & Raw & $>1/2$ & All & Ours\\
+\midrule
+1&.2430&.2430&.2430&.2430&$-.5000$&$-.5000$&$-.5000$&$-.5000$\\
+2&.2804&.3085&.3148&.3019&$-.1875$&.0000&.0000&$-.0625$\\
+3&.2942&.3191&.3167&.3104&$-.0833$&.0556&.0062&$-.0219$\\
+4&.3022&.3201&.3167&.3131&$-.0313$&.0508&.0039&$-.0111$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All requires unanimity. Ours uses the direct weights. Raw frequencies win
+three rows and tie one on both losses. Worst-case bounds can give a
+different comparison as shown below.
+
+\paragraph{The four-draw calculation.}
+Take $k=4$ certain pairs and four more positions with a
+uniform shift from $0,\ldots,j-1$. The pairing draws use this same
+law. The baseline uses only the first four pairs. The other procedures
+always give them unit weight and use the weights on page four for the
+remaining positions, or only the four-hit weight for unanimity.
+These are internal controls motivated by the cited methods. They
+do not evaluate those methods on their original learning problems.
+
+For each histogram $h$ of the four shift draws the mass is
+$4!/(j^4\prod_l h_l!)$. Pad by zeros. Given the true residual shift $a$,
+enumerate the sixteen fair left patterns $x$ and sixteen independent
+residual product patterns $w$. At $\theta=1$ the latter have mass
+$5^r3^{4-r}/8^4$ with $r$ positive products. Take
+$y_l=x_{l-a}w_{l-a}$ modulo four. If the weighting function is $b$,
+the residual score is $\sum_l b(h_l)\sum_i x_i y_{i+l}$.
+Add the clean score $2n-4$ with $n\sim\mathrm{Bin}(4,5/8)$.
+For total $z$ charge $\min(1,\max(0,(1-z)/2))$. Average over the
+uniform truth and histogram. Reflection handles the negative parameter.
+For the prediction example the same histogram contributes normalized
+excess $\frac12\sum_l(b(h_l)^2-2b(h_l)/j)$ exactly, by~\eqref{eq:square}.
+These are two different tasks. The response illustration uses known
+means, with no classification noise parameter needed.
+
+For the four-draw worst-case comparison take even $m=2d$, $d\ge4$.
+The two-set prior of
+Theorem~\ref{th:square} has probability $(3/8)^4$ of seeing identity
+throughout. Conditional on this event each diagonal has probability
+$11/16$ and each off-diagonal has probability at most $5/48$ for
+$d\ge4$. Thus all diagonals minimize the hard cost. By~\eqref{eq:square}
+the conditional cost is $1/2+1-2(11/16)=1/8$, giving a lower bound
+$81/32768$ after averaging. For our rule the upper bound
+is $4(1/384)^2/2=1/73728$. This is a separation of bounds on minimax
+excesses. It does not assert a multiplicative improvement in total loss.
+
+\paragraph{What to run.}
+From the finite-study directory run
+\code{python -B -W error src/exact\_learning.py} for the fractions and
+checks of the lower-bound moments using integer and rational arithmetic.
+Run \code{src/exact\_release.py} for the eight-draw probabilities and
+\code{src/exact\_flags.py} for the six-row deletion comparison.
+\code{src/learning.py} provides the integer vote, response predictor and
+both shuffled-file rules. The rational response option avoids final
+array rounding. The default outputs binary64 responses.
+\code{src/flagged.py} includes the three general binary release rules. For
+well-formed inputs the small-budget fallback in the first rule keeps
+only unanimous pairs when the sufficient condition fails. This fallback
+has the leading logarithmic order, while the sharper unflagged bound
+uses the variable rule in \code{src/learning.py}. The second rule
+keeps just the high-frequency pairs below 64 draws. The third uses
+one fixed secondary weight for conditional shortfall.
+\code{src/verify\_learning.py} checks the displayed table independently
+on ordered ballots at both signs, expands the rounded polynomials as
+ordinary integer coefficients, verifies tilted prior inequalities at
+small sizes and compares decoder acceptance with enumeration.
+\code{src/verify\_labels.py} checks the overlap calculation, the
+label bounds, the finite equality construction, limiting errors and
+coefficient identities in Appendix~\ref{app:linear}. Run
+\code{src/exact\_swap.py} for the eight-row swap optimum.
+\code{src/verify\_sampling.py} independently exercises the more general
+simulation algorithms, including enumeration on tiny designs, posterior
+transcripts and quota choices. The release guide specifies separate tests
+and the archived comparison. Examples and tests can find mistakes but
+cannot establish the asymptotic claims. No simulation seeds, operating
+points or outcomes in the earlier study were changed.
+
+\subsection{Relation to earlier results and limits}
+\heading{Correspondence information.}
+Chen et al.\ \cite{chen} study agnostic learning given a graph
+containing the true perfect matching. Dewasurendra \cite{dewa}
+separates direction and scale, uses the squared norm of a mean
+matching matrix as a collision count and gives a binary sign converse. That manuscript uses coloring
+entropy in a converse for the given graph. Here the entropy in Appendix~\ref{app:sparse}
+arises from counting subsets of the sample indices.
+We see finitely many assignments drawn from the law of truth.
+Their union may omit true edges. Conversely, knowing the exact support
+of the law in the full case would identify certain links by degree one.
+The question is how fast performance improves with sampling access.
+
+\heading{What is already known.}
+Posterior decision rules for selecting links \cite{sadinle,bai},
+propagating linkage uncertainty \cite{average}, probability-weighted
+regression \cite{lahiri}, Monte Carlo permutation averages \cite{wang}
+and frequencies across imputations \cite{hu} all predate our comparison.
+Some permutation samplers condition on task data \cite{wang}.
+The number of imputations needed for reproducible standard errors
+\cite{hippel} is a different criterion. Slawski et al.\ \cite{slawski}
+model mismatches using auxiliary scores.
+CenSoc already supplies a binary quality field \cite{censoc}. We quantify
+a draw threshold for a particular construction and prove lower bounds
+even for arbitrary classifiers. Merely adding a flag to any given
+matching has no such guarantee.
+
+\heading{Samples and compression.}
+Prior theory treats binomial evidence for expert votes \cite{berend},
+weak crowd signals \cite{schmidt}, regret for binomial mixtures
+\cite{li,zhang} and quantized testing \cite{pensia}.
+Hadar et al.\ \cite{hadar} limit communication between holders of
+aligned observations. Here the preprocessor's draws are independent of
+both value lists jointly for fixed design and sign. Both lists reach the
+classifier through a constrained reordering. Preserving
+the sign decision is also weaker than preserving an entire statistical
+experiment \cite{blackwell,lecam,cao}. The latter problem is developed
+separately in the technical supplement \cite{supplement}.
+
+\paragraph{Approximate sampling.}
+For independent draws from an approximation to the true law at TV
+distance $\epsilon$, a coupling gives an error allowance of at most
+$\min(1,t\epsilon)$ in bounded sign risk. Couple each assignment and
+keep the actual truth law fixed. More generally the joint sampler
+law matters. Repeating one draw $t$ times preserves its single-draw
+marginal while destroying the additional information. Conditional on
+fixed design and sign the distribution of the samples must also be
+independent of the actual assignment and task values. A fitted model
+may violate these assumptions. No calibration guarantee follows.
+
+\paragraph{Limits and responsibility.}
+Private shuffling is an assumption on the observations, not a mechanism
+for protecting personal data. Mislinkage can systematically harm
+subpopulations. The guarantees do not address fairness or safety.
+This working paper and its research software were developed with
+substantial generative AI assistance in derivation, drafting, literature
+search, code and adversarial checks. Independent human verification
+of the mathematics, sources and appropriate attribution is still needed.

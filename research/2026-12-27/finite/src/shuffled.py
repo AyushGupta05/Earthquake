@@ -11,8 +11,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from scipy.optimize import linprog
-from scipy.sparse import eye, kron, vstack
+from flow import law, solve
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -47,7 +46,8 @@ class File:
 def recount(file, count, rng):
     """Convert a linked sample plus independent marginal slots to another count.
 
-    This is the simulation kernel from the paper. It never synthesizes values.
+    This older root-count bound can be loose in one direction. For the sharp
+    one-way rate use directional.convert. Neither routine synthesizes values.
     Its output approximates the target law in total variation. A count
     reduction can move previously paired records into the unpaired lists.
     """
@@ -139,31 +139,18 @@ def diagnostic(matrix):
     return s, capped_value(p*(1-p), s)
 
 
-def _law(counts, masses):
-    x, p = np.asarray(counts, dtype=float), np.asarray(masses, dtype=float)
-    if (x.ndim != 2 or min(x.shape) < 1 or p.shape != (len(x),)
-            or not np.all(np.isfinite(x) & (x >= 0) & (x == np.floor(x)))
-            or not np.all(p >= 0) or not abs(p.sum()-1) < 1e-12):
-        raise ValueError("need rows of counts and probability masses")
-    return np.sqrt(x), p / p.sum()
-
-
 def count_costs(source, p, target, q):
     """Directed costs and W1 on two small count laws with b columns each."""
-    x, p = _law(source, p)
-    y, q = _law(target, q)
+    x, p = law(source, p)
+    y, q = law(target, q)
     if x.shape[1] != y.shape[1]:
         raise ValueError("block counts must agree")
-    n, k = len(x), len(y)
-    delta = y[None, :, :] - x[:, None, :]
-    metric = np.abs(delta).sum(axis=2).ravel()
-    eq = vstack([kron(eye(n), np.ones((1, k))),
-                 kron(np.ones((1, n)), eye(k))], format="csr")
-    sol = linprog(metric, A_eq=eq, b_eq=np.r_[p, q], bounds=(0, None), method="highs")
-    if not sol.success or np.max(np.abs(eq @ sol.x - np.r_[p, q])) > 1e-8:
-        raise ArithmeticError("transport problem could not be solved")
-    forward = float(np.sum(sol.x * np.maximum(delta, 0).sum(axis=2).ravel()))
-    backward = float(np.sum(sol.x * np.maximum(-delta, 0).sum(axis=2).ravel()))
-    if abs(forward+backward-sol.fun) > 1e-7:
+    gap = y[None, :, :] - x[:, None, :]
+    denom = np.sqrt(y)[None, :, :] + np.sqrt(x)[:, None, :]
+    delta = np.divide(gap, denom, where=denom > 0, out=np.zeros_like(denom))
+    forward, _ = solve(p, q, np.maximum(delta, 0).sum(axis=2))
+    backward, _ = solve(p, q, np.maximum(-delta, 0).sum(axis=2))
+    distance, _ = solve(p, q, np.abs(delta).sum(axis=2))
+    if not math.isclose(forward+backward, distance, rel_tol=1e-12):
         raise ArithmeticError("transport identity failed")
-    return forward, backward, float(sol.fun)
+    return forward, backward, distance

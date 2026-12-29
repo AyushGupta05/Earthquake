@@ -1,0 +1,166 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.0in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{rust}{HTML}{AE421B}
+\definecolor{muted}{HTML}{4A6272}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{grid}{HTML}{CFDBDF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Simulating training files from sampled matchings},
+pdfauthor={Theory working paper}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}SIMULATING LINKED TRAINING FILES}
+\fancyhead[R]{\small\sffamily\color{muted}SUPPLEMENT\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\topic}[1]{\clearpage\section{#1}}
+\newcommand{\notes}[1]{{\small\color{muted}#1\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareMathSizes{11}{11}{8}{6}
+\begin{document}
+{\sffamily\color{sea}\small TECHNICAL SUPPLEMENT\quad / \quad COMPARISON OF EXPERIMENTS}
+\medskip
+
+{\color{ink}\LARGE\bfseries Simulating training files from sampled matchings\par}
+{\color{muted}\large Forward extraction and reverse simulation for partial assignments\par}
+\bigskip
+
+\begingroup
+\fontsize{11pt}{13.5pt}\selectfont
+A service can sample plausible assignments between two lists of records.
+Can it release a new file that behaves like a clean training set for a
+future decision? We compare entire statistical experiments in total
+variation \cite{blackwell,lecam}. This imposes a stronger requirement
+than solving one sign problem. The input always includes the task
+values. Even a simulator that inspects them is subject to the lower
+bounds here. Our algorithms can instead use only positions and a
+private shuffle.
+
+\heading{What changes with partial links?}
+Performance is measured against an oracle that knows the assignment
+law. For a fixed quota, the relative price of finite sampling depends
+on both the number of assigned pairs and the number left unused. For a
+flexible count, two independent assignments give a constant-factor
+guarantee on full designs. With arbitrary missing links this can take
+order $\sqrt m$ assignments. The reverse simulator for this comparison
+knows the law. The common forward algorithm has only sampled access.
+
+\heading{An absolute benchmark.}
+Suppose $k=\lceil m/2\rceil$ links are certain.
+A user wants a file with $k$ genuine pairs and independent
+unused rows, for an unspecified future decision. Now both marginal
+laws can vary. Impose a chi-square bound $L/m$ on the one-pair
+dependence and allow any simulator, including one that sees the values.
+Its worst-family total variation error at this quota, with one rule
+per family working across designs, is
+\[
+ \asymp \sqrt L\left(\frac1t+\frac1{\sqrt m}\right)
+\]
+by Corollary~\ref{cor:family}. Even an entirely known permutation
+can leave unwanted dependence among the unused records. The extra
+quantifier over families matters. This comparison gives no $1/t$
+converse for the specified binary sign experiment.
+
+This analysis builds on the positional argument in our
+finite comparison \cite{prior}. Symmetry reductions \cite{paterson},
+sample amplification \cite{axelrod,wiklund} and likelihood estimates
+for broken samples and permutation mixtures \cite{jiao,han} provide
+precedents. Relative sample guarantees also arise in asymmetric
+decisions \cite{besbes}. Here the new issues are arbitrary missing
+edges in both directions and access through finitely many posterior
+samples. The main learning paper is self-contained.
+\par\endgroup
+
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{.54\linewidth}p{.32\linewidth}r@{}}
+\toprule
+Question & Where to look & Page\\\midrule
+What is the price for a new training file? & Appendix~\ref{app:files}, setup and results & \pageref{app:files}\\
+Can a simulator exploit the task values? & Appendix~\ref{app:reduction}, exact reduction & \pageref{app:reduction}\\
+How much do unused endpoints matter? & Appendix~\ref{app:geometry}, directional costs & \pageref{app:geometry}\\
+What if the pair count is fixed? & Appendix~\ref{app:quota}, sample bounds & \pageref{app:quota}\\
+Can we also reconstruct the original? & Appendix~\ref{app:reverse}, two directions & \pageref{app:reverse}\\
+How do we choose the pair count? & Appendix~\ref{app:adaptive}, adaptive extraction & \pageref{app:adaptive}\\
+\bottomrule
+\end{tabular}
+}
+
+\clearpage\appendix
+\input{access-main}
+\input{access-reduction}
+\input{access-geometry}
+\input{access-quota}
+\input{access-reverse}
+\input{access-adaptive}
+
+\section{Robustness and scope}
+\paragraph{Approximate sampling.}
+If the true and proposed posterior matching laws have the same anchor
+marginal, couple the latent tuples $M,\widetilde M$ conditionally. For
+the general family of Appendix~\ref{app:files}, the joint law of anchor
+and task arrays changes by TV at most
+\[
+ \xi=\E\min\left(1,\sqrt{r\sum_i |M_i\triangle\widetilde M_i|}\right),
+ \qquad r=L/m .
+\]
+Pass through the intersection matching. On each leg the forward KL
+from the more linked distribution is at most $r$ per additional edge
+by $\mathrm{KL}(B\Vert Q)\le\log(1+\chi^2(B\Vert Q))$. Pinsker on
+each leg and Cauchy--Schwarz give the bound. This argument requires
+neither reverse KL nor independent blocks in the design.
+
+For the same fixed target, if a simulator for the proposed experiment
+has error at most $a$ times its oracle error, the corresponding bound
+for the true experiment with proposed draws is $a$ times true oracle
+error plus $(1+a)\xi$. Indeed apply TV contraction first to the input
+and then compare the two oracle costs by the triangle inequality.
+This also works for an optimum over a common set of target laws, using
+the particular nominal target attained. It requires both experiments
+to meet the corresponding model conditions. Add the TV error in the
+joint transcript law with the inputs for an approximate sampler. For
+independent draws given the anchor it suffices to average the conditional
+joint transcript error. Individual one-draw marginals do not suffice.
+For instance repeating one draw $t$ times can never improve the
+information it contains. A bounded decision pays an additive discrepancy
+by the same contraction. This does not justify treating a fitted posterior
+as correct.
+
+\clearpage
+\paragraph{Reproducing the comparison.}
+Run \code{python -B -W error src/verify\_sampling.py} from the
+finite-study directory. This checks small laws, quota choices and
+weighted draw histories against enumeration. The file transformations
+are in \code{src/sampling.py}. The implementation of the informed
+selection algorithm is in \code{src/oracle.py}. The accompanying
+guide gives the input conventions and test commands.
+
+\paragraph{Limits and responsibility.}
+Private shuffling is an assumption on the observations, not a mechanism
+for protecting personal data. Mislinkage can systematically harm
+subpopulations. The guarantees do not address fairness or safety.
+This working paper and its research software were developed with
+substantial generative AI assistance in derivation, drafting, literature
+search, code and adversarial checks. Independent human verification
+of the mathematics, sources and appropriate attribution is still needed.
+
+\input{access-refs}
+\end{document}

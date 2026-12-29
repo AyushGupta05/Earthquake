@@ -40,6 +40,8 @@ subscript $0$ for reference risks. For experiment $E$ the objective is
  V_E=\inf_{\pi}\max_{\theta}\max\{A_\theta,B_\theta\},\qquad
  A_\theta=(R_\theta-R_0)/(De),\qquad B_\theta=T_\theta-.95T_0 .
 \]
+The overall offset is normalized. $V_E$ is neither a raw MAE change
+nor a percentage gain.
 One randomized prescription $\pi$ must meet both requirements for both signs.
 Clipping to $[0,1]$ can only help. Negative values give strict feasibility,
 positive values give infeasibility. Intervals touching zero are unresolved.
@@ -122,7 +124,11 @@ Broad Global, Broad Split order. These are checks of the same model.
 
 \subsection{How far apart are the two experiments?}
 
-For the symmetric binary experiments here define
+Use $\delta(E,F)=\inf_K\max_{\theta=\pm1}\mathrm{TV}(KE_\theta,F_\theta)$
+only for these two-parameter experiments. The marginals are known, so
+independent unused endpoints can be discarded and regenerated exactly.
+A linked row has $\chi^2=e^2/(1-a^2 e^2)$ against its product law.
+This comparison does not estimate worst-family constants. Define
 $C_E(z)=\mathbb E(|M_E|-z)_+$, $0\le z\le1$. Then
 \[
  \delta(E,F)=\tfrac12\max_z\{C_F(z)-C_E(z)\}.
@@ -191,19 +197,26 @@ Under $V_E\le0$, $\mathbb E\psi_t(Z)\le0$ for every $t$ and
 $c=\psi_t(1)\le\psi_t(Z)$. For $c<0$ multiply across trials the factors
 $1+(j/20)\psi_t(Z)/(-c)$ and otherwise use product one.
 Average the 1,919 products for $t=0,.01,\ldots,1$ and $j=1,\ldots,19$.
-For fixed choices this statistic is nonnegative with expectation at most
+For fixed choices and exact arithmetic this statistic is nonnegative with expectation at most
 one by independence. Markov's inequality and a union bound give threshold
 $16/.05=320$. The implementation subtracts $10^{-8}$ from both cost
 and endpoint before taking the ratio on active terms, which decreases it
 since $\psi_t(Z)\ge c$. It averages in log space and adds $10^{-8}$ to
-the log threshold. The maximum discrepancy between two integrated cost
-computations was below $5.4\cdot10^{-13}$. The choice to perform this
+the log threshold. Across panels and grid weights the largest discrepancy
+between two sample-averaged integrated costs was below $5.4\cdot10^{-13}$. The choice to perform this
 analysis followed inspection of the original outcomes. Seven Selective
 panels exceed the threshold, all except Global at 2039. No Broad panel
 does. Small values are inconclusive. Selection precludes treating this as
 independent confirmation or revising the frozen decisions.
 
-\begin{table}[htbp]
+\clearpage
+\subsection{All sixteen comparisons}
+The paired signs in this table answer three different questions. The
+Files column uses the original sampling bands. The Replacement column
+uses deterministic enclosures. Transfer asks whether a replacement
+enclosure, widened by the appropriate directional distance, already
+settles the file sign.
+\begin{table}[htb]
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrccrrcr@{}}
@@ -242,7 +255,10 @@ The exploratory log score is unscaled, with threshold $\log(320)\simeq5.768$.}
 
 \paragraph{Decision.}
 Both opposite strict pairs are certified together at four of four sizes in the
-replacement and zero of four under the frozen file criterion. Fully linked controls
+replacement and zero of four under the frozen file criterion.
+Both Broad file designs pass at every size on the joint 95\% sampling
+event, precluding either reversal there. All sampling statements assume
+correct simulation and accurate numerical computation. Fully linked controls
 passed eight of eight and blank controls failed eight of eight. The latter
 discard all observations, unlike a file with uncertain matches.
 The direction matters. At $m=31$ for Broad Global, the lower bound on
@@ -250,7 +266,9 @@ $\delta(F,E)$ exceeds $.042$ with a witness at zero, while the upper
 bound on $\delta(E,F)$ is below $.0041$. The files allow more accurate
 sign decisions than the proposed mask at this size. The reverse simulation
 penalty can overwhelm the small positive replacement margin.
-Only the four Broad Split passes transfer by the sufficient bound.
+Only the four Broad Split passes transfer on that same event. For Global
+at $31,127,509$ under both settings, both directional lower bounds are
+strictly positive, so neither experiment exactly simulates the other.
 The twelve remaining transfer intervals straddle zero. This discrepancy
 does not contradict convergence without a finite margin guarantee.
 No new trials or seismic observations enter this comparison.

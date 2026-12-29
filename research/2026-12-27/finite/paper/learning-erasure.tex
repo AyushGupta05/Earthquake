@@ -1,0 +1,175 @@
+\section{Exact preservation when links can only disappear}\label{app:erase}
+Here we give a separate finite theorem. It illustrates why retention of
+the two unused lists matters, and what the flag can do without any
+count adjustment. Unlike the general sign model, different draws cannot
+propose competing partners. The constant likelihood over compatible
+designs is an instance of coarsening at random \cite{gill}. Sampling
+uniformly along orbits and averaging decision rules are standard symmetry
+arguments \cite{bloem,weinstein}. The point here is to identify a
+matching-valued statistic that still allows this reconstruction.
+
+\begin{theorem}[Deletion of links from a hidden permutation]\label{th:erase}
+Let the unknown design be a permutation $\sigma$ of $m$ positions
+and a subset $C$ of $k$ permanent left positions. Include all such
+designs. For each draw include $(i,\sigma(i))$ for $i\in C$.
+On the other $M=m-k$ rows draw a size $r$ from a fixed known law $\nu$
+on $0,\ldots,M$ and include a uniform $r$-subset of those rows with their
+partners. Use this law independently for truth and $t\ge1$ samples.
+Values conditional on truth consist of independent pairs of any common
+law $P_\theta$ on its links and independent marginal draws elsewhere.
+
+Select the union of the sampled links. Flag the ones outside their
+intersection. Shuffle the pairs with their flags and both unused lists
+as in Section 2. Let $\theta$ range independently of the design. For every bounded measurable
+loss depending on the action and
+$\theta$, the minimax risks of this release and of the original lists
+with all $t$ sampled matchings are equal. The supremum is over both
+the design and $\theta$ and procedures may randomize.
+\end{theorem}
+\begin{proof}
+Introduce the uniform distribution on designs. A possible ordered
+transcript $s_1,\ldots,s_t$ with intersection $I$ and union $U$ has
+likelihood
+\[
+ \prod_{i=1}^t \frac{\nu(|s_i|-k)}{\binom{M}{|s_i|-k}}
+\]
+on designs consistent with it and zero elsewhere. Consistency means
+that the base permutation extends $U$ and the permanent links are a
+$k$-subset of $I$. On transcripts of positive probability this gives
+two independent uniform posterior choices, one for the permanent
+subset and one for the permutation completing the union on the
+unused square. Truth is then generated afresh using those choices.
+The conditional law of the values under the uniform design mixture
+depends on the transcript only through $I,U$. It is invariant under
+permuting pairs within either seen class and separately permuting the
+two lists on the unused square.
+
+For every fixed design, the released distribution at $\theta$ is the
+same by relabeling the two original lists. Thus it equals the release
+under the uniform mixture. From this output, recover a draw of the
+\emph{mixture} of the original experiments at every $\theta$. First
+sample an ordered transcript under the uniform prior conditional only
+on the two observed class counts. Put the released pairs back into
+the corresponding two classes via uniform bijections. Route the
+unused lists back separately via uniform permutations. Under the
+mixture the distribution of the anonymous output given the transcript
+depends only on those counts. The invariances just established make
+the routed values exact conditional on the sampled transcript. This
+reconstruction kernel uses neither the parameter nor the actual design.
+
+Any direct rule composed with this kernel has risk at each design and
+$\theta$ equal to that direct rule's risk averaged over designs at the
+same $\theta$. Its supremum is no larger. The reverse inequality follows
+by generating the release from the direct input. This proves equality
+without a minimax interchange. The kernel generally fails to reproduce
+a \emph{particular} fixed design. The theorem is inapplicable to losses
+for estimating the hidden permutation itself.
+\end{proof}
+
+\subsection{A quadratic-time decoder for the sign model}
+Assume the paired sign law of Section 2. The prior on signs is balanced.
+The Bayes rule under uniform designs is minimax because it can be
+implemented from the release, whose law is design invariant, and has
+equal errors by reflection of the right signs with fair tie breaking.
+The Bayes average lower bounds worst-case error.
+
+Write $u,n$ for the intersection and union sizes. In the paired prefix
+let $a$ count positive products in the intersection and $h$ count them in
+the entire union. Let $z=m-n$ be the number of remaining positions per
+side and $b,c'$ the counts of positive signs on the left and right of
+that square. Under the independent-sign null, the number $J$ of positive
+permanent products and the number $D$ of positive-positive pairs in
+the completion have independent laws
+\[
+ \Prob(J=j)=\frac{\binom aj\binom{u-a}{k-j}}{\binom uk},\qquad
+ \Prob(D=l)=\frac{\binom bl\binom{z-b}{c'-l}}{\binom z{c'}} .
+\]
+These are weights for averaging the densities at the observed signs.
+Use $w_\pm=1\pm\theta\eta$ and define
+\[
+ F(d)=\sum_{r=0}^M\frac{\nu(r)}{\binom Mr}
+ [s^r](1+s w_+)^d(1+s w_-)^{M-d}.
+\]
+The conditional likelihood relative to independent signs is
+\[
+ \E\big[w_+^J w_-^{k-J} F(h-J+z-b-c'+2D)\big].
+\]
+Indeed the argument of $F$ counts positive products among the $M$
+optional base pairs. The coefficient sums the likelihood over all
+optional subsets of a given size. Compare the two sign likelihoods.
+Moving from $d$ to $d+1$ multiplies the polynomial by
+$(1+s w_+)/(1+s w_-)$. If $a_i$ and $a'_i$ are old and new coefficients,
+$a'_0=1$ and $a'_i=a_i+w_+a_{i-1}-w_-a'_{i-1}$ in increasing order.
+Thus all $F(d)$ and the final sum take $O(m^2)$ arithmetic operations
+with $O(m)$ working coefficients. One can tabulate binomial weights
+and powers by recurrence. Bit costs depend on the inputs.
+\code{src/erasure.py} uses exact rational arithmetic.
+
+\subsection{A six-row separation with exact risks}\label{app:six}
+Use $m=6,k=3,\eta=1/4$, so $c=\sqrt6/4$.
+Each optional edge appears independently with probability $1/2$.
+To calculate risks one can relabel the base to identity and put the
+permanent rows first. For every pair of sign arrays $(x,y)$ the joint
+mass at $\theta$ is
+\[
+ 2^{-30}\prod_{i=1}^6(8+\theta a_i x_i y_i),
+ \qquad a=(2,2,2,1,1,1).
+\]
+
+\paragraph{An oracle advantage for the competitor.}
+Tell the unflagged selector and classifier the exact design, including
+which links are permanent. Samples supply no additional parameter
+information. For each selected size $n$ enumerate all $\binom6n^2 n!$
+possible matchings, including false pairs. For a given choice group
+the $4096$ pairs of arrays by the $2\times2$ table of selected signs
+and the two total positive counts. These are exactly the orbits under
+the private permutations. For orbit masses $p_+,p_-$, the optimal
+error is $\frac12\sum_{\rm orbits}\min(p_+,p_-)$. This balanced error is
+attainable at both signs by reflection. Randomization among choices
+cannot help even if the classifier is told the choice. Integer summation
+in \code{src/exact\_flags.py} gives
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$n$ &0&1&2&3&4&5&6\\\midrule
+Choices &1&36&450&2400&5400&4320&720\\
+$2^{22}$ times best error &1865735&1534352&1484484&1316484&1374624&1329984&1375856\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimum is $329121/1048576$. It is below the reference $81/256$
+because the unused measurements are still informative.
+
+As a structural check, with known design and no shuffle the unique
+Bayes decision is the sign of $\sum_i a_i x_i y_i$. Indeed
+$1<\operatorname{atanh}(1/4)/\operatorname{atanh}(1/8)<3$, and both
+group sums are odd. Under the fair null the cross coefficients of
+this decision against $X_iY_j$ vanish off the diagonal. On it they
+equal $7/16$ for the first three rows and $3/16$ for the others by
+enumerating the $64$ product patterns. No unflagged shuffle preserves
+that matrix. At $n\le4$ two unused left rows alone can be exchanged.
+At $n\ge5$ a simultaneous prefix permutation can exchange selected
+left rows of different types, whose row norms differ. Fully supported
+arrays and a strict decision therefore imply a positive loss.
+
+\paragraph{The flagged learner does not know the design.}
+Let $x=2^{-t}$. Each optional link is absent, mixed or unanimous with
+respective probabilities $x,1-2x,x$ independently. Enumerate all
+$3^3$ status assignments. For each, repeat the orbit calculation using
+separate tables for the unanimous and mixed links. At fixed status
+counts every such assignment is a relabeling, so the same Bayes rule
+works for each. Also consider a simple vote with weight two on unanimous
+pairs, one on mixed pairs and fair ties. Its error follows by summing
+the $64$ product patterns. Averaging gives these risk polynomials.
+\[
+\begin{aligned}
+ 2^{20} R_{\rm optimal}(x)&=321156+34020x-18090x^2+32393x^3,\\
+ 2^{20} R_{\rm vote}(x)&=321156+66960x-133920x^2+168428x^3.
+\end{aligned}
+\]
+Both derivatives are positive quadratics with negative discriminants.
+The optimal flagged risk first beats the unflagged oracle at two draws,
+with error $21058337/67108864$, a gap of $5407/67108864$.
+The vote first beats it at three draws, with error $41953595/134217728$.
+This strict separation concerns this family. The general minimax
+constants remain unknown.

@@ -1,0 +1,187 @@
+\section{Prediction and imperfect certainties}\label{app:prediction}
+\subsection{A per-response prediction task}\label{app:square}
+Let $X_i$ be independent fresh features from a fixed law.
+For a fixed known function $g$ let $G_i=g(X_i)$, with mean zero and
+variance $v_0>0$. The feature vector is independent of truth, design and
+posterior draws. The learner sees the features and the $t$ sampled
+matchings. For each design suppose the conditional mean of the response vector given
+features, truth and draws is $M^\top G$. For an unmatched response this
+is zero. Assume finite second moments. Predict all responses with
+mean squared error per coordinate. The reference uses a matrix $J_0$
+with just $k$ certain edges. In the two copying procedures predict $J^\top G$
+using one matching selected from the draws alone, at fixed or variable
+size. The unrestricted learner may use any function of both inputs.
+
+\begin{theorem}\label{th:square}
+In each class (full or partial), under the same promise of at least
+$k=\lceil m/2\rceil$ certain links,
+the minimax excess over the reference divided by $v_0$ is of order $1/t$
+for fixed size and $2^{-t}/t$ for variable size ($t\ge4$, $m$ sufficiently
+large). For unrestricted prediction it lies between
+$(C t)^{-2^t}-O(1/m)$ and $t w_1^2\le(4/t)^{2^t}$.
+\end{theorem}
+\begin{proof}
+For any matrix $A$ chosen only from posterior draws, the normalized
+excess of $A^\top G$ is exactly
+\begin{equation}\label{eq:square}
+ \alpha + \frac1m\E\left[\|A\|_F^2-2\langle A,M\rangle\right].
+\end{equation}
+Expand the loss and use $\E GG^\top=v_0 I$. The second moments of
+the responses cancel. Equivalently, this is excess squared Frobenius
+loss per row for predicting $M$. A direct example uses fair signs with
+$g(x)=x$, copies along true links and independent fair responses
+elsewhere. For full matchings the matrix problem has true rows that
+are one-hot vectors. A partial selection predicts zero on omitted
+rows, so it need not be a probability forecast.
+
+At $n=k$ the cost is twice expected misses divided by $m$, handled in
+Appendix~\ref{app:hard}. At variable size, choosing all unanimous edges
+gives normalized excess at most
+\[
+ \frac1m\sum_{\rm other}p_e^t(1-2p_e)_+
+ \le 2^{1-t}/t.
+\]
+For the lower bound use two sets of size $d=\lfloor m/2\rfloor$ with a
+fair orientation and the remaining link certain if $m$ is odd. One set
+is fixed identity. The other uses identity with probability
+$p=(t-1)/(2t)$ and otherwise a uniform nonidentity shift. For $d\ge4$
+all uncertain entries are at most $p$. A missing certain edge costs
+$1/m$ and each additional edge costs at least $1/(tm)$. On all identity
+draws, of probability $p^t\gtrsim 2^{-t}$, the expected symmetric difference
+from the certain set is at least $d$. On all other transcripts the excess
+is nonnegative. This proves the variable-size statement without a normal
+approximation.
+
+For unrestricted prediction the weights of Section~\ref{sec:weight}
+give the upper bound by~\eqref{eq:square} and the binomial calculation
+with $a=2$. For a lower bound take the prior and sample information of
+Appendix~\ref{app:subset}, excluding the later disclosures about
+truth such as the prefix cycle type. Among \emph{all} predictors, conditional mean
+is optimal. The best prediction is $\bar M^\top G$, where $\bar M$ is
+the conditional mean matrix given the augmented transcript. The
+extra mark information can be generated independently of response
+noise, truth and features conditional on the design and draws. The features
+carry no information about the matching. Thus the normalized Bayes excess
+is $\alpha-\E\|\bar M\|_F^2/m$.
+
+On $N=t$, in the coordinates of the observed favorite, the first
+$n=k+l$ rows of $\bar M$ have common diagonal entry
+$(k+l q_*+1-q_*)/n$, with equal off-diagonal probabilities by
+symmetry. The off-diagonal squared norm is at most $n/(n-1)$,
+and the final uniform block contributes one. Thus
+$\|\bar M\|_F^2/m=(\alpha+q_*v)^2/(\alpha+v)+O(1/m)$ for $v=l/m$.
+By the calculation after~\eqref{eq:subset} the deficit from $\alpha$
+is bounded below by a positive constant at $l=\lfloor m/4\rfloor$,
+$q_*\le1/4$. On $N<t$ the gain is
+$(\|P\|_F^2+1)/m$. Equation~\eqref{eq:marks} and the bound after it
+give integrated gain at most $2/m+40(t/b)h_t$. Increase $B$ to absorb
+its second term into the constant deficit times $h_t$. This proves
+the lower bound.
+\end{proof}
+
+\paragraph{A familiar comparator.}
+The raw frequency matrix has, on full designs, worst normalized excess
+\[
+ \frac{m-k-1}{mt}-\frac1m,\qquad m>k .
+\]
+Indeed~\eqref{eq:square} is then
+$\alpha+1/t-(1+1/t)\|P\|_F^2/m$. The minimum squared norm is $k+1$
+by Cauchy--Schwarz on the remaining square, attained by a uniform
+permutation there. At very large $t$ negative excess is possible because
+the reference ignores those residual links.
+
+\subsection{Allowing a small probability of error on the reference links}
+We return to the sign decision and replace exact certainty by a fixed
+$q\in[.9,1)$. Require an eligible matching of size $k$ with all entries
+at least $q$. Compare to the best majority on such a matching chosen
+knowing the design, before seeing task values. The benchmark is its actual risk on the files.
+No independent model for its errors is assumed. Define regret by taking
+the difference from this design-specific risk \emph{before} maximizing
+over designs and signs, then minimizing over unrestricted decision rules.
+
+\begin{proposition}\label{prop:noise}
+In either design class the resulting regret lies between
+$c_1(1-q)^t-O_{c,q}(1/m)$ and
+$C_1 e^{-c_2 t}+O_c(1/m)$ for positive constants depending at
+most on $c,q$. For fixed $0<\gamma<1$, attaining tolerance $m^{-\gamma}$
+requires and suffices to use order $\log m$ draws.
+\end{proposition}
+\begin{proof}
+Select all edges with empirical frequency at least $7/8$ and use majority.
+Let $J_0$ be an optimal reference. For analysis add back its missed
+edges and remove every selected edge that would conflict. If $l$ reference
+edges were missed this changes at most $3l$ edges. For any fixed matching
+of size $n\ge k/2$, given it and truth, its majority has sign error
+$\Phi(-c s/\sqrt{mn})+O_c(1/m)$ for $s$ correct hits. The statistic
+is invariant to the three shuffles, so Appendix~\ref{app:margin} applies.
+The risk change is at most $O_c(l/m+1/m)$ by bounded derivatives
+if $l\le k/2$, and trivially so otherwise.
+Hoeffding gives $\E l/m\le e^{-2t(q-7/8)^2}$.
+
+For the augmented matching write $h$ for true reference hits divided
+by $m$, $v$ for the number of additional edges divided by $m$, and $u$
+for their true hits divided by $m$. The increase over the reference's
+normal risk is at most
+\[
+ \frac{c}{\sqrt{\alpha+v}}\left[\phi(0)v/2-\phi(c)u\right].
+\]
+Indeed at zero extra hits, $h\le\alpha$ and
+$h(\sqrt{1+v/\alpha}-1)\le v/2$. Subsequent hits help at derivative
+at least $c\phi(c)/\sqrt{\alpha+v}$. Given the draws the denominator is
+fixed, and an additional edge with $p_e\ge5/6$ covers its cost in
+expectation since $(5/6)\phi(1)>\phi(0)/2$. For $p<5/6$,
+\[
+ \Prob(Z\ge 7t/8)\le(8p/7)
+ \Prob\big(\mathrm{Bin}(t-1,p)\ge 7t/8-1\big)\le C p e^{-c_2 t}.
+\]
+Designate one success then use Hoeffding, adjusting the constant for
+small $t$. Sum using $\sum p_e\le m$.
+
+For necessity partition the first $k$ positions into blocks of sizes
+$\lfloor k/2\rfloor,\lceil k/2\rceil$, called active. Call the rest
+$B$. Choose independent uniform favorite permutations on the active
+blocks once, with union $F$. For each sample and the truth draw a new
+Bernoulli($q$) mark shared by the two active blocks. On a mark use $F$.
+Otherwise use two fresh independent uniform permutations. On $B$ always
+use a fresh independent uniform permutation. In an active block of size
+$d$ favorite edges have probabilities $q+(1-q)/d$. All other probabilities
+are below $q$ for large $m$. The only eligible reference uses $F$.
+Give the learner the sample marks under equal sign priors.
+Keep the truth mark hidden.
+
+If all samples are unmarked, the favorites retain their uniform prior.
+The predictive law of truth is then a product of three uniform
+permutations even conditional on the truth mark. Each block satisfies
+$\sum p_e^2=1$. Lemma~\ref{lem:hard}'s second moment bounds the TV
+distance from independent signs by $O_c(m^{-1/2})$, so testing error is at
+least $1/2-O_c(m^{-1/2})$. For each design the reference risk is at most
+$qR_m^0+(1-q)(1/2+O_c(m^{-1/2}))$ by conditioning on truth's mark.
+Hence this event costs a positive constant for large $m$.
+
+If any sample is marked the learner knows $F$. Against the independent
+null let $L_\theta$ be the favorite likelihood on $F$, and $U_{i,\theta}$
+the uniform permutation likelihood on block $i=1,2,B$. The true density is
+\[
+ q L_\theta U_{B,\theta}+(1-q)U_{1,\theta}U_{2,\theta}U_{B,\theta}.
+\]
+Write $D$ for the difference of these densities between the signs and
+$D_0=q(L_+-L_-)$. For $T$ the product sum on $F$, $D_0$ has the sign of
+$T$ with $|D_0|\gtrsim_{c,q}|T|/\sqrt m$. As in Appendix~\ref{app:margin},
+$W_i=U_{i,\theta}-1$ has null fourth moment $O_c(m^{-2})$. We obtain
+\[
+ \sup_a\E_0[|D-D_0|^4\ind_{\{T=a\}}]=O_c(m^{-5/2}).
+\]
+Indeed $L_\theta W_B$ satisfies this by independence and the tilted atom
+bound on $L_\theta^4$. Expand the other product minus one in nonempty
+products of the $W_i$. For a singleton $W_i$ condition on all blocks
+except an active one distinct from $i$. Its independent contribution to
+$T$ has maximal atom $O(m^{-1/2})$. Products with at least two factors
+have fourth moment $O_c(m^{-4})$ by independence. This explains the split
+into two active blocks with a common mark.
+
+The nonzero-atom sum and tie estimate in Appendix~\ref{app:margin}
+give gain at most $O_{c,q}(1/m)$ over the reference. The branch without
+any sample marks has probability $(1-q)^t$. Averaging proves the lower
+bound since a supremum of differences dominates their average. Every
+design in the prior is full.
+\end{proof}
