@@ -49,7 +49,8 @@ criterion averages errors across sampled assignments. The second
 averages only the positive gaps after conditioning on those draws.}
 
 If the service knew which half to trust, zero draws would suffice.
-Earlier studies use known seed links \cite{hu}. Here the service
+Hu and Reiter \cite[Section 3.1]{hu} suggest using match frequency
+as confidence. For two draws this recodes our literal bit. Here the service
 can only sample and must select before seeing the values.
 It shuffles retained pairs with their flags and shuffles the two
 unused lists separately. Fitting links using task values or reusing
@@ -138,7 +139,8 @@ file, even with truth and selection disclosed before shuffling, is
 \]
 The squared signal uses $s^2/n$, retained count times squared
 precision. O'Brien et al.\ and Solomon \cite{obrien2020,solomon2020}
-use this criterion for small effects. Solomon's Lemma 2.5.1 gives
+use this criterion for small effects. For categorical tests see also
+\cite[Proposition 3 and (9)]{zhangcat}. Solomon's Lemma 2.5.1 gives
 the benefit of adding pairs above half precision. Here $s$ is realized
 overlap, and the bound covers every classifier on the shuffled file.
 Majority on the paired prefix suffices without knowing $s$. After conditioning on
@@ -183,16 +185,15 @@ of order $t^{-1/2}$ of the rows. See Appendix~\ref{app:vary}.
 
 \heading{What can a second draw buy?}
 One draw gives equal minimax error in all three variable formats.
-At $c=1$ and every integer $m\ge10{,}000$, two draws
-give worst-case error below $24.997\%$ with an agreement flag and
-above $25.02\%$ without flags, even with the best choice of file.
-To attain the upper bound, keep the first matching, give each pair absent
-from draw two a weight of $1/5$, and use the perturbation on
-page four. Three draws suffice without flags by unanimity.
-We chose $25\%$ between the bounds of Theorem~\ref{th:few}.
-At two draws unanimity is minimax among unflagged files up to
-$O_c(1/m)$. Its limiting cost at $c=1$ is $25.10093\%$
-(Proposition~\ref{th:plain2}).
+At $c=1$, $m\ge10{,}000$ the one-fifth vote with a disagreement
+flag has error below $24.8048\%$ versus above $25.02692\%$
+for every plain file. We chose $25\%$ between earlier bounds.
+At $m\ge50{,}000$ the analogous target $24.62\%$ separates
+direct access from every binary file. See Corollary~\ref{cor:sharpnum}.
+At two draws the sharp limiting errors are $25.10093\%$ plain,
+$24.78326\%$ binary and $24.60160\%$ direct. Even a sublinear
+alphabet of at least two symbols has the binary limit
+(Theorems~\ref{th:sharp} and~\ref{th:levels2}).
 
 \topic{A nonlinear rule for the original lists}\label{sec:weight}
 Let $Z_{ij}$ count how often $(i,j)$ appears in the sampled matchings.

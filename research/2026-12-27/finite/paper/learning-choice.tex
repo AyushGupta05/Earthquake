@@ -477,14 +477,16 @@ for a transparent certificate and make no claim of optimizing them.
 \begin{corollary}\label{cor:sametarget}
 Keep the two directions of disagreement and let $c=1$.
 At any fixed target for average wrong-choice probability in
-$[.24997,.2502692]$ the exact draw counts with one balanced
+$[.247943,.2502692]$ the exact draw counts with one balanced
 margin are three plain and two binary or direct for all
 $m\ge10{,}000$. Over unrestricted validation laws each of these
 three formats requires $\Theta(\sqrt m)$ draws for the same target.
 \end{corollary}
 \begin{proof}
-The lower endpoint exceeds the two-draw binary bound and
-the three-draw unanimity bound in Appendix~\ref{app:few}.
+The lower endpoint exceeds the two-draw binary bound
+of Corollary~\ref{cor:sharpnum} and the three-draw unanimity
+bound in Appendix~\ref{app:few}. At targets from $.248048$
+upwards the original one-fifth weight suffices as well.
 The upper endpoint is below the two-draw plain lower bound
 $f_1(.52/\sqrt{.6})-7.4/m$ and the one-draw direct lower
 bound. These comparisons transfer by the one-matching reduction.
@@ -541,7 +543,7 @@ full-data minimax error tends to $1/2$.
 
 Take $c=1$ for the following finite comparisons.
 \begin{enumerate}
-\item At $m\ge10{,}000$ and $L_m\le .00007$, the exact counts
+\item At $m\ge10{,}000$ and $L_m\le .0051$, the exact counts
 at mean-error target $25\%$ remain three plain and two binary
 or direct. The plain count still equals three for $L_m\le.012$.
 \item Let $p_*=9/64$ and $D_*=\sqrt m\min(\lambda_m,p_*)$.
@@ -624,10 +626,12 @@ $L_m^2((1+1/m)^n-1)$. The TV cost is at most
              \tfrac12 L_m\sqrt{e^{1/2}-1}<.403 L_m
 \]
 for $L_m>0$, and zero at balance. The bounds in
-Appendix~\ref{app:few} give binary error at $L_m\le.00007$ below
-$.24997+.403\cdot .00007<.25$ and three-draw plain
+Corollary~\ref{cor:sharpnum} and Theorem~\ref{th:few} give
+binary error at $L_m\le.0051$ below
+$.247943+.403\cdot .0051<.25$ and three-draw plain
 error at $L_m\le.012$ below $.2451+.403\cdot .012<.25$. The fair lower
-bounds still hold.
+bounds still hold. With the original one-fifth weight
+$.248048+.403\cdot .0048<.25$.
 
 \paragraph{Finite obstruction away from zero.}
 For part 2 keep $p=\min(\lambda_m,p_*)$ and $a=b=\sqrt p$.

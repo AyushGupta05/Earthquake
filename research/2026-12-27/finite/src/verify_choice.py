@@ -210,7 +210,8 @@ def balance_scale():
     assert (p+Q(".001"))/(1-p) < Q(".165")
     # Exp(1/2) via a lower bound on exp(-1/2).
     assert (1/ex(-Q(1, 2), 15)-1)/4 < Q(".403")**2
-    assert Q(".24997")+Q(".403")*Q(".00007") < Q(".25")
+    assert Q(".247943")+Q(".403")*Q(".0051") < Q(".25")
+    assert Q(".248048")+Q(".403")*Q(".0048") < Q(".25")
     assert Q(".2451")+Q(".403")*Q(".012") < Q(".25")
     # Second difference estimate on the fair-tie majority probability.
     k = m//2

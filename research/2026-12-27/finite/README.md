@@ -2,7 +2,7 @@
 
 [Research paper](paper/posterior-draws.pdf) · [Proof sources](paper/posterior.tex) · [Prior work](RELATED.md) · [Simulation supplement](paper/simulation-supplement.pdf) · [Earlier companion](paper/finite-links.pdf) · [Parent study](../README.md)
 
-Can a single file of paired records retain enough evidence for learning? The first eight pages of the [new paper](paper/posterior-draws.pdf) give the main results. Page 11 links to the proofs. The new work is mathematical. The [earlier frozen analysis](PROTOCOL.md) remains a separate study.
+Can a single file of paired records retain enough evidence for learning? The first eight pages of the [new paper](paper/posterior-draws.pdf) give the main results. Page 12 links to the proofs. The new work is mathematical. The [earlier frozen analysis](PROTOCOL.md) remains a separate study.
 
 ## What the new paper proves
 
@@ -10,7 +10,32 @@ Two lists have `m` entries each. A service can sample assignments between them. 
 
 For the main binary decision, the same `ceil(m/2)` or more links occur with probability one, but their identities are unknown. The learner estimates the direction of association of fair signs with correlation magnitude `c/sqrt(m)`, for fixed `0 < c <= 1`. The reference uses `ceil(m/2)` genuine pairs. The target is at most the reference error plus `m^(-gamma)` for fixed `0 < gamma < 1`.
 
-**At two draws, an ordinary agreement flag already helps.** For `c=1` and every integer `m >= 10,000`, the minimum number of draws to guarantee at most 25% average sign error in the worst case is **two with flags or direct access, three without flags**. This holds for both partial and full assignments. The flag needs no extra message in the count. Keep the first assignment, give each pair absent from the second a weight of 1/5 and each other pair weight one, then add independent uniform noise on [−1,1] before taking the sign. With three draws and no flags, keep just the unanimous pairs. The proof works for every target from 24.997% to 25.02692% inclusive. We chose 25% after deriving these bounds. It is a mathematical illustration, separate from the frozen data study.
+### What can two draws tell us?
+
+Keep the same half-certain model. Start with the fixed gap `c/sqrt(m)`. The following table gives **limiting minimax error at `c=1`**. Each error has a remainder of order `1/m`. Both laws over partial matchings and laws over permutations are covered. The analyst can use the values left without partners.
+
+| Observation | Error | A rule attaining the limit |
+|---|---:|---|
+| One unmarked matching | 25.10093% | Use only pairs common to both draws. |
+| One matching with a bit per pair | 24.78326% | Keep the first draw. Give a pair missing from the second weight 0.174377. |
+| Original positions and both draws | 24.60160% | Use each disputed edge with weight 0.131712, including both when there are two proposals. |
+
+Common pairs have weight one. Add uniform noise on [−1,1] before taking the sign. For classifier selection with one balanced margin the direct rule also centers a prespecified block of common pairs. The weights above are rounded for display. See [sharp.py](src/sharp.py) and Appendices M.10–M.11. The earlier weight 1/5 gives 24.79371% in the binary limit. Gains in selection probability need to be multiplied by the risk gap to obtain gains in mean fresh risk. A 0.318 percentage point reduction would be worth only 0.00318 percentage points at a one-point gap.
+
+**The lower bound permits arbitrary ways to select the matching, its size and all the bits together.** The hidden shuffle leaves the analyst unable to distinguish the positions within a mark class by their original order. Knowing which half of the links are certain would remove the limiting separation. That information would already provide enough genuine pairs without any samples.
+
+| Target error at exact gap `1/sqrt(m)` | List size | Plain draws | Binary draws | Direct draws |
+|---|---:|---:|---:|---:|
+| 25% | At least 10,000 | 3 | 2 | 2 |
+| 24.62% | At least 50,000 | 3 | 3 | 2 |
+
+These are minimum counts. Both targets were chosen after deriving the bounds to illustrate proved intervals. The first row holds throughout [24.7943%, 25.02692%]. The original 1/5 weight suffices at 25%. The mathematical examples use no empirical outcomes.
+
+**More symbols.** Allow an alphabet of `K` symbols per displayed pair. Every `2 <= K = o(m)` has the same limiting error as a binary field. For growing `K <= m` the gain over binary has order `K/m`. Matching the limiting error of direct access requires `liminf K/m > .4418`. A code with `K = .4505m + O(sqrt(m))` achieves that error to order `1/m`. Exact reconstruction of the two draws on the displayed positions needs at least `floor(m/2) - 1` symbols for `m >= 10` and is possible with `floor(m/2) + O(sqrt(m))`. These count available symbols per mark, with fixed shuffling and no use of task values. Appendices M.12–M.13 leave the exact decision threshold open.
+
+**If none of the links are certain.** In M.15, some unknown `ceil(m/2)` disjoint links have total absence probability at most `m*epsilon`. Truth and samples still follow the same law independently. Each of the three minimax errors increases from its clean limit by between `.49*c*epsilon` and `1.70*c*epsilon` up to additive order `1/m`. At `c=1`, every fixed `epsilon < .00150` suffices to retain both strict separations for large lists. This conservative guarantee puts no upper limit on the range where they actually hold.
+
+### How much does another assignment help?
 
 One draw gives equal minimax risk under all three variable formats. For any fixed number of draws from two on, the advantage of a flag stays positive as list size grows. The table gives the separate comparison at a shrinking tolerance above the clean reference.
 
@@ -32,7 +57,9 @@ For all sufficiently large `m` the last two thresholds differ by **at most one d
 | First assignment intact, flag every disputed link | Same count to bounded additive error |
 | Every row paired, three symbols | Order $\log\log m$, eventually within one of direct access |
 
-The binary excess is bounded on both sides by constants times $4^{-t}/t^2$ with additive $O(1/m)$ allowances. In the intact rule a partial first draw stays partial. For a complete file one can pair unused endpoints and mark these pairs as secondary. Three symbols can instead mark filler pairs to be ignored, leaving the original variable binary rule intact. This explains what the ability to discard pairs adds. It makes no claim about a shrinking quota gap $\beta$, or about preserving every decision. For conditional shortfall, both full binary and full ternary files cost order $\log m$.
+The binary excess is bounded on both sides by constants times $4^{-t}/t^2$ with additive $O(1/m)$ allowances. In the intact rule a partial first draw stays partial. For a complete file one can pair unused endpoints and mark these pairs as secondary. Three symbols can instead mark filler pairs to be ignored, leaving the original variable binary rule intact. This explains what the ability to discard pairs adds. For conditional shortfall, both full binary and full ternary files cost order $\log m$.
+
+Appendix M.9 gives a count up to bounded additive error uniformly for a minimum of `ceil(m/2) + d` pairs. Requiring on the order of `m^(1-gamma)` extra pairs preserves the leading `log2(log2(m))` count. Multiplying that minimum increment by `(log m)^4` doubles the leading count. An exact quota can prevent keeping useful pairs beyond the prescribed number.
 
 **A restriction on agreement has its own cost.** Suppose every published pair must occur in all but at most one draw. A binary mark indicating one absence then suffices with about `gamma log m / log log m` draws. Even arbitrary annotations on eligible pairs cannot improve that leading term while the unused lists remain independently shuffled. Appendix M bounds signed excess above and below by constant multiples of `t^(-t)` up to additive order `1/m` at `t >= 5` draws. These bounds allow the lower bound to be negative for very large `t`.
 
@@ -71,6 +98,8 @@ The last four entries are upper bounds. With unrestricted margins we have ruled 
 * When the two models agree on at least one possible input and disagree in both directions, the fixed-target worst-case order remains $1+\lambda\sqrt m$. A new family makes the better candidate optimal among all classifiers on its support. At `c=1`, `m >= 25,000,000` and `t <= sqrt(m)/2500`, even direct minimax normalized excess exceeds 0.27 without a balance promise.
 * If the candidates are complementary everywhere and have both directions of disagreement, the fixed-target order falls to one. For `c=1` at `m >= 10,000`, **55 plain draws suffice** at target 0.25 without any balance assumption. Use the vote on unanimous pairs, switching to a constant when the total label count is sufficiently imbalanced. For shrinking tolerances a randomized switch recovers the one-extra-draw comparison for average excess. Conditional shortfall still costs order `log m`. These orders and the one-draw comparison survive even if we give no credit for beating both candidates, by applying the calibrated vote before the switch.
 
+**Balanced accuracy is a different objective.** Appendix M.16 gives the same sharp two-draw limits and alphabet results for the mean of the two class-conditional accuracies. Both population shares must exceed or equal a fixed `delta > 0`, but their actual values and both prediction rates may be unknown. For a balanced accuracy gap at least `c/sqrt(m)` replace `c` by `2*c*sqrt(delta*(1-delta))`. At `delta=.1` and `c=1` the errors rise to 34.36%, 34.13% and 34.01%. Without a positive floor on both shares the minimax error can be 50% even with truth known. A weighted covariance rule also handles the original ordinary accuracy objective with one balanced margin and a gap *at least* `c/sqrt(m)`. These extensions concern the asymptotic conclusions. They do not extend the finite draw thresholds or combine unknown class proportions with missing reference links.
+
 ### Checking a decision when no links are certain
 
 Appendix N.9 holds the clean reference and a fixed selection target unchanged. Let $D=\lceil 1+\lambda\sqrt m\rceil$. Suppose some unidentified set of $k$ disjoint links has mean absence probability at most $\varepsilon$, and the sample law differs from truth by at most $\delta$ in each edge probability. Draws are iid and independent of truth. The order $D$ persists for sufficiently small $D(\varepsilon+\delta)$. For a sufficiently large product even unlimited samples cannot guarantee the target. We do not know the sharp constant. A separate result clips the cost within each draw. It permits dependent corruption affecting a small expected fraction of whole draws, starting from iid draws and without access to truth or task values. A minimum cut gives a variable plain release for this model.
@@ -101,9 +130,11 @@ For every fixed positive TV radius below this value both need order `log m` draw
 
 For maximum link probability error `delta <= 0.1`, binary and direct signed thresholds have order `log log m + log m / log(1/delta)`, with the fraction set to zero at zero error. Conditional shortfall needs order `log m` in all three rows. If the sum over edges of absolute probability errors beyond `delta` is at most `m*rho`, a fixed quota incurs worst-case excess of order `delta + rho + 1/t` up to an additive order `1/m` for `rho <= 0.1` and `t >= 4`. A fixed positive `rho` can hide a set of links permanently even with direct access. These promises concern unknown distributions. Observed assignments alone cannot verify them.
 
-### Seven calculations under specified laws
+### Eight calculations under specified laws
 
-* For two draws without a flag, unanimity achieves the minimax risk up to order `1/m`. The limit is $\Phi(-.52c/\sqrt{.6})$. At `c=1` and `m >= 10,000` the lower and upper errors around that limit are `-7.4/m` and `+1.1/m`. On [1,000 independent ten-row groups](src/exact_groups.py) in the lower bound, the agreement flag gives **24.73207%**, unanimity **25.09997%**, raw frequency **25.11717%** and the first draw alone **27.42579%**. Every plain strategy has prior-average error above **25.02692%** here. The four fixed-rule values are enclosed to within `1e-12` in probability.
+* The [six-by-six comparison](src/exact_two.py) uses 5,008 certain pairs and 312 groups of sixteen at 10,000 rows. Each row in Appendix M.14 uses the same law for all six rules. Frequency wins with support size two. The 1/5 rule beats the optimized binary weight at size five. Unanimity beats both flagged votes at size sixteen. The minimax ordering allows all three reversals.
+
+* For two draws without a flag, unanimity achieves the minimax risk up to order `1/m`. The limit is $\Phi(-.52c/\sqrt{.6})$. At `c=1` and `m >= 10,000` the lower and upper errors around that limit are `-7.4/m` and `+1.1/m`. On [1,000 independent ten-row groups](src/exact_groups.py) in the lower bound, the 1/5 agreement vote gives **24.73207%**, unanimity **25.09997%**, raw frequency **25.11717%** and the first draw alone **27.42579%**. Every plain strategy has prior-average error above **25.02692%** here. The four fixed-rule values are enclosed to within `1e-12` in probability.
 
 * At eight rows, eight draws and correlation magnitude `1/4` in the swap example, optimal binary and direct errors are both `27.7607%`. The best unflagged error is `28.6832%`. [Enumeration](src/exact_swap.py) covers all 1,441,729 partial matchings in the fully identified case through 4,638 symmetry representatives. The optimal unflagged choice there keeps the four fixed pairs and one complete block.
 
@@ -143,9 +174,18 @@ python -B -W error src/verify_mismatch.py
 python -B -W error src/verify_few.py
 python -B -W error src/verify_unanimity.py
 python -B -W error src/verify_choice.py
+python -B -W error src/verify_quota.py
+python -B -W error src/verify_sharp.py
+python -B -W error src/verify_symbols.py
+python -B -W error src/verify_absence.py
+python -B -W error src/verify_ratio.py
+python -B -W error src/verify_balanced.py
+python -B -W error src/exact_two.py
 python -B -W error src/verify_stable.py
 python -B -W error src/verify_vote_audit.py
 ~~~
+
+For M.9–M.16, `verify_quota.py` checks the count and pooled weights. `verify_sharp.py` checks the two minimizers, supporting polynomials, finite error constants and likelihood identities. `verify_symbols.py` tests directed paths, cycles, recoveries and permutations on small cases. `verify_ratio.py` verifies the inequalities bounding the leading alphabet constant. `verify_absence.py` checks the effect of restoring missing pairs. `verify_balanced.py` checks the class objective, biased likelihoods, limiting percentages and relative validation sizes. `exact_two.py` encloses each of the 36 common-design risks with integer arithmetic.
 
 Leave assertions enabled. These commands require no trial files or network services. `exact_flags.py` sums all 13,327 selections and 4,096 sign arrays per selection, then computes the two risk polynomials. `exact_release.py` computes the eight-draw vote errors and optimal risks on the same selection. `verify_learning.py` uses ordered ballots to reproduce the paper's histogram calculation, checks both signs, the printed numbers, integer coefficient identities and the tilted prior, and enumerates decoder support. It also checks the flagged rule on all 256 ordered ballot patterns and the 128 level tickets. `verify_labels.py` checks the mean matrices, orbit bounds, full and partial cycle identities, identical marginals with different overlap variances, 1,536 exact coefficient and decision calculations, all 1,024 joint relative probabilities for the five-group construction and the printed normal limits. `verify_sampling.py` exercises 1,792 small matching laws and 7,088 quota cases. `verify_mismatch.py` checks 8,000 draw histograms, 85,400 fixed-quota deficit terms and 43,505 flag counts using exact arithmetic. `exact_joint.py` encloses the critical radius for `c=1` and sums the two-design lower bound using integer likelihoods. `verify_few.py` checks the finite inequalities, 1,414 edge laws, 131,966 quotas, 65 shuffle orbits and 185,760 small group configurations. `verify_unanimity.py` checks the polynomial certificates and 11,462 small matching laws. `exact_groups.py` uses integer convolutions on a common family. `verify_choice.py` checks the product law, variance, posterior histories, two likelihood expansions, 1,836 lattice differences and rational certificates for the finite draw budgets and 26% lower bound. `verify_stable.py` checks the same-probability example and clipped-loss estimates. `verify_vote_audit.py` checks 3,060,752 increasing-event derivatives and 2,032 path moments, plus a counterexample outside the signal range, the two audit designs and the intact-file weights. Finite checks can expose errors. The asymptotic results depend on the proofs.
 
@@ -173,6 +213,11 @@ PY
 
 | Input promise | Producer and matching decoder |
 |---|---|
+| Fixed gap, two draws | [sharp.py](src/sharp.py) exports `two_file(left, right, draws, rng, binary=...)` and `two_vote(file, rng)` on signs. For classifiers use `binary_choice(file, plus, minus, rng)` on the binary file. Compute both prediction arrays in the released left order. For direct access use `direct_choice(plus, minus, labels, draws, rng)` in original order. |
+| Two draws with imperfect reference links | Use `two_vote` or `direct_vote(left, right, draws, rng, allow_misses=True)`, after `disagreement` for classifier selection. For a file replace its left field by the disagreement signs, keeping its shuffles and marks. A low agreement count activates padding. The strict classifier wrappers assume certain links. |
+| More symbols at two draws | [symbols.py](src/symbols.py) pairs `selected_file` with `selected_vote` at the same public `s`, using at most `3 + 12*s` symbols. Use `compressed_file` with `compressed_vote` at `compressed_size(m)` for the .4505 limit, `profile_file` with `restore_profile` at `profile_size(m)` to recover the two draws on new positions, or `complete_file` with `restore` using `8*m` symbols. Set `center=False` only for fair signs. |
+| Balanced accuracy or unknown gap | [balanced.py](src/balanced.py) exports `balanced_file_choice(file, plus, minus, rng)` for `two_file` and `balanced_direct_choice(plus, minus, labels, draws, rng)`. Use `balanced_marked_choice(file, plus, minus, rng)` for `compressed_file` or pass the public `s` as a keyword for `selected_file`. |
+| Moving minimum quota | [quota.py](src/quota.py) pairs `pooled_file` with `pooled_vote` at fixed `d,r` in the range specified in M.9. Use the complete literal rule for its fallback cases. `count_index(r0, ratio)` gives the center of an asymptotic bound with an unknown additive constant. |
 | Two fixed classifiers, fixed 25% target | For `m >= 10,000`, `c=1` use [choice.py](src/choice.py) with `unanimous_draws(m, max_unrelated)` for the plain count. An exact `Fraction` specifies the bound. Omit it to use only the binary support constraint. Use those draws with `hard_file(..., rule="unanimous")` and `choose_unanimous(file, plus, minus, rng)`. |
 | Two fixed classifiers, unrestricted margins, shrinking tolerance | Use `hard_file(..., rule="unanimous")` with the features on the left and binary labels on the right. Compute both prediction vectors on the entire released left array, in that order. Call [choice.py](src/choice.py) with `choose(file, plus, minus, rng)` for `m >= 8`. A positive sign selects the first classifier. |
 | Two fixed classifiers, balanced margin | Use `choose_agreement(file, plus, minus, t, rng)` with `agreement_file`. Use `t=2` for the finite result. For another matching-based decoder use `disagreement(plus, minus, rng)` to replace the released features by signs. Keep the same shuffled labels, count and flags. |
