@@ -5,6 +5,8 @@ predictions on the released feature list, in its released order.
 +1 chooses the first classifier and -1 the second. No predictor is fit.
 """
 from dataclasses import replace
+from fractions import Fraction
+from math import isqrt
 
 import numpy as np
 
@@ -91,3 +93,48 @@ def choose_nested(file, plus, minus, rng):
     score = sum(int(v) if u != w else -int(v)
                 for u, w, v in zip(a[:n], b[:n], y[:n]))
     return (1 if score > 0 else -1) if score else 2*_below(rng, 2)-1
+
+
+def unanimous_draws(m, max_unrelated=1):
+    """Sufficient plain draw count at c=1 for mean selection error <= 25%.
+
+    Only for the model of Appendix N. The supplied number in [0, 1] must
+    bound the magnitude of the population loss difference on an unrelated
+    pair. It is a promise, not an observed estimate. Use a Fraction to
+    specify a decimal boundary exactly. The default makes no balance
+    assumption. Use that many draws and choose_unanimous, not choose.
+    """
+    if not _integer(m) or int(m) < 10_000:
+        raise ValueError("the certificate starts at 10,000 rows")
+    if _integer(max_unrelated):
+        max_unrelated = int(max_unrelated)
+    if (not isinstance(max_unrelated, (int, float, Fraction))
+            or isinstance(max_unrelated, bool) or not 0 <= max_unrelated <= 1):
+        raise ValueError("the bound must be a real number in [0,1]")
+    m = int(m)
+    squared = Fraction(max_unrelated)**2*m
+    if squared <= Fraction(12, 1000)**2:
+        return 3
+
+    def ceiling_root(x):
+        z = isqrt(x.numerator//x.denominator)
+        return z + (z*z < x)
+
+    by_promise = 5+ceiling_root(25*squared)
+    # Binary signs also imply |ab| <= (1+1/sqrt(m))^2 / 4.
+    by_support = (30+ceiling_root(Fraction(25*(m+1)**2, m))+3)//4
+    return min(by_promise, by_support)
+
+
+def choose_unanimous(file, plus, minus, rng):
+    """Product majority on a plain unanimous release with fair ties."""
+    m, n = len(file.left), file.count
+    if (hasattr(file, "secondary") or m < 2 or not _integer(n)
+            or not (m+1)//2 <= n <= m):
+        raise ValueError("use the plain unanimous release")
+    if len(plus) != m:
+        raise ValueError("predictions must follow every released feature")
+    a = disagreement(plus, minus, rng)
+    y = _vector(file.right, m, True)
+    vote = sum(int(x)*int(b) for x, b in zip(a[:n], y[:n]))
+    return (1 if vote > 0 else -1) if vote else 2*_below(rng, 2)-1

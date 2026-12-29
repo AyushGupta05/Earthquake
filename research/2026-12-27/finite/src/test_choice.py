@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from choice import _score, choose, choose_agreement, choose_nested, disagreement
+from choice import (_score, choose, choose_agreement, choose_nested,
+                    choose_unanimous, disagreement, unanimous_draws)
 from few import agreement_file
 from directional import File
 from learning import hard_file
@@ -112,3 +113,37 @@ class ModelChoice(TestCase):
             with patch("choice._below", return_value=ticket):
                 self.assertEqual(choose_nested(File(4, f.left, [1]*6), p, q, self.rng),
                                  2*ticket-1)
+
+    def test_finite_draw_budget(self):
+        for bound, draws in [(0, 3), (Q(1, 100), 55), (Q(1, 10), 505), (1, 1258)]:
+            self.assertEqual(unanimous_draws(1_000_000, bound), draws)
+        self.assertEqual(unanimous_draws(1_000_000), 1258)
+        self.assertEqual(unanimous_draws(1_000_000, Q(1, 1000)), 10)
+        self.assertEqual(unanimous_draws(1_000_000, Q(12, 10**6)), 3)
+        self.assertEqual(unanimous_draws(1_000_000, Q(13, 10**6)), 6)
+        for m in [10_000, 10_001, 12_345, 100_000, 10**25+7]:
+            for b in [Q(1, 500), Q(1, 10), Q(1, 4), Q(4, 5), Q(1)]:
+                k = unanimous_draws(m, b)
+
+                def feasible(t):
+                    return ((t >= 5 and (t-5)**2 >= 25*m*b*b)
+                            or (4*t >= 30 and (4*t-30)**2*m >= 25*(m+1)**2))
+                self.assertTrue(feasible(k))
+                self.assertFalse(feasible(k-1))
+        for m, b in [(9999, 0), (1e4, 0), (10000, True), (10000, np.nan),
+                     (10000, -Q(1, 10)), (10000, 2)]:
+            with self.assertRaises(ValueError):
+                unanimous_draws(m, b)
+
+    def test_unanimous_decoder(self):
+        a = np.ones(8)
+        for pos in (1, 2, 3):
+            y = np.where(np.arange(8) < pos, 1, -1)
+            f = File(4, np.arange(8), y)
+            for coin in range(2):
+                with patch("choice._below", return_value=coin):
+                    out = choose_unanimous(f, a, -a, self.rng)
+                self.assertEqual(out, 2*coin-1 if pos == 2 else pos-2)
+        f = agreement_file(a, a, [np.arange(8)], self.rng)
+        with self.assertRaises(ValueError):
+            choose_unanimous(f, a, -a, self.rng)

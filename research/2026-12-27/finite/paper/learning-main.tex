@@ -532,13 +532,13 @@ Given two fixed binary classifiers that disagree in both directions,
 select the one with lower error on fresh data. Their errors differ
 by $c/\sqrt m$. The draw thresholds on page one hold if labels
 are balanced or both classifiers predict positive equally often.
-On a wrong link the expected difference in losses is then zero.
-With arbitrary margins it can be constant. Even with direct access
-both costs rise to order $\sqrt m$. The same order is necessary
-and sufficient at the fixed $25\%$ target for $c=1$, even with a
-plain file using unused observations to reduce variance.
-At $c=1$ and $m\ge10^6$ even full access with $t\le\sqrt m/500$
-has worst-case probability of a wrong choice above $26\%$
+Without either promise both direct costs rise to order $\sqrt m$.
+A plain file suffices by using unused observations to reduce variance.
+For $c=1$ at the fixed $25\%$ target, if the mean loss difference
+on an unrelated pair is at most $\lambda$ in magnitude,
+all three variable costs have order $1+\lambda\sqrt m$
+(Theorem~\ref{th:scale}). At $c=1$ and $m\ge10^6$ even full access with $t\le\sqrt m/500$
+has unrestricted worst-case selection error above $26\%$
 (Theorem~\ref{th:selection}). Strictly nested prediction sets with
 balanced labels need only one draw eventually (Proposition~\ref{prop:nested}).
 

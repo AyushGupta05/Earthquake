@@ -514,6 +514,213 @@ $L$. The unrestricted result is a worst-case statement over a
 larger class. A small violation of balance need not cause
 the full square-root cost.
 
+\subsection{The price of an approximate balance guarantee}\label{app:scale}
+How close to balance must a population be? For a wrong pair
+$ab$ is the expected product. Compare it to the scale $1/\sqrt m$
+of the true signal. Keep disagreement in both directions and
+exact iid assignment draws. In this subsection the supremum
+includes all validation laws satisfying
+\[
+                  |ab|\le\lambda_m,\qquad L_m=\sqrt m\,\lambda_m,
+                  \qquad 0\le \lambda_m\le1 .
+\]
+
+\begin{theorem}[Fixed target with varying imbalance]\label{th:scale}
+Fix $0<c\le1$ and any target $\tau$ strictly between
+$\Phi(-c/\sqrt2)$ and $1/2$. In both matching classes the
+minimum draw count for worst-case mean selection error at most
+$\tau$ obeys
+\[
+       T_j=\Theta_{c,\tau}(1+L_m),\quad
+       j\in\{\mathrm{plain},\mathrm{bit},\mathrm{dir}\}
+\]
+for the two variable files and direct access, uniformly over
+$\lambda_m$. The same orders hold with conditional shortfall
+at most $\tau-R_m^0$. Unanimity and plain product majority
+suffice for these orders. Along any sequence with $t=o(1+L_m)$ even the
+full-data minimax error tends to $1/2$.
+
+Take $c=1$ for the following finite comparisons.
+\begin{enumerate}
+\item At $m\ge10{,}000$ and $L_m\le .00007$, the exact counts
+at mean-error target $25\%$ remain three plain and two binary
+or direct. The plain count still equals three for $L_m\le.012$.
+\item Let $p_*=9/64$ and $D_*=\sqrt m\min(\lambda_m,p_*)$.
+If $D_*\ge1000p_*$ and $t\le D_*/(500p_*)$, even direct
+worst-case mean error exceeds $26\%$.
+\item For $m\ge10{,}000$, $t\ge 5(1+L_m)$ suffices for both
+criteria at target $25\%$ using plain unanimity.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We start with a bound that uses no estimate of the margins.
+
+\paragraph{Upper bound.}
+Keep all unanimous links, randomize agreements between
+classifiers as before and use product majority with fair ties.
+If all retained links are genuine, the error is at most
+$R_m^0$ since there are at least $k$ iid product signs and
+an optimal decision can ignore extra ones. The coupling used
+for \eqref{eq:unbalanced}, now without a correction, charges
+each of the $r$ wrong links at most $C_c(1+L_m)/m$.
+Indeed the $k$ certainties are untouched, so at each step the
+score changes by at most four on an event of probability at most
+$|\theta\eta-ab|/2$ independent of those $k$ votes. Their sum has
+maximal atom $O_c(m^{-1/2})$. This bounds even the expected
+conditional shortfall by
+\[
+ \frac{C_c(1+L_m)}m\,\E r
+ =\frac{C_c(1+L_m)}m\sum_e p_e^t(1-p_e)
+ \le \frac{C_c(1+L_m)}{t},\qquad t\ge1.
+\]
+The fixed target leaves a positive limiting allowance.
+
+\paragraph{Vanishing information below the scale.}
+For zero draws use a uniform prior on deterministic permutations
+and fair signs with product mean $\theta\eta$. The squared
+likelihood norm after centering, against independent signs,
+is $\sum_{i=1}^m\eta^{2i}=O_c(1/m)$ by the uniform permutation
+expansion. The prior error tends to $1/2$.
+
+Along a subsequence with $t\ge1$ and $t=o(1+L_m)$,
+$L_m\to\infty$. Set $p=\min(\lambda_m,p_*)$ and take
+$a=b=\sqrt p$ in the hidden pool construction. Then
+$p\sqrt m\to\infty$ and $t=o(p\sqrt m)$.
+For any fixed positive integer $h$ take
+$\ell=\lfloor2c\sqrt m/p\rfloor$. For large $m$, all
+four cell probabilities are bounded below by a common
+positive constant on the parameter range between
+$-\eta$ and $\max(\eta,p)$. Thus $I_*,H,|\rho|$ are bounded.
+Now $h\ell/d=o(1)$ and $b_*=th\ell/m=o(1)$.
+In \eqref{eq:hiddenperm}, $K/N=o(1)$ implies
+$A_1,A_K=o(1)$, even though $K$ may exceed order $\sqrt N$.
+In \eqref{eq:hiddeniid} first $z=o(1)$, then the parameter
+change is $o(1)$. All three comparison costs vanish. Since
+$\eta/p\to0$, every $v_j\to2$, so $C_j\to0$ as well.
+Equation~\eqref{eq:poolvalue} gives limiting upper bound
+$1/(h+1)$ on the sign TV for this prior. The minimax error
+has limit inferior at least $(1-1/(h+1))/2$ for every such
+$h$, and random guessing always attains $1/2$. Any failure
+of a uniform lower constant on the draw count would give a
+sequence with $t/(1+L_m)\to0$ meeting the fixed target,
+a contradiction. The shortfall criterion implies the mean
+criterion and inherits the lower bound.
+
+\paragraph{Finite counts near zero.}
+Fix truth, draws, selection and shuffles for the two-draw
+agreement rule or three-draw unanimity. The $k$ designated
+certainties are always selected. Their products are independent
+of the remaining $n\le m/2$ products and have the same law
+as under fair margins. Compare the remaining vector to the
+one with fair margins at the same sign. At each nonempty subset
+of size $i$ its product moment either agrees or has difference
+at most $L_m m^{-i/2}$ by the identity in Appendix~\ref{app:choice},
+since $c=1$ and $L_m\le1$. In the latter case at least one
+factor is $ab$ and the fair moment is zero.
+Products over subsets are an orthonormal basis on uniform signs.
+The squared $L^2$ difference of the two densities against that
+uniform measure is therefore at most
+$L_m^2((1+1/m)^n-1)$. The TV cost is at most
+\[
+             \tfrac12 L_m\sqrt{e^{1/2}-1}<.403 L_m
+\]
+for $L_m>0$, and zero at balance. The bounds in
+Appendix~\ref{app:few} give binary error at $L_m\le.00007$ below
+$.24997+.403\cdot .00007<.25$ and three-draw plain
+error at $L_m\le.012$ below $.2451+.403\cdot .012<.25$. The fair lower
+bounds still hold.
+
+\paragraph{Finite obstruction away from zero.}
+For part 2 keep $p=\min(\lambda_m,p_*)$ and $a=b=\sqrt p$.
+Take $h=3$ and $\ell=\lfloor13p_*\sqrt m/p\rfloor$.
+The assumptions imply $m\ge10^6$, $\eta/p\le1/(1000p_*)$,
+$b_*\le .078$ and $x_j\le .02601j$. In the finite proof of
+Appendix~\ref{app:pool}, $H\le1+(p_*+.001)/(1-2a-.001)<1.57$
+and $|\rho|\le(p_*+.001)/(1-p_*)<.165$.
+The bound $I_*=1.65$ holds on $[-.001,p_*]$ since the
+first two reciprocals in $4I(u)$ have sum increasing in $a$.
+Also
+\[
+ v_j d/m=\frac{\ell p}{2\sqrt m}
+      \left(1+\frac{2j+1}{p\sqrt m}\right),\qquad
+ 13p_*-p_*/1000\le\ell p/\sqrt m\le13p_* .
+\]
+Consequently $|1-v_jd/m|\le .087$ and
+$v_j(1-d/m)\le .947$ for $j<3$. All the numerical
+allowances in that proof apply unchanged.
+
+\paragraph{An explicit sufficient draw count.}
+For $c=1$ and $m\ge10{,}000$ take the plain unanimous file
+and product majority. Write $n$ for its size. Fix all assignments
+and shuffles. Keep the $k$ designated genuine products as
+independent smoothing variables. Their sum has lattice step two.
+Its largest atom $M_0$ is at most $.81/\sqrt k$ by
+Appendix~\ref{app:finiteclt}. The largest absolute difference
+$M_1$ between consecutive atom masses, including zeros outside
+the support, satisfies
+\[
+ M_1\le \frac4\pi\int_0^{\pi/2}\sin x\,
+        e^{-.9999 k\sin^2 x/2}\,dx
+ \le\frac4{.98\pi k}+2e^{-.019k}\le\frac{1.31}k.
+\]
+Indeed differencing contributes $2|\sin x|$ to the absolute
+inversion bound. Split at $.2$ as in Appendix~\ref{app:finiteclt}.
+After averaging the $k$ votes, a change by two units in the rest
+of the score changes error by at most $M_0$, and a second
+difference with step two costs at most $M_1$. Fair ties average
+two adjacent threshold choices.
+
+On the selected coordinates erase each remaining true link
+that crosses two different erroneous positions and insert all
+$r$ desired links in their place. Endpoints paired outside
+the selection already have independent marginals here. There
+are at most $r$ erasures. For each change the signed difference
+of the binary pair masses at $(x,y)$ has form
+$\pm(\theta\eta-ab)xy/4$ with the same prefactor across cells.
+Marginalize all unused endpoints. Condition only on selected signs
+outside the $k$ smoothing pairs and the pair being changed.
+An insertion changes one product, so the error cost is at most
+$|\theta\eta-ab|M_0/2$. A crossing erasure affects two products
+with separate factors $x,y$, each multiplied by a fixed sign.
+For the smoothed error $g$, summation against $xy$ gives
+$\pm[g(z+2)-2g(z)+g(z-2)]$, where $z$ is the rest of the score.
+The cost is at most $|\theta\eta-ab|M_1/4$. Thus the total cost
+is bounded by
+\[
+ r|\theta\eta-ab|(M_0/2+M_1/4)\le .58(1+L_m)r/m.
+\]
+
+With $n$ true links the normal error is $\Phi(-\sqrt{n/m})$,
+with upper allowance $1.1/m$. The clean lower allowance is
+$2/m$. The derivative of $\Phi(-\sqrt x)$ for $1/2\le x\le1$
+is at most $-.12$. Thus with $A=.58(1+L_m)$ the conditional
+gap before averaging truth is at most
+$3.1/m+(Ar-.12(n-k))/m$.
+Average over truth first and take the positive part. Each
+edge beyond the designated $k$ contributes in expectation at most
+\[
+ m^{-1}p_e^t(A(1-p_e)-.12)_+ .
+\]
+Their $p_e$ sum to at most $m/2$. For $t\ge5(1+L_m)$ the
+shortfall is therefore at most
+\[
+ \frac{3.1}m+
+ \frac A{2t}\,(1-1/t)^{t-1}(1-.12/A)^t
+ <.009 .
+\]
+This uses the maximum of $p^{t-1}(1-.12/A-p)_+$, the bound
+$(1-1/t)^{t-1}\le.41$ at $t\ge5$ and
+$e^{-.12t/A}<.36$. Since $R_m^0\le\Phi(-1/\sqrt2)+1.1/m<.24$,
+this suffices for both criteria at the fixed target $.25$.
+Finally nonnegative binary cell probabilities imply
+$|a|+|b|\le1+\eta$, by choosing the signs opposite to the
+marginal means. Thus $|ab|\le(1+\eta)^2/4$. We may cap
+$\lambda_m$ at this value. At one million rows this gives
+$1{,}258$ sufficient draws with no balance promise, while
+two still fail in the worst case. We have no tight finite
+count in between.
+\end{proof}
+
 \subsection{What if the classifiers disagree in only one direction?}\label{app:nested}
 Up to exchanging names, $D(X)=(h_+(X)-h_-(X))/2$ now belongs
 to $\{0,1\}$. If $D$ is constant zero a positive gap is impossible.
@@ -592,18 +799,56 @@ Hence both the shrinking and fixed targets require the
 claimed order.
 \end{proof}
 
-\paragraph{Reproduction.}
-For the unbalanced rule, \code{src/choice.py} evaluates the
-correction with denominator $4p$ and randomizes using an integer
-ticket as in Appendix~\ref{app:direct}. Use \code{choose\_agreement} for one balanced margin and an
-agreement file, or \code{choose\_nested} with the first assignment
-for nested positive sets and balanced labels. The tests exercise the
-shuffled feature order, tied predictions, the two orientations,
-the branch without a correction and exact jitter probabilities.
+\subsection{Which rule and how many draws?}\label{app:choosecode}
+At $c=1$ and $m=10^6$, consider the sufficient budgets for
+mean selection error at most $.25$ in Theorem~\ref{th:scale}.
+A bound on $|ab|$ is a population promise. Sampling the
+linkage law cannot verify it. At $\lambda_m=.001$ the
+permitted mean loss difference on an unrelated pair is as
+large as the actual gap between the two classifiers.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Bound on $|ab|$ & $L_m$ & Sufficient plain draws\\\midrule
+Zero & $0$ & $3$\\
+$.000012$ & $.012$ & $3$\\
+$.001$ & $1$ & $10$\\
+$.01$ & $10$ & $55$\\
+$.1$ & $100$ & $505$\\
+No promise beyond binary support & $\le250.50025$ & $1{,}258$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the first two plain counts in the table are established
+as minimal. In the first row a binary file or direct access
+requires just two draws. We have no comparable constant-factor
+precision on the last row.
+
+\paragraph{From draws to a decision.}
+For the plain table, \code{unanimous\_draws} in \code{src/choice.py}
+takes $m$ and a bound on $|ab|$. It uses integer comparisons for
+the ceilings, with the support cap and the small-imbalance
+shortcut. Supply that many draws to \code{hard\_file} with
+the unanimous rule. Use \code{choose\_unanimous} for the decision.
+At the shrinking tolerance with unrestricted margins,
+\code{choose} instead uses the correction of denominator $4p$ and
+an integer randomization ticket as in Appendix~\ref{app:direct}.
+Both decoders use predictions in the order of the released features.
+Their guarantees differ despite using the same file.
+
+Use \code{choose\_agreement} with \code{agreement\_file} for
+the balanced two-draw result. Use \code{choose\_nested} on
+a plain release of the first assignment for nested positive
+sets with balanced labels. Do not use the agreement decoder
+on flags encoding a level in their count.
+
+\paragraph{Checks.}
+The tests exercise the shuffled feature order, tied predictions,
+the two orientations, exact jitter probabilities and draw budgets.
 The script \code{src/verify\_choice.py} checks the product identity
 by enumeration of partial matchings, the corrected variance and
 TV cost on a grid of feasible sign laws, the hidden-block comparisons
-and the disclosed sample history posterior on small arrays. It also
-checks the numerical inequalities for the finite lower bound using
-rational enclosures. It checks the likelihood norm for both forms
-of the nested example through four rows.
+and sample history posteriors on small arrays. It uses rational
+enclosures for the finite lower and upper bounds. It checks the
+likelihood norm for both forms of the nested example through four
+rows, and the two lattice differences with and without ties.

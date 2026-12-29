@@ -202,6 +202,48 @@ def nested_laws():
     print("Nested classifier likelihoods", cases)
 
 
+def balance_scale():
+    """Interval bounds for the continuous imbalance theorem, exact constants."""
+    from verify_few import ex, root, pi0, phi, risk
+    p, m = Q(9, 64), 10_000
+    assert 1+(p+Q(".001"))/Q(".249") < Q("1.57")
+    assert (p+Q(".001"))/(1-p) < Q(".165")
+    # Exp(1/2) via a lower bound on exp(-1/2).
+    assert (1/ex(-Q(1, 2), 15)-1)/4 < Q(".403")**2
+    assert Q(".24997")+Q(".403")*Q(".00007") < Q(".25")
+    assert Q(".2451")+Q(".403")*Q(".012") < Q(".25")
+    # Second difference estimate on the fair-tie majority probability.
+    k = m//2
+    assert 4/(Q(".98")*pi0)+2*k/ex(Q(".019")*k, 12) < Q("1.31")
+    assert Q(".81")/root(Q(2))[0]+Q("1.31")/200 < Q(".58")
+    assert phi(1)[0]/2 > Q(".12")
+    assert Q(4, 5)**4 < Q(".41")
+    assert 1/ex(Q(30, 29), 7) < Q(".36")
+    limit = Q("3.1")/m+Q(".58")*Q(".41")*Q(".36")/10
+    assert limit < Q(".009") and risk(Q(1, 2))[1]+Q("1.1")/m < Q(".24")
+    print("At t >= 5(1+L), c=1, m >= 10000, shortfall below", limit)
+
+
+def vote_differences():
+    """The exact local costs for a diagonal insertion and a crossing erasure."""
+    count = 0
+    for k, mean in product(range(1, 10), [Q(-1, 5), Q(0), Q(1, 7)]):
+        p = (1+mean)/2
+        masses = [comb(k, j)*p**j*(1-p)**(k-j) for j in range(k+1)]
+        m0 = max(masses)
+        m1 = max(abs(x-y) for x, y in zip([0]+masses, masses+[0]))
+        loss = {}
+        for z in range(-k-6, k+7):
+            loss[z] = sum(v*((z+2*j-k < 0)+Q(z+2*j-k == 0, 2))
+                          for j, v in enumerate(masses))
+        for u, v, z in product(SIGNS, SIGNS, range(-k-3, k+4)):
+            cross = sum(x*y*loss[z+u*x+v*y] for x, y in product(SIGNS, repeat=2))
+            diag = sum(x*y*loss[z+x*y] for x, y in product(SIGNS, repeat=2))
+            assert abs(cross) <= m1 and abs(diag) <= 2*m0
+            count += 1
+    print("Lattice vote differences", count)
+
+
 def histories():
     # Each sample chooses zero, one, or two positions of a hidden pool.
     # Check posterior symmetry and each effective contamination marginal.
@@ -236,3 +278,5 @@ if __name__ == "__main__":
     histories()
     pool_constant()
     nested_laws()
+    balance_scale()
+    vote_differences()
