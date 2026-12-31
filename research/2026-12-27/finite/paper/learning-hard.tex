@@ -1,0 +1,257 @@
+\section{What a shuffled matching preserves}\label{app:hard}
+All ties are broken fairly. Use $M$ for truth, $J$ for the selected
+matching of size $n$, and $s=|J\cap M|$. Fix them before evaluating any
+task values. Write $z=s/\sqrt{mn}$, with $z=0$ at $n=0$. Use $\Phi,\phi$
+for the standard normal distribution and density.
+
+\begin{lemma}[Hidden routing]\label{lem:hard}
+After the shuffles the experiment at each sign is within $O_c(m^{-1/2})$
+in TV of this one. Choose $s$ of the $n$ prefix slots uniformly. Place a
+genuine pair at each, and fill every remaining endpoint independently
+from its marginal. Keep the subset hidden. In this comparison experiment
+prefix majority is optimal for equal sign priors for every $s$. If
+$n\ge m/100$ its error is $\Phi(-cz)+O_c(m^{-1/2})$ uniformly.
+\end{lemma}
+\begin{proof}
+Condition on the set of correct slots, uniform by the joint shuffle.
+These slots carry independent genuine pairs. On the $x=n-s$ other
+prefix slots the residual random matching is invariant under a simultaneous
+permutation on both sides, with no diagonal there. It is separately
+invariant on the two suffixes of length $m-n$. Its edge probability matrix
+$P$ obeys $\sum p_e^2\le5$. Indeed in the first square there are at most
+$x$ actual edges uniform over $x(x-1)$ possibilities, giving at most
+two, or zero at $x\le1$. Each other rectangle contributes at most one
+because its expected mass is at most its shorter side.
+
+Under independent fair signs expand the residual likelihood as a product
+of $1+\theta\eta X_iY_j$ over links and average over shuffles. In the
+squared norm of the centered likelihood use two independent matchings.
+Two nonempty selected subsets give zero unless both endpoint sets agree.
+At subset size $l$ the contribution is then $\eta^{2l}$. Charge to an
+edge $(i,j)$ in the first subset. If repeated, summing probabilities
+costs $\sum p_e^2$ and at least one edge is forced. Otherwise row $i$
+and the preimage of $j$ in the second matching are distinct forced rows,
+or the term vanishes. The summed probability is at most $m$, since the
+first matching has at most $m$ edges. Given the matchings and the remaining
+left set, each subset is uniquely determined if it exists. Thus the
+squared norm is at most
+\[
+ (1+\eta^2)^m(5\eta^2+m\eta^4)=O_c(m^{-1}).
+\]
+Taking half the root and mixing over correct slots proves the TV claim.
+In particular it does not reveal those slots to the classifier.
+
+In the comparison experiment the positive-sign density is the average
+over $s$-subsets of the product of $1+\eta X_iY_i$ on the subset. It
+increases with the number of positive products. The negative density
+is its reflection. Majority is consequently Bayes optimal, also after
+mixing over $s$. Its error at either sign is that of a sum of $s$
+independent signs of mean $\eta$ and $n-s$ independent fair ones.
+The variance is $n-s\eta^2$. Berry--Esseen and the variance adjustment
+give the displayed approximation for $n\ge m/100$.
+\end{proof}
+
+For lower bounds we may reveal the design, transcript, $M$ and pre-shuffle
+$J$ to the decision maker after the selection. They carry no information
+about $\theta$. The independent private shuffle keys remain hidden.
+For $n<m/100$ the comparison experiment has Bayes error at least
+$1/2-c\sqrt{n/(2m)}$. Reveal the correct subset and apply Pinsker to
+each sign against independence, with KL at most $n\eta^2$. This exceeds
+$\Phi(-c\sqrt\alpha)$ by a positive constant depending on $c$, since
+$1/2-\Phi(-c\sqrt\alpha)\ge c\sqrt\alpha\phi(c)$ for $0<c\le1$.
+Lower bounds average over the signs. The upper procedures have identical
+errors at the two signs.
+
+\input{learning-margin}
+\subsection{A prescribed number of pairs}
+At $n=k$ the excess over the clean error, up to additive $O_c(m^{-1})$,
+is bounded below for every learner and above for majority by positive
+constants times $\E(k-s)/m$. Use~\eqref{eq:tangent} and the majority
+approximation in Appendix~\ref{app:margin}. Take any $k$ unanimous edges (appearing in every
+draw). They are disjoint and at least $k$ exist. Ignoring $k$ fixed
+certain edges, expected misses are at most
+\[
+ \sum_{\rm other}p_e^t(1-p_e)\le m/t
+\]
+since $p^{t-1}(1-p)\le1/t$ and $\sum p_e\le m$.
+
+For necessity divide $4\lfloor m/4\rfloor$ positions into groups of four.
+Each group contains two pairs of rows. By a secret independent fair
+orientation one pair has fixed diagonals and the other independently
+swaps its two columns with probability $p=1/(2t)$ in each draw and truth.
+Remaining positions are fixed. This prior uses full designs with at least
+$k$ certainties. A group is unresolved if no swap has been seen in its
+$t$ draws, of probability $(1-p)^t\ge1/2$. Given the draws every edge
+there has miss probability at least $p/2$. In a resolved group only two
+edges can have smaller miss probability. Thus if $U$ groups are unresolved,
+at least $(2U-2)_+$ choices among $k$ pay at least $p/2$, even when the
+quota is allocated across groups. This gives $\E(k-s)\gtrsim m/t$ for
+large $m$ and the desired lower bound.
+
+\subsection{Choosing the number of pairs}\label{app:vary}
+We prove the sharper variable-size rate. The simple unanimity rule
+gets the exponential base right but can lose a square root of $t$.
+
+\paragraph{A gain from keeping several extra pairs.}
+Consider any threshold strictly above half the draws. Fix $k$ certain
+edges. Write $v=(n-k)/m$ and $u=(s-k)/m$. Given the draws,
+$0\le u\le v$. Apart from the uniform majority remainder in Appendix~\ref{app:margin},
+the risk is the expectation of
+$F(u)=\Phi(-c(\alpha+u)/\sqrt{\alpha+v})$. At $v>0$ use the chord of
+this convex function on $[0,v]$. The endpoint signal strengths have
+geometric mean $c\sqrt\alpha$. The map $g(x)=\Phi(-e^x)$ has
+$g''(x)=e^x\phi(e^x)(e^{2x}-1)\le0$ for $x\le0$.
+The chord midpoint is below $\Phi(-c\sqrt\alpha)$ by at least $b_c v^2$
+for some $b_c>0$. Indeed the log strengths are symmetric about
+$\log(c\sqrt\alpha)$ with half-separation $\frac12\log(1+v/\alpha)\ge v/2$.
+On the lower half of that interval $-g''$ is bounded away from zero
+for fixed $c>0$, $1/2\le\alpha\le2/3$. Integrating the second derivative
+proves the claim. The absolute chord slope in $u$ is bounded uniformly.
+
+Let $T(p)$ be the probability of retaining an edge of probability $p$.
+In sums below omit the $k$ fixed entries, set $Y=m^{-1}\sum_e T(p_e)$,
+and write $\delta(p)=(1/2-p)_+$. Conditioning on the draws and then
+averaging the chord bound yields excess at most
+\begin{equation}\label{eq:chord}
+ \frac{C_c}m\sum_e\delta(p_e) T(p_e)-b_c Y^2+O_c(m^{-1}).
+\end{equation}
+Here $v/2-\E[u\mid\text{draws}]$ is the sum of $1/2-p_e$ over extra
+selected edges divided by $m$ and $\E v^2\ge Y^2$. At $v=0$ no
+extra terms occur.
+
+\paragraph{Unanimity and a randomized threshold.}
+Let $B$ be the number of nonreference entries in
+$[1/2-1/\sqrt t,1/2]$ divided by $m$. With $T(p)=p^t$,
+$\sup_{p\le1/2}p^{t-1}(1/2-p)\le2^{-t}/t$. Below the displayed
+interval the bound improves to $O(2^{-t}t^{-3/2})$ by exponential
+decay. Using $\sum p_e\le m$, the first term in~\eqref{eq:chord}
+is at most $C_c 2^{-t}(B/t+t^{-3/2})$.
+
+For sufficiently large $t$ set
+$L=\lfloor\log_2\sqrt t\rfloor-2$, $r_j=\lceil t/2+2^{-j}\sqrt t\rceil$
+for $0\le j\le L$. Use thresholds $Z\ge r_j$ with probabilities
+$\lambda_j$ proportional to $16^{-j}$. Write $T_j,Y_j$ for their
+quantities in~\eqref{eq:chord}. For $0\le j<L$,
+\[
+ \delta(p)T_j(p)\le C\,2^j t^{-1/2} T_{j+1}(p).
+\]
+To see this, subtract $l=r_j-r_{j+1}\ge2^{-j}\sqrt t/4$ from each
+binomial index in the first tail. The binomial coefficient cannot
+decrease and for $p<1/2$ the ratio of the original probability to the
+shifted one is at most $(p/(1-p))^l\le e^{-4l\delta(p)}$.
+Use $\sup_{x\ge0}x e^{-4lx}\le1/(4l)$.
+
+In the mixture bound each positive term
+$C_c\lambda_j2^j Y_{j+1}/\sqrt t$ is at most
+\[
+ \tfrac12 b_c\lambda_{j+1}Y_{j+1}^2+
+ O_c\big(4^j\lambda_j^2/(\lambda_{j+1} t)\big)
+\]
+by completing the square. The remainders sum to $O_c(1/t)$.
+The last threshold costs at most $\lambda_L=O(t^{-2})$ separately.
+For the last absorption one still needs its negative square in
+\eqref{eq:chord}, so bound only its \emph{positive} term by
+$C_c\lambda_L$ using $Y_L\le1$. The unspent negative square at
+$j=0$ is at most $-b'_c B^2$. Indeed $Y_0\gtrsim B$ by monotonicity and
+the binomial CLT at $p=1/2-1/\sqrt t$, where the standardized threshold
+tends to four. Thus the mixture costs at most
+$C_c/t-b'_c B^2+O_c(m^{-1})$.
+
+Use this mixture with probability $2^{-t}/\lceil\sqrt t\rceil$ and unanimity
+otherwise. The mixing probability lies between one half and one times
+$2^{-t}/\sqrt t$. After changing constants the bound, apart from $O_c(m^{-1})$, is
+\[
+ \frac{2^{-t}}{\sqrt t}
+ \left[C_c\left(\frac B{\sqrt t}+\frac1t\right)-b'_c B^2\right]
+ \le C'_c\,2^{-t}t^{-3/2}.
+\]
+All choices are independent of task values. These bounds concern
+expectations. The constants from the binomial tail need not be small.
+
+\paragraph{A prior with two nearby probabilities.}
+For necessity suppose $64\le t\le m^{1/3}$, and put
+$g=\lfloor\epsilon m/(4\sqrt t)\rfloor$ for a sufficiently small fixed
+$\epsilon>0$. Use $g$ groups of eight, each containing two sets of
+four. By independent fair orientation one set has certain diagonals.
+In the other draw a hidden parameter independently with equal probabilities
+\[
+ p_H=1/2-1/t,\qquad p_L=1/2-1/\sqrt t .
+\]
+Use identity with this probability and otherwise a uniform nonidentity
+cyclic shift for the truth and every draw, independently conditional on
+the parameter. Complete with $k-4g$ certain edges and a uniform
+permutation on the other $m-k-4g$ slots. All designs are full.
+
+Condition for analysis on the orientations, transcript and selection.
+Write $n/m=r+v+z$ for the fractions of selected certain edges, uncertain
+diagonals within the groups and all remaining selected edges. Set
+$x=\alpha-r$. For each uncertain set $i$ let $d_i=1/2-\E[p_i\mid
+\text{orientations, draws}]$ and $v_i$ its selected diagonal count
+divided by $m$. Put $D=\sum_i d_i v_i$ and $V=(4/m)\sum_i 1/d_i$.
+All remaining selected edges have probability at most $1/4$. Thus
+\[
+ \E s/m\le r+v/2-D+z/4,\qquad v^2\le VD
+\]
+by Cauchy--Schwarz using $v_i\le4/m$. On $V\le1$ and $n>0$,
+\[
+ \sqrt\alpha-\frac{r+v/2-D+z/4}{\sqrt{r+v+z}}
+ \gtrsim x+D+z .
+\]
+Indeed the difference of squares times $r+v+z$ is at least
+\[
+ rx+xv-v^2/4+2rD+z(\alpha-r/2-v/4-z/16).
+\]
+The last bracket is at least $1/8$ as $v\le1/4$. If $r\ge1/4$,
+$2rD-v^2/4\ge D/4$. Otherwise $x\ge1/4$, so
+$xv-v^2/4\ge3xv/4$ and $D\le v/2$. In both cases the bound is at least
+a constant times $(r+v+z)(x+D+z)$. Divide by $r+v+z$ and the sum of
+the roots. By~\eqref{eq:tangent}, the conditional excess is at least a constant
+times $x+D+z$ minus $O_c(m^{-1})$. This also holds at $n<m/100$ by
+the small-sample argument.
+
+It remains to control $V$. For a single group with orientation given,
+let $\Lambda$ be the likelihood ratio of its draws at $p_H$ against
+$p_L$. Then
+\[
+ 1/d_i\le\sqrt t(1+\Lambda),\qquad
+ \E_L\Lambda^2=
+ \left(1+\frac{(p_H-p_L)^2}{p_L(1-p_L)}\right)^t=O(1).
+\]
+Consequently $\E(1/d_i)=O(\sqrt t)$ under the mixture. Choose
+$\epsilon$ so $\E V\le1/2$. Independence across groups and $1/d_i\le t$ give
+$\E(V-\E V)^4\le C(g+g^2)t^4/m^4=O(m^{-1})$ for $t\le m^{1/3}$
+by expanding and dropping terms with singleton indices.
+Thus the bad event costs $O(m^{-1})$ by Markov's inequality even for
+selections using all groups jointly.
+
+Finally either set in each group could be the certain one when all its
+group's draws show identity on both sets. This event has probability
+at least $p_H^t/2\gtrsim2^{-t}$ and the two orientations remain equally
+likely given the entire transcript. The two possible certain sets there
+differ in eight edges, so the expected symmetric difference of the choice
+from the certain set is at least four on this event. Summing over groups
+gives $\E(x+v+z)\gtrsim2^{-t}/\sqrt t$. Since $D\ge v/t$, this proves
+the lower rate. The finitely many smaller $t$ follow by monotonicity of
+minimax error. For $t>m^{1/3}$ the term is absorbed by the remainder.
+Indeed a design with $k$ fixed links
+and a uniform permutation elsewhere has extra data with centered likelihood
+of squared norm $O_c(1/m)$ by Lemma~\ref{lem:hard}'s calculation with
+$\sum p_e^2=1$. Even given the design and the original lists, the
+posterior gain argument in Appendix~\ref{app:lower} bounds the possible
+improvement over clean error by $O_c(1/m)$.
+
+\paragraph{Why unanimity alone can lose a factor $\sqrt t$.}
+Keep $k$ certain links. Partition the remaining positions into independent
+groups of size four through seven, using identity with probability
+$p=(t-1)/(2t)$ and otherwise a uniform nonidentity cyclic shift. Every
+residual edge probability is at most $p$ for $t\ge4$. For the rule taking
+all unanimous edges,
+$\E[u\mid\text{draws}]\le pv$ and
+$(1-\alpha)p^t\le\E v\le(1-\alpha)p^{t-1}$. Hence
+$\E v\asymp2^{-t}$, and bounded independent groups give
+$\E v^2=O(4^{-t}+1/m)$. Since $s\ge k$, Appendix~\ref{app:margin}
+and conditional convexity give normal risk at least
+$\Phi(-c(\alpha+pv)/\sqrt{\alpha+v})$ in expectation, up to $O_c(1/m)$.
+This expression exceeds clean normal risk by at least
+$c\phi(c\sqrt\alpha)v/(2t\sqrt\alpha)-C_c v^2$ by Taylor's theorem.
+This gives the claimed loss for sufficiently large $t$.

@@ -1,0 +1,47 @@
+\psection{How far are the simulations from the limit?}\label{sec:measure}
+
+We fixed both operating points after exploratory Gaussian calculations and
+froze the finite experiment before generating its trials. With $k=1$ we use
+Global shifts $(u,v,u+v,u+2v)$ and Split shifts $(u,u,v,v)$, for uniform
+independent $u,v$ modulo $m$. We integrate every possible shift pair for both
+signs. Each of 458,752 independent synthetic trials supplies both designs
+and two controls. The outcome is the best achievable expected risk for the
+specified experiment. No prediction rule was tuned.
+
+\begin{center}
+\small\sffamily
+\textcolor{sea}{$\bullet$ Global}\qquad
+\textcolor{rust}{$\blacksquare$ Split}\qquad
+$10^3 V_m$ against rows per block\par
+\smallskip
+\input{chart}
+\end{center}
+\captext{\textbf{Figure 1.} Negative values mean strict feasibility. The intervals
+account for Monte Carlo error simultaneously across 32 panels. Points to the
+right of each dashed line come from the analytic limit, with no fitted
+extrapolation. The two vertical scales differ.}
+
+\topic{The finite reversal criterion failed at all four sizes.}
+Both designs passed the Broad target at every size. At Selective, both point
+estimates were positive at all four sizes. Seven of eight intervals contained
+zero. Only Split at $m=509$ was resolved as infeasible. The fully linked control
+passed all eight settings, and the control given no task observations failed all
+eight. Withholding all task observations is stronger than simply removing
+identifiers. Even anonymous lists retain information in their totals.
+
+\topic{The anchor posterior is still far from the endpoints.}
+A secondary analysis reconstructed the original anchor streams and checked
+their stored diagnostics trial by trial. Here $C_i$ equals the sum of squared
+posterior shift probabilities. At $m=2{,}039$ in Selective, $50.39\%$ of Global
+blocks and $62.07\%$ of Split blocks had $0.1\le C_i\le0.9$. Their average
+$h(C_i)$ was $0.1332$ and $0.1417$ respectively on a scale from zero to $0.25$.
+This is consistent with slow convergence to the erasure limit. It does not
+explain every regression outcome or give a lower bound for this specific task.
+
+\topic{Interpretation.}
+The study distinguishes a genuine limiting possibility from its finite
+usefulness. In this range, acting as though a whole block were known or
+uninformative can be premature. Theorem~\ref{th:main} controls the worst case
+over tasks, with conservative constants. It does not certify a particular
+strategy at these sample sizes. Appendix~\ref{app:numeric} gives the numerical
+method, controls and reproducibility details.

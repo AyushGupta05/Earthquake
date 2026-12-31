@@ -1,0 +1,175 @@
+\section{The directional comparison}\label{app:geometry}
+\subsection{Shuffle upper bound}
+Use any joint coupling of the anchor with the requested count vector.
+Condition on that draw and the actual matching tuple. Select a candidate
+matching in each block using the anchor and counts only, breaking ties in
+fixed order. Use independent shuffles by block. In one block let $x$ be the
+actual number of wrong selected pairs and $y$ the number of actual links
+between unused slots.
+
+For comparison only, delete links incident to wrong prefix left positions
+within each realization of the shuffles. Compare the two averaged densities. Relative to product marginals write each
+active edge density as $K=dB/dQ$. Expand $K=1+(K-1)$ on selected left
+positions, leaving all other factors intact. Group by subsets $I$ of
+selected left positions carrying centered factors. A missing edge gives
+zero for terms requiring it. Distinct subsets are orthogonal, even across
+shuffles. Integrate first over a left variable appearing just once, using
+$\E[K-1\mid Y]=0$. At size $j$, disjointness gives norm at most
+$r^{j/2}(1+r)^{m/2}$. A term in the difference vanishes unless its subset
+hits a wrong position, of probability at most $jx/k$. Taking the triangle
+inequality before squaring bounds the squared $L^2$ norm by
+\[
+ e^L(x/k)^2\sum_{j=1}^k\binom{k}{j}j^2r^j
+ \le e^{2L}(1+L)r x^2/k.
+\]
+This follows by summing the first two factorial moments. Repeat on the
+prefix right positions to delete remaining bad incident links, then on
+the left to restore missing diagonals. At each deletion or restoration
+the term either agrees or is present on only one side. The three changes
+cost at most $\tfrac32 e^L\sqrt{1+L}\sqrt r\,x/\sqrt k$ in TV.
+
+The remaining $y$ links are uniformly placed in the unused square,
+independently of the now complete prefix. Expand all centered factors
+there. A cross term between two shuffles integrates to zero unless both
+endpoint sets coincide. A size-$j$ subset has independent uniform left and
+right sets and norm at most $r^{j/2}$. Thus the squared norm of the density
+minus one is at most
+\[
+ \sum_{j=1}^y r^j\left(\binom{y}{j}/\binom{h}{j}\right)^2
+ \le (y/h)^2 r e^L,
+\]
+using $(j-1)!\le m^{j-1}$. All steps with an empty set cost zero.
+Sum the TV bounds for conditional block products and average. Expected $x,y$
+given the choices are $x_J,y_J$. Taking the infimum proves the upper bound.
+
+\subsection{A binary directional witness}
+For the converse apply Lemma~\ref{lem:lift} to the tuple below. Repair the
+output count marginal at most doubling the error, with no repair needed
+for a fixed quota. The resulting position choices see the anchor only.
+Use fair signs $X,Y$ under the product measure with
+$K=1+\eta XY$, $\eta=\min(\sqrt L,.1)/\sqrt m$.
+For prefix length $k$ use the statistic
+\[
+ U=\im\prod_{j\le k}(1+\ii X_jY_j/\sqrt k),\qquad
+ f(k)=\im(1+\ii\eta/\sqrt k)^k,
+\]
+both zero when $k=0$. Given the routed matching, nonzero expectations in
+the expansion require that a subset of prefix indices map onto itself.
+These are exactly unions of cycles inside the prefix. With $v=\eta/\sqrt k$
+the complex expectation is
+\[
+ (1+\ii v)^{k-x}\prod_{c}(1+(\ii v)^{|c|}),
+\]
+where $c$ ranges over nontrivial cycles. Their contribution relative to
+the product without them is bounded in absolute difference by
+$e^{kv^2/2}(e^{xv^2/2}-1)\le .51xv^2$. Each missing fixed point costs
+at least $v\cos(.1)$ in the imaginary part of the first power, by taking
+the real part of the preceding power. Thus $f(k)-\E U\ge .9xv$.
+For the unused lists take
+\[
+ V=\left[\im\prod_{j>k}(1+\ii X_j/\sqrt h)\right]
+   \left[\im\prod_{l>k}(1+\ii Y_l/\sqrt h)\right].
+\]
+Only matching odd subsets survive and signs multiply to $+1$, giving
+$\E V=\sum_{j\ {\rm odd}}\binom yj(\eta/h)^j\ge\eta y/h$.
+Take $V=0$ at $h=0$. Hence $f(k)-U+V$ has mean zero in the target and
+mean at least $.9\eta(x/\sqrt k+y/h)$ in the routed law. It is bounded in
+absolute value by $1+e^{1/2}+e$. For every count and permutation, the
+preimage of the prefix is a candidate matching. Sum over blocks, take
+expectations and use the TV test inequality $|\Delta\E T|\le2\|T\|_\infty
+\TV$. Since $\eta\asymp\sqrt r$, this proves Theorem~\ref{th:dir}.
+The finite family uses at most $8bm^2$ names per side by the stated
+bound in Lemma~\ref{lem:lift}.
+
+\subsection{Counts, and a continuity bound}
+For $n$ ideal source pairs and quota $k$ the minimum in $G$ equals
+\[
+ c_m(n,k)=\begin{cases}
+ (k-n)/\sqrt k&n<k,\\
+ 0&n=k,\\
+ (n-k)/\max(m-k,\sqrt k)&n>k.
+ \end{cases}
+\]
+For a deficit pad independent slots. For a surplus, $x+y\ge n-k$.
+Leave the surplus in the unused square if $h\ge\sqrt k$.
+Otherwise exchange the $n-k\le h\le k$ extra right endpoints with distinct
+prefix rights, attaining $x=n-k,y=0$. Use the three shuffles. This cost
+lies between $(\sqrt k-\sqrt n)_+$ and $3|\sqrt k-\sqrt n|$, since on a
+surplus $\sqrt n+\sqrt k\le2\sqrt k+\sqrt h$. For count laws the two
+directional minima of the summed positive parts add to the $\ell_1$
+transport cost of the root counts: the signed mean difference is fixed.
+Thus the two-way oracle error between ideal count laws is comparable to
+$\sqrt r$ times that transport. The two directional optima of $c_m$ itself
+may require different couplings.
+
+For general $P$,
+\begin{equation}\label{eq:lipschitz}
+ |G(P,k)-G(P,n)|\le6|\sqrt k-\sqrt n|.
+\end{equation}
+Starting at an optimal size-$n$ prefix, to increase to $k$ pad by
+independent uniform selections from the unused rows and columns.
+Misses rise by at most $k-n$ and expected residual mass is multiplied
+by $((m-k)/(m-n))^2$. To decrease, delete $d=n-k$ prefix rows and
+$d$ prefix columns independently and uniformly, keep surviving pairs
+and complete to size $k$. Writing $a=m-n$, the expected misses are at
+most $k-(k/n)^2(n-x_n)$ and the expected residual mass at most
+$y_n+2da/n+d^2/n$ by the row and column bounds. After division the
+two prices rise by at most $\sqrt k\,d/n$ and $2d/n$ respectively,
+whose sum is at most $6(\sqrt n-\sqrt k)$. Averaging proves existence
+of appropriate deterministic choices, also at the endpoints.
+
+\subsection{Exact minimization is hard but the rate is efficient}
+\begin{proposition}\label{prop:algorithm}
+Exact minimization of $G$ is NP-hard for partial matchings, even when
+a polynomial list of equally likely matching outcomes is supplied.
+A cardinality assignment and at most one cut suffice for a deterministic
+factor-seven approximation in real arithmetic.
+\end{proposition}
+\begin{proof}
+Take a balanced biclique instance \cite{biclique} on two sets of $n$
+vertices with requested side size $h$. Add $n$ dummy vertices on each
+side. Put $m=2n,k=m-h$, $p_e=0$ on original graph edges and $1/m$
+elsewhere, including dummy edges. This posterior is realized by a uniform
+cyclic shift followed by deletion of graph edges. Always
+$G\ge\sqrt k(1-1/m)$. Equality requires an all-zero unused square, hence an
+original $h$-biclique. Conversely leave such a square unused, pair remaining
+original vertices to distinct dummies, and pair any leftover dummies.
+This gives equality. One can test the returned matching by rational
+comparisons alone. No approximation hardness follows.
+
+For the algorithm take $J_0$ minimizing $x$ alone, by adding $h$ dummies
+per side with free original-to-dummy assignments and no dummy-to-dummy
+assignments. Write $J_*$ for the optimum of $G$. Then $x_0\le x_*$.
+If $h\ge\sqrt k/3$ use $J_0$, since $y_0\le y_*+2x_*$.
+At $h=0$ or $k=0$ assignment alone is exact.
+
+Otherwise $k\ge10$. On the unused square of $J_0$ minimize
+\[
+ \frac{3(|A|+|B|)}{2\sqrt k}
+   +\frac1h\sum_{(i,j)\in U(J_0),\,i\notin A,\,j\notin B} p_{ij}
+\]
+over purchased rows $A$ and columns $B$. Connect the source to rows
+and columns to sink with the vertex price and rows to columns with
+edge prices $p_{ij}/h$. A cut buys sink-side rows and source-side
+columns. This is also the reduction used for $C$, with its own prices.
+One feasible purchase consists of all unused endpoints used by $J_*$.
+On each side their number equals the number of $J_0$ endpoints dropped
+by $J_*$. The dropped rows have at least their number minus $x_0$ in
+mass on pilot edges, but all $J_*$-unused rows have total mass at most
+$x_*+y_*$. The column argument is identical. Thus the number bought on
+each side is at most $x_0+x_*+y_*$. The remaining mass is at most $y_*$.
+
+Put $a=|A|,b'=|B|$. Insert the purchased rows by evicting the $a$ prefix
+rows with least mass into the old unused columns outside $B$, adding at
+most $ah/k$ there. Next insert the purchased columns by evicting the
+$b'$ prefix columns of least mass into the updated unused rows among the
+other $k-a$ slots, adding at most $b'h/(k-a)$. Since $3h<\sqrt k$,
+$1/(k-h)\le1/(2\sqrt k)$ and there are enough distinct slots. At most
+$a+b'$ new misses occur, so the cut price pays for both changes. The
+resulting cost is at most
+\[
+ \frac{x_0+3(x_0+x_*+y_*)}{\sqrt k}+\frac{y_*}{h}
+ \le 7x_*/\sqrt k+2y_*/h.
+\]
+This proves the claim.
+\end{proof}

@@ -1,0 +1,61 @@
+\psection{Equal local link probabilities, opposite regression decisions}\label{sec:example}
+
+Fix $k\ge1$, take $b=4k$ and use distinct evaluation points in a prime field of
+size $m>b$. Set $\eta_i=\sqrt{\log(m)/m}$. In \textbf{Global}, shifts are evaluations
+of a uniformly chosen polynomial of degree below $2k$. In \textbf{Split}, use two
+independent polynomials of degree below $k$, one per half. Both laws have
+$m^{2k}$ equiprobable outcomes and identical joint prior probabilities for any $k$
+specified row assignments. This follows from interpolation on distinct blocks.
+Within a block the first assignment fixes its entire shift.
+
+For a polynomial of dimension $r$ on $2r$ blocks a subset of size $j$ pays
+$\min(j,r)\log m$ in \eqref{eq:selector}. Its mean evidence is
+$(j/2)\log m+o(1)$. Every proper nonempty subset loses with probability tending
+to one. The full set ties the empty set in leading order and wins with limiting
+probability $1/2$. By Theorem~\ref{th:crit}, the usable fraction $f$ therefore has
+the following observable limits.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& $f=0$ & $f=1/2$ & $f=1$ & $\E f$\\
+\midrule
+Global & $1/2$ & $0$ & $1/2$ & $1/2$\\
+Split & $1/4$ & $1/2$ & $1/4$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A regression task.}
+Training samples are from an observable stratum occurring with deployment
+probability $D$. Within it, $X$ is a fair sign. For a common unknown sign
+$\theta$, set $\eps=0.5/\sqrt{bm}$ and
+\[
+ \PP(H=1\mid X)=\tfrac12[1+\eps(\theta X-a)] .
+\]
+Conditional on $H$, $Y$ is uniform on $[0,0.1]$ or $[0.9,1]$ for $H=0,1$.
+Outside the stratum $X=0$ and the high rate makes $\PP(H=1)=p=0.01$.
+Each deployment draw is fresh given the parameter. Within-band noise is
+independent given the category. Training and deployment agree within the
+sampled stratum.
+
+Let $R,T$ denote expected overall and high-category MAE, averaging training
+randomness and deployment. The reference uses the median within each stratum
+after pooling $X$, with risks $R_0,T_0$. Require $R\le R_0$ and $T\le0.95T_0$
+for \emph{each} sign. Let $V_m$ minimize the worst, over both signs, of
+\[
+ \max\left\{(R-R_0)/(D\eps),\ T-0.95T_0\right\}.
+\]
+The normalization preserves feasibility. It exposes how small a raw overall
+margin can be in this construction.
+
+\begin{theorem}[Strict reversal]\label{th:flip}
+For all sufficiently large primes, Global alone is feasible at Selective
+$(D,a)=(0.018,0.70)$ and Split alone at Broad $(0.0025,0.24)$.
+\end{theorem}
+The limits of $V_m$ are $(-0.000661,+0.001122)$ and
+$(+0.003143,-0.002669)$ respectively, rounded to six decimals in Global, Split
+order. In the limit Split has better sign accuracy in \emph{both} settings.
+Global offers more high-confidence opportunities for selective intervention.
+Appendix~\ref{app:task} proves the reduction, including why a vanishing TV error
+suffices despite division by $\eps$. The example deliberately uses a conditional
+median near a tie and a gap in the response support.

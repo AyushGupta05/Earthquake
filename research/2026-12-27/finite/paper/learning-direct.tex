@@ -1,0 +1,129 @@
+\section{A decision using all candidate links}\label{app:direct}
+\subsection{Uniform normal approximation}
+Let $A$ be a nonnegative matrix chosen from the draws alone, with row
+and column sums at most one and containing unit entries on $k$ fixed
+certain links. Use the prediction
+$\operatorname{sign}(X^\top A Y+U)$ with $U$ independent uniform on
+$[-1,1]$. For integer scores this breaks ties fairly. Conditional on draws
+and truth, let $v$ be $\|A\|_F^2/m-\alpha$ and $u=\langle A,M\rangle/m-\alpha$,
+identifying a matching with its zero-one matrix. We claim uniform error
+\begin{equation}\label{eq:normal}
+ f(v,u)+O_c(m^{-1}),\qquad
+ f(v,u)=\Phi\left(-c\frac{\alpha+u}{\sqrt{\alpha+v}}\right).
+\end{equation}
+The weaker remainder $O_c(m^{-1/2})$ follows already by Berry--Esseen.
+Here we justify the improvement, since the gap can be very small.
+
+Given the fair left signs, the right signs are independent. The score
+before adding $U$ is a sum of $b_j Y_j$ with $b=A^\top X$, $|b_j|\le1$,
+and at least $k$ unit absolute coefficients. Write $H,V$ for the conditional
+mean and variance, and $D_0$ for the diagonal matrix of right conditional
+variances, all between $1-\eta^2$ and one. Then
+\[
+ \theta H/\sqrt m=c X^\top A M^\top X/m,\qquad
+ V/m=X^\top A D_0 A^\top X/m\ge\alpha(1-\eta^2)\ge1/4
+\]
+for $m\ge2$. Each quadratic form matrix has squared Frobenius norm at most
+$m$, since all factors have operator norm at most one. For a matrix $B$,
+$\operatorname{Var}(X^\top B X)\le2\|B\|_F^2$ by collecting unordered
+pairs of indices. Thus both normalized quantities have variance $O(1/m)$.
+Their expectations are $c(\alpha+u)$ and $\alpha+v+O(1/m)$ by taking
+traces. A second-order Taylor bound for $(h,v')\mapsto\Phi(-h/\sqrt{v'})$
+on $|h|\le1,v'\ge1/4$ now suffices once we approximate the conditional
+distribution about $H,V$.
+
+Let $\psi(s)$ denote the characteristic function after subtracting $H$
+and before adding $U$. By Fourier inversion the uniform CDF error from
+$N(H,V)$ after the addition is at most
+\[
+ \frac1\pi\int_0^\infty
+ |\psi(s)\sin(s)/s-\exp(-Vs^2/2)|\,\frac{ds}{s}.
+\]
+For example this follows by applying the sine integral formula to both
+continuous distributions with a finite cutoff, then taking the limit.
+Near zero, on a fixed interval $[0,s_0]$,
+$\log\psi(s)=-Vs^2/2+O(m\eta s^3+ms^4)$ with the logarithm continued
+from zero. Each summand has third central moment
+$-2b_j^3(\E Y_j)(1-(\E Y_j)^2)$ conditionally and bounded fourth moment.
+For all $s$, unit coefficients give
+$|\psi(s)|\le\exp(-C m\sin^2s)$ for an absolute $C>0$ by taking squared
+moduli. Interpolating the logarithms of the two characteristic functions
+before adding $U$, the initial part of the integral is bounded by
+\[
+ O\left(\int_0^{s_0}e^{-C'ms^2}
+ (m\eta s^3+ms^4+s^2)\frac{ds}{s}\right)=O_c(m^{-1}).
+\]
+The remaining Gaussian tail and the portion through $\pi/2$ are exponentially
+small. Each subsequent period centered at $j\pi$ contributes at most
+$C''j^{-2}\int_0^{\pi/2}x\exp(-C'''mx^2)\,dx=O(1/(mj^2))$,
+using the zero of the uniform noise factor. Summing proves~\eqref{eq:normal}.
+The clean majority has error $f(0,0)+O_c(m^{-1})$ by the same argument.
+
+\subsection{Designing the weights}
+For $C_0=c\phi(c\sqrt\alpha)/(2\sqrt\alpha)$, we claim
+\begin{equation}\label{eq:credit}
+ f(v,u)-f(0,0)\le C_0(v-a u),\qquad a=3/2.
+\end{equation}
+This is a signed bound even when extra links help. Indeed $0\le v\le1-\alpha$
+and $0\le u\le\sqrt{(1-\alpha)v}$ by Cauchy--Schwarz on the remaining
+true edges. Since $f$ is convex in $u$, check both endpoints. At zero
+the derivative in $v$ decreases since $z^{-3/2}\phi(c\alpha/\sqrt z)$
+decreases for $z\ge\alpha$. At the other endpoint write
+$v=(1-\alpha)y^2$, $u=(1-\alpha)y$ for $y\in(0,1]$, omitting the trivial
+zero cases. The signal $z=(\alpha+u)/\sqrt{\alpha+v}$ lies in
+$[\sqrt\alpha,1]$ and $z-\sqrt\alpha\ge u(1-y/2)/\sqrt{\alpha+v}$
+by concavity of the root. Therefore
+\[
+ \frac{f(0,0)+C_0 v-f(v,u)}{C_0 u}
+ \ge y+\frac{c\phi(c)(1-y/2)}{C_0\sqrt{\alpha+v}}
+ \ge y+\frac{e^{-1/4}(2-y)}{\sqrt{1+y^2}}\ge3/2 .
+\]
+The last inequality follows by squaring and $e^{-1/2}>3/5$. Indeed
+$\tfrac35(2-y)^2-(\tfrac32-y)^2(1+y^2)$ has positive degree-four
+Bernstein coefficients $(3/20,3/10,1/120,1/40,1/10)$ on $[0,1]$.
+
+Set $C_j=\binom tj$. The weights in Section~\ref{sec:weight} obey
+$w_{t-1}=1/t$ and $w_j\le1/t$ at $1\le j<t$ by induction, hence
+$w_j\le j/t$. The weight matrix is dominated by the empirical edge
+frequencies and meets all conditions of~\eqref{eq:normal}.
+For a single edge of probability $p$, $Z\sim\mathrm{Bin}(t,p)$.
+Multiplying the squared weight term by $p+(1-p)$ gives
+\[
+ \E_p[w_Z^2-a p w_Z]=t w_1^2p(1-p)^t+(1-a)p^{t+1}
+ +\sum_{j=1}^{t-1} C_jw_j(1+w_j-a)p^{j+1}(1-p)^{t-j}.
+\]
+All but the first term are nonpositive at $t\ge2$. Independence of
+truth from the draws and $\sum p_e\le m$ give $\E(v-au)\le t w_1^2$.
+For $1\le i<t$, $w_{t-i}\le(i^2/t)w_{t-i+1}^2$, since
+$i(t+1-i)\ge t$. Iterating for $t\ge4$,
+\[
+ t w_1^2\le t^3
+ \left(\frac{\exp(2\sum_{i\ge1}2^{-i}\log i)}{t}\right)^{2^t}
+ \le t^3(3/t)^{2^t}\le(4/t)^{2^t}.
+\]
+Use Jensen on indices $i\ge2$, of mass $1/2$ and conditional mean three,
+then $3\log t\le2^t\log(4/3)$ at $t\ge4$. At $t=2,3$ the final bound follows directly from $w_1\le1/t$. This proves the upper bound.
+For a finite implementation choose an integer $H\ge m$. Set
+$W_0=0,W_t=H$ and $W_j=\lfloor (t-j)W_{j+1}^2/((j+1)H)\rfloor$
+backwards. The weights $b_j=W_j/H$ obey $0\le b_j\le w_j$. Each
+coefficient bracket $w_j(1+w_j-a)$ above becomes
+$b_j(1+b_j-a)+\delta_j$, with
+$\delta_j=(C_{j+1}/C_j)b_{j+1}^2-b_j\in[0,1/H)$. This adds at most
+$p/H$ per edge and $C_0/H$ to the sign bound. For the squared theorem
+use $a=2$, adding at most $1/H$ to normalized excess. The code takes
+$H=384tm^3$, retaining the exact weights at four draws. It compares
+a uniform integer on $[0,2H-1]$ to $H$ plus the integer-weighted
+score, implementing the continuous perturbation's decision probability
+exactly under uniform random bits. Treating all small weights as zero
+without a rounding allowance need not preserve the squared bound.
+
+\paragraph{Why estimated probabilities behave differently.}
+Using raw frequencies $w_j=j/t$ instead gives
+$\E_p[w_Z^2-a p w_Z]\le p/t$. For a matching with $k$ certain links and
+a uniform permutation on the other $d=m-k$ slots, each residual empirical
+row sums to one on at most $t$ positions. Thus $v\ge d/(mt)$ and
+$\E u=1/m$ for $d>0$. The derivative in $v$ of $f(v,0)$ is bounded
+below by a positive constant depending on $c$ and $|f_u|$ is bounded.
+Hence this rule has worst excess between $c_1/t-O_c(m^{-1})$ and
+$c_2/t+O_c(m^{-1})$ for positive constants $c_1,c_2$. This comparison
+uses exactly the same binary observations as the proposed vote.

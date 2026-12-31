@@ -1,0 +1,801 @@
+\subsection{If a retained pair may be missing only once}
+\label{app:onemiss}
+What if a provider is willing to keep only pairs that recur
+in \emph{all but at most one} of the draws? Under this restriction
+the simple rule from Appendix~\ref{app:fewvote} is rate optimal
+even compared with arbitrary annotations. In particular, the
+restriction itself has a cost.
+
+\begin{theorem}[Agreement constraint]\label{th:onemiss}
+Allow any number of pairs with at least $t-1$ hits among the
+$t$ draws, with one binary flag per retained pair. Let $E_t$
+denote the minimax signed excess over $R_m^0$. For either design
+class and $t\ge5$, there exist positive constants depending only
+on $c$ such that
+\[
+ a_c\,t^{-t}-C_c/m\ \le E_t\le b_c\,t^{-t}+C_c/m.
+\]
+The lower bound still holds if the classifier sees all draws $S$,
+all selector coins and the original endpoint indices of every
+retained pair aligned to the output. These disclosures allow any
+annotations based only on $S$ and those coins. Both unused lists still have
+independent private orders. For fixed
+$0<\gamma<1$ let $r$ solve $r\log r=\gamma\log m$.
+The minimum sufficient number $T_{\rm agree}$ of draws for tolerance
+$m^{-\gamma}$ satisfies, eventually,
+\[
+ \left\lceil r-\frac{A_c}{\log r}\right\rceil
+ \le T_{\rm agree}\le
+ \left\lceil r+\frac{A_c}{\log r}\right\rceil .
+\]
+In particular $T_{\rm agree}\sim\gamma\log m/\log\log m$.
+\end{theorem}
+
+\begin{proof}
+We prove both bounds for the observation and loss specified above.
+
+\paragraph{Sharper risk accounting for the same fixed weight.}
+Keep all eligible pairs, with weight $1/t$ on those missing once.
+Use the notation of \eqref{eq:normal}, now with $\alpha=k/m$.
+Split $u=s+b$ into correct extra unit weight and correct secondary
+weight, both divided by $m$. We have $s\le v$, $b\le1/t$.
+For some $K_c>0$,
+\[
+ f(v,s+b)-f(0,0)
+ \le C_0\{v-\tfrac54s-(2-K_c/t)b\}.
+\]
+Indeed $f(v,0)\le f(0,0)+C_0 v-d_cv^2$ for some $d_c>0$ by
+differentiating twice on $0\le v\le1-\alpha$, $1/2\le\alpha\le2/3$.
+Use one sixth of this bound by monotonicity and five sixths of
+\eqref{eq:credit} at $(v,s)$. This retains the negative square
+$-d_c v^2/6$. Next $f_u(0,0)=-2C_0$, so the change from adding
+$b$ is at most $-2C_0b+C_c(2v+b)b$ by bounded derivatives.
+Absorb the cross term into the square and use $b^2\le b/t$.
+
+In units $C_0/m$, an extra edge of probability $p$ now contributes
+at most $p^{t-1} h_t(p)$ with
+\[
+ h_t(p)=(1-p)/t-p+3p^2/4+(K_c/t)p(1-p).
+\]
+For large $t$, $h_t(p)\le1/t-p/8$, so positivity requires
+$p<8/t$. There $h_t(p)\le1/t-A_t p$ with $A_t=1-(6+K_c)/t$.
+Maximizing that envelope gives
+\[
+ \sup_p p^{t-2} h_t(p)
+ \le\frac1{t(t-1)}
+ \left(\frac{t-2}{t(t-1)A_t}\right)^{t-2}
+ =O_c(t^{-t}).
+\]
+Sum using $\sum p_e\le m$. Adjust the constant at bounded $t$.
+
+\paragraph{How much can a second observation improve a clean vote?}
+We need the leading coefficient in the gain estimate of
+Appendix~\ref{app:lower}. Let $g_+,g_-$ be densities of additional
+data independent of the $k$ clean pairs given the sign. Put
+$\mathcal D^2=1-\int\sqrt{g_+g_-}$ and let $z$ be the posterior
+sign mean in their balanced mixture. For the clean sum $T$ write
+$\lambda=\operatorname{atanh}\eta$. The gain is
+$\frac12\E(|z|-|\tanh(\lambda T)|)_+$ with the two balanced
+mixtures sampled independently. The probability of $T=j$ in
+that formula is
+$(1-\eta^2)^{k/2}p_0(j)\cosh(\lambda j)$ with $p_0$ the fair
+binomial sum mass. For $y\ge0$, $0\le u\le1$ the function
+$[u\cosh y-\sinh y]_+$ is decreasing until zero, with integral
+$1-\sqrt{1-u^2}$. Its sum on $y=\lambda|j|$ on either parity
+lattice is at most $2u+(1-\sqrt{1-u^2})/\lambda$ by bounding
+the innermost term on each side separately. Use
+\[
+ (1-\eta^2)^{k/2}\max p_0
+ =\frac{2\phi(c\sqrt\alpha)}{\sqrt{\alpha m}}(1+O_c(1/m)),
+ \qquad \E[1-\sqrt{1-z^2}]=\mathcal D^2 .
+\]
+Stirling gives the first identity and the second follows by
+substitution. With $\E|z|\le\sqrt2\mathcal D$ the gain is at most
+\[
+ (2C_0/c^2)(1+O_c(1/m))\mathcal D^2+O_c(\mathcal D/\sqrt m).
+ \tag{H2}\label{eq:hgain}
+\]
+
+\paragraph{A design with many possible repeated matches.}
+Take $t$ sufficiently large and $t\le m^{1/5}$. Choose a large
+fixed integer $K$ depending only on $c$. Put
+\[
+ D=t+K,\quad q=1/D,\quad l=\left\lfloor\frac{m-k}{D+1}\right\rfloor,
+ \qquad v=l/m .
+\]
+Partition each list independently and uniformly into a clean set
+of size $k$, $D$ labeled groups of size $l$ and a residual set
+of size $h=m-k-Dl\ge l$. Fix independent uniform bijections for
+the clean sets and for each of the $D^2$ possible ordered connections
+from a left group to a right group. All of this defines the random
+design. In each assignment, including truth, independently draw
+a uniform permutation of the $D$ groups and use the corresponding
+fixed bijections, keeping the clean ones. Draw a fresh uniform
+bijection on the residual sets. The resulting matchings are full.
+
+A left group is of type A if all its sampled destinations agree,
+and B if exactly $t-1$ agree. Their probabilities for a single
+group are $Dq^t$ and $Dt(1-q)q^{t-1}$ respectively.
+No other left group has eligible edges. The chance of any eligible
+residual edge is at most $t h^{3-t}=O(1/m)$ by a union bound.
+For two distinct left groups to be of either type, specify their
+two destinations and one exception index each. At the other
+$t-2$ draws the two destinations must be distinct, so the chance
+of at least two such groups is at most
+\[
+ D^4t^2[D(D-1)]^{-(t-2)}=o(t^{-t}).
+\]
+These bounds are uniform in the indicated range as $t$ grows, with
+$K$ fixed. We may pay the probability of either exceptional event.
+
+\paragraph{One group of type A.}
+Give the classifier the sampled group permutations, the selectors'
+inputs and coins, and the partitions outside the union of the clean
+set with this group on the left and its destination on the right.
+Give it all $k+l$ repeated pairs on that union with indices, and
+independently shuffled lists of the remaining values. Whenever
+all eligible pairs lie in this union, these observations suffice to
+simulate the original release. Use the required portion of the
+labeled pairs, independently insert unused endpoints at uniform
+positions among the shuffled lists, and shuffle the prefix with
+its annotations.
+
+Conditional on the design information just disclosed and the
+sampled assignments, the $l$ group rows are still a uniform subset
+of the $k+l$ common pairs. Indeed those columns are never visited by
+another group in any sample. Every partition of the common pairs
+into the two sizes has the same probability from the uniform
+partitions and the two uniform bijections. The other revealed
+information, including which groups have repeated destinations,
+has the same likelihood for each partition. Selection depends only
+on what was already disclosed and independent coins.
+
+With probability $q$ truth keeps the entire common part.
+Otherwise the $l$ rows link outside it and the corresponding
+columns receive links from outside. In either case the residual
+after the hidden suffix shuffles, conditional on the clean subset,
+has squared mean matching norm at most three. Each cross
+rectangle and the remaining square contribute at most one as
+in Lemma~\ref{lem:hard}. Replacing those links by independent
+endpoints costs $O_c(m^{-1/2})$ in TV before mixing back over
+the hidden subset. In the resulting experiment prefix majority
+on all $k+l$ pairs is optimal under fair sign priors.
+Its mean overlap is $k+ql$. Using the normal comparison and
+the tangent at $\sqrt\alpha$ gives excess at least
+\[
+ c\phi(c\sqrt\alpha)
+ \left(\sqrt\alpha-\frac{\alpha+qv}{\sqrt{\alpha+v}}\right)
+ -O_c(m^{-1/2})
+ \ge C_0 v(1-O_c(1/t)).
+\]
+Here $v\asymp1/t$ for $t\ge K$ sufficiently large and
+$m^{-1/2}\le t^{-5/2}$. The conditional error is averaged over
+the hidden subset. The classifier never receives its identity.
+
+\paragraph{One group of type B.}
+Give the design, the $k$ clean pairs, and the $l$ pairs in the
+repeated connection, with indices. Independently shuffle the
+remaining lists. As before this suffices. The classifier is not told where this group goes in truth.
+Conditional on the design and history, truth uses the repeated connection with
+probability $q$. Otherwise all its endpoints link outside.
+After deleting the clean pairs, compare the actual additional
+experiment with one retaining the $l$ pairs with probability
+$q$, filling all other endpoints independently. As in the
+preceding paragraph, conditional on either event the likelihood
+of the removed residual differs from one by $O_c(1/\sqrt m)$
+in null $L^2$. Its Hellinger distance to independent signs is
+thus $O_c(1/\sqrt m)$. Multiplying by the common law on the
+kept pairs and mixing do not increase this bound. This follows
+also by keeping the event label before marginalizing. By the
+triangle inequality, $\mathcal D$ for the actual additional data
+is at most that of the comparison plus $O_c(1/\sqrt m)$.
+
+For comparison densities $g_\theta=1-q+q L_\theta$ against
+independent signs, $L_\theta$ is the product likelihood on the
+$l$ pairs. Put $G=(g_++g_-)/2$, $Z=(g_+-g_-)/2$. Then
+\[
+ \mathcal D_{\rm cmp}^2
+ =\E_0\frac{Z^2}{G+\sqrt{g_+g_-}}
+ \le \frac{q^2}{2(1-q)}
+ \frac{(1+\eta^2)^l-(1-\eta^2)^l}{2}
+ \le \tfrac12 c^2q^2v(1+O_c(1/t)).
+\]
+The middle expression uses independence to evaluate the squared
+odd likelihood. Apply \eqref{eq:hgain} with
+$2ab\le a^2/t+t b^2$ to include the Hellinger comparison cost
+and the linear remainder. The gain on this branch is at most
+\[
+ C_0 q^2v(1+O_c(1/t))+O_c(t/m).
+\]
+
+\paragraph{Combining the branches.}
+With neither type, give the design and all clean pairs.
+The remaining two arrays can be independently shuffled since
+no other pair is eligible. Their squared mean matching norm
+is one. The gain is $O_c(1/m)$ by Appendix~\ref{app:lower}.
+The probability of just one A and no exception equals
+$D^2q^t$ up to $o(t^{-t})+O(1/m)$ by counting A groups.
+Indeed even multiplying the simultaneous-group bound by $D$
+leaves $o(t^{-t})$, and $Dt h^{3-t}=O(1/m)$ in our range.
+The probability of just one B is at most $D^2 t(1-q)q^{t-1}$,
+whose product with $t$ stays bounded. Thus total excess is at least
+\[
+ C_0 vD^2 q^t
+ \{1-tq-O_c(1/t)\}-o(t^{-t})-O_c(1/m).
+\]
+The constants inside the braces are independent of $K$ once
+$t\ge K$, since $t\le D\le2t$. Choose $K$ sufficiently large
+so $1-tq=K/(t+K)$ dominates the remainder. Now
+$vD^2\asymp t$ and $q^t\ge e^{-K}t^{-t}$.
+The lower bound follows.
+
+At $t>m^{1/5}$ the positive lower term is absorbed by $1/m$
+using the known-law bound. At bounded $t$ use the lower bound
+for direct access at a sufficiently large fixed draw count.
+Finally $(r+a)\log(r+a)=r\log r+a(1+\log r)+O(a^2/r)$ for
+bounded $a$. Substitute $a=\pm A_c/\log r$ into the bounds
+and use $1/m=o(m^{-\gamma})$. The lower envelope decreases,
+so it rules out every smaller budget even though adding a draw
+can change eligibility.
+\end{proof}
+
+\subsection{Must the provider be able to discard pairs?}\label{app:literal}
+Keep the entire first assignment. Mark each pair absent in at
+least one later draw. At two draws this is exactly the agreement
+flag. At more draws the following result compares it to
+\emph{every} binary annotation of a full file, even when the
+provider may change the matching.
+
+\begin{theorem}[A lower quota and a binary field]\label{th:literal}
+Take $t\ge2$ and either matching class in the fair sign model.
+Let $E_t$ be the minimax mean error above $R_m^0$ in any of
+the following problems.
+\begin{enumerate}
+\item Release the first draw with the literal flags just defined.
+\item Select an arbitrary matching of size $m$ and attach
+arbitrary binary flags.
+\item Select any matching of size at least
+$(1/2+\beta)m$ with arbitrary binary flags, for a fixed
+$0<\beta\le1/2$.
+\end{enumerate}
+For large $m$ there are positive constants depending only on
+$c$ and, in the third problem, on $\beta$, such that
+\[
+ a_0\,4^{-t}/t^2-C/m\le E_t\le b_0\,4^{-t}/t^2+C/m.
+\]
+For fixed $0<\gamma<1$, the least sufficient count at tolerance $m^{-\gamma}$ is
+$(\gamma/2)\log_2 m-\log_2\log m+O_{c,\gamma,\beta}(1)$.
+Both conclusions transfer to selection with a balanced margin
+and both directions of disagreement as in Appendix~\ref{app:choice}.
+\end{theorem}
+In the first problem a partial draw stays partial. In the other
+two, as in Section~2, the preprocessor can pair free endpoints
+even if they never appear together in a sample. The lower bound
+uses permutations throughout.
+
+\begin{proof}
+Set $r_t=2^{-t}/t$. Use unit weight for unanimous links $A$,
+weight $w=32r_t$ for $t\ge4$ (use $1/5$ otherwise) for the others $B$ in the first
+assignment, and independent uniform jitter on $[-1,1]$.
+To send a complete matching, pair the remaining endpoints
+arbitrarily at weight $w$. They add no negative true weight.
+Take $t\ge4$ for the upper bound, increasing the constant
+for smaller $t$. Write $K=2c\phi(0)$. The unanimous-only
+cost is bounded by \eqref{eq:chord} with coefficient $K$
+since the absolute chord slope is at most $\sqrt2 c\phi(0)$.
+In the normal risk \eqref{eq:normal}, adding $B$ increases
+the squared weight fraction by at most $w^2$ and the
+expected true weight fraction by at least
+$w m^{-1}\sum_e p_e^2(1-p_e^{t-1})$. The latter counts only the original disputed pairs and uses
+independence of truth, inclusion in the first draw and a miss
+in the remaining draws.
+First increase $v$, then $u$. The first derivative is at most
+$K$ since $\alpha+v\ge1/2$ and $\alpha+u\le1$.
+The derivative in $u$ is at most $-c\phi(1)<-K/4$ by Cauchy--Schwarz and
+$\alpha+v\le1$. Thus mean excess is at most
+\[
+ K w^2+\frac Km\sum_e\left[
+ p_e^t(1/2-p_e)_+-\frac w4 p_e^2(1-p_e^{t-1})
+ \right]+O_c(1/m).
+\]
+For $p\le1/2$,
+$p^{t-2}(1/2-p)/(1-p^{t-1})\le2^{2-t}/(t-1)\le8r_t$
+by maximizing the numerator. The brackets are nonpositive.
+
+\paragraph{The effect of two arbitrary label classes.}
+We prove the third lower bound with permutation assignments,
+including the first two problems on this subclass.
+Call the two label classes $A,B$ from now on. After selection
+reveal $M,S,J$, the pre-shuffle flags and selector coins to
+the decoder. Reveal no correspondence to the output slots
+beyond the displayed flags. Condition on these disclosures and
+the locations of the bits. Let $n_i,s_i$ be the size and number
+of true pairs in class $i$. Take ratios with zero denominator as
+zero. Under equal sign priors the best error given this information
+is uniformly
+\begin{equation}
+ \Phi(-c\sqrt I)+o_c(1),\qquad
+ I=\frac{s_A^2}{m n_A}+\frac{s_B^2}{m n_B}.
+ \label{eq:twoclasses}
+\end{equation}
+Indeed, condition for analysis on both sets of correct slots,
+which are independent uniform subsets within the two classes.
+In the residual matching the two off-diagonal squares contribute
+at most two each to the squared Frobenius norm of the mean, and the
+remaining rectangles including the suffix at most one each
+by the argument of Lemma~\ref{lem:hard}. Replacing the residual
+by independent signs costs $O_c(m^{-1/2})$ in TV.
+
+Mixing back gives an anonymous group experiment as in
+\cite[Theorem 3.1]{anonymous}. The following replacement is
+also covered in TV by \cite[Theorem 1.2]{han}. We give the
+direct calculation in the null norm. Replace a uniform
+$s$-subset within each class of size $n>0$ by independent
+retention with probability $s/n$. The squared $L^2$ cost for
+the density against independent signs is
+\[
+ \sum_{l=2}^n\binom nl\eta^{2l}
+ \left(\frac{(s)_l}{(n)_l}-(s/n)^l\right)^2=O_c(m^{-2}),
+\]
+where the factorials are falling. Indeed the subset products
+are orthogonal, and the difference is at most
+$l(l-1)/(2n)$ by coupling sampling with and without replacement.
+Use $(n/m)^l\le(n/m)^2$ in the exponential series.
+For independent products of means $\theta\eta s_i/n_i$ the
+optimal statistic weights each by
+$\operatorname{atanh}(\eta s_i/n_i)$. Its aligned mean and
+variance are both $c^2 I+O_c(1/m)$. If $I$ stays bounded
+below by a positive constant, Berry--Esseen applies since
+every weight is $O_c(m^{-1/2})$. If $I\to0$ each density
+has centered squared norm at most $e^{c^2 I}-1$.
+Subsequences give the uniform conclusion in \eqref{eq:twoclasses}.
+
+We strengthen this to
+\begin{equation}\label{eq:binarytangent}
+ R_{\rm Bayes}\ \ge\ R_m^0+C_0(\alpha-I)-O_c(1/m),
+ \qquad C_0=\frac{c\phi(c\sqrt\alpha)}{2\sqrt\alpha}.
+\end{equation}
+The coefficient is the same on every outcome, important since
+$I$ can exceed $\alpha$. For $I<1/4$ use the uniform strict
+slack in the tangent of $\Phi(-c\sqrt I)$ at $\alpha$.
+Otherwise call a class with $s_A^2/n_A\ge m/8$ class $A$.
+Set $\rho_i=s_i/n_i$, $\lambda_i=\operatorname{atanh}(\eta\rho_i)$,
+$w_i=\lambda_i/\lambda_A$ and
+$T=\sum_i w_i\sum_{\ell\in i} X_\ell Y_\ell$ in output coordinates.
+These weights are bounded, with $s_A\ge m/8$ and $w_A=1$.
+
+Let $D,D_0,D_*$ denote the positive minus negative densities
+against the fair null in the actual, uniform-subset and independent
+retention experiments, respectively. By the squared norm calculation
+above and telescoping over the two classes,
+$\E_0|D_0-D_*|=O_c(1/m)$. Also
+\[
+ D_*=2\prod_i(1-\eta^2\rho_i^2)^{n_i/2}\sinh(\lambda_A T).
+\]
+It has the sign of $T$, magnitude at least a constant times
+$|T|/\sqrt m$, and magnitude $O_c(1/\sqrt m)$ on $|T|\le1$.
+For each interval $J'$ of length two,
+\[
+ \Prob_0(T\in J')=O(m^{-1/2}),\qquad
+ \E_0[|D-D_0|^4\ind_{\{T\in J'\}}]=O_c(m^{-5/2}).
+\]
+Indeed fix the correct slots in each class. The squared norm
+of the residual mean matching is at most eleven by the rectangle
+argument above. Thus the residual likelihood minus one has fourth
+moment $O_c(m^{-2})$ by Appendix~\ref{app:margin} at $3\eta$.
+Condition on its variables and the correct $B$ slots' values.
+Tilting by the fourth power of the correct $A$ likelihood costs a
+bounded factor. At most two atoms of the remaining unit sum fit
+in the interval, each of probability $O_c(m^{-1/2})$.
+The independent correct $B$ likelihood has bounded fourth moment.
+Integrate and use Jensen over the correct slots. Without tilting
+we get the first assertion.
+
+The regret of the jittered vote, with mean decision
+$a(T)=\E_U\operatorname{sign}(T+U)$, is
+$\E_0[|D|-a(T)D]/4$. Replace $D$ here by $D_*+(D-D_0)$
+at cost $O_c(1/m)$ by Lipschitz continuity. On $|T|\le1$
+the bounds on $D_*$ and H\"older for the residual give the same
+order. For $j<|T|\le j+1$, $j\ge1$, a loss requires
+$|D-D_0|\ge |D_*|\gtrsim_c j/\sqrt m$. The fourth moment
+bounds its contribution by $O_c(1/(mj^3))$. Summing proves
+$O_c(1/m)$ regret, with no lattice assumption on the weights.
+
+Finally the jittered vote itself has error
+\[
+ \Phi\left(-c\frac{\sum_i w_i s_i}
+ {\sqrt{m\sum_i w_i^2 n_i}}\right)+O_c(1/m)
+ =\Phi(-c\sqrt I)+O_c(1/m).
+\]
+For the first expression condition on the realized routing for
+analysis. The proof of \eqref{eq:normal} uses bounded operator
+norm, squared Frobenius norm $O(m)$ and here at least $m/8$
+unit columns. These suffice for the same quadratic-form,
+variance and frequency bounds, reducing the initial frequency
+interval by a constant if needed. The second equality follows
+from $\lambda_i=\eta\rho_i(1+O_c(1/m))$. The tangent and the
+clean majority approximation give \eqref{eq:binarytangent}.
+
+\paragraph{A posterior bound valid at every minimum size.}
+Suppose the file must contain at least $k+d$ pairs, $1\le d\le m-k$.
+Choose a uniform set of $k$ permanent diagonals once. For every
+other row draw a parameter $p$ independently from a common finite
+prior on $[0,1/2]$, also once. In each assignment mark all permanent
+diagonals. Independently mark each remaining diagonal with its row's
+probability $p$. Include the marks and complete the matching by a
+uniform permutation on the unmarked rows. Thus each fixed design gives
+iid permutations for the samples and truth. For a lower bound disclose
+the marks in every sample to the selector. They are distinct from the
+flags in the release. Given these marks the completions contain no
+further information on the design.
+
+Set
+\[
+ A_j=\E[p^j(1-p)^{t-j}],\qquad
+ \mu_j=\frac{\E[p^{j+1}(1-p)^{t-j}]}{A_j}.
+\]
+Here and below omit zero-probability cells. Condition on all sample
+information and the selection, before revealing truth. There are
+$P=k+z$ rows marked in every sample. All $k$-subsets of these rows
+are equally likely to be permanent. For any choice the remaining
+parameters are conditionally independent, with mean $\mu_j$ at
+$j$ marks, by the product likelihood. A diagonal on the $P$ rows
+therefore has truth mark probability $\pi=(k+z\mu_t)/P$.
+Elsewhere the probability is $\mu_j$. Distinct truth marks have
+nonpositive covariance. On the $P$ rows this follows by sampling
+the permanent set without replacement and using independent marks
+on its complement. Outside they are independent.
+
+Split the rows with $j<t$ arbitrarily into two sets. Write $H$ for
+the sum of their $\mu_j$ in the first set and $U_0$ for the sum of
+their $\mu_j^2$ in the second. We claim
+\begin{equation}\label{eq:dualquota}
+ \E[m I\mid\text{samples, selection}]
+ \le k-(1-2\mu_t)z+C\left(1+U_0+\frac{(z+H)^2}{d}\right).
+\end{equation}
+Here the conditioning includes the marks. Among selected edges, the
+expected number of additional correct links from uniform completion
+is at most one, conditional even on the truth marks. Ignoring these
+links changes the expected sum $\sum_i s_i^2/n_i$ by at most two,
+since the squared-count function has slope at most two. Replacing
+each selected class's number of correct marks by its mean inside the
+square costs at most one per class by the covariance bound.
+
+For an edge of mark probability $p'$ (zero off the diagonal) write
+its contribution as $2w p'-w^2$ with $w$ the class mean probability.
+This sums to the score after those replacements. Call the two weights
+$a\ge b$, giving empty classes zero weight. The $P$ diagonals contribute
+at most $P\pi^2-P(\pi-a)_+^2$, allowing zero for omitted diagonals.
+Use
+\[
+ P\pi^2=k-(1-2\mu_t)z+(1-\mu_t)^2 z^2/P,\qquad
+ (\pi-a)_+^2\ge (1-a)^2/2-(1-\pi)^2 .
+\]
+There are at least $d-z$ other pairs. Those from the second set
+contribute at most $2(p')^2-b^2/2$ each, also valid off the diagonal.
+For the first set use $p'\le1/2$ to obtain
+\[
+ 2w p'-w^2=2p'w(1-w)-(1-2p')w^2
+ \le 2p'(1-a+b+b^2)-b^2 .
+\]
+Thus the total additional terms beyond $P\pi^2$ are at most
+\[
+ \frac{z^2}{P}-\frac P2(1-a)^2+2H(1-a)+4Hb
+      -\frac d2 b^2+\frac z2 b+2U_0 .
+\]
+This also holds when $z>d$. Completing squares and using $P\ge k\ge d$
+proves \eqref{eq:dualquota}.
+
+\paragraph{A two-point prior.}
+Put $g=d/m$, $p_*=(1-1/t)/2$ and $v=\epsilon g r_t$.
+Place mass $v$ at $p_*$ and the rest at zero. Use all $j<t$
+for $H$, so $U_0=0$. Then $\mu_t=p_*$ and
+$\E z=(m-k)v p_*^t\ge mv 2^{-t}/12$.
+The random sum $z+H$ consists of $m-k$ independent $[0,1]$
+contributions given the permanent set, each of expectation at most
+$v$. Indeed the contribution is one at $t$ marks, and otherwise
+at most the posterior probability of a positive parameter.
+Therefore $\E(z+H)^2\le (mv)^2+mv$. By \eqref{eq:dualquota}
+and \eqref{eq:binarytangent}, choosing the fixed $\epsilon>0$
+small enough, we have
+\begin{equation}\label{eq:qcrude}
+ E_t(d)\ \ge\ b_c g\,4^{-t}/t^2-C_c/m ,
+\end{equation}
+where $E_t(d)$ denotes minimax mean excess for the lower quota
+$k+d$. The constants are uniform in $d,t$. For $d=0$ the direct
+lower bound already gives $-O_c(1/m)$.
+
+Taking $d=m-k$ or rounding the required minimum up to an integer
+gives the asserted lower bounds, since this prior uses permutations.
+For large $m$ in the third case $d/m\ge\beta/2$.
+Substitution of the claimed threshold plus or minus a large
+constant proves the count. At one draw even direct access fails
+eventually by Theorem~\ref{th:few}. The product identity in
+Appendix~\ref{app:choice} transfers the upper bounds to
+selection error with a balanced margin. The fair subclass gives
+the lower bounds.
+\end{proof}
+
+\paragraph{One, two or three symbols on a full matching.}
+Without labels the full-file minimax error is
+$\Phi(-c/2)+O_c(1/m)$ at every $t\ge1$. Complete the first
+draw for the upper bound. For necessity take $k$ known
+diagonals and a uniform permutation elsewhere. Even given
+the draws, the expected true count is at most $k+1$.
+Use a tangent at $1/2$ in Appendix~\ref{app:margin} for
+$s/m$ and average. For $s<m/100$ the fixed slack again
+absorbs the weaker TV remainder. Thus one symbol fails at
+shrinking tolerance and two cost order $\log m$ in mean
+error. A third symbol for silence occurs in sensor testing
+\cite{silence}. Here three suffice for the binary variable-file
+upper bound.
+Complete the binary matching by pairing unused endpoints
+uniformly, tagging them with the third symbol. A joint uniform
+shuffle followed by separating off that symbol gives exactly
+the required independent suffix orders. Direct access supplies
+the converse on draw count. This compares meeting the target,
+without asserting that three symbols preserve all information.
+For expected conditional shortfall both the two-symbol and
+three-symbol full files have order $\log m$ at tolerance
+$m^{-\gamma}$. Direct access gives the lower bound by
+Theorem~\ref{th:short}. Mark all unanimous edges, complete
+arbitrarily, and ignore the other pairs for the upper bound
+from Appendix~\ref{app:criterion}. To implement the mean-risk
+upper bounds, \code{literal\_file} in \code{src/few.py} uses the
+intact first draw by default. Its option \code{complete=True}
+marks all filled pairs as secondary too. Use \code{literal\_vote}
+at the same public $t$. Apply \code{complete\_three} to a
+shuffled variable binary file at the provider and
+\code{unpack\_three} before its usual decoder at the recipient.
+
+\subsection{How many extra pairs can be required?}\label{app:quota}
+A minimum of $k$ still permits selecting every useful dispute.
+A minimum of $m$ can force that class to absorb too many uninformative
+pairs. There is an intermediate range. The following count formula
+has bounded additive error even inside it.
+
+\begin{theorem}[A moving minimum]\label{th:quota}
+In the fair sign model require at least $k+d$ pairs on every
+release and allow an arbitrary binary field. Write $T(d)$ for
+the least draw count at mean excess tolerance $q=m^{-\gamma}$,
+$0<\gamma<1$, for fixed $0<c\le1$. Set
+\[
+ \begin{aligned}
+ g&=d/m,\qquad L=\log_2\log_2 m,\qquad
+ B=\log_2(1+g/q),\\
+ A&=\log_2 L+\min(B,L),\qquad r_0=\lfloor L-\log_2 A\rfloor,\\
+ V(t,r)&=\sum_{j=r}^t\binom tj,\qquad
+ t_0=\min\{t\ge r_0: tV(t,r_0)\ge\sqrt{g/q}\}.
+ \end{aligned}
+\]
+For all sufficiently large $m$,
+\[
+       T(d)=t_0+O_{c,\gamma}(1)
+       \qquad (0\le d\le m-k).
+\]
+The remainder is uniform over the integer $d$. This holds for
+permutations or partial matchings, also for classifier selection
+under the balance and disagreement conditions of
+Theorem~\ref{th:literal}.
+\end{theorem}
+
+\paragraph{Reading the formula.}
+If $B/L\to\rho\in[0,\infty)$, then $T(d)/L\to\tau$ where
+\begin{equation}\label{eq:qentropy}
+ \rho=2\tau\,\mathcal H_2(\max\{1/2,1/\tau\}),\qquad \tau\ge1,
+\end{equation}
+and $\mathcal H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$
+with $0\log_2 0=0$. Indeed $r_0/L\to1$. For $t/L\to u>1$
+the log base two of $V(t,r_0)$ divided by $L$ converges to
+$u\,\mathcal H_2(\max\{1/2,1/u\})$ by Stirling and the largest
+summand. The right side of \eqref{eq:qentropy} increases continuously
+from zero, with derivative $2\log_2(\tau/(\tau-1))$ below two
+and two thereafter. Bracket the solution, using $t_0\ge r_0$
+at $\rho=0$. Thus requiring on the order of $m^{1-\gamma}$
+extra pairs leaves the leading count unchanged. Multiplying that
+requirement by $(\log m)^4$ doubles it. If $\liminf B/L>4$ then
+\[
+ T(d)=\tfrac12\log_2(g/q)-\log_2\log_2(g/q)+O_{c,\gamma}(1),
+\]
+since $2^{t-1}\le V(t,r_0)\le 2^t$ at $t\ge2r_0$.
+These conclusions concern a minimum. A prescribed exact size
+can forbid retaining useful additional pairs.
+
+\begin{proof}
+First we construct a family of rules, indexed by an integer $2\le r<t$.
+They pool the high counts so that the vote weight on any filler
+pair can be small, while leaving enough low counts for repeated
+squaring. Define
+\[
+ W=\sum_{j=r}^{t-1}(t-j)\binom{t-1}{j-1}
+    =(t-1)V(t-2,r-1),\qquad w=8/W .
+\]
+We will use $64tw\le1/2$. We claim
+\begin{equation}\label{eq:qpooled}
+ E_t(d)\le C_c\{1/m+g w^2+(64tw)^{2^r}\}.
+\end{equation}
+At $d>m/4$ use the literal complete file, since $W\le t2^t$.
+The same rule suffices at $t>m/16$, at cost $O_c(1/m)$.
+Otherwise keep all unanimous pairs with bit zero and weight one.
+Choose one branch $i$ independently with probabilities
+$\lambda_i=2^{i-r-1}$ for $1\le i\le r$, $\lambda_0=2^{-r}$.
+For $0<i<r$ take the pairs in the first draw with exactly $i$ hits
+as secondaries. Branch $r$ takes all those with $r$ through $t-1$
+hits, and branch zero takes none. Give secondaries bit one and
+weight
+\[
+ b_r=w,\qquad b_i=64t b_{i+1}^2\ (1\le i<r),\qquad b_0=0.
+\]
+Use the jittered vote of Theorem~\ref{th:literal}.
+
+\paragraph{Encoding the branch and meeting the minimum.}
+For $a$ unanimous pairs there are $h=m-a$ free rows on each
+side. Put $\ell=(k+d-a)_+$. Adjust the raw secondary count
+$N$ to
+\[
+ N'=\begin{cases}
+ 0 & h<t,\\
+ \max\{N-((N-i)\bmod t),\ \ell+((i-\ell)\bmod t)\}
+      & h\ge t .
+ \end{cases}
+\]
+Use nonnegative residues. Since $m-k-d\ge t$, in the first case
+$\ell=0$, and in the second $h-\ell\ge t$. Thus
+$\ell\le N'\le h$ and $-t<N'-N<d+t$. Add arbitrary disjoint
+free pairs or remove secondaries before shuffling, without
+looking at values. A positive adjusted count gives $i$ modulo
+$t$ and a zero count needs no weight. A positive count divisible
+by $t$ is padding only. Since $b_i\le w$, additions cost
+$O_c((d+t)w^2/m)$ and deletions $O_c(tw/m)$ by the derivatives
+in Theorem~\ref{th:literal}. These costs fit \eqref{eq:qpooled}.
+
+\paragraph{Why pool the high counts?}
+For an edge of probability $p$, set
+$Q_j=\binom{t-1}{j-1}p^j(1-p)^{t-j}$,
+$P_i=Q_i$ for $1\le i<r$, $P_r=\sum_{j=r}^{t-1}Q_j$.
+These include membership in the first draw.
+Before count adjustment, the chord and derivative bounds in
+Theorem~\ref{th:literal} give the following cost per extra edge,
+in units of $2c\phi(0)/m$ outside the normal remainder,
+\[
+ U_p+\sum_{i=1}^r\lambda_i P_i(b_i^2-pb_i/4),\qquad
+ U_p=(1/2-p)_+p^t .
+\]
+Put $D_i=\lambda_i p b_i P_i$. We have $U_p\le D_r/8$.
+In fact for $0<p\le1/2$, with $x=p/(1-p)$,
+\[
+ \frac{U_p}{p Q_j}=\frac{(1-x)x^{t-j-1}}{2\binom{t-1}{j-1}}
+ \le\frac{1}{2(t-j)\binom{t-1}{j-1}}.
+\]
+Multiply through and sum over the pooled levels to obtain
+$U_p\le pP_r/(2W)$, trivial also at the other $p$.
+
+Next $(1-p)Q_j\le(t-1)p Q_{j-1}$ for $j\ge2$.
+Adding $p Q_j$ and summing within the final branch gives
+$P_i\le tp(P_i+P_{i-1})$ at every $2\le i\le r$.
+Consequently
+\[
+ \lambda_i b_i^2 P_i
+ \le t b_i D_i+\frac{2t b_i^2}{b_{i-1}} D_{i-1}
+ \le D_i/128+D_{i-1}/32 .
+\]
+Since $1/8+1/128+1/32<1/4$, only the first square remains.
+It is at most $p b_1^2=p(64tw)^{2^r}/(64t)^2$.
+Summing with $\sum_e p_e\le m$ proves \eqref{eq:qpooled}.
+Rounding $w$ and each subsequent weight down on a grid of
+step $1/H_0$ for $H_0\ge m$ (we use $384tm^3$) costs $O_c(1/m)$ as well. The first squaring map
+has derivative at most $128tw\le1$, later maps at most
+$1/2$, hence all weight errors are at most $2/m$.
+
+\paragraph{Sufficiency within a constant number of draws.}
+Pascal's identity gives
+\[
+ V(t+1,r)\ge2 V(t,r),\qquad V(t+1,r+1)\ge V(t,r),
+ \qquad W\ge (t-1)V(t-1,r)/2 .
+\]
+In particular $t_0=O(\log m)$. Choose fixed positive integers
+$u,v$ with $v\ge6$ and set $r=r_0+u$, $t=t_0+u+v$.
+Then $W\ge2^{v-2}\sqrt{g/q}$. Also $t-r\ge6$ so
+$W\gtrsim t^5$. These imply $64tw\le1/2$ eventually and
+\[
+ \log_2\frac W{512t}\ge b A
+\]
+for some absolute $b>0$. Indeed the log is at least
+$4\log_2 t-O(1)$ and, when $B\ge1$, also
+$B/2-\log_2 t-O(1)$, with $t\ge L/2$.
+Take $v$ large so $C_c g w^2\le q/3$. As
+$2^r\ge2^{u-1}(\log_2 m)/A$, a large fixed $u$ makes
+$(64tw)^{2^r}=o(q)$. Thus $T(d)\le t_0+O_{c,\gamma}(1)$.
+
+\paragraph{Necessity within a constant number of draws.}
+Now take $r=r_0-u$ and $t=t_0-u-v$ for large fixed integers
+$u,v$, chosen anew. If $t<r$ then $t_0<r_0+v$ and the direct
+lower bound suffices. Indeed direct access requires at least
+$L-\log_2\log_2 L-O_{c,\gamma}(1)\ge r_0-O_{c,\gamma}(1)$
+draws by the bounds of Appendix~\ref{app:lower}.
+Otherwise $t_0>r_0$, $g>0$, and
+\begin{equation}\label{eq:qgap}
+ Z:=t V(t,r)< 2^{1-v}\sqrt{g/q}
+\end{equation}
+by the same Pascal inequalities applied at $t_0-1$.
+For $t\ge 2r$, $Z\ge t 2^{t-1}$. Thus \eqref{eq:qcrude}
+rules out this budget for sufficiently large $v$.
+
+It remains to treat $r\le t<2r$. We use the mark prior of
+\eqref{eq:dualquota}. A small mass at $p_*=(1-1/t)/2$
+makes unanimity costly. Smaller probabilities prevent the
+learner from offsetting that cost on histories with fewer
+than $r$ marks.
+Put $x=Z^{20}$ and define exponents
+\[
+ e_r=-1,\qquad e_{r-1}=2,\qquad
+ e_j=2e_{j+1}+r-j\quad(1\le j\le r-2),\qquad
+ a_j=e_j-e_{j+1}\quad(1\le j<r).
+\]
+Choose a sufficiently large fixed $K$. Use the following distribution
+for a nonpermanent row, adding the remaining mass at zero,
+\[
+ \begin{array}{cc}
+ \text{parameter} & \text{mass}\\ \hline
+ p_* & Kt 2^t q\\
+ x^{-a_j}\ (1\le j<r) & q x^{e_j+j a_j}.
+ \end{array}
+\]
+It is feasible. The first mass vanishes since $t<2L$.
+We have $e_j,a_j=O(2^{r-j})$ by summing a geometric series
+weighted by its index. Hence $e_j+j a_j=O(2^r)$ uniformly.
+By \eqref{eq:qgap} and $Z\le t2^t$, $\log_2 x=O(A)$.
+Since $2^r\le 2^{-u}(\log_2 m)/A$, taking $u$ sufficiently
+large gives $x^{e_j+j a_j}\le m^{\gamma/4}$.
+The masses therefore sum to less than one for large $m$.
+
+For $1\le i\le r$, the small atoms contribute at most
+$r q x^{e_i}$ to $\E p^i$. Indeed the $j$th exponent is
+$e_j+(j-i)a_j\le e_i$ by decreasing differences $a_j$.
+For $1\le i<r$ the $i$th atom attains $e_i$, and
+$(1-x^{-a_i})^t\ge1/2$. The large atom contributes at most
+$e Kt q$ to any $A_i$, since
+$2^t p_*^i(1-p_*)^{t-i}\le(1+1/t)^t\le e$.
+It follows uniformly for large $m$ that
+\[
+ \tfrac12 q x^{e_i}\le A_i\le 2r q x^{e_i}\quad(1\le i<r),
+ \qquad A_r\le q x^{1/4},\qquad A_0\ge1/2 .
+\]
+
+Use $i<r$ for $U_0$ in \eqref{eq:dualquota}.
+Since $\mu_i A_i\le A_{i+1}$,
+\[
+ \frac{\E U_0}{m}\le\sum_{i=0}^{r-1}\binom ti
+ \frac{A_{i+1}^2}{A_i}=o(q).
+\]
+For $i=0$ use $A_1\le2r m^{-3\gamma/4}$. For $1\le i<r$
+the ratio is bounded by $8r^2 q x^{-(r-i)}$, using
+$e_i-2e_{i+1}=r-i$ below $r-1$, and $2-2/4>1$ at $r-1$.
+Use $\binom ti\le t^{r-i}V(t,r)$ and $x=Z^{20}$ to sum.
+
+The other rows contributing to $H$ have $r\le i<t$.
+Since $A_i\le eKt q+r q/x$ for all $i\ge r$,
+\[
+ \E(z+H)/m\le C K q Z,\qquad
+ \frac{\E(z+H)^2}{md}\le C' K^2 4^{-v}q+O(1/m).
+\]
+For the second bound use independence given the permanent set
+and bounded summands as before. The squared mean uses
+\eqref{eq:qgap}. The variance term is at most $CKq Z/d=O(1/m)$
+because $g/q> 4^{v-1}Z^2$. Yet
+\[
+ \frac{(1-2\mu_t)\E z}{m}\ge
+ \frac{m-k}{tm}Kt 2^t q p_*^t\ge K q/12.
+\]
+Apply \eqref{eq:dualquota} and \eqref{eq:binarytangent}.
+Choose $K$ sufficiently large depending on $c$, then $v$
+sufficiently large compared to $K$, with $u$ as above.
+The excess exceeds $q$ for all sufficiently large $m$.
+Smaller budgets cannot improve the minimax error, since extra
+draws can be ignored. Finally all upper votes use just one
+matching chosen without values, so the same balanced-margin
+transfer as in Theorem~\ref{th:literal} applies.
+\end{proof}
+The implementation in \code{quota.py} takes $r,d$ as public
+parameters. Run \code{verify\_quota.py} to reproduce the
+deterministic checks of its rounding and inequalities.

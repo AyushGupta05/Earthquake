@@ -1,0 +1,656 @@
+\section{One proposal, two proposals and three}\label{app:power}
+
+How much of the known-group experiment survives two samples?
+We now give exact limiting constants for the binary decision
+behind the lower bound. Keep the hidden groups of
+Section~\ref{app:groups}. On each true edge take two fair signs
+with product mean $\theta c/\sqrt G$, $\theta=\pm1$, $c>0$
+fixed, independently across edges. This is selection between
+two complementary classifiers on fair binary inputs.
+The gap scales with the number of groups.
+
+\begin{theorem}[Exact release curve]\label{th:power}
+Let $b,G\to\infty$, $K/G\to\kappa\in[0,\infty]$.
+For each fixed number $t$ of independent proposals, the minimax
+probability of choosing the wrong sign, worst over the
+two signs and all group partitions, is
+\[
+ \Phi(-c\sqrt{J_t(\kappa)})+o(1),\qquad
+ J_t(\kappa)=
+ \begin{cases}
+ 0 & t=1,\\
+ (1-e^{-2\kappa})/2 & t=2,\\
+ \min(\kappa,1) & t\ge3 .
+ \end{cases}
+\]
+The provider sees the proposals and no group keys, outcomes,
+features or truth. The lower bound permits arbitrary
+pre-shuffle messages about the proposals. The upper bound needs
+no such message. For direct access use $\kappa=\infty$.
+An analyst given group membership has information factor one.
+There is no restriction on the relative growth of $b$ and $G$.
+\end{theorem}
+
+Thus with direct access, one draw leaves chance error, two
+retain half the squared signal and three retain all of it.
+At $K/G\to1$, two retain $1-e^{-2}$ of the direct two-proposal
+squared signal. The error probabilities follow the displayed normal tail. In all cases each proposed edge is right with
+probability $1/b$ before observing task values.
+The theorem concerns this particular sign family. It gives
+no exact constant for the general excess in
+Theorem~\ref{th:hidden}.
+
+\begin{proof}
+Use a uniform prior on the two partitions and their correspondence
+by independently relabeling the two lists. Use fair prior odds
+on $\theta$. When the constructions attain the lower bounds they
+work uniformly for every fixed partition. In the one-proposal
+case the relative entropy calculation in
+Section~\ref{app:groups} is $O_c(1/G+1/b)=o(1)$. We study the
+other cases by approximating the likelihoods under independent
+fair signs $X,Y$. Write $\E_0$ for this expectation,
+$\lambda=c/\sqrt G$, and $\|\cdot\|_F$ for Frobenius norm.
+
+\paragraph{A uniform exponential comparison.}
+For an $m$ by $m$ nonnegative matrix $A$ with every row and
+column sum at most one and $\|A\|_F^2\le G$, put
+\[
+ S_A=X^\top A Y/\sqrt G,\quad J_A=\|A\|_F^2/G,\qquad
+ L_\theta(A)=\exp(\theta c S_A-c^2J_A/2).
+\]
+We use unnormalized exponentials. For any fixed real $u$ and
+any sum $D$ of at most two such matrices,
+\begin{equation}\label{eq:group-moment}
+ \E_0\exp(u S_D)
+ =\exp(u^2\|D\|_F^2/(2G))+O_u(G^{-1}).
+\end{equation}
+Indeed $\|D\|_{\rm op}\le2$ and $\|D\|_F^2\le4G$. Conditional
+on $X$, write $z=uD^\top X/\sqrt G$. The log moment is
+$\sum_j\log\cosh z_j$. Use
+$t^2/2-t^4/12\le\log\cosh t\le t^2/2$
+by integration of the elementary bounds on $\tanh$.
+Since $\max_j|z_j|\le2|u|/\sqrt G$, Jensen gives the lower
+bound. For the upper one introduce a standard normal vector
+$Z$ independent of both lists. Then
+\[
+ \E_0 e^{\|z\|^2/2}=\E_0 e^{z^\top Z}
+ \le \E e^{u^2\|DZ\|^2/(2G)}
+ =\det(I-u^2D^\top D/G)^{-1/2}
+\]
+for sufficiently large $G$. Expanding the log determinant
+gives the claimed bound since the sum of fourth powers of
+the singular values is at most $16G$.
+In particular, uniformly in $A,B$ in this class,
+\begin{equation}\label{eq:group-gram}
+ \E_0 L_\theta(A)L_\theta(B)=
+ \exp(c^2\langle A,B\rangle/G)+O_c(G^{-1}).
+\end{equation}
+
+For a given $A$, equal-prior error computed from the two
+exponentials is $\frac12\E_0\min(L_+(A),L_-(A))$.
+This equals $\Phi(-c\sqrt{J_A})+o(1)$ uniformly.
+Along every subsequence with $J_A\to J$, \eqref{eq:group-moment}
+gives $S_A\Rightarrow N(0,J)$, including a point mass at $J=0$.
+The minimum is bounded by one. Compactness of $[0,1]$ proves
+uniformity. The average error of the sign of $S_A$ is the
+same expression with fair randomization at ties.
+
+\paragraph{A known partition.}
+After aligning the right list by the first proposal, let $P$
+be the matrix with entry $1/b$ within each true group
+and zero outside. This is the projector onto vectors constant
+on each group, with $\|P\|_F^2=G$. Let $g_\theta(P)$ be the
+true density of the two lists against the independent null
+given the groups and proposals. We have uniformly
+\begin{equation}\label{eq:group-tilt}
+ \E_0(g_\theta(P)-L_\theta(P))^2=O_c(G^{-1}).
+\end{equation}
+First, the symmetric-polynomial calculation at the end of
+the proof of Theorem~\ref{th:hidden} gives
+$\E_0 g_\theta(P)^2=(\sum_{l=0}^b\lambda^{2l})^G
+=e^{c^2}+O_c(G^{-1})$.
+Equation~\eqref{eq:group-gram} gives the same estimate
+for $\E_0L_\theta(P)^2$.
+
+For the cross moment, under the true law condition on the
+left signs and the true permutation $M$ from left to right.
+Set $z=\theta\lambda P^\top X$ and
+$w=\theta\lambda M^\top X$. Right signs have independent
+means $w_j$. The log conditional moment of $\theta c S_P$ is
+\[
+ \sum_j[\log\cosh z_j+\log(1+w_j\tanh z_j)].
+\]
+Each $|z_j|,|w_j|\le\lambda$, and $w^\top z=\|z\|^2$ since
+$M$ permutes only within groups. The sum is at least
+$(3/2-O(\lambda^2))\|z\|^2$ by Taylor bounds.
+Since $\E\|z\|^2=c^2$, Jensen gives
+$\E_0g_\theta(P)L_\theta(P)\ge e^{c^2}-O_c(G^{-1})$,
+as required.
+
+\paragraph{The missing partition after two proposals.}
+Write $W_{uv}=1/b$ when the aligned positions $u,v$ belong
+to the same cycle of $P_1^{-1}P_2$, and zero otherwise.
+Thus $0\le W\le P$ entrywise for every partition compatible
+with the proposals. In particular $\langle P,W\rangle=\|W\|_F^2$.
+Conditional on the proposals draw two independent group projectors
+$P,P'$ from the posterior under the uniform prior. Then
+\begin{equation}\label{eq:groups-cross}
+ 0\le \E[\langle P,P'\rangle-\|W\|_F^2\mid P_1,P_2]\le 2b .
+\end{equation}
+To see this, index the cycles by $i,j$, let $s_i$ be their
+sizes and put $n_l=\#\{i:s_i=l\}$. Write $q_{ij}$ for the
+conditional probability that two different cycles are in
+the same group. Feasible partitions have equal probability,
+since the likelihood of the two proposals is constant on
+them. In particular equal-size cycles are exchangeable.
+For fixed $i$, among the $n_l-\ind_{\{s_i=l\}}$ other
+cycles of length $l$ at most $b/l$ can join $i$.
+Thus $q_{ij}\le 2b/(s_j n_{s_j})$, also when $n_{s_j}=1$.
+Further $\sum_{i\ne j}s_i q_{ij}\le b$ for every $j$.
+The expectation in \eqref{eq:groups-cross} is therefore
+\[
+ b^{-2}\sum_{j}\sum_{i\ne j}s_i s_j q_{ij}^2
+ \le 2\sum_j1/n_{s_j}\le 2b .
+\]
+
+The direct likelihood averages $g_\theta(P)$ over the
+posterior. Replace it first by the average of $L_\theta(P)$
+using \eqref{eq:group-tilt} and Jensen. Expanding its squared
+distance to $L_\theta(W)$ by \eqref{eq:group-gram} gives
+\[
+ \E\big[e^{c^2\langle P,P'\rangle/G}\mid P_1,P_2\big]
+       -e^{c^2J_W}+O_c(1/G)=O_c(b/G).
+\]
+Indeed the normalized inner products are in $[0,1]$, and
+\eqref{eq:groups-cross} bounds their nonnegative difference.
+This short argument suffices for $b=o(G)$. For arbitrary
+growth we need a stronger \emph{average} estimate.
+
+\begin{lemma}[Residual overlap between cycles]\label{lem:residual}
+For every $G,b\ge1$, under the uniform prior on partitions
+and the two independent proposals,
+\begin{equation}\label{eq:overlap-main}
+ \frac{1}{Gb^2}\E\sum_{i\ne j}s_i s_j q_{ij}^2\lesssim G^{-1/4}.
+\end{equation}
+\end{lemma}
+Section~\ref{app:exchange} proves the lemma. By the same expansion
+and Lipschitz continuity of the exponential on $[0,c^2]$, the
+squared error is $O_c(G^{-1/4})$ integrated over proposals.
+Thus $L_\theta(W)$ approximates the direct likelihood in joint
+null $L^2$. This remains true after adding independent coins
+or messages determined by the proposals and such coins. The
+bound is not uniform in individual proposals. Giving the true
+partition to the two-proposal provider would invalidate this
+posterior averaging step.
+
+\paragraph{A converse over every file.}
+For two proposals use the preceding $W$. For three or more
+we may even give the provider and analyst the groups in the
+\emph{original} coordinates and take $W=P$. Condition on
+the proposals, all pre-shuffle choices and coins, and
+in this latter case the partitions. Put the chosen pairs
+into a canonical prefix, sorted by mark, and arrange the
+unused rows arbitrarily. These reorderings of the two sides
+are absorbed into $W$. Disclose the entire pre-shuffle routing
+to the analyst. This still leaves independent uniform pair
+permutations within mark classes and independent permutations
+of the two suffixes. Indeed the displayed mark pattern is
+independent of the sign. Sorting it back into canonical
+order keeps precisely these randomizations.
+
+Let $A=U W V^\top$ be the randomly displayed matrix for
+these joint shuffles and $B=\E A$, averaging the shuffles only. The displayed likelihood
+is approximated in joint null $L^2$ by $\E L_\theta(A)$, by
+permutation invariance of the null and Jensen. For an
+independent copy $A'$ of $A$ the conditional mean of
+$\langle A,A'\rangle$ is $\|B\|_F^2$. Also
+$\langle A,B\rangle=\|B\|_F^2$ pointwise by invariance of
+$B$ under the shuffles.
+
+In fact the normalized inner product of the two copies
+concentrates. A transposition in one permutation changes
+at most two rows and two columns of one matrix. Each row
+or column has Euclidean norm at most $1/\sqrt b$ since
+entries are at most $1/b$ and have sum at most one.
+The unnormalized inner product therefore changes by at most
+$8/b$. Expose permutation entries one at a time. Conditional
+completions for two choices are coupled by a transposition.
+Summing squared increment ranges over at most $4m$ exposures
+bounds the variance by $O(m/b^2)$. After division by $G^2$
+this is $O(1/m)$. Applying \eqref{eq:group-gram} to the squared
+distance as above shows that $\E L_\theta(A)$ is within
+$o(1)$ of $L_\theta(B)$ in null $L^2$, uniformly over policies.
+
+Average $B$ separately over every rectangle of left and right
+classes, including the two unused classes. The resulting
+matrix $B_0$ is the orthogonal projection of $W$ onto
+block-constant matrices. It has rank at most $K+1$, so
+\[
+ \|B_0\|_F^2\le\sum_{j\le K+1}\sigma_j(W)^2
+\]
+by the best low-rank approximation inequality, with singular
+values in decreasing order and padded by zeros. Invariance
+makes $B=B_0$ except within a paired class, where its diagonal
+and off-diagonal may differ. In a class of size $n\ge2$ with
+the two entries $a,d$, this contributes $(n-1)(a-d)^2$ to
+$\|B-B_0\|_F^2$. Since both are in $[0,1/b]$, summing and
+using orthogonality gives
+\begin{equation}\label{eq:mark-spectrum}
+ J_B\le G^{-1}\sum_{j\le K+1}\sigma_j(W)^2+1/b .
+\end{equation}
+This step would fail if the provider could assign marks after
+learning the displayed order. In particular a pre-shuffle
+message and a key to undo the shuffle are different resources.
+
+\paragraph{Counting the largest singular values.}
+For $P$ there are $G$ ones, followed by zeros. For the
+two-proposal $W$ the nonzero singular values are the
+cycle lengths divided by $b$. Let $N_l$ be the number of
+cycles of length at least $l$. For $k/G\to\kappa$,
+\begin{align*}
+ G^{-1}\sum_{j\le k}\sigma_j(W)^2
+ &= \sum_{l=1}^b\frac{2l-1}{b^2}\min\{k/G,N_l/G\}\\
+ &\longrightarrow \int_0^1 2x\min\{\kappa,-\log x\}\,dx
+ = (1-e^{-2\kappa})/2
+\end{align*}
+in mean absolute error. A single uniform permutation of
+$b$ positions has mean $1/r$ cycles of length $r$.
+Its expected number of ordered distinct cycles of lengths
+$r,s$ is $1/(rs)$ when $r+s\le b$ and zero otherwise,
+by counting disjoint supports and orders. Thus
+$\E N_l=G\sum_{r=l}^b 1/r$ and
+$\operatorname{Var}N_l\le\E N_l$. Replacing the counts by
+their means costs at most $1/\sqrt G$ by Cauchy--Schwarz,
+since the weights sum to one and the weighted sum of the
+means is at most $G$. Write the weights as the integrals
+of $2x$ on $((l-1)/b,l/b]$. Dominated convergence applies
+using $\sum_{r=l}^b 1/r\le1-\log x$ there. This also covers
+$\kappa=\infty$ and all cycles. Together with
+\eqref{eq:mark-spectrum} and the normal error comparison
+this gives every asserted lower bound. For direct access
+use $W$ itself with no shuffle.
+
+\paragraph{Attainment for every fixed partition.}
+For two proposals, choose up to $K$ longest cycles. For
+each use a separate symbol and align its rows by the first
+proposal. The remaining rows may be sent to the unused
+lists. For each symbol multiply the sum of the left signs
+by the sum of the right signs. Predict the sign of the
+total, randomizing fair ties. To keep all pairs, use up
+to $K-1$ cycles and leave a default mark for all remaining
+pairs. Including their diagonal products adds at most $1/b$
+to the information factor. One more reserved mark for
+agreements, as in Section~\ref{app:groups}, also costs
+$o(1)$ in this limit. Take a fair coin if the limiting
+information is zero.
+
+For three proposals, generate orbits of the two relative
+permutations $P_1^{-1}P_2,P_1^{-1}P_3$. Every orbit stays
+in one group. An orbit of size $b$ is a whole group.
+Conditional on the first proposal the two permutations
+in each group are independent uniform. If their action
+is intransitive, some subset of size $1\le l\le b/2$
+is invariant under both. This is the classical transitivity
+argument \citep{dixon8,cameron8}. A union bound gives probability
+at most
+\[
+ \sum_{l=1}^{\lfloor b/2\rfloor}\binom bl^{-1}=O(1/b).
+\]
+Thus the fraction of groups found tends to one in probability.
+Mark up to $K$ longest orbits with the rest in the two
+unused lists, or $K-1$ if reserving a default mark. Without knowing
+$b$, this still selects complete groups ahead of shorter
+fragments. Their contribution alone gives the desired limit.
+Direct access can use all cycles or all orbits, respectively.
+The sign implementation reserves a default symbol and keeps
+the first proposal on the remaining rows.
+If the groups are given, use their sums directly.
+
+To verify these rules, let $D$ equal $1/b$ on each selected
+square in the first-proposal alignment (including singleton squares for extra diagonal products)
+and zero elsewhere. Then $0\le D\le P$ entrywise,
+$\langle D,P\rangle=\|D\|_F^2$, and $J_D$ tends in probability
+to the claimed constant for that rule. Given the groups and
+proposals and fixing any tie-breaking coins for the selection,
+the moment of $S_D$ under the true law is
+\[
+ \E_0 g_\theta(P)e^{u S_D}
+ =\exp\{(\theta cu+u^2/2)J_D\}+o_c(1)
+\]
+for each fixed $u$. Use \eqref{eq:group-tilt} and
+Cauchy--Schwarz, then \eqref{eq:group-moment} with
+$\theta cP+uD$ in place of the sum. The same proof works
+for fixed signed coefficients by bounding absolute row and
+column sums. Thus for a positive limiting information factor
+$J$, the statistic tends to $N(\theta cJ,J)$. The sign test
+attains the stated error under both signs uniformly over
+fixed partitions.
+
+Finally consider the actual centered score
+\eqref{eq:cycle-adaptive} for $h(x)=x$, with fair ties.
+For $\kappa>0$, $K\ge2$ eventually. After scaling by
+$L/(b\sqrt G)$ the uncentered vote is $S_D$. The change caused
+by centering and the marginal term has conditional expected
+absolute value at most
+\[
+ (2\sqrt{bL/m}+2L/m)/(b\sqrt G)\le4/\sqrt G .
+\]
+Expand the means, use their conditional second moments $1/m$,
+and bound the sum of squared row or column weights by $bL$.
+The limiting information differs from that using the $K$
+longest cycles by at most $2/G+1/b$ before passage to the
+limit. For $\kappa=0$, take $W=P$ in the marked converse
+at any fixed partition. Equation~\eqref{eq:mark-spectrum}
+gives $J_B\le (K+1)/G+1/b$, so the total variation distance
+between the signs goes to zero uniformly. Flipping every $Y$
+flips the score, so fair ties equalize the two errors. This
+covers $K=1$ too. Hence the adaptive two-proposal rule attains
+the curve without being told $b,G$ or the limiting budget.
+\end{proof}
+
+\subsection{How many draws does ordinary averaging need?}\label{app:edgeavg}
+
+In the same local sign model, take $t=t_{b,G}\ge1$ proposals.
+A familiar summary is the mean of their separately computed
+scores. Another counts each distinct proposed edge once.
+Each predicts the sign of $\sum_{ij}V_{ij}X_iY_j$, where
+$V$ is the multiplicity matrix or its positive support indicator,
+respectively. Both are natural even with known parameters.
+Conditional on groups and proposals, before observing any task
+values, the marginal mass on each eligible edge is
+$(1+\theta\lambda xy/b)/4$. In a product of marginal densities
+as in the pseudo-likelihood approach of
+\citep[Equations (2)--(4)]{slawski}, each use of the edge adds
+$2\operatorname{arctanh}(\lambda/b)xy$ to the log odds.
+This is not the joint likelihood. The choice of which edges
+to include matters.
+
+\begin{proposition}[Cost of scoring only proposed edges]\label{prop:edgeavg}
+Let $b,G\to\infty$, $t/b\to\tau\in[0,\infty]$. For the two
+votes above with fair ties the respective errors converge to
+$\Phi(-c\sqrt J)$, where
+\[
+ J_{\rm average}=\frac{\tau}{1+\tau},\qquad
+ J_{\rm distinct}=1-e^{-\tau}.
+\]
+Both values are one at infinity. To equal the limiting
+two-proposal direct optimum requires $t/b\to1$ for the
+average and $t/b\to\log 2$ for the distinct vote.
+\end{proposition}
+
+\begin{proof}
+Write $V$ for the matrix of edge multiplicities, or the
+indicator of positive multiplicity. In first-proposal alignment
+let $D=\sqrt G\,V/\|V\|_F$, so $J_D=1$. Suppose its maximum
+row and column sums are bounded by a fixed constant with
+probability tending to one, and
+$\alpha=\langle D,P\rangle/G$ converges in probability to
+$a$. On that event, \eqref{eq:group-moment} applies after
+rescaling by a fixed constant. The argument at the end of
+Theorem~\ref{th:power} gives $S_D\Rightarrow N(\theta ca,1)$.
+Indeed the conditional exponential moment is
+$\exp(\theta cu\alpha+u^2/2)+o(1)$ uniformly on this event.
+The complement costs vanishing probability in the error.
+Thus $J=a^2$.
+
+For multiplicities $\alpha=t\sqrt G/\|V\|_F$ is also every
+row and column sum of $D$. It is at most one by Cauchy--Schwarz
+on each group. Writing $H_{rs}$ for the agreement count of
+two draws,
+\[
+ \|V\|_F^2=mt+2\sum_{r<s}H_{rs}.
+\]
+The agreement counts have expectation $G$ and variance at
+most $G$. They are pairwise uncorrelated, even for two pairs
+sharing one draw, by conditioning on that draw. Hence
+$\|V\|_F^2$ has mean $Gt(b+t-1)$ and variance at most
+$2Gt^2$. This proves the first formula.
+
+For distinct edges, $\alpha=\|V\|_F/(b\sqrt G)$.
+The normalized square $\alpha^2$ averages $G$ independent
+fractions of covered edges in $[0,1]$. Before alignment each
+eligible edge appears with probability $1-(1-1/b)^t$.
+For $\tau>0$ the limit is positive and the maximum sums
+of $D$ are at most $1/\alpha$. For $\tau=0$ the number of
+repetitions beyond first appearances is at most
+$\sum_{r<s}H_{rs}=o_{\Pr}(mt)$ by Markov's inequality.
+Thus $\|V\|_F^2/(mt)\to1$ in probability and the maximum
+sums are at most $t\sqrt G/\|V\|_F=o_{\Pr}(1)$.
+This gives the second formula. Both limiting curves are
+strictly increasing for finite $\tau$, so subsequences give
+the claimed requirements.
+\end{proof}
+
+The same calculation makes any sign vote with coefficients
+chosen from the proposals, supported on their union, powerless
+for $t=o(b)$ if the normalized absolute row and column sums
+are bounded with probability tending to one. Indeed
+$|\alpha|\le\sqrt{t/b}$ by the support size. The zero matrix
+can use a fair tie. We do not extend this to arbitrary
+nonlinear functions of edge products. Signs along a path
+can be multiplied to reconstruct products on missing edges.
+
+\paragraph{Why a cycle is not a complete bag.}
+Return to general iid task pairs of a fixed law and a fixed
+classifier. Suppose one substitutes each recovered cycle for a
+genuine bag in the soft-label correction of
+\citep[Definition 4.1]{easyllp}. For a row $i$ with cycle
+$S_i$ in the aligned coordinates this gives the target
+$\sum_{j\in S_i}Y_j-(|S_i|-1)\bar Y$. Multiply by
+$h(X_i)$ and average. If $b\to\infty$ and $b=o(G)$, the
+score converges in probability to $\beta_h+\kappa_h/2$.
+To see this first use the population label mean $d$ in
+place of $\bar Y$. The conditional mean given proposals
+is $\beta_h+\kappa_h\sum_S |S|^2/(mb)$, tending to the
+stated limit by the cycle count calculation. In each group
+the unnormalized sum has conditional second moment
+$O(b^3)$ by Cauchy--Schwarz over the $b$ rows and the
+second moments of sums of at most $b$ centered labels.
+Independence between groups gives conditional variance
+$O(b/G)$ after normalization. Replacing $d$ by $\bar Y$
+costs at most $b|\bar Y-d|=o_{\Pr}(1)$.
+
+For example, let $\Pr(Y=1)=1/4$, with a classifier of
+sensitivity $7/8$ and false positive rate $11/48$.
+Then $\mu_h=38/64$ and $\beta_h=7/64$. The transferred
+score tends to $45/128$, below the always-negative score
+$1/2$, even though the classifier improves accuracy by
+$3/64$. Thus along these sequences the transferred rule loses
+$3/64$ in the limit when comparing these two choices. This is a failure of the bag assumption when
+used on fragments. For a full bag of $b$ true pairs
+the corresponding population correction is valid.
+
+\subsection{Why separate cycles reveal little extra membership}\label{app:exchange}
+
+We prove \eqref{eq:overlap-main}. This removes the relative
+growth restriction in the short argument following
+\eqref{eq:groups-cross}. Write $T=(P_1,P_2)$ and retain the
+uniform prior on partitions. A feasible allocation assigns
+each observed cycle to a labeled group so each group contains
+exactly $b$ rows. All such allocations are equiprobable
+conditional on $T$. For two distinct, ordered cycles $i,j$
+write $B_{ij}$ for the event they are in the same group and
+$q_{ij}=\Pr(B_{ij}\mid T)$.
+
+\paragraph{Counting exchanges.}
+Start at an allocation with both cycles in group $g$.
+Consider any group $h\ne g$. Keep other groups fixed and
+keep $i$ in $g$. There are $N$ cycles in their union other
+than $i,j$. Of the $2^N$ ways of assigning these cycles to
+$g,h$, let $R_h$ be the fraction feasible if $j$ stays in
+$g$, and $F_h$ the fraction feasible if $j$ moves to $h$.
+Here $R_h>0$. Give a weight $1/[2^N(R_h+F_h)]$ from each
+feasible together allocation in this comparison to each
+feasible separated allocation in it. A separated allocation
+determines $g,h$ from $i,j$, hence also their union and
+the outside allocation. Its total incoming weight is at
+most one. The total sent by a together allocation is
+\[
+ \Delta=\sum_{h\ne g}X_h,\qquad X_h=F_h/(R_h+F_h).
+\]
+Put $\Delta=0$ otherwise. Uniform posterior counting gives
+$\E[\ind_{B_{ij}}(1+\Delta)\mid T]\le1$, hence by
+Cauchy--Schwarz
+\[
+ q_{ij}^2\le \E[\ind_{B_{ij}}/(1+\Delta)\mid T].
+\]
+After multiplying by $s_i s_j/(Gb^2)$, summing and
+averaging, the upper bound is the following expectation.
+Use the true assignment of cycles to groups. Choose a
+uniform group, then two independent uniform rows within it,
+with replacement. Charge zero if the rows are in the same
+cycle, and $1/(1+\Delta)$ for their two distinct cycles
+otherwise. This step integrates over the proposals \emph{before}
+using independence of the remaining groups.
+
+Each possible ordered length pair $x,s\ge1$, $x+s\le b$ on
+the distinct event has unconditional probability $1/b^2$.
+Indeed the expected number of ordered distinct cycles with
+those lengths is $1/(xs)$, even for $x=s$. Each pair has
+sampling weight $xs/b^2$. Conditional on these cycles the
+remaining permutation $\pi$ of the source group is uniform
+on $r=b-x-s$ rows. Other groups remain independent uniform
+permutations. Conditional on this source, the $G-1$ numbers
+$X_h$ are iid in $[0,1]$, with mean $\mu$. Using
+$t^u\le1-u+ut$ for $0\le u,t\le1$,
+\begin{equation}\label{eq:donor}
+ \E[(1+\Delta)^{-1}\mid\text{source}]
+ =\int_0^1(\E[t^{X_h}\mid\text{source}])^{G-1}dt
+ \le \min(1,1/(G\mu)).
+\end{equation}
+The cases $G=1$ or $b=1$ are immediate.
+
+\paragraph{Reducing the bound to moments of random cycle subsets.}
+Independently mark each cycle of $\pi$ and of a donor
+permutation $\pi_h$ with probability $1/2$. Denote their
+marked lengths by $U,V$. Moving marked cycles to the
+opposite group enumerates all $2^N$ divisions once. Thus
+\[
+ R_h=\Pr(U=V\mid\pi,\pi_h),\qquad
+ F_h=\Pr(s+U=V\mid\pi,\pi_h).
+\]
+Write $U'$ for the total from independent marks on the same
+$\pi$. With $k(a)=(1+|a|)^{-1/2}$ and $\E_\pi$ averaging
+marks for fixed $\pi$, put
+\[
+ A_r=\sqrt{r+1}\,\E_\pi k(U),\quad
+ B_r=\sqrt{r+1}\,\E_\pi k(U-U'),\quad
+ Z_r=A_r+B_r,\quad
+ \eta=\frac{1+\min(x,s,r)}{b+1}.
+\]
+For $f=bF_h$ and $d=bR_h$ we will show, averaging only the
+donor permutation for the first three estimates,
+\begin{equation}\label{eq:three-moments}
+ \E f\gtrsim1,\quad \E(f+d)\lesssim\eta^{-1}Z_r,\quad
+ \E f^2\lesssim\eta^{-2}Z_r,\qquad
+ \sup_{r\ge0}\E\sqrt{Z_r}<\infty .
+\end{equation}
+Since $f=(f^2 X_h(f+d))^{1/3}$, H\"older gives
+$\mu\gtrsim\eta^3/Z_r^2$. Equation~\eqref{eq:donor} now
+costs at most a constant times
+$G^{-1/4}\eta^{-3/4}\sqrt{Z_r}$. For each possible minimum
+of $x,s,r$ there are at most $3b$ ordered length pairs.
+Thus $b^{-2}\sum_{x,s}\eta^{-3/4}$ is bounded by
+$3(b+1)^{3/4}b^{-1}\sum_{j=1}^{b+1}j^{-3/4}=O(1)$.
+Averaging finishes \eqref{eq:overlap-main}, subject only
+to the claimed moments.
+
+\paragraph{Donor moments.}
+Color each cycle of a uniform permutation independently
+with probabilities $a_l>0$ summing to one. The probability
+of color totals $t_l$ summing to the permutation size is
+$\prod_l d_{a_l}(t_l)$, where
+\[
+ d_a(t)=[z^t](1-z)^{-a}=
+ \frac{\Gamma(t+a)}{\Gamma(a)\Gamma(t+1)}
+ \asymp_a(t+1)^{a-1}.
+\]
+Indeed a profile with $n_{lj}$ cycles of color $l$ and size
+$j$ has mass $\prod_{l,j}(a_l/j)^{n_{lj}}/n_{lj}!$ by
+counting the cyclic orders. Summing profiles gives the
+generating function $\prod_l\exp(\sum_{j\ge1}a_l z_l^j/j)$.
+The estimate follows from Stirling's formula.
+
+For the donor this gives
+$b\Pr(V=a)\asymp b/\sqrt{(1+a)(1+b-a)}$, with donor and marks
+integrated. It is bounded below for $0\le a\le b$ and is
+$O(\eta^{-1})$ at $a=s+U$, since $s\le a\le b-x$.
+At $a=U$ it is at most $C\eta^{-1}\sqrt{(r+1)/(1+U)}$
+since $r+1,b-r+1\ge\eta(b+1)$. This proves the first two
+inequalities in \eqref{eq:three-moments}.
+
+For $a=s+U$ and $a'=s+U'$, let $V'$ repeat the donor
+marking independently given its permutation. Put
+$D_0=\min(a,a',b-a,b-a')$. The joint probability at
+$(a,a')$ sums products of $d_{1/4}$ at
+$j,a-j,a'-j,b-a-a'+j$, over
+$\max(0,a+a'-b)\le j\le\min(a,a')$.
+There are $D_0+1$ terms. On the lower half the factors at
+$a-j,a'-j$ have product at most $C(D_0+1)^{-3/2}$, and
+on the upper half the factors at $j,b-a-a'+j$ have the
+same bound. Sum the two remaining factors using
+\[
+ \sum_{l\ge0}(l+1)^{-3/4}(l+h+1)^{-3/4}\le C(1+h)^{-1/2}
+\]
+by splitting at $h\ge0$. Since $D_0+1\ge\eta(b+1)$ this gives
+\[
+ b^2\Pr(V=a,V'=a')\le C\eta^{-3/2}\sqrt{b+1}
+ \big[k(a-a')+k(a+a'-b)\big].
+\]
+Average over $U,U'$ for fixed $\pi$ to obtain $\E f^2$.
+By symmetry $U'$ can be replaced by $r-U'$ in the second
+kernel, giving $k(U-U'+s-x)$. For every integer $z$,
+$\E_\pi k(U-U'+z)\le\E_\pi k(U-U')$. Indeed the gamma integral
+writes $k$ as a positive mixture of $\rho^{|\cdot|}$ for
+$0<\rho<1$. Each is the inner product of translates of the
+unit sequence $\sqrt{1-\rho^2}(1,\rho,\rho^2,\ldots)$,
+extended by zeros on the negative integers. Cauchy--Schwarz
+applied to the mean translated vector and its shift proves the
+claim. As $\sqrt{(b+1)/(r+1)}\le\eta^{-1/2}$, this gives the
+third inequality in \eqref{eq:three-moments}.
+
+\paragraph{The source moment.}
+For a uniform permutation on $n\ge1$ rows expose the cycle of
+one specified row. Its size $l$ is uniform from 1 to $n$ and
+the residual permutation is uniform. The cycle contributes
+zero to the marked length when unmarked, and zero to the
+difference of two marked lengths when marked identically.
+Each event has probability $1/2$. Thus
+\[
+ Z_n=\tfrac12\sqrt{(n+1)/(n-l+1)}\,Z_{n-l}+T_n,\qquad T_n\ge0.
+\]
+The remainder from $A_n$ has bounded mean by averaging
+$\sqrt{(n+1)/(1+l)}$. For $B_n$, take the unequal marks
+in the positive orientation by symmetry. In the residual
+permutation let $a,v,w$ be lengths marked only in the first
+copy, only in the second and identically. The difference is
+$l+a-v=n-w-2v$, and the mass of these three lengths given $l$
+is $d_{1/4}(a)d_{1/4}(v)d_{1/2}(w)$. Sum over $l$, equivalently
+$0\le a\le n-w-v-1$. The expected contribution is bounded by
+\[
+ C\frac{\sqrt{n+1}}{n}\sum_{w=0}^{n-1}(w+1)^{-1/2}
+ \sum_{v=0}^{n-w-1}(n-w-v)^{1/4}(v+1)^{-3/4} k(n-w-2v).
+\]
+Write $u=n-w$. For $v<u/4$ the kernel is $O(u^{-1/2})$
+and the other factors of the inner sum total $O(u^{1/2})$.
+For $v\ge u/4$ their product is $O(u^{-1/2})$ and the kernel
+totals $O(u^{1/2})$. Hence $\E T_n\le C$. Taking square roots
+and using subadditivity,
+\[
+ \E\sqrt{Z_n}\le C+
+ \frac{(n+1)^{1/4}}{\sqrt2\,n}\sum_{j=1}^n j^{-1/4}
+ \sup_{k<n}\E\sqrt{Z_k}.
+\]
+The coefficient tends to $4/(3\sqrt2)<1$ and the finitely
+many initial moments, including $Z_0=2$ before taking the
+square root, are finite. This proves \eqref{eq:three-moments}
+and completes the overlap proof.
+
+\paragraph{Why we average.}
+Take $b=4(G+1)$ and observed cycle lengths
+$x_i=G+1+i$ and $b-x_i$, $1\le i\le G$.
+Each group must contain one length above $b/2$, and its
+remaining capacity admits at most one small cycle, since
+all small lengths exceed $b/4$. The allocation is forced
+up to labels. Thus the conditional extra overlap divided by
+$G$ is at least $3/8$, even though it vanishes on average.

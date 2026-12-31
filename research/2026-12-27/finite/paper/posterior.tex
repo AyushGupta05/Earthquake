@@ -1,0 +1,65 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.0in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{rust}{HTML}{AE421B}
+\definecolor{muted}{HTML}{4A6272}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{grid}{HTML}{CFDBDF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={What should a matched file remember?},
+pdfauthor={Theory working paper}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}LEARNING WITH UNCERTAIN RECORD LINKS}
+\fancyhead[R]{\small\sffamily\color{muted}THEORY DRAFT\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\topic}[1]{\clearpage\section{#1}}
+\newcommand{\notes}[1]{{\small\color{muted}#1\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareMathSizes{11}{11}{8}{6}
+\begin{document}
+\begingroup
+\fontsize{11pt}{13.5pt}\selectfont
+\input{learning-main}
+\par\endgroup
+\input{learning-refs}
+\clearpage\appendix
+\input{learning-hard}
+\input{learning-direct}
+\input{learning-lower}
+\input{learning-flag}
+\input{learning-sparse}
+\input{learning-criterion}
+\input{learning-predict}
+\input{learning-robust}
+\input{learning-labels}
+\input{learning-erasure}
+\input{learning-checks}
+\input{learning-converse}
+\input{learning-mismatch}
+\input{learning-small}
+\input{learning-unanimity}
+\input{learning-agreement}
+\input{learning-sharp}
+\input{learning-refresh}
+\input{learning-local}
+\input{learning-validation}
+\input{learning-choice}
+\end{document}

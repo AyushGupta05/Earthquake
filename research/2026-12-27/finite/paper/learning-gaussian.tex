@@ -1,0 +1,185 @@
+\subsection{When one Gaussian observation suffices}\label{app:overlap}
+Temporarily allow an arbitrary \emph{known} law of partial matchings
+$M$, with $M'$ an independent copy. Observe only the lists. On each
+genuine link let the correlation be $h/\sqrt m$, now for the whole
+interval $-1\le h\le1$. Other endpoints are independent fair signs.
+Write
+\[
+ P=\E M,\quad U=m^{-1}\langle M,M'\rangle,\quad
+ J=\E U=m^{-1}\|P\|_F^2,\quad v=\operatorname{Var}(U).
+\]
+Dewasurendra \cite{dewa} identifies $J$ with expected overlap.
+Both \cite{dewa,chen} use binary sign tests. Paslev and Huleihel \cite[Section 6]{paslev}
+ask about structured permutations in testing database dependence.
+Concentration of independent inner products is already central to
+Gaussian limits for random projections \cite{duembgen,wee}. For
+instance, for full matchings the vector $M^\top X$ has squared length
+$m$ and its normalized inner product with $M'^\top X$, using the same
+$X$, differs from $U$ by $O(m^{-1/2})$ in $L^2$ by the quadratic
+form bound below. Classical theory studies Gaussian likelihood limits
+after information loss, including the reduction of Davies as presented
+in \cite[Theorem 3.1]{maowee}. Our criterion concerns simulation of
+the full local binary experiment. The reverse implication starts
+from its distance to a Gaussian experiment, with no prescribed score
+or simulation map.
+
+Use Le Cam distance $\Delta_b$ to the experiment consisting of one
+$\mathcal N(hb,1)$ observation. In each direction one randomized map,
+allowed to use the matching law but independent of $h$, must simulate the other observation. Take the
+infimum of the worst total variation error over such maps, then the
+larger of the two directions \cite{lecam}. Every decision problem with
+loss in $[0,1]$ transfers within this error by composition.
+
+\begin{theorem}[An overlap criterion]\label{lem:overlap}
+For $0\le b\le1$, uniformly over the matching law,
+\[
+ \Delta_b\lesssim m^{-1/2}+\sqrt v+|b-\sqrt J|,
+ \qquad v+|J-b^2|\lesssim\Delta_b+1/m .
+\]
+Consequently along any sequence $m\to\infty$, equivalence to this
+Gaussian experiment holds if and only if $v\to0$ and $b^2-J\to0$.
+For $\operatorname{Var}\langle M,M'\rangle\le C m$, optimal balanced
+error for $h=\pm c$ is $\Phi(-c\sqrt J)+O_C(m^{-1/2})$.
+\end{theorem}
+\begin{proof}
+\textbf{Likelihood approximation.}
+Let $g_h$ denote the density relative to the independent null, and put
+\[
+ S=X^\top P Y/\sqrt m,\qquad
+ e_h(z)=\exp(hz-h^2J/2),\qquad \lambda=h^2 J .
+\]
+We prove $\E_0(g_h-e_h(S))^2=O(v+1/m)$.
+In the product of two likelihoods only whole alternating cycles survive
+averaging the fair signs. A nonempty path leaves a sign to the first
+power. Chen et al.\ \cite[Lemma 8]{chen} derive this binary cycle
+identity for permutations. Jiao et al.\ \cite[Section 4]{jiao}
+already eliminate paths for uniform injections. See also
+\cite{paslev,elimelech}. With $|D|$ counting edges
+of one matching in cycle $D$, including one for a common edge,
+\begin{equation}\label{eq:cycle}
+ \E_0g_h^2=\E_{M,M'}\prod_D(1+(h^2/m)^{|D|})
+  =\E e^{h^2 U}+O(h^4/m)=e^\lambda+O(v+1/m).
+\end{equation}
+Indeed the log error from common edges and all other cycles together
+is $O(h^4/m)$, and Taylor's theorem applies on a bounded interval.
+
+Put $a=P^\top X/\sqrt m$, $V=\|a\|^2$ and
+$W=X^\top P M^\top X/m$. Both $V,W$ are bounded by one in
+absolute value with mean $J$. Each partial matching has operator norm
+at most one, as does $P$. The quadratic form variance bound in
+Appendix~\ref{app:direct} gives $\operatorname{Var}V\le2J/m$ and
+$\E\operatorname{Var}(W\mid M)\le2J/m$ by bounding the squared
+Frobenius norms of $PP^\top$ and $PM^\top$ by $mJ$.
+Also $\operatorname{Var}(\E[W\mid M])\le v$ since this conditional
+mean is $\E[U\mid M]$.
+
+Under the null given $X$, the log moment of $2hS$ is
+$\sum_j\log\cosh(2h a_j)=2h^2 V+O(1/m)$ as $|a_j|\le m^{-1/2}$.
+Hence $\E_0 e_h(S)^2=e^\lambda+O(1/m)$ by Taylor expansion in $V$.
+For the cross term take the expectation of $e_h(S)$ under the linked
+law. Given $X,M$, the right signs are independent with means
+$h(M^\top X)_j/\sqrt m$. The log moment of $hS$ is
+\[
+ \sum_j\left[\log\cosh(h a_j)+
+ \log(1+h(M^\top X)_j\tanh(h a_j)/\sqrt m)\right]
+ = h^2(V/2+W)+O(1/m).
+\]
+The absolute Taylor error per coordinate is $O(m^{-2})$.
+The variance bounds therefore give
+$\E_0g_h e_h(S)=e^\lambda+O(v+1/m)$, proving the squared-error claim.
+
+\paragraph{One coupling for the entire interval.}
+Under the null, given $X$, couple $S=\sum_j a_jY_j$ to $\sqrt V Z$
+with $Z$ conditionally standard normal. Rio's quadratic Wasserstein
+bound \cite{rio} for independent centered summands of total
+variance one bounds the squared transport cost by a constant times
+the sum of fourth moments. Apply it after division by $\sqrt V$
+and rescale to get
+\[
+ \E_0[(S-\sqrt V Z)^2\mid X]\lesssim \sum_j a_j^4/V\le1/m .
+\]
+At $V=0$ take an independent $Z$. As
+$\E(\sqrt V-\sqrt J)^2\le\operatorname{Var}(V)/J\le2/m$
+(with zero cost at $J=0$), we have
+$\E_0(S-\sqrt J Z)^2=O(1/m)$. The coupling extends to the full
+lists by their null conditional law. The mean value bound
+\[
+ |e_h(S)-e_h(\sqrt J Z)|
+ \le |S-\sqrt J Z|\,(e_h(S)+e_h(\sqrt J Z))
+\]
+and Cauchy--Schwarz give an $O(m^{-1/2})$ mean absolute difference.
+
+On this joint null law, tilting by $g_h$ or by $e_h(\sqrt J Z)$
+now gives two probability measures within $O(\sqrt v+m^{-1/2})$
+in TV. The first has the required list marginal. The second has
+$Z\sim\mathcal N(h\sqrt J,1)$. Use the two conditional laws of the
+null coupling as simulation maps. Each is unchanged by tilting the
+input marginal. Changing the Gaussian slope to $b$ costs at most
+$|b-\sqrt J|/2$ by Pinsker. This proves the first inequality and
+the error formula by the Gaussian likelihood test.
+
+\paragraph{A short proof of the qualitative converse.}
+For the stronger linear bound in the theorem see Appendix~\ref{app:linear}.
+Let $g$ be the likelihood ratio at $h$ relative to zero in either
+experiment. Both fourth moments are at most $e^7$.
+The Gaussian one is $e^{6h^2 b^2}$. For the lists use
+Jensen over $M$ and
+$(1+6h^2/m+h^4/m^2)^m\le e^7$ at fixed $M$.
+For any $L\ge1$,
+\[
+ \sup_{0\le f\le L}\{2\E_h f-\E_0 f^2\}
+ =\E_0 g^2-\E_0(g-L)_+^2.
+\]
+The optimizer is $\min(g,L)$. A simulation map transfers $f$ by
+conditional expectation, improving the negative quadratic term by
+Jensen. Thus the two suprema differ by at most $(2L+L^2)\Delta_b$.
+Truncation costs at most $e^7/L^2$. Taking $L=\Delta_b^{-1/4}$
+(or a limit at zero), and using the Gaussian second moment and
+\eqref{eq:cycle}, gives
+\[
+ |\E e^{h^2 U}-e^{h^2 b^2}|\lesssim\sqrt{\Delta_b}+1/m .
+\]
+Use $h=1,1/\sqrt2$ to bound $\operatorname{Var}(e^{U/2})$ by the
+same order. This variance dominates $v/4$ by taking two independent
+copies. Finally $|\E e^U-e^J|\le ev/2$ and the log is 1-Lipschitz
+on $[1,e]$. This proves necessity for convergence.
+\end{proof}
+
+\paragraph{Why the rate and variance term matter.}
+One deterministic link gives $J=1/m$, $v=0$. Balanced error for
+$h=\pm1$ is $(1-1/\sqrt m)/2$, differing from $\Phi(-1/\sqrt m)$
+by order $m^{-1/2}$. For a second example use the identity matching
+with probability $p$ and no pairs otherwise. Now $J=p^2$ and
+$v=p^2(1-p^2)$. The balanced advantage over guessing is exactly $p$
+times that at the identity because the empty component cancels from
+the contrast. For $p\to0$ the advantage is
+$p(\Phi(1)-1/2+o(1))$ versus $p(\phi(0)+o(1))$ for the Gaussian
+at slope $\sqrt J$. These constants differ. Thus both terms in
+the upper bound at that slope are needed in general. Both examples
+use partial matchings outside the certainty promise of Section 2.
+Appendix~\ref{app:linear} proves the stated converse and shows how
+both $v$ and $\sqrt v$
+can describe the distance on different sequences of full matchings
+with half the links certain.
+
+\paragraph{A distinction for a single decision.}
+Modify the swap example of Section~\ref{sec:finite} to use one fair
+coin shared across all the two-row blocks. The two possible routings
+$M_1,M_2$ are equally likely. The sign of the
+likelihood difference is the sign of
+$\sinh(b_* X^\top M_1Y)+\sinh(b_* X^\top M_2Y)$ with
+$b_*=\operatorname{atanh}(c/\sqrt m)$. This equals the sign of
+$X^\top P Y$ by the sum formula for hyperbolic sines.
+Given either routing at sign $\theta$, the score divided by $\sqrt m$
+is a sum of independent contributions from the fixed pairs and
+two-row blocks. Its mean is $\theta c J$ since
+$\langle P,M_i\rangle=mJ$ for both, with $J=3/4$.
+Its variance tends to $J$, its null value, by continuity of the
+bounded block moments as correlations vanish. The maximal summand
+is $O(1/\sqrt m)$, so the central limit theorem gives the same
+limiting sign error $\Phi(-c\sqrt J)$ as independent coins.
+Nevertheless the shared coin makes $U$ equal to $1$ or $1/2$
+with equal chances, precluding the whole Gaussian approximation.
+Conversely, outside concentration even the entire law of $U$ can
+leave the limiting sign error undetermined
+(Proposition~\ref{prop:fixedorder}).

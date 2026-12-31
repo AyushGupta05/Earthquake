@@ -1,0 +1,64 @@
+\thispagestyle{plain}
+\vspace*{-1.7em}
+{\small\sffamily\bfseries\color{sea}STATISTICAL LEARNING THEORY \hfill WORKING DRAFT \enspace 27 DEC 2026\par}
+{\color{ink}\rule{\linewidth}{1.6pt}}\par
+\vspace{0.3em}
+{\centering\sffamily\bfseries\fontsize{19}{22}\selectfont
+When Can Uncertain Record Links Be Treated\\
+as Missing Training Data?\par}
+\vspace{0.2em}
+{\color{ink}\rule{\linewidth}{0.5pt}}\par
+{\centering\small\sffamily\color{muted}AI-assisted research draft for technical review \enspace $\cdot$ \enspace No submission or peer review\par}
+\begin{abstract}
+Training records sometimes arrive in two files with uncertain links between
+features and outcomes. When is this experiment equivalent, for learning,
+to receiving a random subset of correctly linked blocks? For a fixed number
+of blocks, arbitrary dependent permutations and a known parameter-free linkage
+model, we give a finite two-sided bound. Let $C$ be the expected fraction
+of rows on which two posterior matchings agree given auxiliary data. Under
+a local dependence budget $L$, the worst-case Le Cam distance to the best such
+experiment is of order $\sqrt L$ times the largest blockwise mean of
+$\sqrt C-C$. Two posterior samples suffice for extraction. Two bounded decisions
+on four-dimensional conditional Gaussian observations prove the converse.
+A separate criterion applies when individual rows may be retained. We derive
+the subset law at a cyclic alignment transition. Two designs with identical local
+prior matching probabilities give opposite feasibility decisions for improving
+tail mean absolute error (MAE) without increasing overall MAE relative to a
+pooled median in the limit. None of four tested finite sizes met the prespecified
+reversal criterion.
+\end{abstract}
+\section{A choice about training data}
+Suppose a sensor network stores features and outcomes in separate files. For each
+batch it also has auxiliary information about which records correspond.
+A learner could integrate over the uncertain links or retain only batches it
+can align confidently. The second option simplifies training. It can also
+throw away signal. We ask when the cost of that simplification is small
+simultaneously for every bounded decision in a specified class.
+
+\topic{An example with the same average information.}
+Let $m\ge2$ and $0\le k<m$. A block has $m$ uniformly permuted rows. In policy A the anchor reveals all
+links with probability $k/(m-1)$ and otherwise reveals none. In policy B it
+always reveals the first $k$ links. If two independent matching draws agree
+on a random row with conditional probability $C$, both policies give
+$\E C=(k+1)/m$. This is also the fraction of Fisher information retained at
+independence for a doubly centered local score. Yet with $k/m\to1/2$ the laws differ.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Policy & Limiting law of $C$ & Best whole-block approximation\\
+\midrule
+A & Half zero, half one & Vanishing error\\
+B & Always one half & Positive worst-case error\\
+\bottomrule
+\end{tabular}
+\end{center}
+The distinction is between uncertainty \emph{within} an observed batch and
+variation \emph{across} batches. A single average hides it. Our result characterizes
+this difference for any joint distribution of the matchings and anchors.
+
+\topic{Scope.}
+The pairs within a block are iid before their links are hidden. The task
+parameter changes dependence while each marginal remains known. This
+isolates information carried by correspondence. A trusted posterior sampler
+is an input to our computational rule. We make no claim about estimating
+the linkage model from noisy field records.

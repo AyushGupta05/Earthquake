@@ -1,0 +1,69 @@
+\psection{Two prediction losses can rule out every erasure}\label{sec:lower}
+
+A partially informative block can support different fractions of two decision gains.
+An erasure must multiply \emph{both} gains by its probability of delivering that
+block. We construct one downstream family where the disparity is uniformly large
+enough to prove the converse.
+
+\topic{One fixed-dimensional diagnostic.}
+Let $\lambda=\min\{0.1,\sqrt{L/2}\}$ and $\theta\in\{-1,0,1\}^b$.
+Each $X$ is uniform on the eight signed coordinate vectors of $\R^4$.
+For $\theta_i\ne0$ let
+\[
+ Y\mid X\sim N(\theta_i\lambda X/\sqrt m,I_4).
+\]
+The marginal of $Y$ is identical for both signs. For $\theta_i=0$, draw $X,Y$
+independently from the same marginals. The marginal density of $Y$ relative to
+the standard Gaussian is at least $\exp(-\lambda^2/(2m))$ by sign symmetry.
+Thus $1+\chi^2\le\exp(3\lambda^2/(2m))\le1+2\lambda^2/m$, as required.
+
+Activate only block $i$ and give its sign equal prior probabilities. Other blocks
+carry no information about its matching or sign. Compare the optimal expected
+rewards in the following two decisions, each zero without information.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Decision & Action & Reward \\
+\midrule
+Sign prediction & $u\in\{-1,1\}$ & $\theta_i u$\\
+Estimation with bounded actions & $|u|\le6\lambda$ & $2\theta_i u-u^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\tau_*,\kappa_*$ for their aligned values and $\tau,\kappa$ for values
+given an anchor $A$. Set $C=C_i$. The shrinking action interval gives
+the dependence on $\sqrt L$ in the lower bound.
+
+\begin{lemma}[Different fractions of the two gains]\label{lem:gains}
+At each anchor and for every posterior over permutations,
+\begin{equation}
+ \frac{\tau}{\tau_*}\ge C+0.49h(C),\qquad
+ \frac{\kappa}{\kappa_*}\le C+0.08h(C).
+ \label{eq:separate}
+\end{equation}
+Here $\tau_*\ge0.79\lambda$ and $\kappa_*\ge0.99\lambda^2$.
+\end{lemma}
+
+\topic{Mechanism.}
+Given the left list, matching $s$ shifts a standard Gaussian right list in a
+unit direction $v_s$ obtained by permuting the left rows and scaling by $1/\sqrt m$.
+The posterior average direction $\bar v$ has $\E_X\norm{\bar v}^2=C$.
+A sign decision projects onto this direction and benefits roughly in proportion
+to its length. The quadratic decision responds to its squared length.
+This heuristic alone is insufficient near $C=0,1$. Repeated left values can
+produce negative inner products, and an additive approximation error can swallow
+the entire gap. Appendix~\ref{app:gains} gives bounds proportional to $h(C)$ at
+both ends using a variance estimate and an orthogonal projection.
+
+\topic{Finishing the converse.}
+In $\Erase_{\nu,B^\circ}$ the two normalized gains are both
+$\nu\{R:i\in R\}$. Their differences from the actual experiment are bounded by
+the distance times the respective reward ranges, divided by their aligned values.
+Averaging \eqref{eq:separate} gives
+\[
+ 0.41\E h(C_i)\le
+ \left(\frac{2}{\tau_*}+\frac{24\lambda}{\kappa_*}\right)\Delta
+ \le\frac{27}{\lambda}\Delta .
+\]
+Maximizing over $i$ gives Theorem~\ref{th:main}. The bound works even if the
+erasure law is chosen specifically for this family.

@@ -1,0 +1,303 @@
+\section{How many pairs need the second flag?}\label{app:sparse}
+Here $B\in\{0,\ldots,m\}$ is the allowed number of flagged pairs. The
+cap is fixed before seeing the data. It limits the number of ones in a
+binary field, without restricting which pairs the selector may flag
+or what the flags mean. The selector chooses the matching and the flags
+before independent uniform shuffles. The result concerns this particular
+release format. It gives no lower bound for arbitrary bit strings.
+
+Let $T_B$ be the smallest number of draws giving minimax error
+$\le R_m^0+m^{-\gamma}$ with a variable-size matching and cap $B$.
+All logs are natural except where indicated. Put
+\[
+ T=\log_2\log m-\log_2\log\log\log m,\quad
+ L=\log\frac{m+1}{B+1},\quad
+ \mathcal H(x)=-x\log x-(1-x)\log(1-x),
+\]
+using $0\log0=0$. Define $D\ge0$ as the unique solution to
+\begin{equation}\label{eq:entropy}
+ (T+D)\mathcal H\left(\min\left\{\frac D{T+D},\frac12\right\}\right)=L.
+\end{equation}
+For large $m$, the left side starts at zero and has derivative
+$\log(1+T/D)$ up to $D=T$, then $\log 2$.
+
+\begin{theorem}[Cost of a sparse flag]\label{th:sparse}
+For either design class and fixed $0<c\le1$, $0<\gamma<1$, along any sequence of caps,
+\[
+\begin{array}{ll}
+ T_B=T+O(1), & D=O(1),\\
+ T_B-T=(1+o(1))\min\{D,\gamma\log_2 m\}, & D\to\infty .
+\end{array}
+\]
+In particular bounded additive overhead is equivalent to $L=O(\log T)$.
+The order $T_B=\Theta(T)$ is equivalent to $L=O(T)$.
+\end{theorem}
+
+The same asymptotic statements hold if the selector may attach arbitrary
+finite annotations to the $B$ designated pairs, including their original
+endpoint identities, and provide any global message made from the
+sampled matchings and selector coins before the shuffles. The other
+positions must still be hidden. The binary upper scheme remains available.
+For the converse in Appendix~\ref{app:smargin}, condition also on all
+annotated identities and their released positions. The permutation on
+the unannotated pairs is still uniform, and revealing these identities
+costs at most the same $2B$ in the squared norm. On branches using the
+direct lower argument, all such annotations are simulable from the draws.
+
+If $\log T=o(L)$ and $L=o(T)$, the overhead
+is asymptotic to $L/\log(T/L)$. If $L/T\to\infty$, the leading draw count
+is $\min(L,\gamma\log m)/\log 2$. In that regime simply ignoring flags
+attains the leading answer when $L\ge\gamma\log m$. For smaller $L$
+the improvement can be unbounded in ratio. Both statements follow by expanding
+\eqref{eq:entropy}. We prove the theorem in four steps.
+
+\subsection{A construction that skips high hit counts}\label{app:skip}
+For $t\ge8$ suppose some integer $1\le d\le\lfloor t/2\rfloor$ satisfies
+\begin{equation}\label{eq:skip}
+ \beta\binom{t-1}{d}\ge64 t^2,\qquad \beta=B/m .
+\end{equation}
+Set $r=t-d$. Keep unanimous edges. Pick $B$ left rows uniformly without
+replacement and a level $j$ uniformly in $\{1,\ldots,r\}$, independently
+of each other and all observations. From those rows keep as secondaries
+the edges in $M_1$ with exactly $j$ hits. Use the same count adjustment
+as in Appendix~\ref{app:flag}. For now analyze before adjustment, with
+the level given. Assign secondary weights
+\[
+ b_r=1/(16t),\qquad b_j=8(t-j)b_{j+1}^2/j\quad (1\le j<r).
+\]
+They are all at most $1/(16t)$ by induction. For $1\le i<r$,
+$8(d+i)/(r-i)\le16(i+1)$ since $d\le r$ and $r/(r-i)\le i+1$.
+Iterating the recurrence gives
+\[
+ b_1^2\le
+ \left[\frac1{16t}\prod_{i=1}^{r-1}\{16(i+1)\}^{2^{-i}}\right]^{2^r}
+ \le(3/t)^{2^r}
+\]
+by Jensen, extending the product to infinity.
+
+Write $v_0,u_0$ for the excess contributions from unanimous links and
+$v_1,u_1$ for secondaries in~\eqref{eq:normal}. With $K=2c\phi(0)$,
+\[
+ f(v_0+v_1,u_0+u_1)-f(v_0,u_0)\le K(v_1-u_1/4).
+\]
+First increase $v$ with $u$ fixed. Its derivative is at most $K$ since
+$\alpha+u_0\le1$ and $\alpha+v\ge1/2$. Next increase $u$. Its negative
+derivative is at least $c\phi(1)>K/4$ since the final signal is at most
+one by Cauchy--Schwarz and $\alpha+v\le1$. The chord argument
+in~\eqref{eq:chord} bounds expected unanimous loss above $f(0,0)$ by
+$K m^{-1}\sum_e(1/2-p_e)_+p_e^t$, since its slope magnitude is at most
+$\sqrt2 c\phi(0)$.
+
+For one edge with probability $p$, put $D_j=\beta\binom{t-1}{j-1}/r$.
+Its secondary contribution in units of $K/m$ is bounded by
+\[
+ \sum_{j=1}^r D_j p^j(1-p)^{t-j}(b_j^2-p b_j/4).
+\]
+Split each square using $1=p+(1-p)$. The interior coefficients become
+$D_j b_j(b_j+1/8-1/4)\le0$. The bottom term is at most $p b_1^2$.
+The top term is at most $-D_r b_r(1/4-b_r)p^{r+1}(1-p)^d$.
+Its coefficient in absolute value is at least
+$\beta\binom{t-1}d/(128t^2)\ge1/2$. At $p\le1/2$,
+\[
+ (1/2-p)p^t\le\tfrac12 p^{r+1}(1-p)^d
+\]
+by $(1/2-p)\le(1-p)/2$ and $p^{d-1}\le(1-p)^{d-1}$.
+This offsets all positive unanimous costs. At $p>1/2$ there are none.
+The count adjustment removes at most $t-1$ weights bounded by $1/(16t)$.
+Downward rounding on the grid of Appendix~\ref{app:flag} preserves
+$b_r$ exactly. For the resulting weights $x_j$ define
+$e_j=8(D_{j+1}/D_j)x_{j+1}^2-x_j\in[0,1/H)$ at $j<r$.
+Each interior coefficient is $D_j[x_j(x_j-1/8)+e_j/8]$.
+Its upper allowance $D_j/(8H)$ contributes in total at most
+$\beta p^2/(8rH)$ per edge by the binomial theorem.
+Since $\sum p_e\le m$, the resulting excess is at most
+$C_c((3/t)^{2^r}+1/m)$.
+
+\subsection{A lower bound for arbitrary flags}\label{app:smargin}
+Fix truth, selection, transcript and the observed pattern of flags.
+Reveal the pre-shuffle information after selection but keep the shuffle
+keys private. Let $n$ count the unflagged pairs and $s$ their correct
+matches. The lower tangent~\eqref{eq:tangent} still holds for $n\ge m/100$
+with remainder $O_c((B+1)/m)$. At smaller $n$ a positive constant
+gap above clean error holds with the same remainder.
+
+To prove this, use the comparison experiment with just the $s$ hidden
+correct unflagged slots. Given this set, the remaining unflagged pairs
+are exchangeable under simultaneous permutations. The suffixes still
+permute independently. The squared Frobenius norm of the residual edge
+probabilities is at most $5+2B$. Indeed flagged rows and columns each
+cost at most one, and the other four rectangles have the original
+bounds. The likelihood estimate in Lemma~\ref{lem:hard} thus gives
+TV at most $C_c\sqrt{(B+1)/m}$. When $n<m/100$ or $s<m/100$, absorb
+this into the respective positive constant gap in
+Appendix~\ref{app:hard}, using $C\sqrt x\le\epsilon+C'_\epsilon x$.
+
+Otherwise repeat Appendix~\ref{app:margin} with $T'$ the sum of the
+unflagged products. The same weighted second moment with $3\eta$ in
+the residual polynomial, then the tilted atom bound, give
+\[
+ \sup_a \E_0[|D_{\rm act}-D_{\rm cmp}|^4\ind_{\{T'=a\}}]
+ \le C_c (B+1)^2 m^{-5/2},
+\]
+where the two $D$'s denote differences of sign densities.
+For $|a|>\sqrt{B+1}$, the disagreement bound now costs
+$C_c(B+1)^2/(m|a|^3)$ per atom. On all smaller atoms, including ties,
+H\"older with $\Prob_0(T'=a)=O(m^{-1/2})$ gives at most
+$C_c\sqrt{B+1}/m$ per atom. Both sums cost $O_c((B+1)/m)$.
+The majority based only on unflagged pairs still has the uniform
+$O_c(1/m)$ normal remainder for its own matching. This proves the claim.
+
+Apply the variable-size prior of Appendix~\ref{app:vary} to the
+unflagged selection, itself an arbitrary draws-only matching. Every
+other part of that proof is unchanged. Thus
+\begin{equation}\label{eq:sparsecrude}
+ R_B-R_m^0\ge a_c 2^{-t} t^{-3/2}-C_c(B+1)/m,
+\end{equation}
+where $R_B$ denotes minimax risk at $m,t$ with the given cap.
+
+\subsection{A lower bound with a nearly half-probable favorite}
+Choose any fixed $\rho\in(0,1/2)$, as close to $1/2$ as needed. Write
+$z_\rho=(1-\rho)/\rho$. We prove that there are positive
+$\epsilon,a,C,K$ depending only on $c,\rho$ such that whenever
+$1\le d\le t-3$, $r=t-d$ and
+\begin{equation}\label{eq:cond}
+ \beta\sum_{i=1}^d\binom ti z_\rho^i\le\epsilon ,
+\end{equation}
+one has
+\begin{equation}\label{eq:budgetlower}
+ R_B-R_m^0\ge
+ a\rho^d (Kt)^{-(d+2)(2^r-r-1)}-C/m .
+\end{equation}
+Taking $\rho$ close to $1/2$ is important. A very small fixed favorite
+probability would introduce a constant loss in the transition range.
+
+\paragraph{A subset that remains ambiguous.}
+Use Appendix~\ref{app:subset} with $l=\lfloor\delta m\rfloor$ and
+$\delta=\min\{1/8,1-2\rho\}$. Take a prior with $q\le\rho$.
+On the event $N=t$ that every sample uses the favorite component,
+the hidden subset is uniform. By~\eqref{eq:subset}, even an unrestricted
+learner incurs a positive constant excess $a_0$ for large $m$, since
+$q_*=h_{t+1}/h_t\le\rho$. Here $h_j=\E q^j$ as before. A mark denotes
+a latent favorite occurrence, distinct from a released flag.
+
+\paragraph{A prior concentrating the price on this branch.}
+Take $b_0=(Kt)^{d+2}$ and $w=(1-\rho)^d$. Use the original $r$-draw
+prior in Appendix~\ref{app:lower} with base $b_0$, so here
+$F_j=E_{r-1}-E_{r-j}$ and $F_r=2^r-r-1$. Multiply each positive mass
+by $w$, add an atom at $\rho$ of mass $b_0^{-F_r}\rho^{-r}$, then put
+the rest at zero. The old positive masses total at most $1/(b_0-1)$.
+The new mass is at most $(b_0\rho)^{-r}$ because $F_r\ge r$ for $r\ge3$.
+At least half the mass stays at zero for large fixed $K$.
+
+Use $A_j,B_j,h_j$ as in~\eqref{eq:marks}, with $t$ physical draws.
+For $2\le j\le r$,
+\[
+ h_j\le4 b_0^{-F_j},\qquad A_j\ge(3/4)w b_0^{-F_j},
+ \qquad h_t\ge b_0^{-F_r}\rho^d .
+\]
+The first bound uses $F_r-F_j\ge r-j$ for the new atom. The second
+uses just the old atoms and $(1-1/b_0)^t\ge3/4$.
+
+On $N<r$ allow unrestricted access. By~\eqref{eq:extra} and~\eqref{eq:marks}, the probability-weighted gain
+over clean majority is at most $O_{c,\delta}(1/m)$ plus a constant times
+\[
+\begin{split}
+ \frac{t B_1^2}{A_0+t A_1}+\sum_{j=2}^{r-1}\binom tj B_j^2/A_j
+ &\le C w^{-1} b_0^{-F_r}\left(t b_0^{-(r-1)}
+              +\sum_{i=1}^{r-2} t^{d+i} b_0^{-i}\right)\\
+ &\le C' w^{-1} b_0^{-F_r} t^{d+1}/b_0 .
+\end{split}
+\]
+Use the identities for $F$ with $r$ replacing $t$, $i=r-j$ and
+$\binom tj\le t^{d+i}$. Relative to $h_t$ the last term is at most
+$C'[K\rho(1-\rho)]^{-d}/(K^2t)$. Choose $K$ large enough that this
+gain, including its constant multiplier, costs at most $a_0 h_t/4$.
+
+On $r\le N<t$ the enlarged transcript identifies the $k$ certain
+links. Every other predictive edge on the hidden subset has probability
+at most $\rho+1/l$. Every edge in the final uniform block has probability
+at most $4/m$. Conditional on the enlarged transcript and an unflagged
+selection of $n$ edges, the expected number of hits is at most $\sqrt{nk}+O(1)$. For $n\le k$ use
+$n\le\sqrt{nk}$. Otherwise the expectation is at most
+$k+\rho\min(n-k,l)+O(1)$, by allocating first to certainties, then to
+the hidden subset. For $0\le x\le l$ we have
+$(k+\rho x)^2\le k(k+x)$ since the chosen $\delta$ satisfies
+$\rho^2 l\le(1-2\rho)k$. The tangent in Appendix~\ref{app:smargin}
+now limits the improvement to $C_c(\beta+1/m)$ on this branch.
+The probability of the branch obeys
+\[
+ \sum_{i=1}^d\binom ti A_{t-i}
+ \le 4h_t\sum_{i=1}^d\binom ti z_\rho^i .
+\]
+In fact the new atom contributes $b_0^{-F_r}\rho^d z_\rho^i$ to
+$A_{t-i}$, and the old atoms at most $3w b_0^{-F_r} b_0^{-(d-i)}$,
+no greater than three times the new contribution because $b_0\rho\ge1$.
+The factor $w$ prevents loss of the exponential rate here.
+By~\eqref{eq:cond}, choose $\epsilon$ small so the part proportional
+to $\beta$ costs at most $a_0 h_t/4$. The $O_c(1/m)$ part is averaged
+with the true branch probability. Combining the three branches gives
+\eqref{eq:budgetlower}. The different revelations bound the risk of
+the same procedure conditional on disjoint events. In particular
+the hidden subset is never disclosed on the costly event $N=t$.
+
+\subsection{Converting the bounds into draw counts}
+Write $F(x)$ for the left side of~\eqref{eq:entropy} with $x$ in place of
+$D$, so $F(D)=L$ and $2^T\log T\sim\log m$. The direct lower bound
+forces $T_B\ge T-O(1)$ for all caps. Where $B\ge1$,
+$e^{-L}/2\le\beta\le2 e^{-L}$. Use the elementary estimates
+\[
+ \log\binom{t-1}{d}=t\mathcal H(d/t)+O(\log t)
+   \quad (1\le d\le t/2),\qquad
+ \log\sum_{i=0}^d\binom ti\le t\mathcal H(\min\{d/t,1/2\}).
+\]
+The first follows from Stirling. For the second bound insert the
+binomial weights with success probability $\min(d/t,1/2)$.
+
+If $D$ stays bounded then $L=O(\log T)$. Choose a sufficiently large
+fixed $d$ and take $t=\lceil T\rceil+d+C$ with $C$ a sufficiently
+large fixed integer. Equation~\eqref{eq:skip} holds since the binomial
+coefficient grows as $t^d$. The upper bound meets the required
+tolerance because $2^{t-d}\log(t/3)\ge(2^C+o(1))\log m$.
+
+Suppose next that $D\to\infty$ with $D=O(T)$. Fix $0<\lambda<1/2$.
+For the upper bound use $t=\lceil T+(1+\lambda)D\rceil$ and
+$d=\min(\lfloor t/2\rfloor,t-\lceil T\rceil-C)$ with $C$ as above.
+Then $t-d\ge T+C$. The binomial log is at least
+$F((1+\lambda/2)D)-O(\log t)$ by monotonicity, allowing for integer
+rounding. Indeed $x\mapsto t\mathcal H(\min(x/t,1/2))$ is increasing up
+to its plateau and is nondecreasing in $t$ at fixed $x$.
+The difference $F((1+\lambda/2)D)-F(D)$ dominates $\log t$ by a
+diverging factor. For $D\le\sqrt T$ use the derivative of order at
+least $\log T$ on this interval. Otherwise use the lower bound $\log 2$.
+Thus~\eqref{eq:skip} holds and the construction suffices.
+
+For the lower bound take $t=\lfloor T+(1-\lambda)D\rfloor$ and
+$d=\lfloor(1-\lambda/2)D\rfloor$. Here $r=t-d$ might be small if
+$D/T$ is large. In this paragraph take $\lambda$ sufficiently small
+relative to the fixed bound on $D/T$, which suffices for the claimed
+limit. Then $r\ge T/2$ for large $m$. The sum in~\eqref{eq:cond} has log at
+most
+\[
+ F((1-\lambda/2)D)+d\log z_\rho
+ \le L-(\lambda/2)D\log 2+d\log z_\rho .
+\]
+Take $\rho<1/2$ sufficiently close to $1/2$ that $\log z_\rho<
+(\lambda/4)\log 2$. The condition follows. Also
+$r\le T-\lambda D/2+1$, so the negative log of the positive term
+in~\eqref{eq:budgetlower} is
+$O_{c,\rho}(1+d+(d+2)2^r\log t)=o(\log m)$.
+This rules out tolerance $m^{-\gamma}$ by monotonicity in the number
+of draws. Sending $\lambda$ to zero proves the result in this range.
+
+Finally suppose $D/T\to\infty$. Then $L=(T+D)\log 2$.
+Equation~\eqref{eq:sparsecrude} forces at least
+$(1-o(1))\min(L,\gamma\log m)/\log 2$ draws. Indeed the remainder
+is $O_c(e^{-L})$ and the power of $t$ contributes only $O(\log t)$
+to the exponent. The unflagged upper bound achieves the second option
+to leading order. When $L\le\gamma\log m$ take
+$t=\lceil(1+\lambda)L/\log 2\rceil$, $d=\lfloor t/2\rfloor$.
+The central binomial coefficient verifies~\eqref{eq:skip}, and
+$t-d$ is much larger than $T$. Send $\lambda$ to zero.
+Together these arguments cover arbitrary sequences by passing to
+subsequences. The two equivalences in Theorem~\ref{th:sparse} follow
+from monotonicity of $F$ and the fixed positive value of $\gamma$.

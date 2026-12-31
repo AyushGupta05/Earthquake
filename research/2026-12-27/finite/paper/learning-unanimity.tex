@@ -1,0 +1,212 @@
+\subsection{The best unflagged error at two draws}\label{app:plain2}
+The lower family in this appendix also gives a sharp answer.
+\begin{proposition}\label{th:plain2}
+For two draws, unanimity attains minimax error up to $O_c(1/m)$
+in either matching class. More precisely, for $z_*=.52/\sqrt{.6}$,
+\[
+ P_2=f_c(z_*)+O_c(1/m).
+\]
+At $c=1$, $f_1(z_*)=0.2510092674\ldots$ and
+$f_1(z_*)-7.4/m\le P_2\le f_1(z_*)+1.1/m$ for $m\ge10{,}000$.
+\end{proposition}
+\begin{proof}
+The finite lower bound was just proved with the tangent at $z_*$.
+For fixed $c$ use the tangent to $f_c$ there. At $n\ge m/4$ and
+$z\ge.4$ the regret argument in Appendix~\ref{app:finiteanon}
+uses $g=\tanh(.4c\cdot99/101)$ and $A=.81/.4$ for all large $m$.
+The second moment and atom bounds hold unchanged for smaller $c$.
+For $z<.4$ the gap to the tangent at $.4$ absorbs the
+$O_c(m^{-1/2})$ TV bound. At $n<m/4$ the oracle bound
+$f_c(.5)-o(1)$ exceeds the tangent at $.6$. Apply the same bound
+on $\E H_a(b)$.
+
+\paragraph{Unanimity under arbitrary dependence.}
+Remove the $k$ designated certainties for analysis. On the remaining
+$d=m-k$ rows write $X_e,Y_e,Z_e$ for the edge indicators of the two
+samples and truth, respectively, independently across assignments.
+These letters denote indicators only in this proof. Define
+\[
+ V=d^{-1}\sum_e X_eY_e,\qquad U=d^{-1}\sum_e X_eY_eZ_e.
+\]
+The normal term for unanimous majority is at most
+$f_c(z)$, where $z=(1+U)/\sqrt{2(1+V)}$. Indeed the signal
+$(\alpha+(1-\alpha)U)/\sqrt{\alpha+(1-\alpha)V}$ increases in
+$\alpha\ge1/2$ since $U\le V$. It suffices to show
+$\E f_1(z)\le f_1(z_*)$ by the integral argument following
+\eqref{eq:twoaffine} with $w$ replaced by $z_*$.
+
+\paragraph{A quadratic upper bound.}
+Put $A=13/30$, $k_0=.15$, $l=.17$, $h=.26$, $K=.246$,
+$B=\phi(z_*)/\sqrt{2.4}$. For $0\le u\le v\le1$ put $s=v-.2$,
+$y=u-.04$, and $z=(1+u)/\sqrt{2(1+v)}$. Then
+\begin{equation}
+ \frac{f_1(z)-f_1(z_*)}{B}
+ \le As-y-k_0s^2+lsy+hy^2 .
+ \label{eq:plane}
+\end{equation}
+To verify this let $t'=\sqrt{(1+v)/1.2}$, $x=t'-1$ and
+$r=1.2(t'+1)$. Thus $s=rx$. Taylor bounds the left side by
+$-(y-1.04x)/t'+K(y-1.04x)^2/(t')^2$ since
+$\sup f_1''=\phi(1)$ and $\phi(1)/(2\sqrt{2.4}\phi(z_*))<K$.
+The last comparison follows by the fourth-order Taylor upper
+bound on $\exp(-(1-z_*^2)/2)$. Subtract this quadratic upper
+bound from the right side of \eqref{eq:plane} and multiply
+by $(t')^2$. The result is $a_0 x^2+b_0xy+c_0y^2$ with
+\[
+ \begin{aligned}
+ a_0&=.52(t'+2)t'-k_0r^2(t')^2-K(1.04)^2,\\
+ b_0&=-t'+lr(t')^2+2K(1.04),\qquad
+ c_0=h(t')^2-K.
+ \end{aligned}
+\]
+For $.981\le t'\le1.291$ we have $a_0,4a_0c_0-b_0^2>0$.
+For $.912\le t'\le .981$ the coefficients divided by $(t')^2$
+satisfy $a_0/(t')^2\ge.45$, $b_0/(t')^2\in[-.10,-.08]$,
+$c_0/(t')^2\ge-.45(1-t')$. Certificates are below.
+Here $X=1-t'\ge.019$. For $0\le y\le.16$ the last two terms
+after division are at least $Xy(.08-.45y)\ge0$.
+For $-.04\le y<0$ the quadratic after division is at least
+$X(.45X-.10\cdot.04-.45\cdot.04^2)>0$.
+These ranges cover the domain.
+
+\paragraph{Controlling variation without edge independence.}
+Let $p_e=\E X_e$, $C_{ef}=\operatorname{Cov}(X_e,X_f)$.
+In residual row $i$ put $P_i=p_e$ for the realized edge in the
+first draw and zero if unmatched. Set
+$L_j=d^{-1}\sum_i P_i^j$ for $j=1,2$,
+$\mu=\E V=\E L_1$, $\nu=\E U=\E L_2$.
+Writing $\langle R\rangle=d^{-2}\sum_{e,f} R_{ef}$, expansion gives
+\[
+ \begin{aligned}
+ \operatorname{Var}V&=2\operatorname{Var}L_1+\langle C_{ef}^2\rangle,\\
+ \operatorname{Cov}(V,U)&=2\operatorname{Cov}(L_1,L_2)+\langle p_e C_{ef}^2\rangle,\\
+ \operatorname{Var}U&=3\operatorname{Var}L_2+\langle(3p_ep_f+C_{ef})C_{ef}^2\rangle .
+ \end{aligned}
+\]
+For example the raw mixed moment averages $p_f(p_ep_f+C_{ef})^2$.
+The negative of the expected linear term in \eqref{eq:plane}
+is the row average of $\E D(P_i)$ for $D(p)=(p-.2)(p-7/30)$.
+
+For all $s,y$ completing squares gives
+\[
+ -k_0s^2+lsy+hy^2\le.45(y-.2s)^2,\qquad
+ -2k_0s^2+2lsy+3hy^2\le1.32(y-.2s)^2.
+\]
+Apply the first to $(\mu-.2,\nu-.04)$ and the second to centered
+$(L_1,L_2)$. With $G(p)=p(p-.2)$ the differences $y-.2s$
+are the row average of the means of $G(P_i)$ and the row average
+of its centered values, respectively. Jensen on each square gives
+at most
+\[
+ d^{-1}\sum_i\left(1.32\,\E[G(P_i)^2]-.87(\E G(P_i))^2\right)
+\]
+for these two contributions together.
+
+For the remaining terms define
+\[
+ g_+(p)=-k_0+(l+h)p+2hp^2,\qquad
+ g_-(p)=-k_0+lp+3hp^2,\qquad
+ W(p)=[g_+(p)]_++[g_-(p)]_+ .
+\]
+Symmetrize the coefficient of $C_{ef}^2$. When $C_{ef}>0$
+use $2p_ep_f\le p_e^2+p_f^2$ and
+$2C_{ef}\le p_e(1-p_e)+p_f(1-p_f)$. This bounds the coefficient
+by the average of $g_+(p_e),g_+(p_f)$. At $C_{ef}<0$ drop the
+negative cubic to obtain the analogous $g_-$ bound.
+For each $e$ and any one row of $f$,
+$\sum_{f\text{ in row}}[\pm C_{ef}]_+\le p_e(1-p_e)$.
+Indeed the covariance is $p_e(1-p_e)$ times a difference of
+conditional probabilities given presence versus absence of $e$.
+Each conditional row sums to at most one and deterministic edges
+have zero covariance. Thus the squares of each part sum to at most
+$p_e^2(1-p_e)^2$ per row. Summing and using symmetry leaves at most
+$d^{-1}\sum_i\E[P_i(1-P_i)^2 W(P_i)]$.
+
+\paragraph{A scalar inequality for each row.}
+Put $R(p)=D(p)-1.32G(p)^2-p(1-p)^2W(p)$. It remains to show
+\[
+ \E R(P_i)+.87(\E G(P_i))^2\ge0 .
+\]
+For $0\le p\le .26$, $W=0$ and
+$R(p)\ge.9(p-.2)^2-(p-.2)/30\ge-1/3240$.
+This also implies $R(p)\ge(2/3)(p-.2)(p-.25)$ there.
+If every edge probability in the row is at most $.26$, use
+$\sum_j p_j(p_j-.2)(p_j-.25)\ge0$ for any probability vector.
+To prove the latter, minimize on its simplex and choose a minimizer
+with smallest support. At fixed sum $S$ the contribution of two
+positive coordinates is a constant plus $(.9-3S)$ times their product.
+Unequal positive entries would allow either dropping one without
+cost or improving by equalizing. For a uniform vector of support
+size $r$ the sum is $(1/r-.2)(1/r-.25)\ge0$. For a deficient
+row split the missing mass into arbitrarily many equal pieces and
+pass to the limit, giving the appropriate value at zero.
+
+On $[.26,.8]$ one has $pR(p)>.00025$. If there is such an edge
+and none larger than $.8$, any negative contribution elsewhere
+costs at most $.74/3240<.00025$. If an edge has $p>.8$ the others
+are at most $.2$ so their $R$ terms are nonnegative. Since
+$G\ge-.01$,
+$\E G(P_i)\ge p^2(p-.2)-.01(1-p)\ge.9p^2(p-.2)$.
+On this interval $pR(p)+.64p^4(p-.2)^2>.00025$ and
+$.87\cdot.9^2>.64$. This finishes the row bound.
+
+\paragraph{Rational certificates.}
+For a degree at most $n$ polynomial with power coefficients $c_j$
+after rescaling its interval to $[0,1]$, check the minimum over
+$0\le i\le n$ of $\sum_{j\le i}c_j\binom ij/\binom nj$.
+Nonnegative Bernstein coefficients imply nonnegativity.
+Here are minima rounded down in units of $10^{-6}$.
+\[
+\begin{array}{l|l|r}
+\text{Interval}&\text{Polynomial or list of polynomials}&\text{Minimum coefficients}\\\hline
+{[.912,.981]}&a_0-.45(t')^2,\ b_0+.10(t')^2,\ -b_0-.08(t')^2&5774,\ 7274,\ 3417\\
+{[.912,.981]}&c_0+.45(1-t')(t')^2&3190\\
+{[.981,1.291]}&a_0,\ 4a_0c_0-b_0^2&53699,\ 931\\
+{[.26,.4]}&pR(p)-.00025&82,\ 79,\ 869\\
+{[.4,.8]}&pR(p)-.00025&9704,\ 3644,\ 1179\\
+{[.8,1]}&pR(p)+.64p^4(p-.2)^2-.00025&122819,\ 109333,\ 96912
+\end{array}
+\]
+Use degrees $4,3,3,3,4,6$ for the first six polynomials.
+For each remaining row substitute $0,g_+,g_++g_-$ for $W$ in
+turn and use degree six. Their maximum is $W$ since $g_+\ge g_-$.
+All decimals in these inequalities are rational.
+The script \code{src/verify\_unanimity.py} checks the certificates by
+interpolation and tests the expected bound on small matching laws.
+\end{proof}
+
+\paragraph{A common comparison at 10,000 rows.}
+Take $c=1$ and exactly the 1,000 independent groups in the five-shift
+lower bound. The risk of each displayed rule is invariant under
+the orientations and fixed shifts. The bound against arbitrary
+plain rules holds for the prior average. A named law can be easier.
+\[
+ \begin{array}{l|r}
+ \text{Rule using at most two draws}&\text{Sign error}\\\hline
+ \text{Majority on the first assignment}&27.42579\%\\
+ \text{Raw frequencies}&25.11717\%\\
+ \text{Unanimity}&25.09997\%\\
+ \text{Lower bound for every plain rule}&>25.02692\%\\
+ \text{First draw with agreement flag}&24.73207\%
+ \end{array}
+\]
+The lower bound uses the $7.4/m$ allowance above. The other entries
+use integer convolutions. To see this, align one variable set of five
+by its true shift. Let $X_i$ be fair signs, $Z_i$ independent signs
+with plus probability $101/200$, and $a,b$ independent uniform shifts.
+Write $R_j=\sum_i X_iX_{i+j}Z_{i+j}$ with indices modulo five
+and let $C$ independently sum five clean products. The four scores
+in table order, omitting the bound, are
+\[
+ C+R_a,\qquad C+(R_a+R_b)/2,\qquad
+ C+\ind_{\{a=b\}}R_a,\qquad C+(1+4\ind_{\{a=b\}})R_a/5 .
+\]
+The script \code{src/exact\_groups.py} sums independent scores across
+groups and adds uniform noise on $[-1,1]$. It uses the exact
+one-group law, rounds masses down to multiples of $10^{-22}$ and
+truncates at absolute integer score 3,900 after clearing denominators
+of the votes. Convolutions of nonnegative arrays preserve pointwise
+lower bounds. Adding the final missing mass to the lower loss
+encloses each probability to width below $10^{-12}$.
+This comparison neither optimizes the binary procedure nor forbids
+the direct analyst from simulating it.

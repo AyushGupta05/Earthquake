@@ -1,0 +1,66 @@
+\section*{Guide to the proofs and evidence}
+
+The main text states the learning rate and the limiting sign
+experiment. The arguments below establish them separately.
+Numbered claims in this supplement include full statements
+of the observation model and quantifiers.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.55\textwidth}lr@{}}
+\toprule
+Question&Where to look&Page\\
+\midrule
+How much can a file preserve?&Theorem~\ref{th:hidden}&\pageref{th:hidden}\\
+Can a learner recover matching positions?&Bound~\eqref{eq:edge-cap}&\pageref{eq:edge-cap}\\
+Must the service know the sizes?&Proposition~\ref{prop:adaptive-groups}&\pageref{prop:adaptive-groups}\\
+Can we train a classifier?&Corollary~\ref{cor:cycle-vc}&\pageref{cor:cycle-vc}\\
+What changes with unequal sizes?&Section~\ref{app:unequal}&\pageref{app:unequal}\\
+What are the exact limiting constants?&Theorem~\ref{th:power}&\pageref{th:power}\\
+How many samples does averaging use?&Proposition~\ref{prop:edgeavg}&\pageref{prop:edgeavg}\\
+Can distinct cycles hide more information?&Section~\ref{app:exchange}&\pageref{app:exchange}\\
+How large is the finite optimality gap?&Table~\ref{tab:smallgroups}&\pageref{tab:smallgroups}\\
+What if the classes are imbalanced?&Table~\ref{tab:poolgrid}&\pageref{tab:poolgrid}\\
+How do trained classifiers compare?&Tables~\ref{tab:airall}--\ref{tab:trainprimary}&\pageref{tab:airall}\\
+Does one count work on other validation files?&Table~\ref{tab:primaries}&\pageref{tab:primaries}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three distinct checks.}
+Appendix~\ref{app:synthetic} uses fully specified probability laws.
+Appendix~\ref{app:flight} evaluates training on real values after
+imposing random linkage. Appendix~\ref{app:count} reports an
+earlier, separate model selection exercise with a simpler
+release and potentially informative keys. Its results are
+included to show a limit of the correction. The training and
+validation comparisons have different targets and should not
+be pooled.
+
+\paragraph{Notation.}
+The main learning results use $m$ rows per side, $G$ groups,
+common size $b$ and an alphabet of $K$ marks. The agreement
+count $H$ and weights in \eqref{eq:cycle-target} concern
+the first two assignments. Procedures based solely on proposals never use the true
+partitions. The known-group controls explicitly receive them. The sign proof rescales its
+matrices so that the known-group projector has squared
+Frobenius norm $G$. The training scores use unscaled
+indicators. The two normalizations give the same uncentered
+sign decision.
+
+\paragraph{Computation.}
+The accompanying package gives the fixed procedures and
+aggregate tables. It includes the release interface, integer
+small-file calculation, perspective of an analyst using
+weighted examples, independent training replay, and commands
+for both studies on public records.
+No external data enter the mathematical verifications.
+The module \code{cycles.py} implements the main direct score as
+\code{equal\_weights} and the separate unequal-size version
+as \code{direct\_weights}. In a marked release use \code{plan}
+before seeing any task values. Use \code{release\_features}
+and \code{training\_data} for training, or \code{release} and
+\code{choose} for fixed candidates. Integer numerators preserve
+zero weights and exact ties in \code{choose}. A downstream
+optimizer sees floating-point weights and needs its own
+treatment of ties.
+\clearpage

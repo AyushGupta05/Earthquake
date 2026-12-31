@@ -1,0 +1,172 @@
+\psection{Recovering the random subset under cyclic shifts}\label{app:crit}
+
+\subsection{A finite comparison bound}
+Use Theorem~\ref{th:crit}'s notation. Write $Z_i=\log L^A_{i,S_i}$ and let
+$\alpha$ be the probability that the two largest values of $F$ in
+\eqref{eq:selector} differ by at most $(b+1)a$, for $a>0$. Call the complement
+the good event. Set
+\[
+ U=\exp\{(m/2)\textstyle\sum_i\eta_i^4\},\qquad
+ W=\exp\{bL_m^2/(2m)\},\qquad V=bL_m .
+\]
+Two different cyclic shifts share no rows. By \eqref{eq:cycles} the product
+of anchor cross moments over any differing blocks is bounded by $U$, and the
+analogous task product by $W$. A task product on coincident shifts is at most
+$e^V$. All references here use the appropriate independent marginals.
+
+\topic{Observed to ideal.}
+Maximize the following observable score over subsets $J$ and assignments $u$
+with $p_J(u)>0$, using
+\[
+ \log p_J(u)+\sum_{i\in J}\log L^A_{i,u_i}-a|J| .
+\]
+On the good event penalization cannot change the best true subset. Conditional
+on true shifts $s$, consider any competitor agreeing with $s$ exactly on
+$I\subsetneq J$. Compare it to the true restriction on $I$. The exponential
+of the score difference is
+\[
+ e^{-a|J\setminus I|}\,
+ \frac{p_J(u)}{p_I(s_I)}
+ \prod_{i\in J\setminus I}L^A_{i,u_i}.
+\]
+The expected product under the truth is at most $U$ and the displayed prior
+ratios sum to at most one over these competitors with $J,I$ fixed.
+
+By Markov's inequality and summing over absent, correct and wrong coordinates,
+the probability of a wrong extension tying or beating its restriction is at
+most $U[(2+e^{-a})^b-2^b]$. Align the reported task blocks by the winner.
+Coupling to the true assignments thus gives TV error at most
+\begin{equation}
+ \alpha+U[(2+e^{-a})^b-2^b]. \label{eq:partial}
+\end{equation}
+
+\topic{Ideal to observed.}
+Sample anchors and latent shifts conditional on the supplied $R=R_*$.
+Shift the supplied linked task blocks accordingly. Fill omitted blocks
+$D=[b]\setminus R$ with independent task marginals. Both models have identical
+anchor and shift laws before generating the task. The bad parts of the two
+mixtures have mass $\alpha$ each and cost at most $\alpha$ in TV. The truth
+and simulator may use different latent shifts when comparing their observable
+laws. Revealing omitted shifts to the learner would invalidate the argument.
+
+For a fixed $R$, retain the latent $s_R$ during comparison and integrate over
+its ordinary marginal $p_R$, the ordinary retained anchor law given $s_R$,
+and the common retained task law. The event that $R$ won by a sufficient
+margin remains \emph{inside} the omitted density. None of these integrals is
+divided by a possibly small conditional selection probability.
+
+\clearpage
+Put $\pi(u)=p(u_D\mid s_R)$ and $G_u=\{R\text{ wins on the good event
+under }(s_R,u)\}$. Relative to product references on the omitted blocks, the
+good-part density difference is
+\begin{equation}
+ \sum_{u:\pi(u)>0}\pi(u)L^A_{D,u}\ind_{G_u}(L^B_{D,u}-1).
+ \label{eq:partialdifference}
+\end{equation}
+Superscript $B$ denotes the learning task with the parameter held fixed. For
+the squared norm consider a pair $u,v$ with exact agreement set $J\subseteq D$.
+The task factor is the product of task cross moments minus one. If $J$ is
+empty, it is at most $W-1$, and the anchor factor costs at most $U$ by
+dropping both indicators.
+
+If $J$ is nonempty, on $G_u$ compare $F(R\cup J)$ to $F(R)$. For the conditional
+marginal $\pi_J$ this gives
+\[
+ \pi_J(u_J) L^A_{J,u} \le e^{-a}.
+\]
+Use this bound on one anchor factor. The other integrates to one over $J$.
+The differing shifts off $J$ contribute at most $U$ after dropping the
+remaining indicators. The task factor is at most $We^V$. For this exact
+agreement set, cancellation follows by enlarging the sum to all pairs
+agreeing on $J$,
+\[
+ \sum_{u,v:\,u_J=v_J}\frac{\pi(u)\pi(v)}{\pi_J(u_J)}
+ =\sum_{z:\pi_J(z)>0}\frac{\pi_J(z)^2}{\pi_J(z)}=1,
+\]
+where zero-mass terms are omitted. This use of projected marginals is related
+to the agreement-set decomposition in random binning \cite{yassaee}.
+The no-agreement term here need not vanish exactly.
+
+By Cauchy--Schwarz for each retained configuration, followed by integration
+and the triangle inequality over $R$, the total simulation error is at most
+\begin{equation}
+ \alpha+\frac12\sum_{R\subseteq[b]}
+ \sqrt{U\{(W-1)+(2^{b-|R|}-1)W e^{V-a}\}} . \label{eq:simulate}
+\end{equation}
+This controls the entire experiment, uniformly in the task parameter. There
+is no independence assumption on the joint shift prior.
+
+\subsection{Convergence at the transition}
+Under the truth, $Z_i$ is a sum of $m$ independent copies of
+$\tfrac12\log(1-\eta_i^2)+T\operatorname{atanh}\eta_i$ with
+$T\in\{-1,1\}$ of mean $\eta_i$. Its mean and variance are
+$m\eta_i^2/2+O(m\eta_i^4)$ and $m\eta_i^2+O(m\eta_i^4)$.
+The conditional law does not depend on the shifts. The $Z_i$ are independent
+given the shifts. Berry--Esseen gives CDF error $O(m^{-1/2})$ against the
+normal with exact moments, since the standardized third absolute moment
+of a summand stays bounded. Replacing the exact moments by their leading
+terms adds $o(1)$ uniformly. Conditional on all but one coordinate, membership
+of a maximizer is determined by comparing the best set containing that
+coordinate to the best set without it. This is a single threshold test.
+Replacing the coordinates successively therefore changes the mask law by
+$o(1)$ in TV for fixed $b$. Ties can be resolved by a fixed ordering.
+
+For any two different subsets, condition on the shifts and on all scores except
+one in their symmetric difference. Their score difference has probability
+$O_b((a+1)/\sqrt{\log m})$ of lying within $(b+1)a$ of zero, uniformly over
+the other scores. A finite union gives the same order for $\alpha$. Choose
+$1+V\ll a\ll\sqrt{\log m}$, with both ratios vanishing. Then $U,W\to1$ and
+\eqref{eq:partial} and \eqref{eq:simulate} vanish, completing the proof.
+
+\clearpage
+\subsection{A failure at larger task strength}\label{app:boundary}
+Take a single uniform cyclic shift and anchor correlation $\eta$ with
+$m\eta^2/2=\log m$. Let the independent task be a pair of fair signs of
+correlation $\theta\gamma$, where $\theta=\pm1$ and
+$m\gamma^2/2=c\sqrt{2\log m}$ for fixed $c>0$. Use sufficiently large $m$.
+The oracle in \eqref{eq:selector} reveals with probability tending to $1/2$
+by the preceding normal approximation. A linked block identifies the sign
+consistently since $m\gamma^2\to\infty$. Under a blank there is no advantage.
+Here sign advantage means twice the fair success probability minus one.
+
+On the observed lists maximize joint log likelihood relative to the product
+reference over both signs and all shifts. Report the winning sign if the
+maximum exceeds $\log m+a$ and toss a fair coin otherwise, where
+$1\ll a\ll\sqrt{\log m}$. For each wrong shift and trial sign, its likelihood
+has expectation under the truth at most
+\[
+ \exp\{m(\eta^4+\gamma^4)/2\}=1+o(1).
+\]
+Indeed a relative cycle of length $j\ge2$ gives a factor
+$1+(\pm\gamma^2)^j$ on the sign task, by expanding the sign products and
+integrating each vertex. The anchor factor is analogous. Thus the probability
+that any wrong shift crosses is at most $2e^{-a}(1+o(1))$ by Markov.
+
+At the true shift, the wrong sign beats or ties the true sign with probability
+$o(1)$ by Chebyshev applied to the aligned task products. The true anchor log
+likelihood, centered at $\log m$ and scaled by $\sqrt{2\log m}$, tends to a
+standard normal. The task log likelihood on the same scale tends in probability
+to $c$, since its variance is $O(\sqrt{\log m})$. Hence the true candidate
+crosses with probability tending to $\Phi(c)$. The observed advantage is at
+least $\Phi(c)-o(1)$. Its excess over the proposed ideal lower-bounds the
+distance by $(\Phi(c)-1/2)/2-o(1)$. This example has
+$m\chi^2=2c\sqrt{2\log m}$.
+
+\subsection{Why a variance scale alone is insufficient for general anchors}
+The critical law uses an anti-concentration property of the anchor evidence.
+For an example without it, put equal prior on two offsets. Take Bernoulli
+anchor marginals of probability $u=m^{-2}$ and density
+\[
+ 1+\delta\frac{(x-u)(y-u)}{u(1-u)},\qquad
+ \delta=\sqrt{\log(m)/m}.
+\]
+It is nonnegative with $\chi^2=\delta^2$. All anchor entries are zero with
+probability at least $1-2mu$. On this event the true anchor log likelihood is
+$m\log(1+\delta u/(1-u))=o(1)$ and the empty subset wins. With independent
+sign tasks of correlation $\theta\gamma$ satisfying $m\gamma^2=(\log m)^{1/4}$,
+the observed sign can still be recovered consistently. Choose the sign of the
+larger absolute task correlation sum across the two offsets. The correct sum
+has absolute mean $m\gamma$ and variance at most $m$. The other is centered
+with variance $O(m)$ since each product shares a matched row with at most two
+others. Chebyshev proves the claim. This violates the proposed critical
+reduction under an anchor assumption stated only in terms of $\chi^2$.

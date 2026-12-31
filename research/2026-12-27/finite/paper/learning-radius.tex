@@ -1,0 +1,647 @@
+\subsection{The sharp radius for the whole assignment law}\label{app:joint}
+When a sampler is accurate on all events in a single draw, we can
+exploit which edges go missing together. For $0<c\le1$ put
+$w=1/\sqrt2$, $f(z)=\Phi(-cz)$ in this subsection and
+\[
+ \delta_c=\frac{f(w)-f(1)}{2\{f(1/2)-f(1)\}},\qquad a=1-2\delta_c.
+ \tag{J}\label{eq:radius}
+\]
+At $c=1$ this gives approximately $.27052833$, and as $c$ decreases to
+zero the radius tends to $1-1/\sqrt2$.
+
+\begin{theorem}[Joint total variation]\label{th:joint}
+Instead of~\eqref{eq:mismatch} impose $\TV(\pi,\nu)\le\delta$,
+the supremum over all events for a single assignment. For either
+risk criterion the following statements hold for both design classes.
+\begin{enumerate}
+\item At every fixed $0<\delta<\delta_c$, a variable binary file
+and direct access need $\Theta_{c,\gamma,\delta}(\log m)$ draws.
+At every fixed $\delta>\delta_c$ even direct access with arbitrarily
+many samples incurs a strictly positive limiting lower bound on
+excess. More precisely, for $\delta_c\le\delta\le1$ and $t\ge4$
+the binary and direct formats obey
+\[
+ \begin{aligned}
+ E&\asymp_c \big((\delta-\delta_c)+1/t\big),\\
+ Q^+&\asymp_c \big((\delta-\delta_c)+1/\sqrt{t}\big),
+ \end{aligned}
+\]
+up to additive $O_c(1/m)$ on both sides. At equality the respective
+draw counts are $\Theta_{c,\gamma}(m^\gamma)$ and
+$\Theta_{c,\gamma}(m^{2\gamma})$.
+\item For an unflagged variable file the entire bound of
+Theorem~\ref{th:quarter} for $\delta\ge1/4$ still holds.
+At $1/4$ it needs order $m^\gamma\log m$ draws.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The unflagged upper bound follows since each inclusion is an event.
+For the binary and direct logarithmic lower bounds use the all-replacements
+construction of Theorem~\ref{th:mismatch} at $\min(\delta,1/10)$.
+
+\paragraph{Where the radius comes from.}
+Split $2n=2\lfloor m/2\rfloor$ positions into equal halves $A,B$.
+Fix any leftover position in every matching. Write $I$ for identity
+and $U_i$ for the law fixing half $i$ and uniformly permuting the
+other half $j$. At $\delta=\delta_c$, for $0\le h\le a/2$ take
+\[
+ \pi_i=(a-h)I+(2\delta_c+h)U_i,\qquad
+ \nu_i=(a-h)I+(\delta_c+h)U_i+\delta_c U_j .
+\]
+These designs have at least $k$ certain links and
+$\TV(\pi_i,\nu_i)\le\delta_c$. Put $L=f(1/2)-f(1)>0$.
+For either index and either sign, majority on the $2n$ diagonal
+products, ignoring the possible extra position, has error
+\[
+ (a-h)f(1)+(2\delta_c+h)f(1/2)+O_c(1/m)=R_m^0+Lh+O_c(1/m).
+\]
+Indeed under $U_i$ there are $n$ guaranteed hits and one accidental
+hit in expectation. Use Appendix~\ref{app:margin} conditional on
+routing, bounded derivatives and $2n=m+O(1)$.
+
+Give the signs equal prior probabilities. At any fixed history give
+the designs weights $(1+z)/2,(1-z)/2$, $|z|\le1$. We claim that
+every classifier's error averaged with these weights is at least
+\[
+ R_m^0+Lh-C_c(z^2+1/m).
+ \tag{P}\label{eq:tvgain}
+\]
+Against independent signs write $T_i$ for the diagonal product
+sum in half $i$, $T=T_A+T_B$, $b=\operatorname{atanh}\eta$ and
+$v=(1-\eta^2)^{n/2}$. Let $F_{i,\theta}=v\exp(\theta b T_i)$
+and $G_{i,\theta}$ denote diagonal and uniform-permutation densities
+on half $i$. Write $C_\theta$ for the extra pair density, one if
+absent. At sign $\theta$ the actual density, omitting subscripts
+$\theta$, is
+\[
+ C\left[(a-h)F_AF_B+\frac{2\delta_c+h}{2}
+   \{(1+z)F_AG_B+(1-z)F_BG_A\}\right].
+\]
+For its difference $D$ between signs, compare the difference $D_0$
+with $C=G_A=G_B=1$ and $z=0$. It equals
+\[
+ 2(a-h)v^2\sinh(bT)+(2\delta_c+h)v\{\sinh(bT_A)+\sinh(bT_B)\}.
+\]
+Both terms have sign $T$ by the addition formula and the first
+gives $|D_0|\gtrsim_c |T|/\sqrt m$.
+
+Put $H=|z|+m^{-1/2}$. At each atom $T=j$,
+$\E_0[|D-D_0|^4\ind_{\{T=j\}}]\le C_c H^4/\sqrt m$.
+Indeed the perturbations are bounded linear combinations of
+\[
+ (C-1)F_AF_B,\qquad C(1\pm z) F_i(G_{i'}-1),\qquad
+ [C(1\pm z)-1]F_i\quad(i'\ne i).
+\]
+We have $|C-1|\le\eta$. Use the fourth-power tilted atom bound
+of Appendix~\ref{app:margin} on both halves for the first term
+and on half $i$ conditional on the other half for the rest.
+There $\E_0(G_{i'}-1)^4=O_c(m^{-2})$ by the same fourth moment
+argument, since the squared norm of the mean routing is one.
+
+The diagonal vote's regret against Bayes is
+$\E_0(|D|-\operatorname{sign}(T)D)/4$, with zero sign at ties.
+Only disagreements contribute. On these $|D|\le|D-D_0|$.
+H\"older gives at most $C_c H/\sqrt m$ per atom.
+For $j\ne0$, $|D-D_0|\gtrsim_c |j|/\sqrt m$ on disagreements gives
+the alternative bound $C_c H^4m/|j|^3$. Sum the first for
+$|j|\le\sqrt m H$ and the second outside. Both give $O_c(H^2)$,
+proving~\eqref{eq:tvgain}.
+
+\paragraph{Two different costs at equality.}
+Let $p,q$ now denote transcript masses under $A,B$,
+$\mu=(p+q)/2$ and $z=(p-q)/(p+q)$ off null histories. Then
+\[
+ \E_\mu z^2\le\sum_S(\sqrt p-\sqrt q)^2
+ \le2t(\sqrt{\delta_c+h}-\sqrt{\delta_c})^2
+ \le th^2/(2\delta_c).
+\]
+The first inequality uses $(\sqrt p+\sqrt q)^2\le2(p+q)$.
+For the second, revealing the component labels $I,U_A,U_B$
+can only reduce affinity by Cauchy--Schwarz. Their one-draw
+affinity is $1-(\sqrt{\delta_c+h}-\sqrt{\delta_c})^2$ and
+affinities multiply.
+
+With fair design prior $z$ is the posterior imbalance.
+Average~\eqref{eq:tvgain} to obtain signed excess at least
+$Lh-C_c(th^2+1/m)$. Choose $h=\lambda_c/t$ for a sufficiently
+small positive constant. For shortfall, average the four conditional
+positive parts with equal weights at the same transcript.
+By convexity and~\eqref{eq:tvgain} at $z=0$, this is at least
+$(Lh-C_c/m)_+$. Multiply by $\min(p,q)$ and sum. This lower bounds
+the actual prior average since every summand is nonnegative.
+The common mass is $1-\E_\mu|z|\ge1-\sqrt{th^2/(2\delta_c)}$.
+Take $h=\lambda_c/\sqrt t$ so this mass is at least $1/2$.
+Worst-case error dominates each corresponding prior average.
+
+For $\delta>\delta_c$ take $h=\min\{2(\delta-\delta_c),a/2\}$
+and the same sampler $(\pi_A+\pi_B)/2$ for both designs. Its TV
+distance from either truth is at most $\delta_c+h/2\le\delta$.
+Histories give no information about the hidden half. Apply
+\eqref{eq:tvgain} at $z=0$, then combine with the equality bounds
+by nesting. This gives the stated lower bounds through $\delta=1$.
+
+\paragraph{A finite example using the actual observations.}
+At $m=64,c=1$, take $\pi_i=.4I+.6U_i$ and the same midpoint sampler,
+with TV at most $.30$. Balanced Bayes error with a fair design
+prior is $24.3765\%$, against $24.0599\%$ for the clean reference.
+The prior excess lower bounds worst-case excess for every $t$.
+For each half let $x,y$ count positive left and right signs and
+$z$ the positive-positive diagonals. The multiplicity is
+$\binom{32}x\binom xz\binom{32-x}{y-z}$. For $j=32-x-y+2z$,
+the positive diagonal likelihood is $9^j7^{32-j}/8^{32}$.
+Swap bases for the negative sign. Average over hypergeometric $z$
+given $x,y$ for a uniform permutation. Grouping identical four-tuples
+gives $1{,}785$ profiles per half. Multiply the corresponding
+likelihoods across halves and mix the three components with masses
+$.4,.3,.3$ before taking half the smaller sign likelihood under the
+null. \code{src/exact\_joint.py} sums with integers. At $m=36$ the
+analogous Bayes error still lies below the clean reference.
+
+\paragraph{Which pairs to flag.}
+For fixed $\delta<\delta_c$ choose any rational $\tau$ strictly between
+them and put $b=.11$. Retain all edges of empirical frequency
+at least $1-\tau$, necessarily disjoint. Let $n$ be their count.
+If $n\le k$, leave every flag zero and stop flagging. Otherwise put $l=n-k$ and form a graph on
+the retained edges of empirical absence probability at least $b$.
+Connect two vertices when the empirical probability that at least
+one is absent exceeds $\tau$. Find any maximal matching in this
+graph. Flag both endpoints of all $j$ matched pairs of vertices.
+If $j>l$ clear all flags and stop flagging. Otherwise,
+if at most $l-j$ vertices are left, flag all of them as well.
+The classifier uses weight $w$ on flags and one elsewhere. Add
+uniform noise on $[-u,u]$ to the score, where $u$ is the more
+frequent weight (one on a tie). The count is visible, so the
+classifier knows $u$.
+
+Take $\varepsilon=(\tau-\delta)/2$. Except on an event of
+probability at most $2(m^2+m^4)e^{-2t\varepsilon^2}$, all individual
+and two-edge union absence frequencies are within $\varepsilon$
+of their means. Work on this good event and fix $k$ certainties.
+Any further certainties count as extras. All $k$ are retained and none are adjacent to one another, by the TV
+promise. Every retained edge has $p_e\ge1-\tau-\varepsilon-\delta
+\ge a$. Each graph match uses at least one extra, so $j\le l$.
+Let $r=l/m$ and let $x,y$ count flagged certainties and flagged
+extras respectively divided by $m$. We have two cases.
+\begin{enumerate}
+\item If we flag all remaining vertices, $x\le r$. Each unflagged
+extra lies outside the graph and has $p_e\ge1-b-\varepsilon-\delta
+\ge p_0=(1+a)/2-b$.
+\item Otherwise $x\le y$. The unmatched vertices include a certainty
+$f_0$, since the matched pairs already use at least $j$ extras.
+Write $A_e$ for absence of edge $e$. Maximality implies
+$\nu(A_e\cup A_{f_0})\le\tau+\varepsilon$ for each unmatched
+extra vertex $e$. Since $f_0$ is certain in truth,
+\[
+ 1-p_e=\pi(A_e\setminus A_{f_0})
+ \le\delta+\nu(A_e\cup A_{f_0})-\nu(A_{f_0})
+ \le\delta+\tau+2\varepsilon-b\le1-a-b.
+\]
+Thus every unflagged extra has $p_e\ge p_0=a+b$, including those
+outside the graph as $\delta_c>2b$.
+\end{enumerate}
+
+\paragraph{Risk calculation.}
+At least $k/2$ retained edges have the more frequent weight.
+Divide weights and jitter by $u$ for the Fourier argument of
+Appendix~\ref{app:direct}. Coefficients are bounded by $\sqrt2$,
+at least $k/2$ are one, and the matching has no conflicts. Thus the operator norm is at
+most $\sqrt2$ and normalized conditional variance is at least
+$(1-\eta^2)k/(2m)$.
+The same proof gives conditional normal error up to $O_c(1/m)$,
+since the small-frequency expansion needs only bounded coefficients
+and the period bound uses just the unit ones. Changing $\alpha$ to
+$1/2$ also costs $O_c(1/m)$ by bounded derivatives.
+For $r=0$ no pairs are flagged on the good event. Otherwise write
+$d=1-w$ and
+\[
+ V=\sqrt{1/2+r-(x+y)/2},\quad P=r-dy,\quad
+ h=(1/2-dx)/V,\quad g=h+P/V.
+\]
+The guaranteed fraction of correct extra weight in expectation is at least
+\[
+ q=\{a w y+p_0(r-y)\}/P .
+\]
+The normalized signal lies between $h$ and $g$, and its mean is at
+least $h+qP/V$. Convexity and monotonicity of $f$ give the upper
+chord $(1-q)f(h)+q f(g)$ on expected normal error. We prove that this
+is at most $f(w)$.
+
+Here $w\le V$, $h\le w$, $g\le1$ by Cauchy--Schwarz, and
+$K=wV-1/2+dx$ satisfies
+\[
+ 0\le K\le (2r-x-y)/4+dx
+ \le dr+\kappa(r-y),\qquad
+ \kappa=\begin{cases}1/4&\text{case 1},\\1/2-d&\text{case 2}.\end{cases}
+\]
+Use $\sqrt{1+z}\le1+z/2$, then $x\le r$ or $x\le y$.
+In particular $K<P$ and $g>w$. Let $z=K/P=(w-h)/(g-h)$
+and $z_0=(w-1/2)/(1-1/2)=\sqrt2-1=d/w$. We claim
+\[
+ \frac{f(h)-f(w)}{f(h)-f(g)}\le a\,\max\{1,z/z_0\}.
+ \tag{R}\label{eq:secant}
+\]
+
+Indeed, if $z\le z_0$, keep $g$ fixed and reduce $h$ until
+$z=z_0$. This can only increase the left side. In that case
+$h\ge1/2$, so it remains to prove the bound for $z\ge z_0$.
+
+Let $D(s,t)$ be the average of $e^{-c^2u^2/2}$ on $[s,t]$.
+The left side divided by $z$ equals $D(h,w)/D(h,g)$.
+If $h\ge1/2$ keep $z$ fixed and expand the interval about $w$
+until $h=1/2$. The right endpoint stays at most one because
+$z\ge z_0$. This expansion increases the left mean and decreases
+the right mean, so the ratio of the left mean to the overall
+mean increases.
+
+For $h\le1/2$ first extend $g$ to one, decreasing the denominator.
+The ratio $D(h,w)/D(h,1)$ increases as $h$ rises to $1/2$.
+In fact the integrand $p(u)=e^{-c^2u^2/2}$ is positive, decreasing
+and concave on $[0,1]$. At fixed $h$, the quantity
+\[
+ -\partial_h\log D(h,t)=\frac{p(h)-D(h,t)}{(t-h)D(h,t)}
+\]
+increases with $t$. The denominator factor $D(h,t)$ decreases and
+the remaining quotient is the integral over $s\in[0,1]$ of
+$[p(h)-p(h+s(t-h))]/(t-h)$, increasing by concavity.
+At $h=1/2,g=1$ the ratio is $a/z_0$, proving~\eqref{eq:secant}.
+
+Now $a$ is the proportion of $\int_{1/2}^1e^{-c^2u^2/2}\,du$
+below $w$. It increases with $c$ by the decreasing density ratio.
+At $c=0$ the limiting proportion is $z_0$. At $c=1$ it is less than $.46$,
+for example by integrating the alternating Taylor bounds through
+degrees five and six in $u^2/2$. Thus in cases 1 and 2 respectively
+\[
+ p_0-aw-\kappa a/z_0>.016,\qquad
+ p_0-aw-\kappa a/z_0>.014.
+\]
+It follows that $q\ge a$ and $qP=aw r+(p_0-aw)(r-y)\ge aK/z_0$,
+as $d/z_0=w$. This proves the chord bound. Conditional shortfall
+on the good event is $O_c(1/m)$. Its complement has probability at most
+$m^{-\gamma}/2$ at a large enough constant times $\log m$ draws.
+Thus the binary upper bound holds even for shortfall. Direct access
+can simulate this file.
+
+\paragraph{How much slack does the graph rule give?}
+We now prove the upper bounds at and above $\delta_c$.
+Keep $b=.11$. Let $H_0$ denote the chord
+$(1-q)f(h)+q f(g)$ calculated with the two proxy probabilities
+$a,p_0$ in the graph proof. Write $z=r-y$ in the rest of this
+argument and put
+\[
+ T=r(1/2-r)+(r-x)+z,\quad A=2\{f(1/2)-f(1)\},\quad
+ B=(1-a)c\phi(c/2)/2 .
+\]
+For some $\lambda_c>0$ we have
+\[
+ H_0\le f(w)-\lambda_c T. \tag{S}\label{eq:slack}
+\]
+Indeed the two strict inequalities following~\eqref{eq:secant}
+hold even with $p_0$ reduced by $.01$. This gives a saving at
+least $.01zG$, where
+$G=(f(h)-f(g))/P$ lies between $c\phi(1)$ and $c/\sqrt{\pi}$.
+For a second saving differentiate $H_0$ in $x$. Let $F$ have
+values $1/2-dx$ and $1/2-dx+P$ with masses $1-q,q$. Then
+\[
+ \partial_x H_0=\frac{c}{4V^3}\E\{\phi(cF/V)(4dV^2-F)\},
+ \qquad
+ 4dV^2-\E F\ge (2d-1/2)+(d-aw)y+(3d-p_0)z>.06 .
+\]
+Use $x\le r$, $a<.46$, $p_0\le.62$. Both factors inside the
+expectation decrease in $F$, so this derivative is bounded below
+by a positive constant. Increase $x$ to $r$ in case 1 or $y$ in
+case 2 before applying the first saving. In case 2
+$r-x=y-x+z$. This bounds $H_0$ below the benchmark by a positive
+multiple of $(r-x)+z$.
+
+At $x=y=r$, $H_0$ is the mixture with probabilities $1-a,a$ at
+the affine arguments $(1/2-dr)/w$ and $(1/2+(2w-1)r)/w$.
+It equals $f(w)$ at both endpoints $r=0,1/2$, and has second
+derivative bounded below by a positive constant there and between
+them, since $f''(u)=c^3u\phi(cu)$ on $[1/2,1]$. This saves a
+positive multiple of $r(1/2-r)$. Moving away from $x=y=r$ costs
+at most $C_c((r-x)+z)$ because $H_0=f(h)-(awy+p_0z)G$ is
+Lipschitz. The coefficient $G$ extends smoothly to $P=0$ by
+integrating $-f'$ on the segment and dividing by $V$.
+Combine a small positive multiple of this last bound with the first
+to obtain~\eqref{eq:slack}.
+
+\paragraph{Using a first group of samples.}
+Put $\Delta=\delta-\delta_c\ge0$, $q_*=1-\delta_c$.
+Choose a small positive constant $\xi<.01$ depending on $c$.
+The constants below are local to this proof.
+It suffices to consider $\Delta\le\xi/12$ and sufficiently large
+$t$, as bounded risk handles the rest. Split the draws into two
+groups, the second of size $N=\lfloor t/2\rfloor$. On the first
+group use the graph with $\tau=\delta_c+\xi/3$. Its flags will be
+called marks until the final release.
+
+For analysis couple each first-group sample independently to
+another draw from $\pi$ with disagreement event $U$ of probability
+at most $\delta$. These auxiliary draws are independent of the task.
+Every chosen certainty can be absent only on $U$. Except with
+probability $O_c(e^{-b_c t})$, the empirical fraction of $U$ is
+at most $\tau$, so all certainties are retained simultaneously
+and no two are adjacent. On that event $x\le r$ or $x\le y$ as
+required above. This step needs no union bound over the file.
+
+Call a retained edge exceptional if either empirical frequency of
+$A_e$ or $A_e\setminus U$ differs from its probability by more than
+$\xi/3$. Write $\rho'$ for their count divided by $m$.
+Then $\E\rho'\le C_c e^{-b_c t}$. For $q_e\ge1/2$ use Hoeffding
+on at most $2m$ edges. For $q_e<1/2$ retention requires a hit
+fraction above $.6$. Designating one success and using Hoeffding
+on the rest gives probability at most $C_c q_e e^{-b_c t}$, and
+$\sum q_e\le m$. Constants can change from line to line.
+
+On nonexceptional retained edges $q_e\ge q_*-\xi$.
+Unmarked extras among them have $p_e\ge p_0-\xi$.
+In case 1 use the graph entry threshold $b$. In case 2, for
+an unmatched vertex $e$ use an unmatched certainty $f_0$.
+The empirical fraction of $A_e\setminus U$ is at most that of
+$A_e\setminus A_{f_0}$, at most $\tau-b$ by maximality. Now
+$p_e\ge1-\delta-\nu(A_e\setminus U)$, using the augmented law
+for this event. Outside the graph the first bound is stronger.
+
+On all marked extras set $u_e$ equal to $q_e-q_*$ clipped to
+$[-\xi,\xi]$. Apart from exceptional edges, $p_e\ge a+u_e-\Delta$.
+Write $S_1=m^{-1}\sum u_e$ and $S_2=m^{-1}\sum u_e^2$ on these
+marked extras, including the exceptional ones. The normal risk of the
+graph vote is at most $H_0-wGS_1+C_c(\xi z+\rho'+\Delta)$
+by the same chord. For $r\le1/4$ use only this vote.
+Since $T\ge r/4$ and $|S_1|\le\xi r$, its conditional shortfall
+is $O_c(\rho'+\Delta+1/m)$ for small enough $\xi$.
+
+For $r>1/4$ we have $1/2-r\le4T$ and
+$wG=A+O_c(T)$ by evaluation at $x=y=r=1/2$. Since $|S_1|\le\xi$,
+we obtain, after reducing $\lambda_c$ by a fixed factor, graph
+excess at most
+\[
+ -\lambda_c T-A S_1+C_c(\rho'+\Delta+1/m).
+ \tag{G}\label{eq:graph}
+\]
+
+\paragraph{A second vote for nearly full files.}
+When $r>1/4$, with a small fixed probability $\beta$ replace the
+graph vote by a weighted vote on the same pairs.
+Only marked pairs are eligible for a weight decrease $D_e$.
+All nonzero decreases on a file will be identical and at most $1/4$.
+Use unit weight otherwise, and the same rule for the width of the
+uniform perturbation. Write $X,Y$ for the sums of decreases on
+certainties and extras divided by $m$, and $D_2=\sum D_e^2/m$.
+For any such decreases the conditional excess is at most
+\[
+ C_c T-A S_1+B(X-Y)+C_c(D_2+S_2+\rho'+\Delta+1/m).
+ \tag{W}\label{eq:second}
+\]
+Indeed put
+$V'^2=1/2+r-2(X+Y)+D_2$,
+$h'=(1/2-X)/V'$ and $g'=h'+(r-Y)/V'$.
+Use proxy probabilities $a$ on unmarked extras and $a+u_e$ on
+marked ones. Up to cost $O_c(\rho'+\Delta+1/m)$ the upper chord is
+\[
+ (1-a)f(h')+a f(g')-
+ \frac{f(h')-f(g')}{r-Y}
+ \left(S_1-\frac1m\sum_{\text{marked extras}}u_eD_e\right).
+\]
+All denominators are bounded away from zero. In the first two
+terms change $r$ to $1/2$ at cost $O_c(T)$. At zero decreases the
+value is $f(w)$, the first variation of $h'$ in $X,Y$ is $(Y-X)/2$
+and that of $g'$ vanishes. The remainder is $O_c(D_2)$ using
+$(X+Y)^2\le D_2$. The coefficient multiplying the parenthesis
+is $A+O_c(T+X+Y+D_2)$ before the minus sign. Use
+$S_1^2\le S_2$ and $2|u_eD_e|\le u_e^2+D_e^2$.
+Choose $\beta$ small enough that after mixing~\eqref{eq:graph}
+and~\eqref{eq:second} the coefficient of $T$ is at most
+$-\lambda_c/2$. The constants used to choose $\beta$ are uniform
+for all sufficiently small $\xi$.
+
+\paragraph{Calibrating the decreases.}
+Put $\sigma=1/\lfloor\sqrt N\rfloor$,
+$g_N(p)=\E_p(q_*-Z/N)_+$ for $Z\sim\mathrm{Bin}(N,p)$.
+This is decreasing convex by differentiating the binomial expansion
+once and twice. The derivatives average first and second forward
+differences of the hinge with positive prefactors.
+Also $-g_N'(q_*)=1/2+O_c(\sigma)$. Indeed it is the probability
+that a $\mathrm{Bin}(N-1,q_*)$ count is below $\lfloor Nq_*\rfloor$
+plus a fraction of the probability of equality. Use Berry--Esseen
+and the largest atom bound. Hence for $|u|\le\xi$,
+\[
+ R(u)=g_N(q_*+u)-g_N(q_*)+u/2
+ \ \ge\ \tfrac18 |u|\ind_{\{|u|\ge4\sigma\}}-C_c\sigma^2.
+\]
+For small $u$ use the tangent. For $|u|\ge4\sigma$ use
+$g_N(q_*)\le\sigma/2$ and $g_N(q_*+u)\ge(-u)_+$.
+
+Set $L_*=2A/(\beta B)$. Let $h_j=2^j\sigma$ for $0\le j\le J$,
+where $J$ is the first index with $h_J\ge2\xi$. For large $N$ we
+have $h_J<4\xi$. Partition $[0,h_J]$ into $I_0=[0,\sigma]$ and
+$I_j=(h_{j-1},h_j]$ for $j>0$ with lengths $b_j$.
+Choose one level with respective probabilities
+\[
+ \pi_j=(2^{-j}+2^{j-J})/4,\qquad D(j)=L_* b_j/\pi_j
+ \le4L_*\min(h_j^2/\sigma,h_J).
+\]
+With the remaining probability use no decreases.
+Choose $\xi$ small enough that $16L_*\xi\le1/4$.
+For a marked edge with second-group hit frequency $\widehat q_e$
+let $v_e=(q_*-\widehat q_e)_+$. At level $j$ flag it with probability
+$|[0,v_e]\cap I_j|/b_j$ and apply decrease $D(j)$ to flagged
+edges. Before encoding the level, averaging these coins at fixed
+samples gives first and second moments
+\[
+ F_1(v)=L_*\min(v,h_J),\qquad
+ F_2(v)=L_*\sum_j D(j)|[0,v]\cap I_j|.
+\]
+
+\paragraph{Averaging in the correct order.}
+Now integrate over the independent second group.
+For a marked certainty $q_e\ge q_*-\Delta$, so
+$\E D_e\le L_*\{g_N(q_*)+\Delta\}$ by monotonicity and the
+unit Lipschitz bound for $g_N$. For a marked extra
+\[
+ \E D_e\ge L_*g_N(q_*+u_e)-O_c(e^{-b_cN}).
+\]
+At $q_*+u_e$ the upper clip at $h_J$ omits exponentially little
+by Hoeffding. If $q_e<q_*-\xi$ use monotonicity. If
+$q_e>q_*+\xi$ the desired lower bound is already exponentially small.
+Thus
+\[
+ \E(X-Y)\le L_*\left[(x-y)g_N(q_*)+S_1/2
+             -m^{-1}\sum_{\text{marked extras}} R(u_e)\right]
+             +O_c(e^{-b_cN}+\Delta).
+\]
+Here $x-y\le z\le T$. The first term in brackets costs at most
+$O(\sigma T)$.
+
+After fixing $\beta$, with constants independent of sufficiently
+small $\xi$, we have
+\[
+ \E D_2+S_2\le C_c\left(\sigma^2+\rho'+\Delta+
+       \frac{\xi}m\sum_{\substack{\text{marked extras}\\|u_e|\ge4\sigma}}|u_e|\right).
+\]
+Indeed $F_2(v)\le C_c\min(\xi v,\sigma v+v^3/\sigma)$ since every
+contributing level has $h_j\le\max(\sigma,2v)$.
+For a certainty at $q_*$ or an extra with $|u_e|<4\sigma$,
+$\E v_e=O(\sigma)$ and $\E v_e^3=O(\sigma^3)$ by Hoeffding.
+This costs $O_c(\sigma^2)$. For a certainty with $q_e\ge q_*-\Delta$
+use monotonicity and Lipschitz continuity of $F_2$, coupling Bernoulli
+draws by common uniforms, for at most $O_c(\Delta)$ more.
+For a nonexceptional extra with $|u_e|\ge4\sigma$ use
+$\E v_e\le|u_e|+\sigma/2$. The same partition bounds $S_2$.
+
+The net coefficient of $S_1$ vanishes because $\beta B L_*/2=A$.
+The negative multiple of $\sum R(u_e)/m$ absorbs the large
+$|u_e|$ term by decreasing $\xi$ further. The $O_c(\sigma T)$
+term is absorbed by the negative coefficient of $T$ for large $N$.
+Thus the signed excess conditional on the first group is bounded
+above by $C_c(1/t+\rho'+\Delta+1/m)$ on the coupled good event.
+
+For shortfall, return to the weighted average of
+\eqref{eq:graph} and~\eqref{eq:second} after averaging procedure
+coins but before integrating the second group. Only sums of
+$F_1(v_e),F_2(v_e)$ with bounded coefficients divided by $m$ depend
+on that group. Each term before division has expected absolute
+deviation from its mean $O_c(\sigma)$ by Lipschitz continuity and
+the binomial standard deviation. Summing costs $O_c(\sigma)$
+without requiring any independence across edges. Use the Lipschitz
+property of the positive part. The coupled good event is valid here
+since conditional on the samples its extra randomness is independent
+of the task and the procedure. Average over the first group, using
+the two exceptional probability bounds above, to obtain the claimed
+shortfall and signed rates.
+
+\paragraph{Transmitting the chosen weight.}
+The analyst needs only the binary prefix field and the public parameters.
+A zero count means unit weights. For the graph vote, clear at most
+one flag to make a positive count odd. For the second vote at level
+$j$, write $J-j=2l+s$ for $s\in\{0,1\}$. Keep the largest positive
+count at most the preliminary count congruent to
+$(2+4s)2^l$ modulo $2^{l+3}$ if one exists, zero otherwise.
+These codes are disjoint by the exact power of two and the next bit.
+Clear surplus flags without deleting pairs. The total expected
+weight change at every history is at most
+\[
+ 1+8\sum_j\pi_j D(j)2^{(J-j)/2}
+ =1+8 L_*\sum_j b_j 2^{(J-j)/2}=O_c(1)
+\]
+by a geometric sum. Apply the normal comparison to the actual
+transmitted weights with the corresponding perturbation, and
+then change the two normalized traces for analysis.
+The cost in conditional risk is $O_c(1/m)$ by bounded derivatives.
+No level or branch is sent separately.
+
+All choices above can use rational $\beta,\xi$.
+Approximating $q_*,L_*$ to absolute error $O_c(1/N)$ changes
+$F_1,F_2$ by $O_c(1/N)$ uniformly, including the shift of the hinge.
+Use strict slack in the choice of $\xi$ and an error less than
+$\xi/12$ for the graph cutoff. These changes preserve the bounds.
+The constants here certify existence. They give no practical
+crossover size.
+
+\paragraph{One explicit choice, for reproducibility.}
+For rational $0<c\le1$ the reference implementation uses
+$\beta=10^{-14}c^3$ and $\xi=10^{-26}c^6$.
+Here are conservative checks that these are sufficiently small.
+These numbers are deliberately impractical.
+
+\begin{itemize}
+\item In~\eqref{eq:slack} the derivative exceeds $.003c$
+and $.01G>.002c$. They save $.001c\{(r-x)+z\}$ together.
+The affine-argument second derivative exceeds $.02c^3$
+since both absolute slopes are at least $\sqrt2-1$.
+Each partial derivative of $G$ and $H_0$ has magnitude at most
+$10$ by the integral formula with $V\ge w$ and
+$|f'|,|f''|\le c$. For $H_0$ the bound can be taken to be $10c$.
+Give the affine-argument estimate weight $10^{-5}$. This leaves
+at least $10^{-8}c^3 T$. The cost from $\xi z$ and from varying
+$wG$ in~\eqref{eq:graph} is at most $200\xi T$ using
+$1/2-r\le4T$. The small-$r$ case costs at most $2\xi r$ apart
+from the exceptional and remainder terms.
+\item The coefficients of $T,D_2,S_2$ in~\eqref{eq:second} can
+all be taken as $10^4$. For instance along the Taylor segments
+$V'^2\ge1/4$ and $r-Y\ge3/16$.
+The first and second partial derivatives of $h',g'$ have magnitudes
+at most $10$ and $112$ by differentiating a linear numerator of
+magnitude at most one times $(V'^2)^{-1/2}$.
+The compositions with $f$ then have second partials at most $212$.
+The divided difference, by the same integral formula as for $G$,
+has first partials at most $28$. Use
+$(X+Y+D_2)^2\le4D_2$ and $1/2-r\le4T$.
+Thus the positive $T$ coefficient from mixing costs at most
+$10^4\beta$, less than one quarter of the retained slack.
+\item We have $A\ge .24c$, $B>.09c$ and $L_*\le10/\beta$.
+In the second-moment estimate the coefficient on the large-$|u_e|$
+sum with factor $\xi$ is at most $1+20L_*^2$, since
+$F_2(v)\le16L_*^2\xi v$ and
+$|u_e|+\sigma/2\le(9/8)|u_e|$. Now
+$16L_*\xi<1/4$ and $10^4\beta(1+20L_*^2)\xi < A/4$,
+which is the available coefficient from the hinge remainder.
+\end{itemize}
+The code evaluates the ratio of the two Gaussian integrals and the
+calibration by rational Taylor polynomials. For $e=2^{-b}$ with
+$b$ the implemented bit count, $e<\xi/(4096(N+1))$.
+The alternating series through order $b$ costs at most $e/2$
+at each endpoint. Replacing $w$ by its lower grid point only
+in the outer factor (using $w^2=1/2$ inside) costs at most $e$.
+Thus the numerator and denominator in the integral ratio for
+$a$ have errors at most $2e,e$. The denominator exceeds $.30$
+even after rounding. Including the final rounding gives
+$|\widehat q_*-q_*|<5e$. The gain error is $O_c(e)$ by bounded
+derivatives for fixed $c$.
+Before the level grid is needed ($\sigma\ge2\xi$) the code
+uses the graph vote with the odd-count adjustment.
+This is a bounded range of $t$ for fixed $c$. Large-grid checks
+operate on counts without allocating those samples.
+
+\paragraph{Why unflagged files still pay.}
+Set $s=\sqrt{(\log t)/t}/32$ for large $t$ and
+$l=\lfloor sm\rfloor$. If $l<5$ the $O(1/m)$ allowance suffices
+by the known-law comparison. Use $k-l$ fixed active positions and
+two blocks of $l$ each, plus a fresh uniform residual. A hidden fair
+bit chooses one block to be certain. The other stays diagonal
+with probability $1/2-s$ and otherwise undergoes a uniform nonidentity
+cyclic shift. The sampler uses both diagonals with probability $1/2-s$,
+shifts only the certain block with probability $1/4$, and shifts only
+the other with probability $1/4+s$. Conditional shifts are uniform.
+The joint TV distance is exactly $1/4$ for each bit.
+
+The sample laws for the two bits differ only by exchanging the two
+single-shift probabilities. Let $Z$ be the likelihood ratio of the two sample laws.
+In either direction the second moment under the denominator law
+is at most $(1+8s^2)^t$. Thus under the prior predictive mixture
+$\E(Z+1/Z)\le1+e^{8ts^2}$.
+If an active diagonal has posterior probability below $1/2$,
+the corresponding block must have posterior suspect probability
+above $1/(1+2s)$, so $\max(Z,1/Z)>1/(2s)$.
+By Markov's inequality this event has probability at most
+$2s(1+e^{8ts^2})=o(1)$. Raise any such weights to $1/2$.
+At most one block needs raising and its total increase is at most $sl$.
+
+Now every active diagonal weighs at least $1/2$.
+All other edges have posterior weight at most $1/4$ for large $m$.
+The $n_0=k+l$ active diagonals have unraised total
+$k+(1/2-s)l>.75n_0$. Write $A_0$ for their raised total.
+Bound the expected hits for any selection of size $n$ by the sum of
+the $n$ largest raised weights, ignoring feasibility.
+Up to $n_0$ this sum divided by $\sqrt n$ increases, because the
+next weight is at least $1/2$ and $n(\sqrt{1+1/n}-1)\le1/2$.
+For $n\ge n_0$ the envelope
+$(A_0+(n-n_0)/4)/\sqrt n$ decreases since
+$(n+n_0)/4<A_0$ for $n\le m\le2n_0$.
+
+Use~\eqref{eq:tangent} for the unflagged file and average over truth
+conditional on the transcript and selection. For $n<m/100$ use the
+constant lower bound of Appendix~\ref{app:hard}.
+The preceding maximization gives~\eqref{eq:tiltgap} with $v=l/m$,
+apart from the cost of raising, at most $C_c sv$ on the exceptional
+histories only. Hence the average excess is at least
+$a_c s^2-C_c/m$ since $s-1/m\le v\le s$. The supremum dominates
+this prior average. Monotonicity covers bounded $t$.
+
+Finally for $d=\delta-1/4>0$ use $s=\min(2d,1/20)$ and use
+probability $1/4+s/2$ for each single shift. The sampler law is
+independent of the bit and has TV distance $1/4+s/2$ from either
+truth law. No inflation is needed. The same tangent gives the
+$d^2$ term for all $t$. Nesting and monotonicity finish the proof.
+\end{proof}

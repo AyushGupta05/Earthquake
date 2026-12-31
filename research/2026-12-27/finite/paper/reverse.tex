@@ -1,0 +1,230 @@
+\section{When can linked samples replace the files in both directions?}
+Here the source matching in every block is a \emph{full permutation} almost
+surely. Keep both lists in the ideal experiment and allow unknown marginals.
+For a posterior matrix $P$, write $p$ for its vector of entries,
+$v=\sum_e p_e^2$, $s=\sqrt v$ and
+\[
+ D(P)=\max_{\substack{w\ge0,\ \|w\|_2\le1\\ \|w\|_\infty\le1/s}}
+             \sum_e w_e p_e(1-p_e).
+\]
+Double stochasticity gives $1\le s\le\sqrt m$. The cap on each weight matters.
+For example, with $m-q$ certain pairs and a uniform permutation of the other
+$q\ge1$ pairs, $s^2=m-q+1$ and
+$D=(q-1)/\max(q,s)$. Indeed the only potentially nonzero variances
+are equal on a square of $q^2$ positions, where constant weights are optimal.
+
+\paragraph{Two-way theorem.}
+Write $\overline\Delta$ for the supremum over admissible task families of
+the maximum of the two directional deficiencies. Set $r=L/m$,
+$R=\max_i\mathbb E D(P_i(A))$ and let $W$ be the Wasserstein distance
+of order one with $\ell_1$ cost between the joint laws of
+$(s_i(A))_{i=1}^b$ and $(\sqrt{N_i})_{i=1}^b$, $N\sim\nu$. Then
+\[
+ \overline\Delta(E,H^+_\nu)\asymp_{b,L_0}\sqrt r\,(R+W).
+\]
+In particular the count law obtained by taking agreements of two
+independent posterior draws is optimal up to constants over all count
+laws. The guarantee is for distributions of samples. It does not certify
+any individual proposed pair. We prove the result for $L>0$ since at
+zero both experiments have the same product lists and ancillary anchors.
+
+\subsection{Extraction with two draws}
+Condition on $A$. Draw two independent copies of the whole matching tuple
+from its posterior, independently of the actual matching and data.
+Within one block let $n$ count the agreements and $u$ the agreements
+wrong under the actual matching. Using $w=p/s$ and the triangle inequality
+on the individual agreement indicators gives
+\[
+ \mathbb E n=v,\qquad
+ \mathbb E|n-v|\le2\sum_e p_e^2(1-p_e^2)\le4sD,\qquad
+ \mathbb E u=\sum_e p_e^2(1-p_e)\le sD .
+\]
+Consequently $\mathbb E|\sqrt n-s|\le4D$ and
+$\mathbb E[u/\sqrt n]\le5D$ by
+$u/\sqrt n\le u/s+(s-\sqrt n)_+$, using zero at $n=0$.
+
+Call an entry high if $p_e>1/2$. The $h$ high entries occupy distinct
+rows and columns. Write $a$ for their total deficit $\sum_{\rm high}(1-p_e)$
+and $\ell=m-h$. Uniform weights $1/\sqrt m$ on the high entries give
+$a\le2\sqrt m D$. The square formed by the remaining rows and columns
+has mass at least $\ell-a$ since the high columns admit at most $a$
+other mass. If $\ell>2a$, weights $1/\max(\ell,s)$ on this square show
+$D\ge\ell/(4\max(\ell,s))$. Otherwise $\ell\le4\sqrt m D$.
+Since $m-v\le\ell+2a$, concavity gives
+\[
+ \mathbb E\min(1,(m-n)/\sqrt m)\le\min(1,(m-v)/\sqrt m)\le8D.
+\]
+
+When $m-n>\sqrt m$, jointly shuffle the agreed pairs and shuffle each
+unused list independently. The conditional shuffle bound of the
+directional theorem, given the draws and truth, costs at most
+$C\sqrt r(u/\sqrt n+1)$ because the unused square holds at most $m-n$
+links. Otherwise use the first draw to complete the guesses and jointly
+shuffle all $m$ pairs. Comparison with $m$ true pairs now costs at most
+$C\sqrt r(u+m-n)/\sqrt m$. Apply the ideal count kernel to return to
+$n$, adding at most $C\sqrt r(\sqrt m-\sqrt n)$ by contraction and
+the count comparison. This last quantity is bounded by
+$C\sqrt r(m-n)/\sqrt m$. Only the counts and resulting lists are returned.
+Constants $C$ here and below can depend on $b,L_0$.
+
+Sum over blocks conditional on the latent tuple and draws, then average.
+Writing $\lambda$ for the joint agreement count law, the cost to
+$H^+_\lambda$ is at most $C\sqrt r R$. The natural coupling of its
+square-root counts to the score vector costs at most $4bR$. Thus a
+further count transport to $\nu$ costs at most $C\sqrt r(R+W)$.
+Only the first step requires merely a posterior sampler.
+
+\subsection{Reconstruction and the price of omitted edges}
+Again work conditionally on $A$. Mark each high row, even if its actual
+edge is different from the high entry. Among the other rows mark a row
+if its actual edge has $p_e>2D/s$. Let $K$ be the number marked in this
+block. The number of high rows satisfies $h\le4v$, so uniform weights
+$1/\max(s,\sqrt h)$ on high entries give $a\le4sD$.
+All entries at most $1/2$ together have squared mass at most $2sD$
+by testing $p/s$. Thus $|v-h|\le2a+2sD\le10sD$.
+
+If $D=0$ the matrix is a permutation and $K=m$. Otherwise there are
+fewer than $v$ entries above $2D/s$ in the remaining rows. Indeed if
+there were $t\ge v$ such entries, weights $1/\sqrt t$ on them would
+give a value strictly above $D\sqrt t/s\ge D$. Using $1/s$ on these
+entries proves $\mathbb E(K-h)\le2sD$. Hence
+$\mathbb E|\sqrt K-s|\le12D$.
+For the set $U$ of potential omitted edges in remaining rows put
+$Z=\|p_U\|_2$ and $M=\sum_{e\in U}p_e$. If $Z>2D$, then $p_U/Z$
+is feasible and yields at least $Z/2$, impossible.
+Full matching gives $M=\ell-\mathbb E(K-h)$. If $M\ge\ell/2>0$,
+Cauchy--Schwarz on at most $\ell m$ entries gives
+$\sqrt{M/m}\le\sqrt2 Z$. If $M<\ell/2$ then $\ell\le4sD$ so
+$\sqrt{M/m}\le\ell/\sqrt m\le4D$. For $\ell=0$ the cost vanishes.
+In particular $Z^2+rM\le (4+16L)D^2$.
+The identity for $M$ is where missing source links would invalidate this argument.
+
+Use ideal count transport from $\nu$ to the joint marked count law at
+cost at most $C\sqrt r(W+R)$ by the coupling just proved. Given the
+resulting ideal counts, sample the anchor and whole latent matching
+tuple from their joint law conditional on this vector. Route the linked
+pairs to the marked true edges and place the product endpoints in the
+remaining slots. Output the anchor and lists, hiding the tuple and
+counts. This requires the linkage law, potentially more than two draws.
+
+For the comparison with the true files, integrate out the marked counts
+\emph{before} conditioning on the anchor alone. Expand both joint
+densities relative to product marginals by writing each edge density
+as one plus a centered factor. In their difference only subsets of true
+edges containing an omission survive. Square the posterior average
+using independent posterior tuples $S,T$. A cross term integrates to
+zero unless the selected left sets and the selected right sets agree
+block by block, since a variable occurring once integrates out by
+marginal centering. For $d$ selected edges across blocks its absolute
+integral is at most $r^d$ by disjointness within each draw and
+Cauchy--Schwarz. Union bound over an omitted edge $(j,S_i(j))$ in
+the first draw. The common left set in that block must contain both
+$j$ and $T_i^{-1}(S_i(j))$. When equal, the summed probability is
+$Z_i^2$ and one factor $r$ is forced. Otherwise it is at most $M_i$
+and two factors are forced. Summing freely over remaining left sets
+costs at most $(1+r)^{bm}$. Thus the squared density difference in
+$L^2$ is bounded by
+\[
+ e^{bL}r\sum_i(Z_i^2+rM_i).
+\]
+Taking half the square root and averaging over anchors finishes the
+upper bound, including for dependent blocks.
+
+\subsection{Converse by two menus of positional tests}
+Fix a block. Use the coordinate-sign law from the directional proof
+with $m^2$ coordinates and $\eta=\min(\sqrt L,1/10)/\sqrt m$,
+using product laws elsewhere. On distinct right coordinates, the
+array of edge signs $W_e=X_{j,J_l}V_l$ for $e=(j,l)$ has independent
+entries given the matching, of mean $\eta$ on actual edges and zero
+elsewhere. Write $\rho\ge1/2$ for this distinctness probability,
+independent of anchor and matching. Set every test below to zero on
+collisions, including its constant term.
+
+For each menu take the supremum of the expected test value over
+choices depending \emph{only on the visible anchor}, possibly randomized.
+These are restricted statistics, not decisions observing the entire
+sample. Each menu is invariant under row and column permutations.
+Thus a target choice pulled back through a positional rule is allowed
+at the source. The absolute difference of the two experiments' optima
+for any one menu bounded in absolute value by $B$ is at most
+$2B\overline\Delta(E,H_\nu^+)$, by applying the positional identity
+in each direction and evaluating its uniform error on the chosen
+tuple. No claim about unrestricted simulation of a single fixed
+tuple is needed.
+
+Put
+\[
+ U(z)=\operatorname{Im}\prod_e(1+\mathrm i z_e W_e),\qquad
+ f(k)=\operatorname{Im}(1+\mathrm i\eta/\sqrt k)^k,\quad f(0)=0.
+\]
+Choose any core of $k$ distinct positions, $0\le k\le m$, without a
+matching constraint. Let $z$ equal $1/\sqrt k$ there and zero elsewhere,
+using the zero vector for $k=0$.
+\begin{enumerate}
+\item The first menu returns $2U(z)-f(k)$.
+\item The second returns $U(z+w/5)$, where $w\ge0$ is supported off
+the core, $\|w\|_2\le1$, and $\|w\|_\infty\le1/\sqrt k$ for $k>0$.
+\end{enumerate}
+Both are bounded by $6$ since each product has modulus at most
+$\exp((1+1/25)/2)<2$. Conditional optimization commutes with
+averaging over anchors by taking measurable near-maximizers from
+a countable dense subset of each compact menu.
+
+Off collisions and given a matching, the mean of $U$ is
+$F(t)=\operatorname{Im}\prod_e(1+\mathrm i\eta t_e)$ with the
+input weights restricted to true positions. On supports of at most
+$m$ entries and $\|t\|_2^2\le1+1/25$, each active partial derivative
+lies between $.95\eta$ and $1.05\eta$. Indeed it is $\eta$ times the
+real part of the remaining product, whose absolute argument is at
+most $\eta\sqrt m\|t\|_2<.103$ and modulus between one and
+$\exp(\eta^2\|t\|_2^2/2)$. For $n>k$, linearly interpolate from
+$k$ equal weights to $n$ equal weights on nested supports. The total
+increase on new coordinates is $(n-k)/\sqrt n$, the decrease on old
+ones is $\sqrt k-k/\sqrt n\le\sqrt n-\sqrt k$. Therefore
+\[
+ .85\eta(\sqrt n-\sqrt k)\le f(n)-f(k)
+ \le1.15\eta(\sqrt n-\sqrt k).
+\]
+
+For an ideal count $n$, both conditional maxima off collisions are
+$f(n)$, attained by taking the true positions. If $k\ge n$ every
+weight on a true position is at most $1/\sqrt n$ for $n>0$,
+and $f(k)\ge f(n)$. At $n=0$ all means of $U$ vanish. If $k<n$,
+one can first put all core entries on true positions, swapping with
+smaller weights by monotonicity. The first menu then gives $f(k)$.
+For the second, the extra gain is at most
+\[
+ \tfrac{1.05}{5}\eta\min\big((n-k)/\sqrt k,\sqrt{n-k}\big)
+ \le\tfrac{1.05}{5}(1+\sqrt2)\eta(\sqrt n-\sqrt k),
+\]
+using the first bound for $n\le2k$ and the second otherwise,
+including $k=0$. This is less than $f(n)-f(k)$.
+
+In the actual files take a first-menu maximizing core given $A$.
+Let $a'=k-\sum_{\rm core}p_e$ and
+$T=\max_w\sum_e p_e w_e$ under the second menu's constraints for
+that core. Reusing the core in the second menu gives a conditional
+gain off collisions of at least
+$.95\eta(a'/\sqrt k+T/5)$. Indeed restoring missing core weights
+to reach $f(k)$ costs at least $.95\eta/\sqrt k$ per missing hit,
+and adding weights on true positions gives the second term. These
+two comparisons separately use supports of size at most $m$.
+At $k=0$ the first term is zero and $T=s\ge D$. For
+$0<k\le4v$ the core contributes at most $a'/s\le2a'/\sqrt k$ to
+$D$ and the rest at most $2T$ by halving feasible weights.
+For $k>4v$, $a'/\sqrt k\ge\sqrt k-s\ge s\ge D$.
+The gain is thus at least $.095\eta D$.
+
+Average and restore the factor $\rho$. Since both ideal maxima agree,
+comparison of both menus gives
+$24\overline\Delta(E,H^+_\nu)\ge .095\rho\eta\,\mathbb E D$.
+Maximizing over the block proves the $R$ lower bound.
+Finally the upper bound already proved for $\lambda$ costs at most
+$C\sqrt r R$. Apply the two-way ideal count comparison to $\lambda,\nu$
+and the triangle inequality through $E$. Together with the coupling
+of the agreement scores this gives
+\[
+ \sqrt r W\le 4b\sqrt r R+
+ C\big(\overline\Delta(E,H^+_\nu)+C\sqrt r R\big).
+\]
+This proves the other term and completes the theorem.

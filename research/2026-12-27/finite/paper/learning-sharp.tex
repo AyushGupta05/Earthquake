@@ -1,0 +1,2244 @@
+\subsection{Sharp two-draw errors with flags and with direct access}
+\label{app:sharp}
+The plain optimum in Proposition~\ref{th:plain2} leaves two
+questions. Can a different use of a binary field improve the simple
+agreement vote? Does either choice preserve the value of all the
+draws? We give matching answers at two draws.
+
+\begin{theorem}[Two draws]\label{th:sharp}
+For $j=1,2$ respectively let $n=4+2j$, $r_1=1/n$,
+$r_2=1/(n+1)$, $d_0=r_1+r_2$. For $x\in[r_2,r_1]$ put
+\[
+ \nu=d_0 x-r_1r_2,\qquad Q=\frac{1+\nu}{1+x},\qquad
+ P=\frac{x-\nu}{1-x},\qquad
+ J_j(x)=\frac{(1+x)Q^2+j(1-x)P^2}{2}.
+\]
+Use the unique minimizer $x_j$ in each case and evaluate
+$J_j,Q,P$ there. In either matching class, for fixed $0<c\le1$,
+\[
+ B_2=f_c(\sqrt{J_1})+O_c(1/m),\qquad
+ D_2=f_c(\sqrt{J_2})+O_c(1/m).
+\]
+The two limits are strictly ordered, both below that for $P_2$.
+The results also hold for selection with a balanced margin and
+both disagreement directions as in Appendix~\ref{app:choice}.
+\end{theorem}
+
+Give all unanimous edges unit weight. For binary use the first
+assignment with its agreement marks, giving each disputed pair
+weight $b=P/Q$. For direct access use both assignments,
+with $b=2P/Q$ and weight $b/2$ on every edge appearing once.
+Use uniform jitter as before. With one unknown balanced margin
+the direct rule subtracts the product of the two sign sums on
+the first $\lfloor m/14\rfloor$ unanimous edges divided by
+this block size (skip an empty block).
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Procedure & $x$ & $b$ & Limiting worst error, $c=1$\\\midrule
+Plain unanimity & $1/5$ & $0$ & $25.10093\%$\\
+First draw with literal flag, original & $1/7$ & $.2$ & $24.79371\%$\\
+First draw with literal flag, optimal limit & $.15480878$ & $.17437710$ & $24.78326\%$\\
+Direct with both assignments & $.11939865$ & $.26342374$ & $24.60160\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $x$ is a residual agreement probability in a hard family.
+All numbers are rounded. The difference between the two binary
+rules is small. The original rule in the common comparison stays
+unchanged. The lower bound against all binary procedures must
+also cover different choices of pairs.
+
+\begin{proof}
+The upper proof treats both new rules and the original one-fifth
+vote together. The lower proof uses different laws for the two
+minimax comparisons. We use the fair sign model until the transfer
+at the end.
+
+\paragraph{The three votes.}
+For the new rules,
+\[
+ 2J_j'=2d_0Q-Q^2+j\{2(1-d_0)P+P^2\},\qquad
+ J_j''=\frac{(Q-d_0)^2}{1+x}+
+       j\frac{(1-d_0+P)^2}{1-x}>0.
+\]
+The derivative changes sign on the intervals in the certificate
+below. At the root, write $x=x_j$, $J=J_j(x)$, $g=1-b$,
+$u=b^2/j$ and put
+\[
+ N=1+bx+g\nu,\qquad D=\frac{1+u}{1-u}+x,\qquad
+ A=b+gd_0 .
+\]
+Substitution gives $N=Q(1-u)D$, $A=N/(2D)$ and
+$J=N^2/(2(1-u)D)$. To include the original vote, use
+$j=1,b=1/5,x=r_1=1/7,r_2=403/2884$ and again
+$d_0=r_1+r_2$, so $\nu=x^2$, $D=103/84$, $N=256/245$.
+The last two identities for $A,J$ hold with $J=16384/35329$.
+
+Use the residual indicators $X,Y,Z$ for the two draws and truth,
+and $V,U$ of Proposition~\ref{th:plain2}. Put $W_X=\sum_e X_eZ_e/(m-k)$
+and define $W_Y$ by exchanging $X,Y$. On the residual rows let
+$V'$ be the squared weight sum divided by $m-k$, $L'$ the true
+weight sum divided by $m-k$. Then
+\[
+ V'\le u+(1-u)V,\qquad
+ L'=gU+\begin{cases}
+ b W_X & j=1,\\
+ b(W_X+W_Y)/2 & j=2 .
+ \end{cases}
+\]
+This includes partial assignments. The signal in \eqref{eq:normal}
+is $(\alpha+(1-\alpha)L')/\sqrt{\alpha+(1-\alpha)V'}$.
+It increases in $\alpha\ge1/2$. Its derivative times twice the
+denominator cubed is nondecreasing, and at $1/2$ is at least
+$(1-\sqrt{V'})^3/2$ since $L'\le\sqrt{V'}$. First lower $\alpha$
+to $1/2$, then increase $V'$ to its displayed bound. For $j=2$
+only now use convexity of $f_c$ and symmetry between $X,Y$.
+The resulting expected error is bounded, up to the remainder,
+by $\E f_c(z)$ with
+\[
+ L=bW_X+gU,\qquad s=V-x,\qquad y=L-(N-1),\qquad
+ z=\frac{N+y}{\sqrt{2(1-u)(D+s)}}.
+\]
+The auxiliary $L$ need not be at most $\sqrt{V'}$ for direct access.
+By the integral argument following \eqref{eq:twoaffine} centered
+at $\sqrt J$, it suffices to prove $\E f_1(z)\le f_1(\sqrt J)$.
+
+\paragraph{A common quadratic bound.}
+Take $k_0=l=.145$. Use $(h,K)=(.272,.25)$ at $j=1$
+and $(.28,.254)$ at $j=2$. We claim
+\begin{equation}\label{eq:sharpquad}
+ \frac{f_1(z)-f_1(\sqrt J)}{\phi(\sqrt J)/\sqrt{2(1-u)D}}
+ \le As-y-k_0s^2+lsy+hy^2 .
+\end{equation}
+Indeed let $\tau=\sqrt{1+s/D}$, $v=\tau-1$, $R=D(1+\tau)$
+so $s=Rv$. Taylor and $\sup f_1''=\phi(1)$ bound the left
+side by $-(y-Nv)/\tau+K(y-Nv)^2/\tau^2$, using
+$e^{(J-1)/2}<2K\sqrt{2(1-u)D}$.
+Subtract this upper bound from the right side and multiply by
+$\tau^2$. The result is $a_0v^2+b_0vy+c_0 y^2$, where
+\[
+ \begin{aligned}
+ a_0&=N(\tau+2)\tau/2-k_0R^2\tau^2-K N^2,\\
+ b_0&=-\tau+l R\tau^2+2K N,\qquad c_0=h\tau^2-K .
+ \end{aligned}
+\]
+The range of $\tau$ lies within $[.934,1.304]$ at $j=1$ and
+$[.948,1.320]$ at $j=2$. Above $.98$ the quadratic is
+positive definite. Up to $.98$ we have $a_0\ge.43$,
+$-.13\le b_0\le-.10$, $c_0\ge-.21(1-\tau)$.
+Here $-.047\le y\le b+gx-(N-1)\le.32$ since $U\le V\le x$.
+For $y\ge0$ use $.10>.21\cdot .32$. For $y<0$ use
+$.43\cdot .02>.13\cdot .047+.21\cdot .047^2$.
+We detail the arithmetic checks below.
+
+\paragraph{Taking expectations.}
+Use $P_i,L_1,L_2,C_{ef}$ from the proof of
+Proposition~\ref{th:plain2}, including $P_i=0$ if unmatched.
+Write $\delta(p)=(p-r_1)(p-r_2)$ and $\bar\delta$ for the row
+average of $\E\delta(P_i)$. Then $\E y=A\E s+g\bar\delta$
+and the expected linear term is $-g\bar\delta$. Use the constants
+\[
+ (C_m,C_v,C_h)=
+ \begin{cases}
+ (1,2.5,1.47)&j=1,\\
+ (.90,1.8,.88)&j=2 .
+ \end{cases}
+\]
+The quadratic evaluated at the means is at most $C_m\bar\delta^2$.
+Indeed substituting for $\E y$ and completing a square uses
+\[
+ F=k_0-l A-h A^2>0,\qquad
+ g^2\left(h+\frac{(l+2Ah)^2}{4F}\right)\le C_m .
+\]
+
+Along with the covariance identities of Proposition~\ref{th:plain2},
+we have $\operatorname{Var} W_X=\operatorname{Var}V$,
+$\operatorname{Cov}(W_X,U)=\operatorname{Cov}(V,U)$ and
+$\operatorname{Cov}(V,W_X)=\operatorname{Var}L_1$ by conditioning
+on $X$. Thus the variance contribution from the centered variables
+$a=L_1-\E L_1$ and $e=L_2-\E L_2$ is the expectation of
+\[
+ -2k_0a^2+l(ba^2+2g ae)+h(2b^2a^2+4bg ae+3g^2e^2)
+ \le C_v(e-d_0a)^2 .
+\]
+For this inequality complete the square using
+\[
+ \begin{aligned}
+ T&=2k_0-l(b+2gd_0)-h(2b^2+4bgd_0+3g^2d_0^2)>0,\\
+ g^2&\left(3h+\frac{(2l+4bh+6hgd_0)^2}{4T}\right)\le C_v.
+ \end{aligned}
+\]
+Jensen across rows applied separately to the mean and centered
+squares bounds their sum by the row average of
+$C_v\E[\delta(P_i)^2]-(C_v-C_m)(\E\delta(P_i))^2$.
+
+The remaining symmetrized coefficient of $C_{ef}^2$ is
+\[
+ -k_0+(lg+2hbg)(p_e+p_f)/2+h b^2+h g^2(3p_ep_f+C_{ef}).
+\]
+Use $2p_ep_f\le p_e^2+p_f^2$ and bound positive covariances by
+the average of the two variances. As in Proposition~\ref{th:plain2}
+the row bound on the sum of squares for each covariance sign gives
+a remaining contribution at most the row average of
+$\E[P_i(1-P_i)^2 W(P_i)]$, where
+\[
+ \begin{aligned}
+ w_+(p)&=-k_0+lgp+h[b^2+2bgp+g^2(2p^2+p)],\\
+ w_-(p)&=-k_0+lgp+h[b^2+2bgp+3g^2p^2],\\
+ W(p)&=\max(0,w_+(p),w_+(p)+w_-(p)).
+ \end{aligned}
+\]
+We used $w_+\ge w_-$ to combine the two positive parts.
+
+\paragraph{Why adjacent support sizes appear.}
+For any one row $P_i$ it now suffices to show
+\[
+ \E R(P_i)+(C_v-C_m)(\E\delta(P_i))^2\ge0,\qquad
+ R(p)=g\delta(p)-C_v\delta(p)^2-p(1-p)^2W(p).
+\]
+For $p\le.26$ we have $W=0$, $-1/7056\le\delta(p)\le1/42$
+and $R(p)\ge-.00012$. For $p\le.06$ also
+$R(p)\ge g r_1(r_1-r_2)$. For $.06\le p\le.26$ use either
+ordering $(a,e)$ of $(r_1,r_2)$. The tangents of $pR(p)$ at
+these roots satisfy
+\[
+ pR(p)-g a(a-e)(p-a)
+ =(p-a)^2\{g(p+a-e)-C_v p(p-e)^2\}\ge0 .
+\]
+Indeed $g(.06-1/42)>C_v\cdot .26\cdot .15^2$.
+
+Suppose every edge probability in the row is at most $.26$.
+Count only those at least $.06$. Write $N_0$ for their number
+and $M_0$ for their mass. Below the cutoff, including unmatched
+mass, the contribution is at least
+$g r_1(r_1-r_2)(1-M_0)$. If $N_0\le 1/r_1$, summing the
+tangent at $r_1$ gives total at least
+$g r_1(r_1-r_2)(1-N_0 r_1)\ge0$. Otherwise $N_0 r_2\ge1$,
+so the tangent at $r_2$ alone gives at least
+$g r_2(r_1-r_2)(N_0 r_2-M_0)\ge0$.
+
+On $[.26,.6]$, $pR(p)>.00025$. On $[.6,1]$,
+$pR(p)+C_h p^2\delta(p)^2>.00025$. In the latter case the
+other probabilities are at most $.4$ and
+$\E\delta(P_i)\ge p\delta(p)-1/7056\ge.99p\delta(p)$,
+with $(C_v-C_m)\cdot .99^2>C_h$. In either case the single
+large entry pays for all negative terms. This proves the
+normal upper bounds under arbitrary within-assignment dependence.
+
+\paragraph{Relation to classical moment bounds.}
+For a probability vector the lower boundary of the third power
+sum at a given second power sum follows from the joint range of
+R\'enyi entropies \cite{har,sakai}. Between $1/(n+1)$ and
+$1/n$ the extremal vector has $n$ entries $p$ and remainder
+$1-np$. Its third sum minus the chord through the two uniform
+laws is $(n^2-1)(1-np)(p-1/(n+1))^2$. Splitting a deficient
+row's missing mass into vanishing atoms extends this chord
+comparison. Here we also need to pay the variance and covariance
+terms in \eqref{eq:sharpquad}. The quantitative row calculation
+above does that before averaging over arbitrary dependent edges.
+
+\paragraph{Verifiable scalar bounds.}
+The sign changes of $J_j'$ occur in the respective brackets
+\[
+ [.1548087773850,.1548087773851],\qquad
+ [.1193986460914,.1193986460915].
+\]
+Here and below decimal endpoints are rational. The formulas
+for $Q,P$ are decreasing and increasing, respectively, so give
+endpoint bounds for $b$. Bound $D,N$ by positive interval
+arithmetic with $b$ and $1-b$ bounded separately. For the
+exponential comparison use the degree-four upper Taylor bound.
+For the $\tau$ checks take the lower positive and upper negative
+terms for $a_0$ and both endpoints for $b_0$. On the lower
+interval check the four inequalities stated above and on the
+upper check $a_0$ and both lower bounds on $4a_0c_0-b_0^2$.
+For the large entries check all three candidates for $W$,
+bounding its positive terms upwards, on $[.26,.4],[.4,.6],[.6,1]$.
+All sixteen differences from the proposed bounds have minimum
+Bernstein coefficient above $.001$ for both binary votes and
+$.003$ for direct. Use the degrees $4,3,3,2,4,6,6$ for
+$\tau$ and degree six for $p$. Specifically, rescale each
+interval to $[0,1]$ and for a polynomial $\sum c_l u^l$ of
+degree at most $d$ check
+$\sum_{l\le i} c_l\binom il/\binom dl$ for $i=0,\ldots,d$.
+These are coefficients in a nonnegative basis summing to one.
+The comparisons and normal tails use only rational arithmetic
+in \code{verify\_sharp.py}.
+
+The one-fifth upper bound is sharp for that rule. Take $k$
+permanent pairs, rounding up by at most six so the rest form
+independent groups of seven with fresh uniform cyclic shifts.
+Then $\E V=\E W_X=1/7$, $\E U=1/49$ on the grouped rows
+and all three variances are $O(1/m)$. Equality holds in the
+squared weight bound. Taylor expansion of the normal error
+gives $f_c(\sqrt{16384/35329})+O_c(1/m)$.
+
+\paragraph{A common construction for two different lower bounds.}
+Round $k$ up to $k'$ with $m-k'$ divisible by sixteen, leaving
+the first $k'$ pairs fixed in canonical coordinates. In each
+remaining group of sixteen, independently choose support size
+$r=n$ or $n+1$, mixing so $\E(1/r)=x_j$. Thus $\E(1/r^2)=\nu$.
+The group has four binary coordinates under addition modulo two.
+Choose a uniform $r$-subset of its sixteen translations once.
+Independently choose uniform permutations $\sigma,F$ of all
+$m$ indices once. In each assignment let $G$ act by an independent
+uniform draw from each fixed support and by the identity elsewhere.
+Use $F\sigma G\sigma^{-1}$. Conditional on all the fixed choices
+these are admissible iid assignments, including truth.
+
+Align columns by the first draw, which is uniform independently
+of $\sigma$ and the canonical maps because of $F$.
+The second draw and truth are now conjugates by $\sigma$ of
+two maps with respective group shifts $z,h$ relative to the first.
+Given $r$, $\Pr(z=0)=1/r$ and other $z$ have equal probabilities.
+Given $r,z$, $h$ takes each distinct value in $\{0,z\}$ with
+probability $1/r$, sharing the rest equally over the unused
+values. This follows by conditioning on the original two shifts
+and averaging over uniform supports containing both.
+Each group is unchanged or has eight transpositions in the second
+draw. A moved pair of rows is a coset of $\{0,z\}$ and truth
+either fixes both rows, swaps them, or maps both into another
+such pair. The posterior chance of a fixed row in an unchanged
+nonpermanent group is $a=\nu/x$. In a moved group either
+observed partner has probability $P=(x-\nu)/(1-x)$, and other
+partners have probability $(1-2P)/14\le P$ within the group
+and zero outside. These conditional
+probabilities use no knowledge of the support size.
+
+\paragraph{Any choice of pairs and flags.}
+For the binary comparison use $j=1$. Let $N$ be the number of
+unchanged rows. For analysis disclose the moved groups but
+neither the unchanged partition nor any latent supports or sizes.
+Condition on this information, the draws and the preprocessor's
+choices and coins. The $k'$ permanent rows are uniform among the
+$N$ unchanged rows by permutation symmetry. In such a row the
+diagonal probability is
+$q_N=[k'+a(N-k')]/N$ and each off-diagonal in the unchanged
+set has probability $(1-q_N)/(N-1)$. There is no routing
+between the unchanged and moved sets.
+
+For any number $b_0$ of possible flags write $n_i,s_i$ for
+the number selected and the number correct in class $i$. Put
+$I=\sum_i s_i^2/(m n_i)$, using zero for empty terms.
+Delete unchanged off-diagonal hits in this calculation only,
+writing $t_i$ for the remaining hits. The loss in $mI$ is at
+most $2\sum_i(s_i-t_i)$, of conditional expectation at most
+$2N/(N-1)$. Each $t_i$ has conditional variance at most
+$5n_i$. Indeed additionally condition for analysis on $\sigma$,
+keeping $F$ integrated out. Different groups contribute
+independently. A group with $e$ selected edges from its rows
+contributes variance at most $e^2/4\le4e$. Its mean in a
+moved group depends only on the observed partners and group
+membership since all other destinations in the group have
+equal probability. On the remaining rows the mean varies
+only with how many selected diagonals are permanent.
+This hypergeometric variance times $(1-a)^2$ is at most $n_i$.
+Apply Cauchy--Schwarz to the sum of row probabilities within
+each class. Consequently
+\[
+ \E[m I\mid\text{disclosures}]
+ \le N q_N^2+(m-N)P^2+5b_0+2N/(N-1).
+\]
+
+Write $\alpha'=k'/m,v=N/m$ and
+$G(v,\alpha')=[av+(1-a)\alpha']^2/v+(1-v)P^2$.
+Then $N=k'+16\operatorname{Bin}((m-k')/16,x)$ in distribution,
+$\operatorname{Var} v\le 10/(9m)$.
+Since $a,P\in[1/7,1/6]$, on $1/2\le\alpha'\le v\le1$,
+\[
+ G_v=a^2-P^2-(1-a)^2(\alpha'/v)^2\le0,\quad
+ G_{\alpha'}\le12/7,\quad G_{vv}\le4(6/7)^2 .
+\]
+At $\alpha'=1/2,v=(1+x)/2$ the value is $J_1$. Taylor
+expansion in $v$ about its mean and the derivative bound along
+$v=\alpha'+(1-\alpha')x$ give, for $m\ge50{,}000$,
+\begin{equation}\label{eq:info2}
+ \E[mI]\le mJ_1+5b_0+2.001+16(12/7)+2(6/7)^2(10/9)
+ < mJ_1+5b_0+32 .
+\end{equation}
+Now give the decoder even the truth and all pre-shuffle choices,
+retaining the secrecy of the shuffle keys as in \eqref{eq:twoclasses}.
+For $b_0=2$ use \eqref{eq:binarytangent} with the tangent to
+$\Phi(-c\sqrt I)$ taken at $J_1$ instead of $\alpha$. Its proof
+uses only that there is uniform strict slack on $I\le1/4$ and
+that $J_1>1/4$. Equation~\eqref{eq:info2} proves the binary lower
+bound for the uniform sign prior. The procedure may even have
+proposed edges absent in both draws.
+
+\paragraph{A lower bound with both original assignments.}
+Use $j=2$. Give only three extra counts besides the observations.
+Among $N$ unchanged rows, $s$ are correct. Of $B=(m-N)/2$
+transpositions, $h_0$ are fixed and $h_1$ are swapped by truth.
+The remaining ones route to different transpositions. In particular
+we disclose no group partition. Conditional on the observations
+of assignments and counts, the locations of the $s$ correct
+rows and the partition of the $B$ pairs into the three types
+are independent uniform choices of these sizes. Indeed $\sigma$
+gives simultaneous conjugation symmetry. The permutations preserving
+the relative second assignment include arbitrary permutations of
+its fixed points, arbitrary permutations of its transpositions and
+independent flips within each. This group acts transitively on
+the stated choices.
+
+Fix the marked locations temporarily. On the remaining $l=N-s$
+unchanged rows the residual mean matching has entries $1/(l-1)$
+off the diagonal by this symmetry. Within the remaining
+$d=B-h_0-h_1$ transpositions each row has probability
+$1/[2(d-1)]$ at every endpoint of another remaining pair.
+The nonempty residuals have $l$ or $d$ at least two, so the
+squared Frobenius norm of the residual mean is at most four.
+
+Let $\Delta,\Delta_0,\Delta_*$ be the positive minus negative
+null densities as in the proof of \eqref{eq:binarytangent}.
+The second experiment replaces residual signs by independent
+fair values. The third also makes the uniform types independent
+across units with their respective probabilities
+$\rho=s/N\ge1/2$ on unchanged rows and $a_i=h_i/B$ for the
+two marked types on moved pairs. Use zero for empty ratios.
+The type replacement satisfies
+$\E_0|\Delta_0-\Delta_*|=O_c(1/m)$. To verify this, write a
+type's null density as $1+W$. Then $\E_0W=0$ and
+$\E_0 W^2\le 2\eta^2+\eta^4\le3\eta^2$ even for a transposition.
+In a population of $L>0$ units expand the product by subsets.
+Terms on distinct subsets are orthogonal. On a fixed subset
+of $l$ units couple draws with and without replacement as before.
+The squared norm of the difference for the population is at most
+\[
+ L^{-2}\sum_{l\ge2}[l(l-1)]^2 (3L\eta^2)^l/l!
+ = O_c(m^{-2}).
+\]
+Telescope the two population densities in $L^1$.
+
+In a transposition write
+$T_0=X_1Y_1+X_2Y_2$, $T_1=X_1Y_2+X_2Y_1$ and
+$Z=X_1X_2Y_1Y_2$, now using observed signs.
+The independent-type density on this pair is
+\[
+ 1+\theta\eta(a_0 T_0+a_1 T_1)+\eta^2\beta Z,
+ \qquad \beta=a_0+a_1 .
+\]
+With $\lambda=\operatorname{atanh}(\eta\rho)$ define
+\[
+ d_\pm=\operatorname{atanh}\left(
+ \frac{2\eta(a_0\pm a_1)}{1+\eta^2\beta}\right),\qquad
+ w_0=\frac{d_++d_-}{4\lambda},\qquad w_1=\frac{d_+-d_-}{4\lambda}.
+\]
+If $Z=-1$ both $T_i$ vanish and otherwise both are in
+$\{-2,2\}$. Substitution shows that half the log likelihood
+ratio is exactly $\lambda T$, where
+\[
+ T=\sum_{\rm unchanged} X_iY_i+
+       \sum_{\rm transpositions}(w_0T_0+w_1T_1).
+\]
+The geometric mean $H$ of the two full independent-type
+densities is bounded above and away from zero since each factor
+is $1+O_c(\eta^2)$. Thus $\Delta_*=2H\sinh(\lambda T)$
+has precisely the growth and sign properties used after
+\eqref{eq:binarytangent}.
+
+For an interval of length two the null probability for $T$ is
+$O(m^{-1/2})$ from the $s\ge m/2$ correct unchanged rows.
+The same localized fourth moment bound
+$O_c(m^{-5/2})$ holds for $\Delta-\Delta_0$. Indeed at fixed
+marked locations the residual density minus one has fourth
+moment $O_c(m^{-2})$ by Appendix~\ref{app:margin} and the
+squared mean bound four. The marked transpositions have disjoint
+signs from this residual and likelihood fourth moment at most
+$(1+6\eta^2+\eta^4)^m$. After conditioning on everything outside
+the $s$ correct unchanged rows the same two-atom bound applies
+under the fourth-power tilt. Average by Jensen as before.
+The argument by intervals following \eqref{eq:binarytangent}
+therefore gives $O_c(1/m)$ Bayes regret for the jittered score.
+
+Finally $w_i=a_i/\rho+O_c(1/m)$ uniformly. With
+\[
+ I_*=\{s^2/N+2B(a_0^2+a_1^2)\}/m\in[1/4,1],
+\]
+the matrix of $T$ has overlap with truth $mI_*/\rho+O_c(1)$
+and squared norm $mI_*/\rho^2+O_c(1)$. Apply the proof of
+\eqref{eq:normal} conditional on truth. Row and column sums
+are uniformly bounded, so both quadratic form variances are
+still $O_c(1/m)$ in normalized units. Shorten the initial
+frequency interval by a constant if needed. There remain $N$
+unit coefficients for the periodic estimate. This gives error
+$\Phi(-c\sqrt{I_*})+O_c(1/m)$, up to the same order as the
+optimal conditional Bayes error.
+
+The vector $(N,s,2h_0,2h_1)/m$ has coordinate variances $O(1/m)$
+by independence across groups, and mean
+\[
+ \tfrac12(1+x,1+\nu,x-\nu,x-\nu)+O(1/m).
+\]
+At this limiting vector $I_*=J_2$. The risk map has bounded
+second derivatives nearby. Outside a fixed neighborhood the
+risk and its linear approximation are bounded, and the probability
+is $O(1/m)$ by Chebyshev. Taylor averaging proves the lower
+bound with the extra counts, hence also for direct access.
+
+\paragraph{Selection with one balanced margin.}
+The single-matching votes transfer by the product moments in
+Appendix~\ref{app:choice}. Here is a way to transfer any
+matrix upper bound \eqref{eq:normal} with the stated unit
+certainties. We first give an alternative general construction.
+The specific smaller block in the stated two-draw algorithm
+is handled with explicit constants in Corollary~\ref{cor:sharpnum}. Write $W$ for the nonnegative matrix and reserve
+the first $r=\lfloor m/4\rfloor$ unit entries in a draw-only
+ordering. In suitable coordinates put
+\[
+ W=I_r\oplus R,\quad x=R\mathbf 1,\quad y=R^\top\mathbf 1,\quad
+ L=\mathbf 1^\top x,\quad C=I_r\oplus(R-xy^\top/L).
+\]
+Use $C$ in place of $W$ for the vote. Its absolute row and
+column sums are at most two, with signed sums zero outside the reserve.
+The correction has squared norm at most one since
+$\|x\|^2,\|y\|^2\le L$ and $L\ge k-r$. Its overlap with truth
+is at most one by Cauchy--Schwarz, and $\|C\|_F^2\le\|W\|_F^2+1$.
+
+Use the signs $A,B$ of Appendix~\ref{app:choice}, transposing
+for analysis if necessary so $\E B=0$. Set $a=\E A$,
+$S=1-a^2\ge1-|a|\ge\eta$ by feasibility.
+Given the left signs and truth, the right signs are independent
+with means $\mu=\theta\eta M^\top(A-a\mathbf 1)/S$. The aligned
+score divided by $\sqrt m$ before jitter has conditional mean
+and variance
+\[
+ H=\frac{c}{mS} A^\top C M^\top(A-a\mathbf1),\qquad
+ V=m^{-1}\sum_j [(C^\top A)_j]^2(1-\mu_j^2).
+\]
+Unconditionally at fixed assignments,
+\[
+ \begin{aligned}
+ \E H&=h_0+O_c(1/m),\qquad h_0=c\langle W,M\rangle/m\in[c/2,c],\\
+ r(1-\eta)/m\le \E V
+ &\le(S\|C\|_F^2+a^2 r)/m
+ \le\|W\|_F^2/m-a^2(k-r)/m+1/m .
+ \end{aligned}
+\]
+The lower bound uses $\E\mu_j^2\le\eta^2/S\le\eta$.
+Resampling one left sign changes $H,V$ by at most
+$O_c(1/(mS)),O(1/m)$, respectively, by the absolute sums and
+the change in at most one $\mu_j$. The change occurs with
+probability at most $S/2$. The independent-coordinate variance
+inequality gives variances $O_c(1/(mS)),O(S/m)$.
+
+For $|a|\le1/2$, $|\mu_j|\le2\eta$, so the same Fourier proof
+using the $r$ reserved coefficients gives $O_c(1/m)$ error.
+Taylor expansion about the displayed means with variance
+bounded away from zero proves the claimed upper bound.
+For $|a|>1/2$ both variances tend to zero uniformly. Outside a
+set of probability $o_c(1)$ the conditional variance is bounded
+below. Conditional Berry--Esseen for bounded summands, accounting
+also for jitter of size $1/\sqrt m$, and concentration then give
+$\Phi(-h_0/\sqrt{\E V})+o_c(1)$. The variance reduction is
+bounded below by a positive constant for large $m$. Since
+$h_0\in[c/2,c]$, this improves the normal error by a fixed
+positive amount depending only on $c$, absorbing the remainder.
+Thus in either bias range, conditional on the assignments,
+\[
+ \Pr(\text{error}\mid\text{draws},M)
+ \le\Phi(-h_0/\sqrt{\|W\|_F^2/m})+O_c(1/m).
+\]
+The fair signs remain a subfamily for every lower bound.
+\end{proof}
+
+\subsection{Separating the three formats at finite size}\label{app:sharpnum}
+Here we make the constants explicit. We first state them for
+fair margins, with no centering needed.
+\begin{corollary}\label{cor:sharpnum}
+For $c=1$ in either matching class and $m\ge10{,}000$,
+\[
+ D_2\le f_1(\sqrt{J_2})+1.1/m<.246127,\qquad
+ B_2\le f_1(\sqrt{J_1})+1.1/m<.247943.
+\]
+The original one-fifth vote has error below $.248048$.
+For every $m\ge50{,}000$,
+\[
+ D_2<.246039<.2462<.24627255
+ <f_1(\sqrt{J_1})-78/m\le B_2<P_2 .
+\]
+Thus at target $24.62\%$ direct access needs two draws and either
+file needs three. This is a second illustrative target selected
+after seeing the bounds. The binary and plain guarantees and
+converses extend to one balanced margin in classifier selection.
+So does the $24.62\%$ draw comparison. For $m\ge10{,}000$
+the centered direct rule in that case has selection error
+at most $f_c(\sqrt{J_2})+4/m$ for any fixed $0<c\le1$.
+\end{corollary}
+
+\begin{proof}
+\textbf{Upper constants.}
+The single-matching allowances follow from Appendix~\ref{app:finiteclt}.
+For direct access fix the assignments and let $W$ be the
+matrix with disputed weight $d=b/2<.132$. Given fair left signs
+$X$, set $h=X^\top W M^\top X/m$ and
+$v=X^\top W D_0 W^\top X/m$ with $D_0$ the diagonal conditional
+right variances. These are the aligned conditional mean and
+variance after scaling the score by $1/\sqrt m$. Then
+$0\le h\le1$, $v\ge.49995$. The $k$ certain terms in $h$
+are constant, hence $\operatorname{Var} h\le1/m$ by the quadratic
+form bound of Appendix~\ref{app:direct}. Only disputed columns
+containing two links vary in $v$. Each contributes a cross term
+$2d^2(D_0)_{jj} X_i X_l/m$ with $i\ne l$. There are at most
+$m-k$ such columns, each unordered pair occurs at most twice,
+and distinct products are orthogonal. Thus $\operatorname{Var} v
+\le4d^4/m$. Writing $z=h/\sqrt v$, the second derivatives of
+$\Phi(-z)$ in $hh,hv,vv$ are
+\[
+ z\phi(z)/v,\qquad (1-z^2)\phi(z)/(2v^{3/2}),\qquad
+ z(z^2-3)\phi(z)/(4v^2).
+\]
+The first is at most $.485$, the second at most $.565$ in
+absolute value, the third nonpositive. Taylor at the means costs
+at most $(.485/2+.565\cdot 2d^2)/m<.263/m$ on the upper side.
+We may increase $\E v$ to $\|W\|_F^2/m$. Conditional Fourier
+inversion in Appendix~\ref{app:finiteclt} uses the absolute
+coordinates of $W^\top X$, at most one with at least $k$ units.
+Its cost is at most $(.34+.15\sqrt2+.248+.012)/m<.813/m$.
+This proves the stated allowances. The implementation in
+\code{sharp.py} bisects the rational derivative comparisons to
+approximate each total disputed weight from below within $1/m^2$.
+The normal term at fixed assignments changes by at most $1/m^2$,
+since the absolute numerator derivative is at most $1/2$,
+the squared norm derivative at most one in normalized units
+and the squared norm at least $1/2$. Indeed
+$\phi(0)(1/\sqrt2+\sqrt2)<1$. The strict decimal caps allow
+this rounding.
+
+\paragraph{A finite transfer with one balanced margin.}
+For the direct two-draw rule set $d=b/2<.132$. In an ordering
+chosen from the draws alone take the first $r=\lfloor m/14\rfloor$
+unanimous edges and order their rows and columns correspondingly.
+Only in this block replace $I_r$ by $I_r-\mathbf1\mathbf1^\top/r$.
+Call the new matrix $C$, the original $W$. Use the same independent
+uniform jitter on $[-1,1]$. For $m\ge10{,}000$ and $0<c\le1$,
+conditional on assignments and truth the error is at most
+\[
+ G(h_0,q)+4/m,\qquad G(h,v)=\Phi(-h/\sqrt v),\quad
+ h_0=c\langle W,M\rangle/m,\quad q=\|W\|_F^2/m.
+\]
+Here the centering subtracts the product of the two block sums
+divided by $r$. The block need not consist of true pairs.
+
+Use the signs of Appendix~\ref{app:choice}. Transpose for
+analysis if necessary, carrying the already chosen block along,
+so $B$ is fair. Align $B$ by the true sign. Write $a=\E A_i$,
+$S=1-a^2\ge\eta(2-\eta)$ by feasibility, $X=A-a\mathbf1$,
+$\eta=c/\sqrt m$. Given $A$, the right signs are independent
+with means $\mu=\eta M^\top X/S$. The $\mu_j$ are independent
+under the left-sign law, with
+$\E|\mu_j|\le\eta$, $\E\mu_j^2\le\eta^2/S\le c/(1.99\sqrt m)\le c/199$.
+Write $\beta=C^\top A$, $D=CM^\top$. The conditional mean and
+variance of the aligned score divided by $\sqrt m$ before jitter are
+\[
+ H=\frac{c}{mS}A^\top D X,\qquad
+ V=m^{-1}\sum_j \beta_j^2(1-\mu_j^2).
+\]
+Put $v=m^{-1}\sum_j\beta_j^2$ and $V_*=\max(.42,V)$.
+At least $3m/7$ uncentered unit coefficients remain, so $V_*\le v\le1$.
+Since the correction overlaps at most $r$ truth edges and
+only disputed columns with two entries contribute a positive
+difference between squared column sum and squared norm in $W$,
+\[
+ h=\E H\in[h_0-c/m,h_0]\subset[.4999c,c],\qquad
+ \E V_*\le \E v\le q-S/m-a^2(r/m-d^2)\le q-.053a^2.
+\]
+Indeed each double contributes $2d^2$ and there are at most $m/2$.
+
+For the variance of $H$ use $X_i^2=S-2aX_i$ and orthogonality.
+Writing $s_i=\sum_jD_{ji}$ gives
+\[
+ \frac{m^2}{c^2}\operatorname{Var}H
+ =\frac{a^2}{S}\sum_i(s_i-2D_{ii})^2
+   +\sum_{i<j}(D_{ij}+D_{ji})^2
+ \le \frac{17ma^2}{14S}+m+2 .
+\]
+The linear coefficient magnitudes are at most one outside at most
+$r$ columns inherited from the centered block of $C$, and at most
+two inside. The quadratic part is at
+most $2(\|D\|_F^2-\sum_iD_{ii}^2)$, with $\|D\|_F^2\le m-1$
+and at least $k-2$ diagonal squared mass from the $k$ certainties.
+
+In $v$ the centered contribution is $r(1-\bar A^2)/m$,
+using the block mean. Changing one left sign changes this by
+at most $4/m$. Each disputed row affects at most two cross terms
+$2d^2 A_i A_j/m$, changing the sum by at most $8d^2/m$.
+Independent resampling changes a sign with probability $S/2$,
+so the independent-coordinate variance inequality gives
+$m\operatorname{Var}v\le4r/m+8d^4<.29$.
+Bound $\beta_j^2$ by $l_j=4$ in the block and $1$ elsewhere.
+Using independence of the $\mu_j$ and $|\mu_j|\le1$ gives
+\[
+ m\E(v-V)^2\le m^{-1}\E\left(\sum_j l_j\mu_j^2\right)^2
+ \le (17/14)^2/(1.99)^2+(29/14)/199<.384.
+\]
+Thus $m\operatorname{Var}V_*\le(\sqrt{.29}+\sqrt{.384})^2<1.35$,
+by the triangle inequality and contraction under clipping.
+
+For the Fourier estimate let $U$ be the uncentered unit columns.
+Except with probability at most $e^{-.004m}$,
+$\sum_{j\in U}(1-\mu_j^2)\ge.42m$. Indeed the exponential
+moment bound on failure is
+$\exp(.42m-|U|(1-(e-1)/199))$ by the chord for $e^x$ on $[0,1]$.
+On success $V=V_*$. In Appendix~\ref{app:finiteclt} take
+$0\le s\le.1$ so $|\beta_j s|\le.2$. The real and imaginary
+log errors are bounded by $.17|\beta_j s|^4$ and
+$.35|\mu_j||\beta_j s|^3$ even for $|\mu_j|=1$.
+Both logarithms have real part at most $-Lms^2$, $L=.49\cdot.42$.
+Since $\sum_j\beta_j^4\le m+3r$ by the block squared sum,
+and $\E\sum_j|\mu_j||\beta_j|^3\le(m+7r)\eta$,
+the expected initial inversion cost times $m$ is at most
+\[
+ \frac{.17(17/14)}{2\pi L^2}
+ +\frac{.35(3/2)}{4\sqrt\pi L^{3/2}}
+ +\frac1{12\pi L}<1.70.
+\]
+Near each positive multiple of $\pi$ use the same $.2$-neighborhood
+calculation with effective unit count $.42m$, costing $<.124/(.42m)$.
+Off those neighborhoods above $.1$, the characteristic function
+has modulus at most $e^{-.002m}$ since
+$.42\sin^2(.1)/2>.002$. The remaining inversion cost, Gaussian
+tail and failure probability total at most
+$(10/\pi+1/(.0042\pi m)+1)e^{-.002m}<.001/m$.
+This proves an upper error of $\E G(H,V_*)+2.01/m$.
+
+For $w\ge.42$, $|G_{hh}|\le.58$ and $|G_{hw}|\le.74$,
+while $G(h,w)$ is concave in $w$ since $h^2\le1<3w$.
+Expand first in $H$ at $h$ and subtract
+$G_h(h,\E V_*)$ in the linear term. Jensen and $2|xy|\le x^2+y^2$
+give
+\[
+ \E G(H,V_*)\le G(h,\E V_*)+.66\operatorname{Var}H
+                              +.37\operatorname{Var}V_* .
+\]
+On $.42\le w\le1$ the slope $G_w(h,w)$ is at least $.08c$. Indeed
+for $z=h/(c\sqrt w)\in[.4999,1/\sqrt{.42}]$,
+$z\phi(cz)\ge z\phi(z)>.16$ by the endpoints.
+Also $|G_h|\le.62$. Consequently the gain $.08\cdot.053ca^2$
+absorbs $.66(17/14)c^2 a^2/(mS)$ since $mS\ge199c$.
+The remaining allowance, including $1/m^2$ for rounding the weight as above, is at most
+\[
+ \big[2.01+.62+.66(1.0002)+.37(1.35)+.0001\big]/m<4/m .
+\]
+Combining this estimate with the sharp normal bound gives selection error
+at most $f_c(\sqrt{J_2})+4/m$, below $.246097$ at $c=1$ and
+$m\ge50{,}000$. Both disagreement directions are used only
+in the converse. No balance orientation is required by the rule.
+
+\paragraph{A finite converse for an arbitrary binary file.}
+Now assume $m\ge50{,}000$. Use the prior, information $I$ and
+disclosures of \eqref{eq:info2} at $b_0=2$.
+Let $S$ now denote the hidden correct slots, sampled uniformly
+within each flag class given the counts. Write $R_\theta$ for
+the conditional residual likelihood at fixed $S$ and $W_S$
+for the mean residual permutation matrix. In its two paired
+blocks the diagonal is forbidden. There is a third, independently
+shuffled suffix block. Cross-block routes are allowed.
+
+For two independent residual permutations $\pi,\tau$ use $F$
+and $N_l$ as in Appendix~\ref{app:finiteanon}. We need
+\[
+ \E F=\|W_S\|_F^2\le5,\quad
+ \E F(F-1)\le30,\quad \E N_2\le5 .
+\]
+Fix $\pi$. Each paired column block contributes at most two
+expected hits and the suffix at most one, as in
+\eqref{eq:secondmomentfew}. After a hit at most one remaining
+column is distinguished, so the factorial bound is $5(5+1)$.
+For twice the last expectation sum over $i\ne j$ the probabilities
+of $\tau(i)=\pi(j),\tau(j)=\pi(i)$. Given the first equality,
+the target $\pi(i)$ is ordinary, since it differs from $\pi(j)$
+and cannot be the forbidden diagonal of $i$ in a paired block.
+In a paired target block of original size $l\ge4$, at least $l-2$
+ordinary columns remain, with at most one forbidden to row $j$.
+Thus the second probability is at most $1/(l-3)$, or use one
+if $l<4$. The suffix bound is $1/(l-1)$ for $l\ge2$, one
+otherwise. At each $i$ the first probabilities sum to at most
+one. Grouping by the target $\pi(i)$ gives $4+4+2=10$.
+
+Let $L_S=\sum W_{S,ij}X_iY_j$ on the remaining positions.
+With $\rho=1/m$, orthogonality gives
+\[
+ \E_0(R_\theta-1-\theta\eta L_S)^2
+ =\E_0 R_\theta^2-1-\rho\E F
+ \le e[15+1.0001(5+1/3)]/m^2<56/m^2 .
+\]
+Indeed the common edges give the same Taylor bound as before
+and their product is at most $e$. The remaining cycle product
+is at most $\exp(\rho^2 N_2+\rho^3 m/3)$, with exponent at
+most $\rho/2+\rho^2/3$.
+
+Use $D,D_0,D_*$ as in \eqref{eq:binarytangent} for the actual,
+residual-deleted and independent-retention density differences.
+Let $C_S$ be the equal-prior mixture of the two correct-slot
+likelihoods and $C_0=\E_S C_S$. Write $C_*$ for the independent
+mixture, meaning first choose the common sign and then independently
+retain each slot with probability $p_i=s_i/n_i$ in class $i$.
+Put $\bar L=\E_S(C_S L_S)/C_0$. Under the null, condition
+\emph{only} on the selected prefix products. Each $L_S$ becomes
+a centered quadratic polynomial in independent left prefix signs
+and the two unused lists. There is no retained diagonal in
+the residual. At most two terms give the same monomial, so
+its conditional second moment is at most $2\|W_S\|_F^2\le10$.
+The same holds for $\bar L$ by convexity since its weights
+are now fixed. The fourth-moment inequality in
+Appendix~\ref{app:margin} gives fourth moment at most $8100$.
+
+The independent retention replacement of \eqref{eq:twoclasses}
+costs TV at most $\sqrt{7e}/(2m)<2.2/m$ per sign across the two
+classes since $\sum_{l\ge2}[l(l-1)]^2/l!=7e$. Therefore
+\[
+ \tfrac14\E_0|D-(D_*+2\eta C_*\bar L)|
+ \le \{\sqrt{56}/2+2.2(1+\eta\sqrt{10})\}/m<6/m.
+\]
+First replace $D$ by $D_0+2\eta C_0\bar L$ using independence
+on disjoint endpoints given $S$. Then replace $D_0,C_0$ by
+their independent analogues, using the conditional moment bound.
+The factor $1/4$ converts this to a Bayes error allowance.
+
+\paragraph{How much can the linear residual help?}
+For $I>0$ let $A$ maximize $n_i p_i^2$ with $B$ the other class.
+Write $\lambda_i=\operatorname{atanh}(\eta p_i)$ and $T$ for
+the product sum in $A$ plus $w=\lambda_B/\lambda_A$ times that
+in $B$. Then $D_*=2 C_* y$, $y=\tanh(\lambda_A T)$. Take
+$y=0$ if $I=0$. Condition again just on prefix products. For
+$t=|y|/\eta$ and $Z=\operatorname{sign}(y)\bar L$ (positive
+sign at zero),
+\[
+ (\E_0[|t+Z|\mid\text{products}]-t)/2
+ \le h(t)=\min(1.6,2.5/t,855/t^3),
+\]
+with infinite ratios at zero. Indeed the second moment gives
+$(\sqrt{t^2+10}-t)/2$ and the expectation of $(-Z-t)_+$
+is bounded by $8100\cdot27/(256t^3)$ by maximizing
+$(s-t)_+/s^4$. Thus the gain over independent Bayes error
+is at most $\eta\E_{C_*}h(|y|/\eta)$ besides the $6/m$ allowance.
+
+If $I\ge2/K$ for $K=8$ or $20$, then $n_A p_A^2\ge m/K$
+and $n_A\ge2500$. Since $\tanh u\ge u-u^3/3$ for $0\le u\le1/2$,
+\[
+ |y|/\eta\ge\min(.9p_A|T|,.45/\eta).
+\]
+Under $C_*$ condition on the sign and the $B$ products.
+The remaining sum has spacing two and maximum mass
+$.81/\sqrt{n_A}$ by Appendix~\ref{app:finiteclt}.
+On each half-line bound the first lattice value by $1.6$ and
+the rest by the integral divided by the spacing. Splitting
+at 2 and 20 gives $\int_0^\infty h\le3.2+2.5\log 10+855/800<10.1$.
+By monotonicity, adding the bound at the clipped argument,
+\[
+ \eta\E_{C_*}h(|y|/\eta)
+ \le\frac{.81\sqrt K}{m}(3.2+10.1/.9)+\frac{855}{.45^3 m^2}.
+\]
+This is below $34/m$ at $K=8$ and $53/m$ at $K=20$.
+
+\paragraph{Independent Bayes error.}
+Set $g(I)=\Phi(-\sqrt I)$ and take its tangent $T_0(I)$ at
+$J_1$. Still assuming $I\ge2/K$, $w\le\sqrt K/(1-1/m)$
+and $n_Bw^2\le1.001n_A$. Add independent uniform jitter to $T$.
+The conditional cost $(1-|T|)_+\tanh(\lambda_A|T|)/2$
+is bounded by $\lambda_A/8$ on at most two relevant atoms
+when conditioning on the sign and class $B$ for their probability.
+The total cost is at most $.203/n_A$. The conditional Fourier
+bound of Appendix~\ref{app:finiteclt} replaces the jittered
+$A$ sum by a Gaussian with unjittered mean and variance
+$V_A\ge.9999 n_A$ at cost at most $.45/n_A$.
+
+Replace the $B$ terms one by one by matched Gaussians,
+expanding the smoothed CDF about each mean. The derivatives
+of $\Phi$ through order four are bounded in magnitude by one
+by differentiating. For an unweighted sign the signed third
+central moment has magnitude at most $2\eta$ and the fourth
+moment plus that of the matching centered Gaussian is at
+most four. The total replacement cost is bounded by
+\[
+ n_B\left(\frac{2\eta w^3}{6V_A^{3/2}}+
+               \frac{4.1w^4}{24V_A^2}\right)
+ \le \frac{1.001}{.9999^2 n_A}
+        (W/3+4.1 W^2/24)
+\]
+for $W=3,5$ at $K=8,20$ respectively.
+The normal mean divided by standard deviation is at most
+$\sqrt{I/(1-1/m)}$ by Cauchy--Schwarz. This costs at most
+$.21/m$ compared with $g(I)$. Adding gives independent
+Bayes error at least $g(I)-27/m$ or $g(I)-134/m$ respectively.
+
+For $I\ge1/4$ use $g\ge T_0$. For $.10\le I\le.25$,
+$g(I)-T_0(I)>.010>(134+53)/m$. For $I\le.10$, Pinsker
+with the two-sign divergence at most $2I/(1-1/m)$ gives
+independent error at least $(1-\sqrt{I/(1-1/m)})/2$.
+Its difference from $T_0$ decreases to more than $.009$ at
+$.10$, absorbing $1.6\eta$ even in this case.
+Thus the conditional error is at least $T_0(I)-(27+34+6)/m$.
+The slope has magnitude less than $.233$, so
+\eqref{eq:info2} bounds the final cost by
+$(27+34+6+42/4)/m<78/m$. The one- and three-draw statements
+follow from Theorem~\ref{th:few}. All numerical comparisons
+are checked by \code{verify\_sharp.py}.
+\end{proof}
+
+\subsection{What can a larger field buy at two draws?}\label{app:levels2}
+An earlier proposal for anonymous detection uses a few bits to
+group sensors \cite[Section VII.B and Figure 7]{anonymous}. Here the
+preprocessor sees both draws jointly, and each mark travels with
+one pair through the shuffle. An alphabet of size $K$ need not
+represent a quality score. In this finite model a full shuffle
+is equivalent to its histogram \cite[Proposition 9]{jurado}.
+This applies to the triples of mark and two signs on the
+selected pairs and separately to each unused list. An output
+counting argument alone would not bound the decision error.
+Identification over a permutation channel also separates testing
+from decoding \cite{sarkar}. There the encoder knows the message
+it sends. Here the provider sees neither hypothesis nor values.
+
+\begin{theorem}[Gain from additional symbols]\label{th:levels2}
+Let $R(K)$ be the two-draw minimax mean sign error with at most
+$K$ possible symbols per selected pair, free matching size
+and no other message. Fix $0<c\le1$. With
+$F_*=f_c(\sqrt{J_1})$ there exist $a_c,C_c>0$ such that
+for $2\le K\le m$,
+\[
+ F_*-C_c K/m\ \le\ R(K)\ \le\
+ F_*-a_c K/m+C_c/m .
+\]
+In particular for $K\to\infty$ the improvement over binary is
+$\Theta_c(\min(1,K/m))$. Every sublinear alphabet with at least
+two symbols therefore has the binary limit. For $K\ge8m$ the
+minimax error equals direct access at every $m$. The assertions
+hold for full or partial matchings and also for selection with
+one balanced margin under Theorem~\ref{th:selection}.
+\end{theorem}
+Thus one bit closes a fixed part of the gap. To close another
+fixed part requires $\log_2 m-O_c(1)$ bits per selected pair
+in this fixed-alphabet model, with the constant also depending
+on the desired gain. This is a bound on the available alphabet.
+It does not charge average code length.
+
+\begin{proof}
+\textbf{Many possible marks.}
+Use the same permutation prior as for $J_1$. In the proof of
+\eqref{eq:info2} put $b_0=K$. It remains to justify an
+$O_c(K/m)$ Bayes error allowance for many classes, where a
+TV bound alone could give a square root instead.
+Repeat the residual calculation of
+Corollary~\ref{cor:sharpnum} now with $\rho=c^2/m$ in the cycle
+formula. Each paired block contributes at most two expected
+hits and the two-cycle count uses at most four per paired
+block before division by two. Thus
+\[
+ \E F\le2K+1,\qquad \E F(F-1)\le(2K+1)(2K+2),
+ \qquad \E N_2\le2K+1 .
+\]
+It follows that the residual after subtracting its constant
+and linear terms has null norm $O_c(K/m)$. Telescope the
+independent retention replacements at $O_c(1/m)$ per class.
+Given the selected products, the linear term $\bar L$ before
+multiplication by $\eta$ is centered with second and fourth
+moments $O(K)$ and $O(K^2)$. Replacing $C_0$ by $C_*$ therefore
+costs another $O_c((K/m)^{3/2})$, sufficient since $K\le m$.
+
+If $I<1/4$ there is strict uniform slack in the tangent at
+$J_1$. The linear term costs at most $O_c(\sqrt{K/m})$.
+In the independent experiment the approximation
+$g_c(I)=\Phi(-c\sqrt I)$ holds with uniform $o_c(1)$ error
+by the same subsequence proof as \eqref{eq:twoclasses}.
+It uses only the total information and the maximum summand
+bound. Absorb both errors for $K/m$ sufficiently small and
+$m$ large. For larger ratios the claimed lower bound is
+trivial after enlarging $C_c$.
+
+Suppose $I\ge1/4$. Among classes with $p_i=s_i/n_i\ge1/\sqrt8$,
+choose $A$ with $n_A p_A^2\ge m/(8K)$, possible since the
+remaining classes contribute at most $1/8$ to $I$. Normalize
+the log likelihood score $T$ by taking
+$w_i=\operatorname{atanh}(\eta p_i)/\operatorname{atanh}(\eta p_A)$.
+These weights are bounded with squared sum over slots of
+order $m$. Under $C_*$ each interval of length one has mass
+$O_c(1/\sqrt m)$ by Berry--Esseen conditional on the sign.
+Consequently uniform jitter changes the optimal error by
+$O_c(1/m)$ since the posterior sign mean is $O_c(1/\sqrt m)$
+on $|T|\le1$. The Fourier proof in Appendix~\ref{app:direct}
+gives $O_c(1/m)$ in the initial interval using the total
+squared weight, and $O_c(1/n_A)$ at later frequencies using
+the $n_A$ unit coefficients. The normal argument is
+$c\sqrt I+O_c(1/m)$ by expanding the weights. Thus independent
+Bayes error is at least $g_c(I)-O_c(K/m)$.
+
+Let $y=\tanh(\operatorname{atanh}(\eta p_A)T)$. Given the
+prefix products, the possible linear gain in Bayes error is
+\[
+ O\left(\min\{\eta\sqrt K,\ \eta^4 K^2/|y|^3\}\right)
+\]
+by the same two moment bounds as before. Here
+$|y|\gtrsim_c\min\{|T|/\sqrt m,1\}$. For $|T|\le\sqrt K$
+use the first bound and the interval masses above, giving
+$O_c(K/m)$ in expectation. From $\sqrt K$ to $\sqrt m$
+sum the second on unit intervals, using
+$\sum_{l\ge\lfloor\sqrt K\rfloor} l^{-3}=O(1/K)$.
+The remaining cost is $O_c(K^2/m^2)$. This proves the
+desired tangent bound. Now average using \eqref{eq:info2}.
+
+\paragraph{Showing some alternatives.}
+For $K\ge3$ take $s=\lfloor(K-3)/12\rfloor$, $t=s/m$ (here
+$t$ is a fraction). Complete the first draw arbitrarily and
+display it in full. Sample $s$ rows uniformly without replacement
+independently of everything else. For each second-draw edge in
+these rows absent from the first, make a directed arc from that
+row to the row paired to its column in the completion. No
+unanimous position touches an arc. Components with arcs are
+paths and cycles, possibly a loop on a filled position.
+Untouched positions have three symbols for shared, first only
+or filled. Order the components, traversing each in the arc
+direction. On each touched position send
+\begin{itemize}
+ \item its rank in the concatenated traversals, from 1 to $2s$,
+ \item whether its displayed link was present or filled,
+ \item one of continue, end of path or end of cycle.
+\end{itemize}
+The last vertex of each cycle points to the first after the
+preceding component. These $3+12s$ symbols recover all indicated
+arcs even after shuffling. The two occurrences of a common edge
+always have weight one in total. Use weight $w=b/(1+t)$ on
+each first-only edge and each indicated alternative, with $b$
+from the optimal binary rule, and zero on everything else.
+
+Fix the draws and truth. Write $q,a$ for the number of common
+edges and true common edges divided by $m$, $u_i,d_i$ for the
+same quantities on edges exclusive to draw $i$. Averaged over
+the sampled rows, the normalized overlap with truth and squared
+norm of the score matrix are
+\[
+ a+w(d_1+t d_2),\qquad
+ q+w^2(u_1+t u_2)\le v_t=q+b^2(1-q)/(1+t).
+\]
+Both variances are $O(1/m)$ by sampling without replacement.
+All absolute row and column sums are at most one, with $k$
+certain units. Use \eqref{eq:normal}, Taylor about the averages
+and then increase the denominator to $\sqrt{v_t}$.
+By convexity in the nonnegative numerator and exchangeability
+of draws the error is at most
+\[
+ \E f_c\big((a+b d_1)/\sqrt{v_t}\big)+O_c(1/m).
+\]
+At $t=0$ the expectation is at most $F_*$ by the sharp
+binary proof. Its monotonicity step applies also with the
+enlarged squared norm since that only relaxes the requirement
+$L'\le\sqrt{V'}$ there.
+
+On $1/2\le h,v\le1$ the derivative in $v$ of $f_c(h/\sqrt v)$
+is at least $c\phi(\sqrt2)/4$. Thus the decrease is at least
+$c\phi(\sqrt2)b^2t\,\E(1-q)/8$. If $r=\E(1-q)$ is small, use
+$\E a\ge2\E q-1$ by intersecting the common sets of the
+first draw with the second and with truth. The expectation
+at zero is already at most $f_c(1)+2c\phi(0)r$.
+Split at $r=(F_*-f_c(1))/(4c\phi(0))$. This gives a saving
+at least a fixed positive multiple of $t$ in either case.
+Since $s\ge(K-15)/12$, and we have the binary rule when $K=2$,
+this proves the upper inequality. For one balanced margin use the smaller centered block in
+Corollary~\ref{cor:sharpnum} in displayed order. Here
+$w\le.175$, so the variance reduction there is still at
+least $.04a_{\rm bias}^2$ for large $m$, where $a_{\rm bias}$
+is the mean of the possibly biased signs. Its other estimates
+remain $O_c(1/m)$ apart from $O_c(a_{\rm bias}^2/(mS))$,
+absorbed by this reduction. Display order is independent of
+values.
+
+\paragraph{Recovering the observations.}
+Complete both matchings to permutations. Display the completed
+first one, and view the completed second as a permutation in
+this alignment. Order the vertices by consecutive traversals
+of its cycles. Send each rank, a bit for the last vertex of
+its cycle, and two bits saying which outgoing edges are real.
+After shuffling the analyst can reconstruct both assignments
+in displayed coordinates. Apply fresh independent relabelings
+as in Theorem~\ref{th:few} to run any direct decision rule.
+This proves exact minimax equality using $8m$ symbols.
+Monotonicity finishes the claim for $K>m$. See
+\code{symbols.py} for both constructions.
+\end{proof}
+
+Sequence numbers in a permutation channel already give a linear
+alphabet construction \cite[Section V.A]{kovacevic}. A linear
+bound also follows from the degree-two labeling result in
+\cite[Theorem 8]{abrahamsen}, adding orientation and validity
+bits. What matters here is the decision lower bound when the
+analyst still sees all values. Alternative links can carry more
+information than even the best scoring of an anonymous matching.
+Neither the alphabet nor the shuffle is a privacy guarantee.
+
+\subsection{How many symbols suffice for direct accuracy?}\label{app:linearlabels}
+The next bound narrows the range of linear alphabets. It also
+distinguishes a decision guarantee from recovering both assignments.
+
+\begin{theorem}[Linear alphabet]\label{th:linearlabels}
+In the setting of Theorem~\ref{th:levels2}, if
+$R(K_m)-D_2\to0$ then
+\[
+                 \liminf K_m/m>.4418 .
+\]
+There are alphabets of size $.4505m+O(\sqrt m)$ with
+$0\le R(K_m)-D_2\le C_c/m$. Exact recovery of the two draws
+on displayed positions requires at least $\lfloor m/2\rfloor-1$
+symbols for $m\ge10$. An alphabet of size
+$\lfloor m/2\rfloor+O(\sqrt m)$ suffices for recovery and
+hence exact minimax equality at every $m$. The lower bounds hold even with
+a global message formed from the draws and selector randomness
+before the independent shuffles. The sharp constant for decision
+error is open.
+\end{theorem}
+
+\begin{proof}
+\textbf{Cycles that resist relabeling.}
+Use the construction of Theorem~\ref{th:sharp} with $j=2$
+and any fixed $x\in[1/9,1/8]$. Make groups of $p^2$ points
+with $p=11$ by rounding the permanent count up as before.
+In the two coordinates modulo $p$, use fixed supports of
+eight or nine translations from
+$\{(u,u^2):0\le u<p\}$. Use the nearest integer number of
+size-eight groups so the average reciprocal size is
+$x+O(1/m)$. The only random choices of design needed are
+the two uniform permutations $F,\sigma$ hiding the coordinates.
+Only their distribution and the canonical design are known.
+
+Align by draw one and call the second permutation $D$.
+A nonzero relative shift $z$ acts in cycles of length $p$.
+No three support points lie on a line, since a nonvertical
+line intersects the parabola in at most two points and a
+vertical line in one. Thus a relative truth shift other than
+$0,z$ moves each cycle to another one. For a converse give
+the decoder all three shifts in every canonical group including
+truth, the draws, original selector choices, coins and the
+displayed pattern of marks. Keep the relabeling and the shuffle
+keys hidden.
+The first assignment is uniform independently of $\sigma$
+and the shifts. Conditional on the disclosures, $\sigma$ is
+uniform among permutations taking the canonical relative map
+to $D$ by conjugation. Use any one such permutation followed
+by a uniform permutation preserving $D$. The selector and
+mark disclosures add no information about it given the draws.
+The latter uniform permutation independently permutes fixed
+points, permutes moved cycles and rotates each cycle.
+
+Of the $N$ fixed rows of $D$, write $q$ for the fraction
+fixed by truth. Among the $L=m-N$ moved rows let $a,b$ be
+the fractions having relative truth shifts $0,z$, respectively.
+Use zeros for empty sets. In this ordering the conditional
+mean before shuffling is $W=T+R$, where
+\[
+            T=qI_N\oplus(aI_L+bD_L)
+\]
+and $D_L$ is the restriction to the moved rows. The remainder
+has entries $(1-q)/(N-1)$ off the diagonal among the unchanged,
+and $(1-a-b)/(L-p)$ between different moved cycles. All other
+entries vanish by the group construction. These uniformities
+follow from the permutations and rotations just described.
+Omit empty terms.
+
+Identify the output slots with any compatible original positions.
+Averaging over the undisclosed shuffles is an orthogonal projection
+$\Pi$ for the Frobenius inner product, by group invariance and
+closure under inverses. Compare the block projection for graph
+summarization in \cite[Lemma 3]{summarygraph}. Our joint shuffles
+keep diagonal and off-diagonal cells within a mark distinct.
+The mean after shuffling is $\Pi W$.
+We have $\|\Pi W\|_F^2\le\|\Pi T\|_F^2+O(1)$.
+Indeed $\|R\|_F^2$ is bounded and
+$\langle\Pi T,\Pi R\rangle=\langle\Pi T,R\rangle
+\le N/(N-1)+L/(L-p)$ by the row sums. Nonzero $L$ is at least
+$p^2$.
+
+\paragraph{Loss from collisions.}
+Group the moved rows by their mark, using one extra class for
+unused rows. Among $n$ moved rows of any one class exchange two
+rows by $s$ and their assigned columns by $t$, with $t$ the
+identity for unused rows. This is an allowed shuffle even if
+some unchanged rows also have the same mark. On the moved rows
+with $a,b>0$ the support of $T$ is a union of bipartite cycles
+of length $2p$ and isolated columns. No such exchange preserves
+it. Moving two rows cannot exchange whole cycles, and a nonidentity
+symmetry of a cycle moves at least $2p-2$ vertices. Its symmetric
+difference with the transformed support has size at least four.
+A single edge loss and gain would have to be in one row by row
+degrees, contradicting even column degrees on the moved rows.
+Thus $\|(I-st)T\|_F^2\ge4\min(a,b)^2$, also if $ab=0$.
+
+Write $E=T-\Pi T$. Since $s,t$ act as commuting orthogonal
+involutions on matrices, their joint eigenspaces give
+\[
+ \|(I-st)T\|_F^2=\|(I-st)E\|_F^2
+ \le\|(I-s)E\|_F^2+\|(I-t)E\|_F^2 .
+\]
+Sum over all row pairs within each nonempty class, weighting
+by $1/n$. The first sum on the right is twice the sum of squared
+row deviations from class means, at most $2\|E\|_F^2$. The same
+bound holds for columns since assigned columns are distinct.
+The left side is at least $2\min(a,b)^2(L-K-1)_+$ after
+summation. By Pythagoras,
+\[
+ \|\Pi W\|_F^2\le Nq^2+L(a^2+b^2)
+       -\tfrac12\min(a,b)^2(L-K-1)_++O(1).
+\]
+
+\paragraph{From the projected matrix to error.}
+Conditionally the intersection size of two independent true
+routings in displayed coordinates has variance $O(m)$.
+For each copy expose successive images of the uniform
+permutations of fixed points and cycles, the independent
+rotations, and the within-class and separate unused shuffles.
+There are $O(m)$ exposures. For two choices of an image, couple
+the remaining bijections by the corresponding transposition.
+A cycle exchange moves at most $2p$ points, changing at most
+$4p$ edges under conjugation. Fix rotation coins by source
+cycle in this coupling. Changing one rotation affects at most
+$2p$ edges. The smaller transpositions in the other permutations
+affect at most four. Thus successive conditional expectations
+of the intersection size have bounded increments. Summing their
+second moments proves the variance claim uniformly.
+
+Theorem~\ref{lem:overlap} therefore gives balanced Bayes error
+$f_c(\|\Pi W\|_F/\sqrt m)+O_c(m^{-1/2})$ given the disclosures.
+By independence of the canonical groups, $(N,Nq,La,Lb)/m$ has
+coordinate variances $O(1/m)$ and mean
+$\tfrac12(1+x,1+\nu,x-\nu,x-\nu)+O(1/m)$.
+The information bound divided by $m$ is Lipschitz near this
+vector uniformly in $K$. It stays bounded away from zero
+there. Outside a fixed neighborhood use Chebyshev. Averaging,
+\[
+ R(K)\ \ge\
+ f_c\left(\sqrt{J_2(x)-\tfrac12 P(x)^2
+       \left((1-x)/2-K/m\right)_+}\right)-O_c(m^{-1/2}).
+\]
+Necessarily
+\[
+ \liminf_m K_m/m\ \ge\
+ (1-x)/2-2\{J_2(x)-J_2(x_2)\}/P(x)^2 .
+\]
+Taking $x=.11782$ and using $J_2(x_2)>.472079483$ gives a
+first strict lower bound of $.4407$. The choice $x=x_2$ would give
+only $.44030\ldots$ because it ignores the tradeoff between
+direct accuracy and the harm from colliding labels.
+
+\paragraph{Dependence improves the converse.}
+Modify the prior to make disagreements tend to occur together.
+Take $x$ interior and let $\lambda=72(x-1/9)$, the proportion
+of groups with eight shifts up to rounding. Fix $0<d'<\lambda/8$.
+In each assignment independently draw a fair sign $H$ shared
+across that assignment. In size-eight groups give four shifts
+probability $1/8+H\sqrt{d'/(8\lambda)}$ each, and the other
+four the complementary deviations from $1/8$. Keep the
+size-nine groups uniform. Sample independently across groups
+given $H$. The assignment law is the same for truth and both
+draws, with the same uniform marginal shifts as before.
+
+Generate both potential canonical truth maps independently,
+one at each $H=\pm1$, and pick one by an independent fair
+coin. In place of the actual canonical truth map disclose both
+potentials, the two sample signs and their canonical shifts.
+Keep the truth coin hidden. The potential maps place no further
+restriction on $\sigma$. Conditional on either choice of the
+coin, the same intersection variance estimate holds. It need
+not hold unconditionally.
+
+Let $P_+,P_-$ be the two conditional mean routing matrices
+after the shuffles. We claim that conditional testing error is
+at least
+\[
+ f_c\left(\frac{\|(P_++P_-)/2\|_F}{\sqrt m}\right)-o_c(1).
+\]
+Indeed by Appendix~\ref{app:overlap} each of the four densities
+relative to the null, for coin $i$ and parameter $h=\pm c$, is
+\[
+ \exp\{h X^\top P_iY/\sqrt m-h^2 G_{ii}/2\}+o_{L^1}(1),
+ \qquad G_{ij}=m^{-1}\langle P_i,P_j\rangle .
+\]
+Along a subsequence where $G$ converges, the two scores
+converge jointly under the null to a centered Gaussian with
+that limiting covariance. Given $X$, any fixed linear
+combination has independent summands bounded by $O(m^{-1/2})$
+and its conditional variance concentrates about its mean by
+the same quadratic form estimate. This proves convergence
+by characteristic functions, also for singular limits.
+The exponentials have bounded second moments by conditioning
+on $X$. Thus the null absolute difference integral of the
+two mixture densities converges to the Gaussian counterpart.
+
+Realize the limiting Gram matrix by vectors $v_+,v_-$.
+The Gaussian observation has distribution
+\[
+ h(v_++v_-)/2+Z+U h(v_+-v_-)/2 ,
+\]
+for standard normal noise $Z$ and an independent fair sign $U$.
+The last term has identical law under $h=c$ and $h=-c$.
+Adding it to the observation without this term can only
+increase Bayes error. The pure normal error gives the claim.
+Compactness of the Gram matrices makes the $o_c(1)$ uniform.
+
+Write $z=d'H_1H_2$, taking each sign with probability half,
+and put
+\[
+ \begin{gathered}
+ v=x+z,\quad u=(17x-1)/72+z/8,\quad \beta_z=(1-v)/2,\\
+ Q_z=(1+u)/(1+v),\quad P_z=(x-u)/(1-v),\quad
+ J_z=(1+v)Q_z^2/2+(1-v)P_z^2 .
+ \end{gathered}
+\]
+Conditional on the sample signs, the count vector
+$(N,Nq,La,Lb)/m$ averaged over the two potential truth
+maps converges in probability to
+$(1+v,1+u,x-u,x-u)/2$. Indeed in size-eight groups the
+conditional sample agreement probability is $1/8+z/\lambda$.
+Averaging over potential truths restores uniformity of the
+truth shift, so triple agreement gains $z/(8\lambda)$.
+Each separate sample still agrees with truth with probability
+$1/8$ there. Use independence across groups given the sample
+signs. The average of the two routing matrices has these
+averaged coefficients by linearity.
+
+Suppose $K_m/m\to t$ along a subsequence. The projection
+loss bound with coefficient $\kappa=1/2$ gives limiting
+inferior error at least
+\[
+ \tfrac12\sum_{z=\pm d'} f_c\big(
+ \sqrt{J_z-\kappa P_z^2(\beta_z-t)_+}\big).
+\]
+Below we prove the same with $\kappa=3/4$ for our parameters.
+Apply convexity of $I\mapsto f_c(\sqrt I)$ and discard the
+nonnegative penalty in the positive branch. Attaining the
+direct limit requires
+\[
+ t\ge\beta_{-d'}-
+ \frac{J_{-d'}+J_{d'}-2J_2(x_2)}{\kappa P_{-d'}^2}.
+\]
+At $x=.11862,d'=.0032,\kappa=1/2$ this gives $t>.44130$.
+At $x=.11826,d'=.0048,\kappa=3/4$ it gives $t>.44180039$.
+Use $J_2(x_2)>.4720794830959$ from the tangent at
+$.1193986460914$. Both choices have $Q_z>2P_z>0$.
+See \code{verify\_ratio.py} for exact checks.
+
+\paragraph{A sharper projection bound on long cycles.}
+Let $A$ be the unweighted incidence matrix of the moved
+bipartite cycles, zero elsewhere. Every nonisolated vertex
+has degree two, and every cycle has length at least 22.
+Up to $o_p(m)$ the loss in squared norm on the mean routing
+is at least $P_z^2$ times the loss for $A$. Indeed first
+discard the bounded-norm remainder and replace the three
+coefficients in $T$ by their limits, using contraction and
+Cauchy--Schwarz. On each orbit the loss is the orbit size
+times the entry variance, which is half the mean squared
+difference between two independent entries from the orbit.
+Each moved edge differs by at least $P_z$ from any entry
+outside $A$, since $Q_z>2P_z$.
+
+Pair the two unused lists arbitrarily and allow just the
+simultaneous permutations of these added pairs, as one
+extra class. This can only reduce the loss. For $b_0\le K+1$
+nonempty classes, including this one if needed, we show
+\begin{equation}\label{eq:graphloss}
+ \|\Pi A\|_F^2\le 2L-\tfrac34(L-b_0).
+\end{equation}
+Use also the trivial bound $2L$. The claim includes pairings
+of moved rows to fixed columns and conversely.
+
+Each class has a row side and column side of size $n$. On
+either side let $r$ count the nonisolated vertices. If the
+internal square contains $d_0$ diagonal and $e$ off-diagonal
+edges in the selected pairing, write $t=d_0+e$, $s=2r-t$.
+Here $s$ is the external degree of that side. The internal
+contribution to the projected norm squared is
+$A_0=d_0^2/n+e^2/[n(n-1)]$, using zero for the second term
+at $n=1$. A rectangle between different classes of sizes
+$n,n'$ with $h$ edges contributes $h^2/(nn')$ by averaging.
+Allocate $(5r+3)/8$ to each side. Their sum is the right
+side of \eqref{eq:graphloss}. Charge $A_0/2$ to each internal
+side and an amount $f$ per external incidence as specified
+below. We check that these charges fit within the allocation,
+allowing sharing within one class, and cover the necessary
+$h/(nn')$ at the two ends of each external edge.
+
+For $n=1$ take $f=1/2$. For $n\ge4$ take
+$f=\max\{1/(2n),s/(2n^2)\}$. To see that
+$A_0+2sf\le(5r+3)/4$, put $w=r/n,a=d_0/n,b'=e/n$.
+The left side becomes
+\[
+ na^2+nb'^2/(n-1)+\max\{2w-a-b',(2w-a-b')^2\}.
+\]
+Subtract the affine right side. The difference is convex
+on $0\le w\le1,0\le a\le w,0\le b'\le2w-a$. Check the
+origin and $w=1$ with $(a,b')=(0,0),(0,2),(1,0),(1,1)$.
+At the latter points the left sides are $4,4n/(n-1),n+1,
+n+n/(n-1)$, all within the bound.
+
+For $n=3$ take $f=1/6$ at $s\le1$, $1/4$ at $s=2,3$, and
+$3/8$ otherwise. Six internal edges would close a short cycle,
+so $t\le5$. For $r=0,1,2,3$ the maxima of $A_0+2sf$ are
+$0,1,3,9/2$ by checking $0\le t\le\min(2r,5)$ and
+$0\le d_0\le\min(r,t)$.
+
+For $n=2$, call two external edges to a common singleton a
+cap. Set $f=1/2$ for each of the two incidences on the size-two
+side. There cannot be two caps on the same side since that
+would give a four-cycle. Treat a class with $(d_0,e)=(2,0)$ or
+$(0,2)$ separately. It has an internal perfect matching and
+one external edge per vertex. After its internal cost the two
+sides together have $5/4$ available.
+\begin{itemize}
+\item If one side has a cap, take $f=1/8$ on the opposite side.
+Call that opposite side thin. Both sides cannot have caps,
+since that would give a six-cycle.
+\item If neither has a cap, take $f=1/4$ on each side, raised
+to $3/8$ on a side joined by two edges to a thin side.
+At most one raise is needed. Indeed a thin side is connected
+by a path through its internal matching and the cap singleton.
+Two such joins would close a 14-cycle through the three
+internal matchings and the two cap singletons.
+\end{itemize}
+For any other size-two side take $3/8$ per non-cap incidence,
+except that if $t=0$ and a cap is present take $1/4$ on the
+remaining two. For $r=2$ and $t=0,1,2,3$ the largest total
+charges on that side, including the internal half, are
+$3/2,13/8,3/2,13/8$ respectively. These follow by enumerating
+$0\le d_0,e\le2$, excluding the two cases above. Four internal
+edges would close a four-cycle. For $r=1$ there is no cap and
+the charge is at most one as $d_0,e\le1$. For $r=0$ it is zero.
+
+We finish the check for each external rectangle.
+\begin{itemize}
+\item When $n,n'\ge3$,
+$f+f'\ge s/(2n^2)+s'/(2n'^2)\ge h/(nn')$.
+A singleton gives $1/2$. The only incident densities above
+$1/2$ occur for a second singleton, a cap or two edges to
+a size-three side, all covered.
+\item For size two against $n'\ge3$, if $h=1,2$ use
+$1/8+1/(2n')$, replacing the second term by at least $1/4$
+for $h=2,n'=3$. When $h=3,4$ the size-two side gives $3/8$,
+sufficient with the other side's amount, which for $n'=3$
+is at least $1/4$ for three and $3/8$ for four.
+\item Between size-two sides one edge costs $1/4$ and both
+give at least $1/8$. At three edges both give $3/8$. Four
+are impossible. For two edges both give at least $1/4$ unless
+one is thin. If the partner has an internal perfect matching
+and neither side capped, it receives the specified raise.
+A thin side cannot have two edges to a second thin side or
+to a side with a cap and $t=0$, as the paths through the two
+cap singletons would close a cycle of length ten or eight.
+Every other possible partner gives $3/8$.
+\end{itemize}
+This proves \eqref{eq:graphloss} and the stated converse.
+
+The factor $3/4$ is sharp for this graph inequality on long
+cycles. On a cycle of length divisible by ten and at least 30,
+split consecutive vertices into runs of five. In each run
+give the outer two pairs of adjacent vertices a shared mark
+unique to that run. Pair the center singletons across runs
+using distinct marks. All four edges inside each run are
+invariant. Each edge between runs is alone in a two-by-two
+rectangle, losing $3/4$. There is one excess row per run.
+This establishes sharpness for the graph calculation alone.
+
+\paragraph{Using the common pairs to describe the rest.}
+Let $d=m-k$, $H=\lceil\sqrt d\rceil$, $G=\lfloor d/(H+1)\rfloor$.
+An explicit sufficient alphabet has
+\[
+                         d+1+10(H+G)
+\]
+symbols. Keep the $u\ge k$ common pairs. On the other $l=m-u$
+positions per side, the two matchings form alternating paths,
+cycles and isolated vertices, with colors recording which draw
+supplied the edge. For a path with at least one edge, start at
+an endpoint and record its side and first color. For a cycle use
+one type, always starting on the left with the first color.
+The type and vertex count determine the component in traversal
+order. Break ties in any fixed manner. Use isolated vertices last.
+
+For each nontrivial component with $v$ vertices, put
+$j=\lfloor v/2\rfloor$ and include parity in its type, making
+at most ten types. The sum of the $j$'s is at most $l\le d\le u$.
+Encode the component list using marks on common pairs.
+\begin{itemize}
+ \item For $1\le j\le H$, use one mark for each type and $j$,
+       repeated once per component of this kind.
+ \item Order the at most $G$ larger components. For each send
+       $j$ copies of a mark specifying its ordinal and type.
+ \item Use a separate symbol for unused common pairs.
+\end{itemize}
+These counts fit by the sum bound. List components in the public
+order, with ties using the chosen traversals. Concatenate their
+left and right subsequences separately, appending the respective
+isolated vertices. Pair equal ranks in these lists and send the
+rank in $\{1,\ldots,l\}$ on each such pair. Decoding the counts
+and ranks recovers both draws in displayed coordinates. This also
+handles missing edges and disconnected graphs. Relabel as before.
+
+For \emph{exact reconstruction} this leading coefficient cannot
+be improved. Take $k$ common pairs and one alternating cycle on
+the remaining $d\ge5$ positions on each side. Such draws occur
+under a law supported on the two assignments. Two cycle rows
+sharing a mark or both unused would admit the exchange above,
+which changes the graph at identical displayed marks. Even if
+all pre-shuffle choices were known, the private exchange cannot
+be resolved from arbitrary values (take all values equal).
+Thus at least $d-1$ symbols are necessary for recovering the
+edge sets on the displayed positions.
+
+\paragraph{Decision accuracy with fewer symbols.}
+Use $a=.4505$, $r=.9981$ and $M_0=\min\{d,\lceil am\rceil\}$.
+We will need $M_0+3+10(H+G)$ symbols. Use the same direct
+vote and graph code if $\ell=m-u_{\rm count}\le M_0$, where
+$u_{\rm count}$ is the number of common pairs. In the notation
+of \eqref{eq:sharpquad} for $j=2$, $\ell=d(1-V)$, since
+every certain pair is common. When $\ell>M_0$,
+\[
+ 0\le V<1-2a=.099,\qquad
+ \rho=2a/(1-V)\le M_0/\ell<1 .
+\]
+On this event complete both assignments to permutations on
+the remaining positions. Align by the completed first one
+and concatenate the cycles of the second in traversal order.
+Cut the sequence into blocks of $\lceil\sqrt m\rceil$ positions.
+Ignore a possible short final block. Of the $n$ full blocks
+retain $\lfloor\rho n\rfloor$ uniformly without replacement.
+
+On retained positions alone encode the two induced real
+matchings by the same component description, using the
+common pairs for counts. Their aligned sides have equal
+size at most $M_0$. On every unretained disputed position
+release the completed first assignment, using two separate
+marks distinguishing real from filled. The decoder sees the
+common count from the symbols, hence knows $\rho$.
+Give unit weight to every common pair. On this branch give
+weight $w=rb/(1+\rho)$ to every recovered disputed real
+edge, with $b$ the optimal total direct weight. The other
+entries have zero weight. The same small centered block
+suffices under one balanced margin, since $w<.14$ and the
+argument for Theorem~\ref{th:levels2} applies.
+
+At most $O(\sqrt m)$ second edges touch the short block or
+are cut by block boundaries. Each boundary within a cycle
+cuts at most one forward edge, with at most one additional
+return edge per cut cycle. Every uncut second edge in a full
+block is available with probability $\rho+O(m^{-1/2})$.
+The first matching is retained everywhere. Conditional on
+the two draws and truth, the normalized retained count and
+normalized number of true retained edges have variance
+$O(m^{-1/2})$ by sampling without replacement from block
+totals bounded by $\lceil\sqrt m\rceil$. The boundary cases
+contribute $O(m^{-1/2})$ deterministically after normalization.
+
+Taylor at the conditional means therefore costs
+$O_c(m^{-1/2})$ on the compressed branch only. Up to this
+order, the residual mean true weight and an upper bound on
+the residual mean squared weight are
+\[
+ U+w[(W_X-U)+\rho(W_Y-U)],\qquad
+ V+(rb)^2(1-V)/(1+\rho).
+\]
+The former is at most the square root of the actual mean
+squared weight before approximation, by Cauchy--Schwarz.
+First lower $\alpha$ to $1/2$ and then use the enlarged
+denominator as before. The branch and $\rho$ are symmetric
+in the draws. By convexity in the numerator and exchangeability
+take $W_X$ in place of both $W_X,W_Y$ in the expectation.
+The resulting residual true weight is $rL+(1-r)U\ge rL$
+with $L=bW_X+(1-b)U$. Thus we may use the signal
+\[
+ z'=\frac{1+r(N+y-1)}
+ {\sqrt{2\{1+V+(rb)^2(1-V)^2/(1-V+2a)\}}}
+\]
+on compressed draws in the unconditional expectation.
+This loses $O_c(m^{-1/2})$ times their probability.
+
+\paragraph{Strict slack when compression is needed.}
+Use the right side of \eqref{eq:sharpquad} with revised
+constants $k_0=.113,l=.135,h=.281$ and denote it by $F$.
+It increases by $.032s^2-.010sy+.001y^2\ge0$.
+We check strict slack throughout the compressed range.
+Keep $K=.254$ as the scalar Taylor coefficient in this
+calculation, and put
+\[
+ T=\frac{1+V+(rb)^2(1-V)^2/(1-V+2a)}{(1-u)D},
+ \qquad Y=1+r(N+y-1).
+\]
+The Taylor estimate giving \eqref{eq:sharpquad} with signal
+$z'$ is strictly below $F$ provided
+\[
+ (1+2KN)Y\sqrt{T}>(N+KN^2-F)T+K Y^2 .
+\]
+This holds on the closed rectangle
+$0\le V\le.099,\;-.042\le y\le.32$, which covers the branch
+since $0\le U\le V<x$.
+
+Here are reproducible details for the strict inequality.
+Square the positive left side and subtract the square of an
+upper bound on the right, clearing $(1-V+2a)^2$. Use the
+brackets in the scalar proof of Theorem~\ref{th:sharp}.
+Use lower bounds for the positive factors on the left and
+upper bounds on the right. For $T$ use positive interval
+arithmetic, with $1-u$ bracketed by the two endpoint values.
+For a lower bound on $F$ insert $s_-=V-x_+$ and
+$A_+=N_+/(2D_-)$, subtracting another $l(x_+-x_-)$ to cover
+either sign of $y$ in the cross term. The resulting polynomial
+has degree at most $(8,4)$ in $(V,y)$. Expand in the product
+Bernstein basis on this rectangle, bisecting first in $V$
+and alternating axes until all coefficients are positive.
+The 22 final rectangles have depth at most 11 and smallest
+coefficient above $10^{-7}$. See \code{verify\_ratio.py}.
+Compactness gives a fixed positive slack. The normalized
+comparison also holds for each $0<c\le1$ by the same integral
+argument as for \eqref{eq:sharpquad}, since
+$c\phi(cz)/\phi(z)$ increases in $z\ge0$. This slack absorbs
+the entire conditional $O_c(m^{-1/2})$ on the compressed
+event for sufficiently large $m$.
+
+\paragraph{Averaging the revised quadratic.}
+It remains to prove $\E F\le0$ over \emph{all} draws.
+Use the expectation proof of \eqref{eq:sharpquad} with
+$C_m=.37,C_v=4.11,C_h=3.66$, writing
+$\Delta=\bar\delta$. First verify the row inequality with
+these constants and $(g-.10)\delta(p)$ instead of $g\delta(p)$
+in $R(p)$ only. Keep $g$ unchanged in $W(p)$.
+
+On $[0,.2]$, $W=0$, $-1/20736\le\delta\le1/72$ and
+$R\ge-.000032$. Up to $.06$,
+$R\ge(g-.10)r_1(r_1-r_2)$. Use the previous tangent and
+counting argument with cutoff $.06$ since
+$(g-.10)(.06-1/72)>4.11\cdot.2\cdot.09^2$.
+For $.2\le p\le.4$ use $pR(p)>.00025$, and for $.4\le p\le1$
+use $pR(p)+3.66p^2\delta(p)^2>.00025$. Check all three
+candidates for $W$ as before with degree six, splitting each
+of $[.2,.4],[.4,.6],[.6,1]$ into four equal parts. The
+minimum Bernstein coefficient beyond the target is above
+$.00021$. If there is any entry at least $.4$, we have
+$\E\delta(P_i)\ge.99\sum_{p\ge.4}p\delta(p)$ since the
+total negative contribution is at most $1/20736$.
+Square and use $(4.11-.37)\cdot.99^2>3.66$, covering every
+large entry at once. This proves the row inequality. It implies
+$\Delta\ge0$ by Jensen and nonnegativity of the penalty.
+
+Now $x>d_0/2$ and Jensen applied to
+$\delta(p)=(p-d_0/2)^2-(r_1-r_2)^2/4$ gives
+$\E s\le\sqrt\Delta+.007$. We have $k_0-lA-hA^2>0$,
+$g(l+2hA)<.288$ and $hg^2<.153$. Thus after substituting
+$\E y=A\E s+g\Delta$ the quadratic at the means is at most
+\[
+ .288(\sqrt\Delta+.007)\Delta+hg^2\Delta^2
+ \le .10\Delta+.37\Delta^2
+\]
+by $.288\sqrt\Delta\le.096+.216\Delta$.
+The variance square completion holds with $C_v=4.11$.
+The $.10\Delta$ has already been allowed in the revised
+row inequality, so $\E F\le0$. This completes the
+$O_c(1/m)$ decision comparison. We do not obtain an explicit
+finite onset for the compression bound.
+\end{proof}
+
+\subsection{Six comparisons under common laws}\label{app:twotable}
+Take $c=1,m=10{,}000$, with two draws and fair signs.
+Use $5{,}008$ permanent pairs and 312 independent groups of
+sixteen with binary-coordinate translations as in
+Theorem~\ref{th:sharp}. In a mixed row choose each support size
+independently once per group, with mean reciprocal $.15481$
+or $.1194$ respectively. The other rows have fixed size.
+Here are mean errors in percent under the indicated prior,
+averaging over the common design, assignments, truth and values.
+The two signs give the same error by reflection. These are
+fixed-procedure evaluations. They do not optimize over laws.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Size & First & Frequency & Unanimous & One-fifth & Binary & Direct\\\midrule
+2 & 22.65326 & 21.12546 & 23.51023 & 22.78225 & 22.85767 & 22.48905\\
+5 & 27.40575 & 25.09917 & 25.07989 & 24.71229 & 24.72740 & 24.47154\\
+6 or 7 & 28.16198 & 25.76000 & 24.99868 & 24.76749 & 24.76247 & 24.55726\\
+7 & 28.36368 & 25.93770 & 24.96481 & 24.77298 & 24.76217 & 24.57167\\
+8 or 9 & 28.76149 & 26.29004 & 24.87128 & 24.76326 & 24.74021 & 24.58126\\
+16 & 29.73726 & 27.16481 & 24.53186 & 24.65529 & 24.59859 & 24.52750\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+First uses the first assignment and frequency averages both
+score matrices. Unanimous uses common edges only. The last
+three votes are those of Theorem~\ref{th:sharp}, with the
+specified rational approximations for the last two and
+no centering. All use the same uniform jitter. With size two
+raw frequency beats every other rule here. At size five even
+the original one-fifth vote beats the new binary vote.
+At sixteen unanimity beats both binary votes. The worst-case
+guarantees are compatible with all these reversals.
+
+\paragraph{Reproducing the table.}
+Let $x,\nu$ be the first two moments of reciprocal support
+size. The number of unchanged groups has law
+$\operatorname{Bin}(312,x)$. Conditional on this count, permutation
+symmetry of the groups lets us put them first. Their sum,
+including the permanent pairs, is independent of the disputed
+sum. In an unchanged group truth agrees with probability
+$\nu/x$. Otherwise the relative truth shift consists of
+eight transpositions. In a changed group, with the first
+assignment aligned, the probability of each observed shift
+for truth is $P=(x-\nu)/(1-x)$.
+For the binary vote any other shift than the first gives eight
+transpositions relative to that first draw. For the direct vote,
+when neither draw is correct the two different nonzero relative
+shifts span a four-element group, hence four independent sets
+of four rows. When either draw is correct use eight pairs of
+rows. The distributions are unchanged by relabeling the shifts
+in these one-, two- and four-row calculations.
+
+For each small set enumerate independent fair left signs and
+independent product signs with probabilities $101/200,99/200$.
+Generate the right signs according to the relative truth shift.
+Sum the products in the observed assignment or both assignments.
+Convolve within each group before mixing its shift cases.
+In \code{exact\_two.py}, store point masses after each convolution
+across groups by rounding down in units of $10^{-26}$.
+All inputs to these convolutions are nonnegative. For common
+and disputed sums $s,t$ and disputed weight $w$, the conditional
+loss is $\min(1,\max(0,(1-s-wt)/2))$. Integrate it exactly on
+the stored masses. The total omitted mass bounds any error,
+including omitted values of the binomial count. The resulting
+probability intervals have widths less than $10^{-17}$.
+The earlier five-shift calculation uses a different group size
+and $5{,}000$ permanent pairs. Its percentages need not coincide.
+
+\subsection{When no link is certain}\label{app:near2}
+Suppose there exist $k$ disjoint edges $A_0$ with
+$\sum_{e\in A_0}(1-p_e)\le m\varepsilon$, where
+$p_e=\Pr_\pi(e\in M)$. Keep independent exact draws from
+the common law. Write $R_i(\varepsilon)$ for the two-draw
+values for a plain file, a binary file and direct access, in
+order $i=0,1,2$. Set $F_0=f_c(.52/\sqrt{.6})$,
+$F_i=f_c(\sqrt{J_i})$ for $i=1,2$.
+
+\begin{theorem}[Total absence]\label{th:near2}
+For fixed $0<c\le1$, uniformly on $0\le\varepsilon\le1/2$,
+\[
+ F_i+.49c\varepsilon-C_c/m
+ \ \le\ R_i(\varepsilon)\ \le\
+ F_i+(3/\sqrt\pi)c\varepsilon+C_c/m .
+\]
+Both matching classes, fair signs and selection with one balanced
+margin are covered. For $\varepsilon>0$ the same bounds hold on
+excluding all laws with any certain link. With $2\le K\le m$
+the corresponding bounds are
+\[
+ F_1+.49c\varepsilon-C_cK/m
+ \ \le\ R(K,\varepsilon)\ \le\
+ F_1+(3/\sqrt\pi)c\varepsilon-a_cK/m+C_c/m .
+\]
+In particular the order $K/m$ gain over binary persists when
+$K\to\infty$ and $\varepsilon=o(K/m)$.
+\end{theorem}
+
+For example, at $c=1$ both strict separations persist for each
+fixed $\varepsilon<.00150$ and all sufficiently large $m$.
+Indeed $(1.70-.49)(.00150)<F_1-F_2<F_0-F_1$ by the numerical
+bounds above. This is a sufficient condition only.
+
+\begin{proof}
+\textbf{A common contamination.}
+Let $G_m$ denote the optimal fair-sign testing error for a
+uniform permutation with no information on its realization.
+Under the independent null the density for sign $\theta$ is
+\[
+ L_\theta=\sum_{l=0}^m(\theta\eta)^l
+ \frac{e_l(X)e_l(Y)}{\binom ml}
+\]
+by expanding and averaging the product, with $e_l$ the
+elementary symmetric polynomial of degree $l$. The fractions
+are orthonormal. Thus
+\[
+ G_m=\tfrac12-\tfrac14\E_0|L_+-L_-|
+ \ge\tfrac12-\eta/(2\sqrt{1-\eta^4}).
+\]
+Take any of the permutation priors giving the clean lower
+bounds, independently renaming the sides uniformly once if
+needed. This leaves the lower bound intact by symmetry.
+Given the clean law, mix it with a uniform permutation at
+rate $r=2\varepsilon$. The $k$ specified edges from that
+law have total absence $kr(1-1/m)\le m\varepsilon$, and
+for $r>0$ no edge is certain.
+
+Use independent switches for truth and both draws. Conditional
+on a clean truth and at least one clean sample, simulate the
+conditional draws from two clean ones by replacing the indicated
+samples. This happens before any selection and is a permitted
+procedure for the clean experiment. If truth is contaminated,
+or if both draws are contaminated, truth is marginally uniform
+and independent of the samples by the random renaming. Even
+the direct observation then costs $G_m$. Thus for any clean
+Bayes lower bound $L$ the mixed lower bound is
+\[
+ (1-\rho)L+\rho G_m,\qquad \rho=r+(1-r)r^2 .
+\]
+Use $L=F_i-O_c(1/m)$ or $F_1-O_c(K/m)$. Since
+$(1/2-F_i)/c\ge1/2-f_1(.52/\sqrt{.6})>.2489$,
+the claimed lower estimates follow uniformly for large $m$.
+In the fair permutation model $G_m$ is also an upper bound
+for every law, since the two list totals are always available
+and suffice for the uniform permutation. Thus the largest
+possible uniform limiting affine lower slope through $F_i$
+there is $2(1/2-F_i)$, by the mixture bound and the endpoint.
+
+\paragraph{Correcting the assignments in the proof.}
+Apply the usual two-draw rules, including the sampled alternatives
+of Theorem~\ref{th:levels2} for larger alphabets. Write $u$ for
+the observed common count divided by $m$. If $u<1/4$, omit
+any centering and add $\lfloor m/10\rfloor$ independent fair
+signs to the score. Use uniform jitter on either branch.
+This rule does not require $A_0$ or $\varepsilon$.
+
+Use a star for imaginary corrected versions of the three
+assignments. Keep the restriction outside all rows and columns
+of $A_0$ and adjoin $A_0$. These are iid partial matchings
+satisfying the clean hypothesis, which suffices even for
+the permutation upper bound. Couple the sampled rows identically.
+For the uncentered weight matrix $W$ put
+$h=\langle W,M\rangle/m$ and $q=\|W\|_F^2/m$. Let $D$ count
+specified edges missing at least once, $B$ those absent in both
+draws and $T$ total absences across the three assignments, all
+divided by $m$. Then
+\[
+ D+B\le T,\quad \E T\le3\varepsilon,\quad
+ h_*,q_*\ge\alpha,\quad h_*-h\le D,\quad q-q_*\le B .
+\]
+Indeed weights on the outside rectangle do not change, since
+fills have weight zero. In the union of a specified row and
+its column the squared mass is one if the link is common.
+If present once it is at most $4(.175)^2$ by the disputed
+weights. If absent twice it is at most two by the row and
+column bounds. Summing overcounts only on the upper side.
+
+For $u\ge1/4$ put $v=q$, otherwise put $v=q_*$. In the
+first case any denominator cost from $q\ge q_*$ is at most
+$\sqrt{q/q_*}-1\le B$, using $h\le\sqrt q$. Hence
+\[
+ z_*-z:=h_*/\sqrt{q_*}-h/\sqrt v\le\sqrt2 D+B\le\sqrt2 T .
+\]
+
+\paragraph{Transfer at small agreement counts.}
+We verify that the conditional error given assignments, sampled
+rows and any independent display order used to choose the block is at most
+\[
+ f_c(z)+O_c(1/m)+\ind_{\{D\ge1/4\}}O_c(1/\sqrt m).
+\]
+Use $C,H,V,S,a$ as in the finite transfer proof of
+Corollary~\ref{cor:sharpnum}, with $C=W$ when uncentered.
+For the two single-matching votes one may take $a=0$ by
+the product identity. Include the added independent signs in
+$V$. The same expectation and variance calculations give
+\[
+ \E H=ch+O_c(1/m),\quad \operatorname{Var}H=O_c(1/(mS)),
+ \qquad\operatorname{Var}V=O(1/m).
+\]
+For example the absolute row and column sums of $C$ are at
+most two, so resampling one sign changes $H,V$ by at most
+$O_c(1/(mS)),O(1/m)$ respectively, with probability at most
+$S/2$. Only one conditional right mean can change.
+On the high branch at least $m/4-\lfloor m/14\rfloor$
+uncentered unit columns remain. For a centered rule the
+extra squared column sum from disputes is at most
+$2m(.175)^2$, so $\E V\le q-.009a^2$ for large $m$.
+The uncentered fair votes have $\E V\le q$. On the low branch
+\[
+ \E V\le .1+m^{-1}\|W^\top\mathbf1\|^2
+ \le .1+u+.35^2<.5\le q_*.
+\]
+In either case $\E V$ is bounded below by a positive constant,
+using $\E\mu_j^2\le\eta$ and the unit or added terms.
+
+Clip $V$ below half this lower bound, at probability cost
+$O(1/m)$ by Chebyshev. The bounded clipping distance also raises
+the mean by only $O(1/m)$. The Hessian of $\Phi(-H/\sqrt V)$ is bounded
+there, uniformly in $H$. Conditional Berry--Esseen for the
+bounded summands, accounting for jitter by the normal CDF
+slope, and Taylor at the means cost $O_c(m^{-1/2})$
+since $S\ge\eta$. This suffices if $D\ge1/4$. Otherwise
+$h>1/4$ and $u>1/4$. For $|a|>1/2$ the fixed variance saving
+then absorbs the remainder. For $|a|\le1/2$ we have
+$|\mu_j|\le2\eta$, so the unit-column Fourier proof gives
+$O_c(1/m)$, as does Taylor. This proves the conditional claim.
+
+Since $z_*\ge1/2$ and $z\ge0$, the absolute average slope of
+$f_c$ on any interval $[z,z_*]$ with $z<z_*$ is at most
+$2(\Phi(c/2)-1/2)<c\phi(0)$, by monotonicity of the density.
+Use $\Pr(D\ge1/4)\le12\varepsilon$. The strict slope slack
+absorbs $O_c(\varepsilon/\sqrt m)$, giving error at most
+\[
+ \E f_c(z_*)+3\sqrt2\,c\phi(0)\varepsilon+O_c(1/m).
+\]
+Apply the clean upper proofs to the first term. The same
+geometric comparison works for rational weights with the
+previous rounding allowance. See \code{verify\_absence.py}
+for finite checks of the comparison and the density identity.
+\end{proof}
+
+\subsection{Balanced accuracy without balanced populations}\label{app:ba}
+One way to remove the restriction on population means is to
+change the validation loss. This changes the target even with
+perfect records. For a binary classifier use the usual class average
+\cite{gosgens}, equivalently an affine rescaling of binary
+informedness \cite[equation (18)]{powers}. Write
+\[
+ {\rm BA}(h)=\tfrac12\{\Pr(h=1\mid Y=1)+\Pr(h=-1\mid Y=-1)\}.
+\]
+Using the disagreement $D=(h_+-h_-)/2$ and $b=\E Y$, we have
+\[
+ {\rm BA}(h_+)-{\rm BA}(h_-)=
+ \frac{\E[D\mid Y=1]-\E[D\mid Y=-1]}2
+ =\frac{\operatorname{Cov}(D,Y)}{1-b^2}.
+\]
+For one displayed pair genuine with probability $p$ and
+independently mismatched otherwise, the population gap scales by
+$p$. Indeed at positive prevalence $u$ the two contamination
+rates are $(1-p)(1-u)$ and $(1-p)u$, so this follows from
+\cite[Proposition 1]{menon}. With independent instances, known
+contamination and class proportions $u,1-u$, the source weights
+optimizing the bound in \cite[Theorem 5 and equation (3)]{scottzhang}
+are proportional to $2n_i u(1-u)p_i^2$ for sources of size $n_i$
+and precision $p_i$. A centered bilinear covariance estimator
+under hidden correspondences appears in \cite[equation (6)]{chen}.
+Here neither precision nor the marginal means are given, and
+pairs can be dependent even after grouping by marks.
+
+Suppose the clean difference is $\theta c/\sqrt m$ and the unknown
+positive prevalence belongs to $[\delta,1-\delta]$, where
+$0<\delta\le1/2$ is fixed. Require both directions of disagreement.
+No prediction rate or mean is given to either party.
+
+\begin{theorem}[Balanced accuracy]\label{th:ba}
+Let $c_*=2c\sqrt{\delta(1-\delta)}$. With two independent
+draws in either matching class, the three minimax probabilities
+of selecting the worse classifier under balanced accuracy are
+\[
+ (F_0(c_*),F_1(c_*),F_2(c_*))+O_{c,\delta}(1/m),
+\]
+where $F_j(c_*)$ are the limits of
+Proposition~\ref{th:plain2} and Theorem~\ref{th:sharp} evaluated
+at $c_*$. The conclusions of Theorem~\ref{th:levels2} and the limiting
+alphabet ratios of Theorem~\ref{th:linearlabels} also hold with this substitution, allowing constants
+to depend on $\delta$. No finite cutoffs are asserted for this
+extension. We retain $k$ certain links throughout this section.
+Without a positive prevalence bound on both classes
+the minimax error is $1/2$ for $m\ge4$, even with truth given.
+\end{theorem}
+
+\begin{proof}
+\textbf{Reduction and procedure.}
+As in Theorem~\ref{th:selection}, randomize ties to give a
+sign $A$ of mean $a$, and use $B=Y$. Set $S=1-a^2,T=1-b^2$.
+The new constraint is $\operatorname{Cov}(A,B)=\theta\eta T$.
+Every such law is realized on the two opposite disagreements.
+Since $\E|A-a|=S$ we have $S\ge\eta T$.
+
+Use the uncentered nonnegative matrices $W$ of the previous two-draw
+rules. All have absolute row and column sums at most one
+and at least $k$ correct units. Conditional on assignments
+and any display and sampling coins put
+\[
+ x=W\mathbf1,\quad y=W^\top\mathbf1,\quad L=\mathbf1^\top x,
+ \quad C=W-xy^\top/L,\quad
+ h=\langle W,M\rangle/m,\quad q=\|W\|_F^2/m .
+\]
+Choose $\operatorname{sign}(A^\top C B+U)$ with independent
+$U$ uniform on $[-2,2]$. This subtracts the product of two weighted sums
+divided by $L$, requiring neither mean, $c$ nor $\delta$.
+The correction has overlap at most one with truth by
+Cauchy--Schwarz and $\|x\|^2,\|y\|^2\le L$. Thus
+$\|C\|_F^2\le mq+1$. The signed row and column sums of $C$
+are zero, the absolute sums at most two.
+
+\paragraph{The conditional normal calculation.}
+Write $X=A-a\mathbf1$ and $\beta=C^\top X=C^\top A$.
+Conditional on the randomized sign vector $A$ alone under the
+fixed routing, right signs are independent, with means
+$\mu=b\mathbf1+\theta\eta T M^\top X/S$. The aligned score
+divided by $\sqrt m$ before jitter has conditional mean and
+variance
+\[
+ H=\frac{cT}{mS}X^\top C M^\top X,\qquad
+ V=m^{-1}\sum_j\beta_j^2(1-\mu_j^2).
+\]
+Consequently
+\[
+ \begin{aligned}
+ \E H&=cTh+O(1/m),&\quad
+ \operatorname{Var} H&=O(1/(mS)),\\
+ \E V&\le ST(q+1/m)+4|ab|\eta T(q+1/m),&
+ \operatorname{Var} V&=O(1/m).
+ \end{aligned}
+\]
+For the variance mean use $\E\beta_j^2 X_i=-2aS C_{ij}^2$
+and drop the negative square in $1-\mu_j^2$.
+Resampling one left sign changes $H,V$ by at most
+$O(1/(mS)),O(1/m)$ with probability at most $S/2$,
+proving the variance bounds.
+
+For $S$ below a sufficiently small positive constant depending
+on $c,\delta$, Chebyshev already gives error less than $f_{c_*}(1)$
+for large $m$. Indeed $h\ge1/2$, $T\ge4\delta(1-\delta)$
+and the total scaled variance, including jitter, is
+$O(S)+O_{c,\delta}(m^{-1/2})$ since $S\ge\eta T$.
+
+Otherwise $1-\mu_j^2\ge T/2$ for large $m$.
+On a unit column $j$ with partner $i$, we have
+$\beta_j=A_i-x^\top A/L$. Except on an exponentially small
+event, at least a fixed positive fraction of all $m$ positions
+are unit columns of each left sign by independence. This
+bounds $V$ away from zero. For any real $d$,
+\[
+ \sin^2(s(1-d))+\sin^2(s(1+d))
+ =1-\cos(2s)\cos(2ds)\ge\tfrac12\sin^2(2s).
+\]
+Thus the centered conditional characteristic function at
+unscaled frequency $s$ is bounded in modulus by
+$\exp(-C_{c,\delta}m\sin^2(2s))$. The jitter factor
+$\sin(2s)/(2s)$ vanishes at every nonzero repeated peak.
+
+For the initial interval the cubic error in the log expansion
+is bounded by a constant times $|s|^3$ times the absolute
+\emph{sum} of third cumulants. Up to sign this sum is
+\[
+ -2\sum_j\beta_j^3\mu_j(1-\mu_j^2)
+ =-2bT\sum_j\beta_j^3+O_{c,\delta}(\sqrt m).
+\]
+The sum of cubes has mean $-2aS\sum_{ij} C_{ij}^3=O(m|a|)$
+and variance $O(m)$ by the same resampling bound and bounded
+absolute sums. In the Fourier proof of \eqref{eq:normal}
+we therefore pay $O_{c,\delta}(|a|/\sqrt m+1/m)$ in
+expectation, using the usual $O(ms^4)$ fourth-order bound.
+All later periods together cost $O_{c,\delta}(1/m)$.
+
+Clip the conditional variance below the positive lower bound
+on the good event, with exponentially small cost. Taylor
+expansion at the two means then costs $O_{c,\delta}(1/m)$.
+In the normal error map $\Phi(-H/\sqrt V)$ the derivative
+in variance is positive and bounded below on the relevant
+compact range of means and positive variances. Replacing
+$STq$ by $Tq$ thus gives a saving of at least a fixed positive
+multiple of $a^2$ since $q\ge1/2$. It absorbs the terms
+$O_{c,\delta}(|a|/\sqrt m)$ up to $O_{c,\delta}(1/m)$ by
+completing a square. The conditional upper error is at most
+\[
+ f_{c\sqrt T}(h/\sqrt q)+O_{c,\delta}(1/m)
+ \le f_{c_*}(h/\sqrt q)+O_{c,\delta}(1/m).
+\]
+The preceding normal upper comparisons prove all required
+upper bounds. With $b=0$ this very same procedure handles
+the original misclassification gap, including the case when
+the prediction difference alone has mean zero by transposing
+the score for analysis and conditioning on the opposite sign vector. Here we make only an asymptotic claim.
+
+\paragraph{A common lower-bound family.}
+Take $b=1-2\delta$, a fair left sign $X$, and write
+$Z=(B-b)/\sqrt T$, $\lambda=c_*/\sqrt m$. Against the
+independent null a genuine link has density
+$1+\theta\lambda X_i Z_j$. This is nonnegative for all large
+$m$ and has the required covariance. Each null variable
+is centered, bounded in terms of $\delta$ and has second
+moment one. We verify the extensions of the conditional
+testing bounds, since conditioning on a product can now
+reveal \emph{both} of its factors.
+
+Take the disclosed counts for the direct lower bound of
+Theorem~\ref{th:sharp}, or the shuffle disclosures with $K$
+possible marks, including $K=1$. In the direct argument
+set $K=1$ for error allowances. Define $W$ and $I$ for the
+lower proof only, after pairing the disclosed coordinates.
+\begin{itemize}
+\item For files, put $p_i=s_i/n_i$ on each diagonal position
+of class $i$, zero elsewhere. Then $I=\sum_i n_i p_i^2/m$.
+\item For direct access, put $\rho=s/N$ on the unchanged
+diagonal and $a_0,a_1$ on the two proposed matchings in
+each transposition as in the earlier direct proof.
+Then $I=I_*$.
+\end{itemize}
+In either case $\|W\|_F^2=\langle W,M\rangle=mI$ for every
+remaining routing. The absolute row and column sums are
+at most one. When $I\ge1/4$, at least $m/(8K)$ isolated
+diagonal entries have the same weight $p\ge1/\sqrt8$.
+For files, classes at least this precise contribute at
+least $m/8$ to the squared norm. For direct access use
+the unchanged rows.
+
+\paragraph{Risk of a reference vote for $I\ge1/4$.}
+Let $R=X^\top W Z$. Perturb by one independent uniform draw
+on $[-p/\sqrt T,p/\sqrt T]$. We claim that this vote has error
+$f_{c_*}(\sqrt I)+O_{c,\delta}(K/m)$ conditional on the remaining
+routing. Given $X$, the right variables have means
+$\theta\lambda M^\top X$ and variances
+$1+\theta\lambda \E_0[Z_j^3](M^\top X)_j
+ -\lambda^2 (M^\top X)_j^2$.
+The scaled aligned conditional mean has expectation $c_* I$
+and variance $O(1/m)$. The scaled conditional variance has
+expectation $I+O_\delta(1/m)$ by reflection of $X$ in the
+linear term, and variance $O_\delta(1/m)$ by resampling.
+Here and above the aligned score is divided by $\sqrt m$.
+
+Except with probability $O_\delta(1/m)$ the unscaled
+conditional variance is at least $m/8$. The third cumulant
+sum has expected absolute value $O_\delta(\sqrt m)$ as above,
+since $W^\top X$ is odd and changing a sign has bounded
+effect on the sum of cubes. This gives $O_{c,\delta}(1/m)$
+on the initial Fourier interval based on total variance.
+On the remaining intervals use just the repeated columns.
+Their conditional modulus bound is
+$\exp[-C_\delta(m/K)\sin^2(sp/\sqrt T)]$,
+since $Z$ has two values separated by $2/\sqrt T$.
+The corresponding jitter zeros give $O_\delta(K/m)$ after
+integration. Taylor at the two means with variance clipped
+below $1/8$ proves the claim.
+
+\paragraph{Regret of that vote.}
+Use $\Delta,\Delta_0,\Delta_*$ for the positive minus negative
+null densities in the actual, residual-deleted and independent-type
+experiments. Deletion replaces residual values by independent
+marginals. Type replacement again costs
+$\E_0|\Delta_0-\Delta_*|=O_{c,\delta}(K/m)$ by orthogonality
+across subsets of units. In the direct case the quadratic
+term of each transposition density is now
+$\lambda^2(a_0+a_1)X_1X_2Z_1Z_2$ as follows by multiplication.
+In both settings the geometric mean of the independent-type
+densities is bounded above and below by positive constants.
+Indeed each unit contributes $1+O_\delta(\lambda^2)$.
+Half the log ratio is $\lambda R+O_{c,\delta}(m^{-1/2})$
+pointwise by expanding through degree two, since all even
+terms cancel and $m\lambda^3=O_c(m^{-1/2})$.
+
+The following holds on every interval $L$ of length one.
+\[
+ \Pr_0(R\in L)=O_\delta(m^{-1/2}),\qquad
+ \E_0[|\Delta-\Delta_0|^4\ind_{\{R\in L\}}]
+ =O_{c,\delta}\big((K/m)^2m^{-1/2}\big).
+\]
+To see this, first fix the marked locations of genuine units.
+The residual mean has squared norm $O(K)$, at most four
+for direct access. For files each residual paired row class
+of size $r$ has entries at most $1/(r-1)$ at $r\ge2$
+by row exchangeability off the diagonal and within each
+other column block. In the latter case the bound follows
+by permuting the $r$ rows and using the column sum. At
+$r=1$ use one. Thus each class contributes at most two.
+The unused row block contributes at most one.
+
+Consequently the residual likelihood minus one has fourth
+moment $O_{c,\delta}((K/m)^2)$. Here is a direct justification.
+For any one standardized null variable $U$,
+$\E(r+tU)^4\le(r^2+C_\delta t^2)^2$ for real $r,t$ by
+expansion and boundedness. Iterating with the $L^2$ triangle
+inequality bounds the squared fourth norm of a multilinear
+polynomial by the sum of squared coefficients multiplied by
+$C_\delta$ to the monomial degree. In the residual expansion
+this is just the second-moment calculation of
+Lemma~\ref{lem:hard} at $C_\delta\lambda$, using orthonormality
+of products of distinct null variables. It is
+$O_{c,\delta}(K/m)$ for the centered likelihood.
+
+Among marked genuine singletons there is squared score weight
+of order $m$. For files it is $\sum_i s_i p_i^2=\sum_i n_i p_i^3
+\ge m I^{3/2}$ by Jensen after padding with zeros. For direct
+access use the $s\ge k$ correct unchanged rows. Condition on
+all other values. Under the null, even after tilting each such
+singleton by the fourth power of its genuine likelihood, these
+score terms remain independent and bounded, with total variance
+of order $m$ because each tilt tends uniformly to one.
+Berry--Esseen gives interval mass $O_\delta(m^{-1/2})$.
+The fourth moments of the genuine likelihoods multiply to a
+bounded factor since each is $1+O_\delta(\lambda^2)$.
+Integrating and applying Jensen over marked locations proves
+both assertions.
+
+Apply the regret formula after \eqref{eq:binarytangent}.
+Replace $\Delta_0$ by $\Delta_*$ at the cost already stated.
+Outside a fixed central interval the jittered rule agrees
+with the sign of $\Delta_*$ and
+$|\Delta_*|\gtrsim_{c,\delta}|R|/\sqrt m$.
+Inside the fixed interval $|\Delta_*|=O_{c,\delta}(1/\sqrt m)$.
+On $|R|\le C_{c,\delta}\sqrt K$, with $C_{c,\delta}$ large
+enough to include this interval, the localized fourth moment
+and H\"older give expected absolute residual on each unit
+interval $O_{c,\delta}(\sqrt K/m)$. The central contribution
+from $\Delta_*$ itself is $O_{c,\delta}(1/m)$. Beyond this
+range a loss at distance $l$ needs a residual of magnitude
+at least a constant times $l/\sqrt m$. Dividing the fourth
+moment by the cube of this amount gives a per-interval
+bound $O_{c,\delta}(K^2/(m l^3))$. The total regret is
+$O_{c,\delta}(K/m)$.
+
+When $I<1/4$, needed only for files, the independent-type
+error differs from $f_{c_*}(\sqrt I)$ by $o_{c,\delta}(1)$
+uniformly. Along any subsequence with positive limiting $I$
+apply Berry--Esseen to independent weighted products using
+the same log ratio expansion. At limiting zero use the
+centered second moment bound $e^{c_*^2 I}-1$.
+The residual removal costs $O_{c,\delta}(\sqrt{K/m})$.
+Use the strict slack for $I\le1/4$ in the tangent of
+$f_{c_*}(\sqrt I)$ at $J_1$, or in the tangent of
+$f_{c_*}(z)$ at $.52/\sqrt{.6}$ with $z=\sqrt I$ for the
+plain case. These errors are absorbed for small enough
+$K/m$ and large $m$. Otherwise enlarge the constant multiplying
+$K/m$. The same prior averages as before now prove the three
+sharp lower bounds and the order of the alphabet gain.
+
+\paragraph{Concentrated-overlap comparison and vanishing prevalence.}
+For the linear alphabet converse we need just the $o(1)$
+likelihood approximation in Appendix~\ref{app:overlap}.
+Use $Z$ in place of the fair right sign. The second moment
+is unchanged, as only powers zero and two survive the
+alternating-cycle expansion. The conditional log moment of
+$2hX^\top PZ/\sqrt m$ is now $2h^2 V+O_\delta(m^{-1/2})$
+under the null by the bounded third-order remainder. Under
+the linked law the conditional means are unchanged and
+the conditional variances differ from one by $O_\delta(m^{-1/2})$.
+Thus the cross term expansion for the log moment at $h$
+also holds with $O_\delta(m^{-1/2})$ error. For intersection
+variance $O(m)$ these give $o(1)$ mean-square likelihood error.
+For any fixed number of such scores their null joint normal
+approximation along a convergent Gram subsequence follows by
+conditioning on the fair left signs. Each linear combination
+has coefficients of order $m^{-1/2}$ and its variance
+concentrates by the quadratic form bound. The score exponentials have bounded second moments from the
+log moment expansion. Uniform integrability therefore suffices for
+the projection comparison with $c_*$ by bounded second moments.
+
+Finally let the positive label probability tend to zero.
+For $m\ge4$ take a fair $A$ on negative labels and give it
+mean $2\theta\eta$ on positive labels. Both alternatives have
+the specified balanced accuracy gap, but conditional on no
+positive labels in a full permutation their observations,
+including truth, are identical in law. The minimax error
+therefore equals the fair-guess error.
+\end{proof}
+
+\begin{corollary}[Unknown gap]\label{cor:baunknown}
+With $k$ certain links, the three sharp limits and remainders,
+alphabet gain and limiting ratios in Theorem~\ref{th:ba} also hold for selection error under an
+unknown absolute gap \emph{at least} $c/\sqrt m$, in either
+the original one-balanced-margin problem or the bounded
+prevalence problem with balanced accuracy.
+\end{corollary}
+\begin{proof}
+Lower bounds use the original boundary alternatives. For the
+upper bounds use the fully centered rule just proved in both
+problems. In the original setting transpose if needed to have
+$T=1$ and covariance equal to the risk gap. On any compact
+interval $[c,L_0]$ for the gap times $\sqrt m$, the conditional
+normal calculation is uniform. Its normal tail is largest at
+the lower endpoint as $h\ge1/2$. Use the sharp normal upper
+comparisons only at this endpoint.
+
+For larger gaps the unscaled aligned mean is at least
+$4\delta(1-\delta)(k-1) L_0/\sqrt m$ (use $\delta=1/2$ in
+the original setting). Resampling one independent genuine
+pair or unmatched value changes the score by at most eight
+from the absolute row and column sums of $C$ in the centered
+matrix notation. There are at most $2m$ such independent
+inputs. The variance including jitter is therefore at most $64m+4/3$
+by independent resampling. Taking $L_0=100/[4\delta(1-\delta)]$
+suffices for Chebyshev to give error below $f_1(1)$ for large $m$. This proves the claim. The
+finite thresholds and the conversion to a fixed multiple of
+selection error in fresh excess risk concern the exact-gap
+model only.
+\end{proof}

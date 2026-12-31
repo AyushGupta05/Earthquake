@@ -1,0 +1,68 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.0in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{rust}{HTML}{AE421B}
+\definecolor{muted}{HTML}{4A6272}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{grid}{HTML}{CFDBDF}
+\hypersetup{colorlinks=true,citecolor=sea,linkcolor=sea,urlcolor=sea,
+pdftitle={When Can Uncertain Record Links Be Treated as Missing Training Data?},
+pdfauthor={Research working draft},pdfsubject={Statistical learning with uncertain correspondence}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.0em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}LEARNING WITH UNCERTAIN LINKS}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}RESEARCH DRAFT \quad 27 DEC 2026}
+\fancyfoot[C]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Expmt}{\mathcal E}
+\newcommand{\Erase}{\mathcal H}
+\newcommand{\post}{\mathcal P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\given}{\,|\,}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\captext}[1]{{\par\small\color{muted}#1\par}}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\psection}[1]{\clearpage\section{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\color{ink}
+\input{introduction}
+\input{model}
+\input{upper}
+\input{lower}
+\input{procedure}
+\input{critical}
+\input{example}
+\input{measurements}
+\input{discussion}
+\clearpage
+\input{references}
+\appendix
+\input{proofs}
+\input{criticalproof}
+\input{taskproof}
+\input{numerical}
+\input{rows}
+\end{document}

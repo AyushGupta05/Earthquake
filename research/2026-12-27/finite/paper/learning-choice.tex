@@ -1,0 +1,2049 @@
+\section{Choosing between two classifiers}\label{app:choice}
+The sign problem arises when validating two fixed predictors.
+The balance of the margins can change the answer even when the
+learner sees both original lists and all sampled assignments.
+
+\subsection{What risk is being estimated?}
+Fix two measurable binary classifiers $h_+,h_-:\mathcal X\to\{-1,1\}$ on an arbitrary feature space, with
+labels $Y\in\{-1,1\}$. There must be one input with $h_+=1,h_-=-1$ and another
+with the opposite predictions. They are given to the analyst and fixed before
+validation. Draw genuine pairs independently from a common law of
+$(X,Y)$, and unmatched observations independently from the corresponding
+marginals. As in Section~2, generate these values conditionally on the
+true matching, independently of $S$. Define
+\[
+ D(X)=\frac{h_+(X)-h_-(X)}{2},\qquad
+ \mathcal R(h)=\Pr(h(X)\ne Y),\qquad
+ \mathcal R(h_-)-\mathcal R(h_+)=\E[D(X)Y]=\theta\eta .
+\]
+Here $\eta=c/\sqrt m$ with $0<c\le1$ fixed. The learner must select
+one of the two classifiers. Its expected excess over the better one
+on a fresh pair, divided by $\eta$, is precisely the chance of a wrong
+choice. The same identity holds conditional on $S$. The learner cannot
+substitute a third option. We compare this
+error with $R_m^0$, equivalently fresh excess with $\eta R_m^0$.
+Mean predictions also distinguish two models in learning from
+label proportions \cite[Theorem 3.1]{busa}. In that realizable
+square-loss setting a large difference can make identification
+easier from label totals. Here neither candidate need be the
+regression function. Unknown mismatch rates can confound estimation
+of categorical tables \cite[Section 4.4(ii)]{slawski}.
+
+The validation law is unknown and included in the supremum.
+The comparator is common across laws. It need not be optimal for
+an individual law with unequal margins.
+
+The analyst maps each left value to $A=D(X)$ on disagreements and
+to a fresh independent fair sign for each agreement. Set $B=Y$. Write
+$a=\E A$, $b=\E B$. Then $\E AB=\theta\eta$ on genuine pairs and
+$\E AB=ab$ on unrelated ones. Conversely every such sign law can
+be realized on two feature values with $D=1,-1$, respectively, by
+using the feature corresponding to $A$. Thus lower bounds for sign
+arrays with these marginal means apply to the original data.
+The two reductions give equality of minimax values with the corresponding
+class of feasible sign laws. In particular all lower bounds for fair signs apply.
+
+\begin{theorem}[Model selection]\label{th:selection}
+For exact iid assignment draws in either matching class the following
+hold.
+\begin{enumerate}
+\item If either labels are balanced or both classifiers predict the
+positive label equally often in the population, the threshold orders
+in Theorems~\ref{th:learning} and~\ref{th:short} hold for selection, as do the one-extra-draw comparison of
+Corollary~\ref{cor:one} and both parts of
+Theorem~\ref{th:few}. The learner need not know which balance
+condition holds.
+\item Without either restriction, the minimum number of draws to reach
+$R_m^0+m^{-\gamma}$ in average error or $m^{-\gamma}$ in conditional shortfall is
+$\Theta_c(\sqrt m)$ for unflagged and binary files of variable size
+and for direct access, for every fixed $0<\gamma<1$. Here even the
+lower bound holds for exact permutations and arbitrary use of both
+lists. The upper bound uses the unused observations in one plain file.
+For $c=1$, $m\ge10^6$ and $t\le\sqrt m/500$, even direct
+worst-case error exceeds $26\%$ in this class.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{One balanced margin.}
+In the first case $ab=0$. For any matching $J$ selected independently
+of the values, fix truth $M$, $J$ and all ordering information.
+For $I\subseteq J$, let $d$ be the number of true edges between the
+two endpoint sets of $I$. Then
+\[
+ \E\!\left[\prod_{ij\in I}A_iB_j\ \middle|\ M,J\right]
+          =(\theta\eta)^d (ab)^{|I|-d}.
+\]
+Here zeroth powers equal one. This uses only that each endpoint appears once and that true pairs
+are independent. These moments determine the joint distribution of
+the paired products by expansion of the indicators. When $ab=0$ it
+is exactly the fair-sign distribution. All the upper bounds here
+are attained by procedures that use a single matching and only its
+paired products, together with any flags and counts. Direct access
+can simulate the binary upper rules. In particular it inherits the
+$7$ upper constant in place of $4$, sufficient for the integer
+threshold conclusion. We make no claim that a matrix of competing
+edges gives the same joint product distribution. The fair two-point
+subfamily gives the converses. At one draw the exact equality argument
+by independent relabelings still applies. This proves part 1.
+
+\subsection{One plain file when neither margin is controlled}
+For $m\ge8$ release all unanimous links and shuffle as usual. Let $n\ge k$ be their
+count, $v=(n-k)/m$ and $r$ the number that are wrong in truth.
+We prove a bound conditional on assignments, truth and shuffles,
+averaging over values and all decoder coins. For positive constants
+$d_c,C_c$ the error is at most
+\begin{equation}
+ R_m^0-d_c(v+a^2+b^2)+C_c/m+
+ C_c r\left(1/m+|ab|/\sqrt m\right).
+ \label{eq:unbalanced}
+\end{equation}
+The term involving $a^2+b^2$ pays for the possibility of a large
+spurious mean $ab$. It comes from reducing variance with unused values. With genuine pairs this
+is a control variate as in PPI++ \cite[Example 6.1]{ppi}. See also
+\cite[Theorem 1]{berrett} on estimation with incomplete data.
+Here some proposed pairs can be wrong, and our target is a
+uniform testing error.
+
+\paragraph{The rule.}
+When $n>3m/4$, take prefix majority with fair ties. Otherwise flip a
+fair coin to decide whether to exchange the names of $A,B$ for what
+follows. In the chosen orientation reserve the first
+$p=\lfloor m/8\rfloor$ pairs for estimating $b$ by their right mean
+$\widehat b$. Use the next $p$ as a set $T$, and the first $p$
+unused left values as $A'_i$, $i\in T$. Take the sign of
+\[
+ \sum_{i=1}^n A_iB_i-\lambda\widehat b\,W+U,\qquad
+ W=\sum_{i\in T}(A_i-A'_i),\quad
+ \lambda=1/4,\quad U\sim{\rm Unif}[-1,1]
+\]
+with independent $U$. All $n$ products vote. The other unused
+list is ignored in this orientation.
+
+\paragraph{First suppose all selected links are true.}
+The products $Z_i=A_iB_i$ are independent signs of mean $\theta\eta$,
+and the $A'_i$ are iid and independent of the selected data. At
+$n>3m/4$ the majority error equals $\Phi(-c\sqrt{n/m})+O_c(1/m)$.
+The fixed gain over $R_m^0$ absorbs a sufficiently small multiple of
+$v+a^2+b^2\le 5/2$.
+
+Otherwise hold the chosen orientation fixed. The final $n-2p\ge m/4$
+terms, with the uniform perturbation, have a CDF within $O_c(1/m)$
+of a Gaussian with the same unperturbed mean and variance, uniformly
+over thresholds. This follows from the inversion bound in
+Appendix~\ref{app:direct}, using just those unit weights. Hence the
+error equals the expectation of a smooth function $F$ applied to the
+score of the first $2p$ pairs including the correction, up to
+$O_c(1/m)$. Here $F(s)=\Phi((-\theta s-(n-2p)\eta)/
+\sqrt{(n-2p)(1-\eta^2)})$ has derivatives through order four bounded
+by $C_j m^{-j/2}$.
+
+Replace $\widehat b$ by $b$ for analysis. With
+$H=\sum_{i=1}^{2p}Z_i$ the absolute change in expected $F$ is at most
+\[
+ \lambda|\E[(\widehat b-b)W F'(H)]|
+ +\frac C m\E\left[W^2\{(\widehat b-b)^2+
+                    |b|\,|\widehat b-b|\}\right].
+\]
+This follows by integrating $F'$ along the segment and comparing it to
+$F'(H)$. The second term is $O(1/m+|b|/\sqrt m)$ by independence of
+the two groups, $\E W^2\le2p$ and $\E(\widehat b-b)^2\le1/p$.
+For the first term, given the estimating group and target products,
+\[
+ \E[W\mid (A_i,B_i)_{i\le p},(Z_i)_{i\in T}]
+ =\frac{b-a\theta\eta}{1-\eta^2}
+             \sum_{i\in T}(Z_i-\theta\eta).
+\]
+Use this identity, Cauchy--Schwarz and the derivative bound to get
+the same order.
+
+Now replace the independent summands among the first $2p$ pairs
+using $b$ by independent Gaussians with matching means and variances.
+The first two moments cancel at each step of Taylor expansion at the
+sum of the other terms. The absolute value of each third centered
+moment is $O(\eta+|b|)$, since a raw product sign has third centered
+moment of magnitude at most $2\eta$ and the correction per term has
+magnitude at most $2\lambda |b|$. Fourth moments are bounded.
+Using the bounds on $F'''$ and $F^{(4)}$, the total cost is again
+$O_c(1/m+|b|/\sqrt m)$.
+
+Each corrected summand has mean $\theta\eta$ and variance
+\[
+ 1-\eta^2-2\lambda b(b-a\theta\eta)+2\lambda^2 b^2(1-a^2)
+ =1-\tfrac12\eta^2-\tfrac38 b^2-\tfrac18(ab-2\theta\eta)^2 .
+\]
+Thus the combined variance of all $n$ terms lies between $m/8$ and
+$n-3pb^2/8$. The Gaussian error $\Phi(-n\eta/\sqrt V)$
+has derivative in $V$ between positive multiples depending on $c$
+of $1/m$ on this range extended to include $n$. It is at most
+$\Phi(-c\sqrt{n/m})-d_c b^2+O_c(1/m)$ for some $d_c>0$.
+Absorb the cost $C|b|/\sqrt m$ into half this saving and $O_c(1/m)$.
+Average over the two orientations. The derivative of
+$x\mapsto\Phi(-c\sqrt x)$ on $[1/2,1]$ is bounded away from zero in
+magnitude, giving the claimed gain in $v$ as well.
+
+\paragraph{Restoring the wrong pairs.}
+If $r>m/8$, the last term of \eqref{eq:unbalanced} makes the bound
+trivial by increasing $C_c$. Otherwise keep the genuinely paired
+prefix positions unchanged. On the observed coordinates, change
+each remaining true edge involving an erroneous prefix position
+into independent marginals and then introduce the $r$ desired edges.
+There are at most $3r$ changes. Any untouched true edges wholly
+outside the prefix are irrelevant because only one side of the
+suffix is used. Each change replaces a binary pair law by the product
+of its marginals or the reverse. Its TV distance is
+$|\theta\eta-ab|/2$. Couple the two endpoints independently of the other coordinates,
+keeping all other values unchanged. The score changes by at most six, since a single
+change in the estimating group moves $\widehat b$ by at most $2/p$
+and $|W|\le2p$. Each step changes at most two
+products and moves $W$ by at most two. At least $m/8$ untouched true prefix pairs remain
+outside the first $2p$ and are independent of these changes.
+Their product sum has maximal atom $O_c(1/\sqrt m)$ by Fourier
+inversion. The same argument works with plain majority. A decision
+change therefore costs $O_c((\eta+|ab|)/\sqrt m)$ per edge.
+This proves \eqref{eq:unbalanced}.
+
+\paragraph{Conditional shortfall at the same draw budget.}
+Averaging the last charge in \eqref{eq:unbalanced} without controlling
+its fluctuations might allow compensation across histories. Instead
+let $h=a^2+b^2$, $D=1+\sqrt m|ab|$, $J_i=\bigcap_{j\le i}M_j$,
+and $g(J)=\E_{M\sim\pi}\min(1,D|J\setminus M|/m)$ for fresh truth.
+Using the trivial bound one on risk to clip the last charge before
+averaging gives
+\[
+ \Delta(S)\le-d_c(v+h)+C_c/m+K g(J_t),
+ \qquad K\ge\max(C_c,1+5d_c/2).
+\]
+Here $\Delta(S)$ is the conditional wrong-choice probability less
+the clean error. Set $q=\min(1/2,d_c/(2K))$.
+
+If $D\le m^{1/4}$, bound $g$ by the sum of $D(1-p_e)/m$ on
+the unanimous edges. Edges with $1-p_e\le q/D$ cost at most $qv$
+in total since certainties cost zero. The expected remaining charge
+before multiplying by $K$ is at most $D(1-q/D)^{t-1}$ since
+$\sum_e p_e\le m$. This is $O_c(1/m)$ for $t\ge\sqrt m$,
+even after discarding the negative terms that remain.
+
+If $D>m^{1/4}$, set
+$X_i=\min(1,D|J_{i-1}\setminus M_i|/m)$ for $2\le i\le t$.
+The removed sets are disjoint, so $\sum X_i\le D$. The conditional
+means given the past are $\mu_i=g(J_{i-1})\ge g(J_t)$ on each path.
+For $\kappa=1-e^{-1}$ the chord $e^{-x}\le1-\kappa x$ on $[0,1]$
+and iterated conditioning give
+$\E\exp(\kappa\sum\mu_i-\sum X_i)\le1$. Since
+$h\ge 2(D-1)/\sqrt m\ge D/\sqrt m$ for large $m$,
+\[
+ \Pr\{g(J_t)>qh\}\le e^{D-\kappa(t-1)qh}\le e^{-D}
+\]
+when $t\ge C'_c\sqrt m$ with sufficiently large $C'_c$.
+Off this event the $h$ term absorbs $Kg(J_t)$.
+The expected positive part is again $O_c(1/m)$.
+
+\subsection{A lower bound even with full access}\label{app:pool}
+We prove an explicit finite contrast as well as the asymptotic converse.
+At $c=1$, for every $m\ge10^6$ and $t\le\sqrt m/500$, even a direct
+learner has worst-case probability of a wrong choice \emph{above
+$26\%$} without a balance assumption. In particular two draws now
+fail at the same $25\%$ target where an agreement flag worked under
+balance. The lower bound holds with the marginal means supplied.
+
+\paragraph{The hidden pool.}
+A wrong pair can have a product mean bounded away from zero.
+Moving only order $\sqrt m$ records can shift the apparent risk
+difference by as much as the gap between hypotheses. Dewasurendra
+\cite[Theorem 8 and Appendix D]{dewa} uses dilution by independent
+marginals to create a classification ambiguity on a known graph.
+Here the same law must generate both truth and all sample information
+at either sign. We hide the locations of errors from both lists.
+The number of broken links and the number of sampled assignments
+are different resources.
+
+Take $a=b=3/8$, $p=a^2=9/64$ and
+\[
+ P_s(x,y)=\tfrac14(1+a x+a y+sxy),\qquad x,y=\pm1 .
+\]
+Use $P=P_{\theta\eta}$ on genuine pairs with $\theta$ fair.
+Write $B=P_p$ for the product of their marginals in this proof. Use the two-point feature
+model above. Put $d=m-k$. Draw a uniform set $C$ of $d$ indices once
+as a prior on designs independent of the sign. For every assignment
+independently, including truth, choose a level $j$ uniformly from
+$\{0,\ldots,h\}$ and a uniform $j\ell$-subset of $C$. Apply a
+uniform permutation to that subset and leave all other indices
+fixed. We choose $h\ell<d$ below. Every design is a permutation
+law with $k$ certainties.
+
+Disclose all levels and subsets in the samples, including the
+positions the permutations left fixed. Never disclose the truth
+level or its subset. Let $V$ be the union of the sampled subsets,
+$s=|V|$. Given the full disclosed history, $C$ is uniform on
+$d$-sets containing $V$. Indeed the probability of each realized
+history is constant across those choices. It contains no information
+about the sign. We will bound TV between the two sign laws conditional
+on this history and average. Two elementary comparisons give finite
+error allowances.
+
+\paragraph{A hidden permutation versus a hidden set of independent pairs.}
+On $N$ coordinates start with independent diagonal pairs of law
+$P$. Uniformly permute the right sides of a uniform hidden $K$-subset,
+$0<K<N$. Compare with replacing the pairs on that same hidden subset
+by independent draws from $B$. Write
+\[
+ H=\max_{x,y}\frac{B(x,y)}{P(x,y)},\qquad
+ \rho=\frac{\theta\eta-p}{1-p},\qquad
+ A_i=|\rho|\left(\frac{2HK}{N-K}+
+                 \sqrt{\frac{2iH}{N-K}}\right).
+\]
+For $A_K<1$ the TV distance is at most
+\begin{equation}
+                 \frac{A_1}{2(1-A_K)^2}.
+ \label{eq:hiddenperm}
+\end{equation}
+Use zero when $K=0$. At $K=O_c(\sqrt N)$ this bound vanishes.
+Simply disclosing the entire subset for the distance comparison
+would lose the required precision.
+
+To prove it let $\xi(x)=(x-a)/\sqrt{1-p}$. The law $P$ has density
+$1+\rho\,\xi(x)\xi(y)$ against $B$. On a known subset the shuffled
+likelihood against its $K$ independent $B$ pairs is
+\[
+ 1+\sum_{i=1}^K\frac{\rho^i}{\binom Ki}
+ \sum_{|I|=|J|=i}\prod_{u\in I}\xi(x_u)\prod_{v\in J}\xi(y_v).
+\]
+Both sets range over the subset. This is the symmetric-polynomial
+expansion of \cite[Appendix D]{dewa}, obtained by averaging images
+of $I$. Subtract one, then average over the hidden subset.
+
+Group terms by $l=|I\setminus J|$ and $w=|I\cup J|=i+l$.
+After cancellation of $\binom Ki$, the multiplier of the average
+signed measure in each group has absolute value
+$|\rho|^i\binom il\binom{K-i}{l}$. To bound its norm, condition
+only on the other $K-w$ subset indices. They have law $B$.
+On the $N-K+w$ remaining indices the $w$-set is uniform. Relative
+to the product of $P$ on these indices each active coordinate
+carries one of
+\[
+ (B/P)\xi(x),\qquad (B/P)\xi(y),\qquad (B/P)\xi(x)\xi(y).
+\]
+Each has mean zero and second moment at most $H$ under $P$ by
+independence and standardization under $B$. Thus products on
+distinct $w$-sets are orthogonal. Averaging over roles within a set
+cannot increase the maximal squared norm. The resulting $L^1$
+norm is bounded by its $L^2$ bound
+$H^{w/2}/\sqrt{\binom{N-K+w}{w}}$, also valid after removing
+the conditioning for the $L^1$ bound.
+
+Now $\binom{N-K+w}{w}\ge (N-K)^w/w!$ and
+$\sqrt{(i+l)!}\le2^l l!(2i)^{(i-l)/2}$ by separating the first
+$2l$ factors. With $\binom{K-i}{l}\le K^l/l!$, summing the
+bounds including multipliers over $l$ gives at most $A_i^i$
+by the binomial theorem. Finally $A_i\le i A_1$, $A_i\le A_K$,
+so half the sum is at most \eqref{eq:hiddenperm}.
+
+\paragraph{A uniform subset of fixed size versus independent replacements.}
+For positive discrete laws on a common finite support, on $N$ indices replace a uniform $K$-subset of draws of $P$ by
+independent draws of $Q$. For $z=K/N$ compare with the iid mixture
+$\bar P=(1-z)P+zQ$. Define
+\[
+ D=\sum_x\frac{(Q(x)-P(x))^2}{\bar P(x)},\qquad
+ y=eDz(1-z).
+\]
+Here $e$ denotes the base of natural logarithms. For $y<1$ the
+TV cost is at most
+\begin{equation}
+                         \frac{y}{2\sqrt{1-y}} .
+ \label{eq:hiddeniid}
+\end{equation}
+This is a two-component permutation mixture as in
+\cite[Section 4.2]{han}. We include constants for this use.
+At $z=0,1$ the comparison is exact. Otherwise let $v$ contain
+$K$ copies of $1-z$ and $N-K$ copies of $-z$, and
+$f=(Q-P)/\bar P$. Write $e_i$ for the elementary symmetric
+polynomial of degree $i$. Against the iid law the likelihood is the
+uniform permutation average of $\prod_j(1+v_j f(X_j))$, hence
+$\sum_i e_i(v)e_i(f(X))/\binom Ni$. By orthogonality and $e_1(v)=0$
+the chi-square divergence is
+$\sum_{i=2}^N e_i(v)^2 D^i/\binom Ni$.
+On the complex circle $|t|=R$, the arithmetic-geometric mean bound on
+the squared moduli gives
+\[
+ \left|\prod_j(1+t v_j)\right|\le (1+R^2z(1-z))^{N/2}.
+\]
+Use the Cauchy coefficient bound with $R^2=i/(Nz(1-z))$
+and $\binom Ni\ge(N/i)^i$. Each term is at most $y^i$, proving
+\eqref{eq:hiddeniid}.
+
+\paragraph{The product experiments.}
+Conditional on the sampled history, for a truth level $j$ put
+$x_j=j\ell/d$, $q=(d-s)/(m-s)$. For analysis condition first on
+$C$ and apply \eqref{eq:hiddenperm} with $N=d$, $K=j\ell$.
+Use \eqref{eq:hiddeniid} with $Q=B$, $z=x_j$ on those $d$ indices.
+We now have independent pairs on $C$ with parameter
+\[
+ \tau_{\theta j}=\theta\eta+x_j(p-\theta\eta).
+\]
+Mix back over $C$. On the $m-s$ indices outside $V$ apply
+\eqref{eq:hiddeniid} with $Q=P_{\tau_{\theta j}}$, $z=q$.
+The final product has parameter $\tau_{\theta j}$ on $V$ and
+$\theta\eta+q x_j(p-\theta\eta)$ elsewhere. Write $e_j'$ for
+a uniform upper bound on the sum of these three costs at level $j$
+for either sign and every history.
+
+\paragraph{Pairing adjacent levels at opposite signs.}
+For the parameter range under consideration let $I_*$ bound
+\[
+ I(u)=\sum_{x,y}\frac{(\partial_u P_u(x,y))^2}{P_u(x,y)}
+      =\tfrac14\left(\frac1{1-2a+u}+\frac1{1+2a+u}+
+                      \frac2{1-u}\right).
+\]
+Then $\|\sqrt{P_u}-\sqrt{P_v}\|_2\le\sqrt{I_*}|u-v|/2$
+by integrating the derivative. TV is bounded by this root distance,
+whose square is subadditive for products. Pair level $j$ at sign $+$
+with $j+1$ at sign $-$ for $0\le j<h$. For
+\[
+ v_j=\frac{\ell(p+(2j+1)\eta)}{2\eta d}
+\]
+the parameter differences on $V$ and its complement are
+$2\eta(1-v_j)$ and $2\eta(1-qv_j)$. The TV cost of comparing
+the two products is therefore at most
+\[
+ c\sqrt{I_*}\sqrt{(1-v_jd/m)^2+
+                  v_j^2(1-d/m)^2\,\frac{s}{m-s}}.
+\]
+Indeed the radicand is the mean squared normalized parameter
+difference. We have $s/m\le b_*=th\ell/m$ and $\E(s/m)\le b_*/2$
+by counting all visited indices with multiplicity. For $b_*<1$,
+Jensen bounds the expected TV by
+\[
+ C_j=c\sqrt{I_*}\sqrt{(1-v_jd/m)^2+
+                  v_j^2(1-d/m)^2\,\frac{b_*}{2(1-b_*)}}.
+\]
+The conditional mixture weights are uniform because truth is
+independent of the samples at each fixed design and its level
+law is the same at every design. Charge the single unpaired
+component at most one. Convexity of TV and averaging over the
+disclosures bound the full sign distance by
+\begin{equation}
+ \frac{1+\sum_{j=0}^{h-1}(C_j+e'_j+e'_{j+1})}{h+1}.
+ \label{eq:poolvalue}
+\end{equation}
+
+\paragraph{The asymptotic result.}
+For any fixed $0<c\le1$, take $h=\lceil5/c\rceil-1$,
+$\ell=\lfloor 2c\sqrt m/p\rfloor$, and $t\le\sqrt m/2000$.
+Then $b_*\le10/(2000p)<.036$, $v_j\to2$, and $I_*=1.65$
+suffices eventually by continuity at zero. We have $e'_j=o_c(1)$.
+Indeed $A_1=O_c(m^{-1/2})$, $A_K=o_c(1)$,
+and the two uses of \eqref{eq:hiddeniid} have $z=x_j=O_c(m^{-1/2})$
+or $D=O_c(m^{-1})$. Thus $C_j\le .18c+o_c(1)$
+and \eqref{eq:poolvalue} is at most $.38c+o_c(1)$.
+The clean distance tends to $2\Phi(c/\sqrt2)-1>.52c$ by concavity
+and evaluation at one. Balanced Bayes testing error is one half
+of one minus TV. The positive limiting gap therefore holds for
+average wrong-choice probability, hence also for average conditional
+shortfall. This proves part 2 of Theorem~\ref{th:selection}.
+
+\paragraph{A finite lower bound.}
+Take $c=1$, $m\ge10^6$, $t\le\sqrt m/500$, $h=3$ and
+$\ell=\lfloor13\sqrt m\rfloor$. Thus $b_*\le.078$,
+$d/m\ge.499999$, $\eta\le.001$, and $x_j\le.02601j$.
+All pair parameters, including the replacement law, lie in $[-.001,p]$.
+The convex function $I$ at both endpoints is below $1.65$.
+We have $|1-v_j d/m|\le .087$ and $v_j(1-d/m)\le.947$ for $j<3$.
+Thus $C_j<.275$. For \eqref{eq:hiddenperm}, use
+$H\le1.57$, $|\rho|\le.165$, and
+\[
+ A_1\le .165\left(\frac{3.14 x_j}{1-x_j}
+                 +\sqrt{\frac{3.14}{499999(1-x_j)}}\right),\qquad
+ A_K\le .165\left(\frac{3.14 x_j}{1-x_j}
+                 +\sqrt{\frac{3.14x_j}{1-x_j}}\right).
+\]
+In \eqref{eq:hiddeniid} for a pair parameter change $u\to v$
+we have $D=(v-u)^2 I((1-z)u+zv)$. Use
+$D\le 1.65(.142)^2$ in the first application and
+$D\le 1.65(.142 x_j)^2$ in the second with $q(1-q)\le1/4$.
+Substitution using $e<2.72$ gives
+\[
+ \begin{array}{c|cccc}
+ j&0&1&2&3\\\hline
+ e_j'&0&.0093&.0201&.0326
+ \end{array}
+\]
+as valid upper bounds. Consequently \eqref{eq:poolvalue} is below
+$.48$ and even the prior-average error exceeds $.26$. The bound
+applies to selecting one of the two classifiers. An unrestricted
+predictor may beat both on the same family. We chose these constants
+for a transparent certificate and make no claim of optimizing them.
+
+\subsection{A common fixed target and approximate balance}\label{app:sametarget}
+\begin{corollary}\label{cor:sametarget}
+Keep the two directions of disagreement and let $c=1$.
+At any fixed target for average wrong-choice probability in
+$[.247943,.2502692]$ the exact draw counts with one balanced
+margin are three plain and two binary or direct for all
+$m\ge10{,}000$. Over unrestricted validation laws each of these
+three formats requires $\Theta(\sqrt m)$ draws for the same target.
+\end{corollary}
+\begin{proof}
+The lower endpoint exceeds the two-draw binary bound
+of Corollary~\ref{cor:sharpnum} and the three-draw unanimity
+bound in Appendix~\ref{app:few}. At targets from $.248048$
+upwards the original one-fifth weight suffices as well.
+The upper endpoint is below the two-draw plain lower bound
+$f_1(.52/\sqrt{.6})-7.4/m$ and the one-draw direct lower
+bound. These comparisons transfer by the one-matching reduction.
+Over unrestricted margins the full-data lower bound exceeds $.26$
+for $m\ge10^6$ and $t\le\sqrt m/500$. The upper bound at
+$t=\lceil C_c\sqrt m\rceil$ tends to $\Phi(-1/\sqrt2)<.24$
+or better. The example target $.25$ was chosen after deriving
+the finite bounds.
+\end{proof}
+
+\paragraph{Near balance.}
+Suppose the product of the two marginal means satisfies
+$\sqrt m|ab|\le L$, for a constant $L\ge0$.
+The rule need not know $L$. The one-file rule in Appendix~\ref{app:choice} has expected
+conditional shortfall at most
+\[
+ C_c/m + K(1+L)\exp(-q(t-1)/(1+L)).
+\]
+Indeed the earlier bound on $g$ from edges with
+$1-p_e>q/D$ applies with $D\le1+L$. The rest are absorbed
+by $v$. This argument works also for a growing $L$. For fixed
+$L$ the draw threshold at tolerance $m^{-\gamma}$ has order
+$\log m$ for both plain criteria and for binary and direct
+shortfall, by the fair lower bounds. For average error with a binary file or direct access,
+Theorem~\ref{th:localmargin} below gives a smaller order. The unrestricted result is a worst-case statement over a
+larger class. A small violation of balance need not cause
+the full square-root cost.
+
+\subsection{The price of an approximate balance guarantee}\label{app:scale}
+How close to balance must a population be? For a wrong pair
+$ab$ is the expected product. Compare it to the scale $1/\sqrt m$
+of the true signal. Keep disagreement in both directions and
+exact iid assignment draws. In this subsection the supremum
+includes all validation laws satisfying
+\[
+                  |ab|\le\lambda_m,\qquad L_m=\sqrt m\,\lambda_m,
+                  \qquad 0\le \lambda_m\le1 .
+\]
+
+\begin{theorem}[Fixed target with varying imbalance]\label{th:scale}
+Fix $0<c\le1$ and any target $\tau$ strictly between
+$\Phi(-c/\sqrt2)$ and $1/2$. In both matching classes the
+minimum draw count for worst-case mean selection error at most
+$\tau$ obeys
+\[
+       T_j=\Theta_{c,\tau}(1+L_m),\quad
+       j\in\{\mathrm{plain},\mathrm{bit},\mathrm{dir}\}
+\]
+for the two variable files and direct access, uniformly over
+$\lambda_m$. The same orders hold with conditional shortfall
+at most $\tau-R_m^0$. Unanimity and plain product majority
+suffice for these orders. Along any sequence with $t=o(1+L_m)$ even the
+full-data minimax error tends to $1/2$.
+
+Take $c=1$ for the following finite comparisons.
+\begin{enumerate}
+\item At $m\ge10{,}000$ and $L_m\le .0051$, the exact counts
+at mean-error target $25\%$ remain three plain and two binary
+or direct. The plain count still equals three for $L_m\le.012$.
+\item Let $p_*=9/64$ and $D_*=\sqrt m\min(\lambda_m,p_*)$.
+If $D_*\ge1000p_*$ and $t\le D_*/(500p_*)$, even direct
+worst-case mean error exceeds $26\%$.
+\item For $m\ge10{,}000$, $t\ge 5(1+L_m)$ suffices for both
+criteria at target $25\%$ using plain unanimity.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We start with a bound that uses no estimate of the margins.
+
+\paragraph{Upper bound.}
+Keep all unanimous links, randomize agreements between
+classifiers as before and use product majority with fair ties.
+If all retained links are genuine, the error is at most
+$R_m^0$ since there are at least $k$ iid product signs and
+an optimal decision can ignore extra ones. The coupling used
+for \eqref{eq:unbalanced}, now without a correction, charges
+each of the $r$ wrong links at most $C_c(1+L_m)/m$.
+Indeed the $k$ certainties are untouched, so at each step the
+score changes by at most four on an event of probability at most
+$|\theta\eta-ab|/2$ independent of those $k$ votes. Their sum has
+maximal atom $O_c(m^{-1/2})$. This bounds even the expected
+conditional shortfall by
+\[
+ \frac{C_c(1+L_m)}m\,\E r
+ =\frac{C_c(1+L_m)}m\sum_e p_e^t(1-p_e)
+ \le \frac{C_c(1+L_m)}{t},\qquad t\ge1.
+\]
+The fixed target leaves a positive limiting allowance.
+
+\paragraph{Vanishing information below the scale.}
+For zero draws use a uniform prior on deterministic permutations
+and fair signs with product mean $\theta\eta$. The squared
+likelihood norm after centering, against independent signs,
+is $\sum_{i=1}^m\eta^{2i}=O_c(1/m)$ by the uniform permutation
+expansion. The prior error tends to $1/2$.
+
+Along a subsequence with $t\ge1$ and $t=o(1+L_m)$,
+$L_m\to\infty$. Set $p=\min(\lambda_m,p_*)$ and take
+$a=b=\sqrt p$ in the hidden pool construction. Then
+$p\sqrt m\to\infty$ and $t=o(p\sqrt m)$.
+For any fixed positive integer $h$ take
+$\ell=\lfloor2c\sqrt m/p\rfloor$. For large $m$, all
+four cell probabilities are bounded below by a common
+positive constant on the parameter range between
+$-\eta$ and $\max(\eta,p)$. Thus $I_*,H,|\rho|$ are bounded.
+Now $h\ell/d=o(1)$ and $b_*=th\ell/m=o(1)$.
+In \eqref{eq:hiddenperm}, $K/N=o(1)$ implies
+$A_1,A_K=o(1)$, even though $K$ may exceed order $\sqrt N$.
+In \eqref{eq:hiddeniid} first $z=o(1)$, then the parameter
+change is $o(1)$. All three comparison costs vanish. Since
+$\eta/p\to0$, every $v_j\to2$, so $C_j\to0$ as well.
+Equation~\eqref{eq:poolvalue} gives limiting upper bound
+$1/(h+1)$ on the sign TV for this prior. The minimax error
+has limit inferior at least $(1-1/(h+1))/2$ for every such
+$h$, and random guessing always attains $1/2$. Any failure
+of a uniform lower constant on the draw count would give a
+sequence with $t/(1+L_m)\to0$ meeting the fixed target,
+a contradiction. The shortfall criterion implies the mean
+criterion and inherits the lower bound.
+
+\paragraph{Finite counts near zero.}
+Fix truth, draws, selection and shuffles for the two-draw
+agreement rule or three-draw unanimity. The $k$ designated
+certainties are always selected. Their products are independent
+of the remaining $n\le m/2$ products and have the same law
+as under fair margins. Compare the remaining vector to the
+one with fair margins at the same sign. At each nonempty subset
+of size $i$ its product moment either agrees or has difference
+at most $L_m m^{-i/2}$ by the identity in Appendix~\ref{app:choice},
+since $c=1$ and $L_m\le1$. In the latter case at least one
+factor is $ab$ and the fair moment is zero.
+Products over subsets are an orthonormal basis on uniform signs.
+The squared $L^2$ difference of the two densities against that
+uniform measure is therefore at most
+$L_m^2((1+1/m)^n-1)$. The TV cost is at most
+\[
+             \tfrac12 L_m\sqrt{e^{1/2}-1}<.403 L_m
+\]
+for $L_m>0$, and zero at balance. The bounds in
+Corollary~\ref{cor:sharpnum} and Theorem~\ref{th:few} give
+binary error at $L_m\le.0051$ below
+$.247943+.403\cdot .0051<.25$ and three-draw plain
+error at $L_m\le.012$ below $.2451+.403\cdot .012<.25$. The fair lower
+bounds still hold. With the original one-fifth weight
+$.248048+.403\cdot .0048<.25$.
+
+\paragraph{Finite obstruction away from zero.}
+For part 2 keep $p=\min(\lambda_m,p_*)$ and $a=b=\sqrt p$.
+Take $h=3$ and $\ell=\lfloor13p_*\sqrt m/p\rfloor$.
+The assumptions imply $m\ge10^6$, $\eta/p\le1/(1000p_*)$,
+$b_*\le .078$ and $x_j\le .02601j$. In the finite proof of
+Appendix~\ref{app:pool}, $H\le1+(p_*+.001)/(1-2a-.001)<1.57$
+and $|\rho|\le(p_*+.001)/(1-p_*)<.165$.
+The bound $I_*=1.65$ holds on $[-.001,p_*]$ since the
+first two reciprocals in $4I(u)$ have sum increasing in $a$.
+Also
+\[
+ v_j d/m=\frac{\ell p}{2\sqrt m}
+      \left(1+\frac{2j+1}{p\sqrt m}\right),\qquad
+ 13p_*-p_*/1000\le\ell p/\sqrt m\le13p_* .
+\]
+Consequently $|1-v_jd/m|\le .087$ and
+$v_j(1-d/m)\le .947$ for $j<3$. All the numerical
+allowances in that proof apply unchanged.
+
+\paragraph{An explicit sufficient draw count.}
+For $c=1$ and $m\ge10{,}000$ take the plain unanimous file
+and product majority. Write $n$ for its size. Fix all assignments
+and shuffles. Keep the $k$ designated genuine products as
+independent smoothing variables. Their sum has lattice step two.
+Its largest atom $M_0$ is at most $.81/\sqrt k$ by
+Appendix~\ref{app:finiteclt}. The largest absolute difference
+$M_1$ between consecutive atom masses, including zeros outside
+the support, satisfies
+\[
+ M_1\le \frac4\pi\int_0^{\pi/2}\sin x\,
+        e^{-.9999 k\sin^2 x/2}\,dx
+ \le\frac4{.98\pi k}+2e^{-.019k}\le\frac{1.31}k.
+\]
+Indeed differencing contributes $2|\sin x|$ to the absolute
+inversion bound. Split at $.2$ as in Appendix~\ref{app:finiteclt}.
+After averaging the $k$ votes, a change by two units in the rest
+of the score changes error by at most $M_0$, and a second
+difference with step two costs at most $M_1$. Fair ties average
+two adjacent threshold choices.
+
+On the selected coordinates erase each remaining true link
+that crosses two different erroneous positions and insert all
+$r$ desired links in their place. Endpoints paired outside
+the selection already have independent marginals here. There
+are at most $r$ erasures. For each change the signed difference
+of the binary pair masses at $(x,y)$ has form
+$\pm(\theta\eta-ab)xy/4$ with the same prefactor across cells.
+Marginalize all unused endpoints. Condition only on selected signs
+outside the $k$ smoothing pairs and the pair being changed.
+An insertion changes one product, so the error cost is at most
+$|\theta\eta-ab|M_0/2$. A crossing erasure affects two products
+with separate factors $x,y$, each multiplied by a fixed sign.
+For the smoothed error $g$, summation against $xy$ gives
+$\pm[g(z+2)-2g(z)+g(z-2)]$, where $z$ is the rest of the score.
+The cost is at most $|\theta\eta-ab|M_1/4$. Thus the total cost
+is bounded by
+\[
+ r|\theta\eta-ab|(M_0/2+M_1/4)\le .58(1+L_m)r/m.
+\]
+
+With $n$ true links the normal error is $\Phi(-\sqrt{n/m})$,
+with upper allowance $1.1/m$. The clean lower allowance is
+$2/m$. The derivative of $\Phi(-\sqrt x)$ for $1/2\le x\le1$
+is at most $-.12$. Thus with $A=.58(1+L_m)$ the conditional
+gap before averaging truth is at most
+$3.1/m+(Ar-.12(n-k))/m$.
+Average over truth first and take the positive part. Each
+edge beyond the designated $k$ contributes in expectation at most
+\[
+ m^{-1}p_e^t(A(1-p_e)-.12)_+ .
+\]
+Their $p_e$ sum to at most $m/2$. For $t\ge5(1+L_m)$ the
+shortfall is therefore at most
+\[
+ \frac{3.1}m+
+ \frac A{2t}\,(1-1/t)^{t-1}(1-.12/A)^t
+ <.009 .
+\]
+This uses the maximum of $p^{t-1}(1-.12/A-p)_+$, the bound
+$(1-1/t)^{t-1}\le.41$ at $t\ge5$ and
+$e^{-.12t/A}<.36$. Since $R_m^0\le\Phi(-1/\sqrt2)+1.1/m<.24$,
+this suffices for both criteria at the fixed target $.25$.
+Finally nonnegative binary cell probabilities imply
+$|a|+|b|\le1+\eta$, by choosing the signs opposite to the
+marginal means. Thus $|ab|\le(1+\eta)^2/4$. We may cap
+$\lambda_m$ at this value. At one million rows this gives
+$1{,}258$ sufficient draws with no balance promise, while
+two still fail in the worst case. We have no tight finite
+count in between.
+\end{proof}
+
+\subsection{What if the classifiers disagree in only one direction?}\label{app:nested}
+Up to exchanging names, $D(X)=(h_+(X)-h_-(X))/2$ now belongs
+to $\{0,1\}$. If $D$ is constant zero a positive gap is impossible.
+If $D$ is constant one, $h_+,h_-$ are opposite constant predictions.
+Voting on any $k$ labels achieves the reference with zero draws,
+since their mean is $\theta\eta$. Neither balance condition is then compatible
+with the gap. In the remaining case the positive prediction sets are strictly
+nested, with a nonempty set of agreements. Equal prediction rates
+would force $D=0$ almost surely, so only label balance is possible.
+
+\begin{proposition}\label{prop:nested}
+Suppose $D$ takes both values $0,1$ and no others.
+Over unrestricted validation laws the $\Theta_c(\sqrt m)$
+threshold holds for both criteria in all three variable formats,
+and for the fixed targets of Corollary~\ref{cor:sametarget}
+at $c=1$. With balanced labels, one draw is necessary and
+sufficient for all these comparisons for sufficiently large $m$ at each fixed $c$.
+\end{proposition}
+\begin{proof}
+The randomized sign construction gives the unrestricted upper
+bound for any pair of classifiers. For balanced labels use
+$X'=2D(X)-1$ instead. Then $\E X'Y=2\theta\eta$. In one
+assignment at least $k$ pairs are correct and at most $m$
+are present. Take the whole assignment and vote by product
+majority. The product identity gives the same distribution
+as for fair signs with doubled strength. By
+Lemma~\ref{lem:hard}, error is at most
+$\Phi(-2ck/m)+O_c(m^{-1/2})$. Its proof of this approximation
+uses only a bounded local strength and still applies with $2c$.
+The limit upper bound $\Phi(-c)$ is strictly smaller than the
+clean limit and is below $.24997$ at $c=1$. This is uniform
+over the sample history. Conversely take one input of each
+type and let $X',Y$ be fair with this product mean. With
+no draws take a uniform prior over deterministic permutations,
+each a valid design. Against independent signs the centered
+likelihood has squared norm
+$\sum_{i=1}^m(2\eta)^{2i}=O_c(1/m)$ by the uniform permutation
+expansion in Appendix~\ref{app:pool}. Thus even full access
+to the two lists has prior error tending to $1/2$.
+
+For the unrestricted lower bound, again use just the two
+inputs. With $b_0=1/4$ take genuine pair laws
+\[
+ P_u(x,y)=(1+b_0 y+u xy)/4,\qquad
+ u=-b_0+2\theta\eta,\qquad x=X',\quad y=Y.
+\]
+The true risk difference is $(b_0+u)/2=\theta\eta$.
+The product of marginals is $P_0$. Repeat the hidden pool
+proof with $h=\lceil6/c\rceil-1$, $\ell=\lfloor16c\sqrt m\rfloor$
+and $t\le \sqrt m/10{,}000$. In \eqref{eq:hiddenperm} use
+$x$ and $(y-b_0)/\sqrt{1-b_0^2}$ as the two standardized factors
+and $\rho=u/\sqrt{1-b_0^2}$. The density relative to $P_0$
+is one plus $\rho$ times their product. The proof uses just their
+centering, unit variance and independence under $P_0$.
+For large $m$ every pair parameter has magnitude at most $.26$,
+so $P_0/P_u$ is uniformly bounded and the three comparison
+costs again vanish. In particular the first replacement
+fraction is $O_c(1/\sqrt m)$ and the final parameter change
+is $O_c(1/\sqrt m)$.
+
+The derivative bound uses $I_*=3$ since each pair mass is
+at least $(1-.25-.26)/4$ and each derivative has magnitude $1/4$.
+The parameter differences between opposite signs on adjacent
+levels are $4\eta(1-v_j)$ and $4\eta(1-qv_j)$, with
+\[
+ v_j=\frac{\ell(b_0+(2j+1)2\eta)}{4\eta d}\ \longrightarrow\ 2.
+\]
+Thus in the bound for $C_j$ replace $c$ by $2c$ and use
+$b_*\le .0096$. By \eqref{eq:poolvalue} the limiting upper
+bound on the sign TV is
+\[
+ c/6+2c\sqrt3\sqrt{.0096/(2(1-.0096))}<.42c .
+\]
+This lies below the clean distance and below $.5$ at $c=1$.
+Hence both the shrinking and fixed targets require the
+claimed order.
+\end{proof}
+
+\subsection{May the learner return a different predictor?}\label{app:third}
+The distinction matters. In the finite lower bound of
+Appendix~\ref{app:pool}, the constant positive rule has risk
+$5/16$ whereas the better candidate has risk $(1-\eta)/2$.
+A lower bound for learners allowed to beat both candidates
+needs a different argument.
+
+Allow any measurable binary predictor $g$, possibly randomized,
+fixed after the training procedure and its coins. Average fresh
+prediction randomness inside $\mathcal R(g)$ and measure
+\[
+ Z(g)=\frac{\mathcal R(g)-\min(\mathcal R(h_+),\mathcal R(h_-))}{\eta}.
+\]
+We use $\E Z$ and $\E[(\E[Z\mid S]-R_m^0)_+]$, with the
+same targets as before. Negative excess is permitted. For selectors
+$Z$ is the indicator of a wrong choice. This is a comparison
+of proper and improper learning for a class of size two.
+The Bayes constructions have precedents in
+\cite[Theorem 2 and Section 7.2]{chen} and
+\cite[Theorem 8 and Appendix D]{dewa}. Proper and improper
+rates can already differ for realizable learning from label
+proportions \cite[Theorem 1 and Corollary 5]{bags}. There
+the agnostic worst-case bag rate has a proper upper bound
+\cite[Theorem 8]{bags}. We fix two candidates and count
+samples of assignments for the same records.
+
+\begin{theorem}[Prediction beyond the two candidates]\label{th:prediction}
+Suppose there are disagreements in both directions. Keep exact
+iid draws, either matching class and fixed $0<\gamma<1$.
+\begin{enumerate}
+\item With one balanced margin, the orders, one-extra-draw
+comparison and finite conclusions of
+Theorem~\ref{th:selection}(1) still hold.
+\item Suppose there is at least one input where the candidates
+agree. For each fixed target in Theorem~\ref{th:scale} the
+three flexible formats still cost
+$\Theta_{c,\tau}(1+\lambda_m\sqrt m)$ under $|ab|\le\lambda_m$.
+With no balance promise and shrinking tolerance $m^{-\gamma}$
+all three cost $\Theta_c(\sqrt m)$ for either criterion.
+At $c=1$, $m\ge25{,}000{,}000$, $\lambda_m\ge1/12$
+and $t\le\sqrt m/2500$, even the direct minimax
+$\E Z$ exceeds $.27$.
+\item If the candidates disagree everywhere, each fixed target
+above instead costs $\Theta_{c,\tau}(1)$ draws in all three
+flexible formats even without any balance promise. At $c=1$
+and $m\ge10{,}000$, $55$ plain draws suffice at target $.25$
+for both criteria. With shrinking tolerance all three need
+$\Theta_{c,\gamma}(\log m)$ for conditional shortfall, as does the
+plain file for mean excess. For mean excess the binary and
+direct thresholds obey the first pair of integer bounds in
+Corollary~\ref{cor:one}. Thus each takes order $\log\log m$
+draws and they eventually differ by at most one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+All upper bounds for selection carry over. To see which
+lower bounds transfer, start with the two inputs $x_+,x_-$
+with $D(x_\pm)=\pm1$ under the fair-sign construction.
+Given $g$, draw a fresh fair sign $U$ independent of the data
+and predict the parameter by $U g(x_U)$. Its error probability
+given $g$ is exactly $Z(g)$, since the conditional label
+mean at $x_U$ is $\theta\eta U$. This also works for a
+randomized prediction at $x_U$ by averaging. Thus even the
+full conditional comparison for these priors transfers,
+including the zero-draw obstruction. One-draw equality of minimax
+values follows directly by the random relabelings in
+Appendix~\ref{app:few} applied to any prediction rule. This proves part 1 and
+the fair lower bounds used below.
+
+\paragraph{An agreement can force the better candidate to be optimal.}
+Take a disagreement input $x_+$ with $D=1$ and an agreement
+input $x_0$ with both predictions positive. If the only
+common prediction is negative, negate the predictions and
+labels and relabel the candidates as necessary. This preserves
+the risks and $|ab|$. Support the feature distribution equally
+on these two inputs. Set $X'=1$ at $x_+$ and $-1$ at $x_0$.
+Use the law $P_u$ of Appendix~\ref{app:nested}, so
+$a=1/2$, $b=b_0$ and
+\[
+ \E[Y\mid x_+]=2\theta\eta,\qquad
+ \E[Y\mid x_0]=2b_0-2\theta\eta .
+\]
+When $b_0>\eta$ the better classifier is Bayes optimal
+on the support. Each mistake about $\theta$ at $x_+$ costs
+$\eta$ in excess risk including its probability mass $1/2$,
+and no improvement is possible at $x_0$. Therefore
+$Z(g)\ge\Pr\{g(x_+)\ne\theta\mid g\}$, with only any fresh
+prediction randomness averaged on the right. The unrestricted
+shrinking-tolerance lower bound follows immediately from the
+testing argument in Appendix~\ref{app:nested}.
+
+For the fixed-target lower bound along $1\le t=o(1+\lambda_m\sqrt m)$,
+take $b_0=\min(2\lambda_m,1/4)$. Then $b_0/\eta\to\infty$
+and $t=o(b_0\sqrt m)$. For any fixed positive integer $h$
+take $\ell=\lfloor4c\sqrt m/b_0\rfloor$. In the nested
+calculation $v_j\to2$, $h\ell/d=o(1)$ and
+$b_*=th\ell/m=o(1)$. Pair probabilities stay bounded away from
+zero. The hidden permutation cost in \eqref{eq:hiddenperm}
+vanishes, as do the two costs in \eqref{eq:hiddeniid} since
+first $x_j=o(1)$ and then the parameter change is $o(1)$.
+Thus \eqref{eq:poolvalue} has limit superior at most $1/(h+1)$.
+Letting $h$ be arbitrarily large and including the zero-draw
+case proves the same uniform lower order as in
+Theorem~\ref{th:scale}. A fair choice bounds minimax mean
+excess from above by $1/2$.
+
+\paragraph{Finite prediction lower bound.}
+Take $c=1$, $b_0=1/6$, $h=3$, $\ell=\lfloor24\sqrt m\rfloor$
+under the stated size and draw conditions. Then $b_* \le .0288$,
+$d/m\ge.499999$, $x_j\le.00961j$, and
+$|u|\le b_0+.0004$. In the comparison proof
+\[
+ H\le1+\frac{b_0+.0004}{1-2b_0-.0004}<1.26,\quad
+ |\rho|<.17,\quad
+ I(u)=\frac14\sum_{x,y=\pm1}\frac1{1+b_0 y+uxy}<1.07.
+\]
+The last function is even and convex, so checking the endpoints
+suffices. With the nested $v_j$,
+$|1-v_jd/m|\le.012$ and $v_j(1-d/m)\le1.013$ for $j<3$.
+Thus
+\[
+ C_j\le 2\sqrt{1.07\left(.012^2+
+          1.013^2\frac{.0288}{2(1-.0288)}\right)}<.257.
+\]
+In \eqref{eq:hiddenperm} use $N\ge12{,}499{,}999$,
+$K/N\le .02883$, giving $A_1<.013$, $A_K<.06$
+when $K>0$. In \eqref{eq:hiddeniid} use
+$D\le1.07(.168)^2$, $z\le.02883$ the first time
+and $D\le1.07(.168\cdot.02883)^2$, $z(1-z)\le1/4$
+the second. The total $e_j'$ is below $.01$ at each level.
+Hence the sign TV is at most $(1+3(.257+.02))/4<.46$,
+proving part 2.
+
+\paragraph{When predictions are complementary.}
+Now $h_-=-h_+$, so the better risk equals $(1-\eta)/2$.
+Take a plain unanimous file and a base selector. With $H>c$
+switch to the constant prediction $\operatorname{sign}\sum Y_i$
+if $|\sum Y_i|>H\sqrt m$, using \emph{all} labels, including
+those outside the paired prefix. Write $w=|b|\sqrt m$.
+A constant of the same sign as the label mean has normalized
+excess $(1-w/c)/2$ and the opposite constant has $(1+w/c)/2$.
+If $b=0$ designate either sign as correct. Conditional on $S$
+the $m$ labels are iid. By Hoeffding's inequality the possible
+increase in expected loss relative to the base selector is
+at most
+\[
+ \frac{1+w/c}{2}e^{-(H+w)^2/2}
+             +\frac12 e^{-(H-c)^2/2}.
+\]
+The second term charges a switch to the correct constant only
+when $w<c$. This requires no independence between the switch and
+the vote, since the base loss is nonnegative. When $w>2H$,
+instead bound the entire conditional expected loss by the
+first term plus $e^{-w^2/8}$ for the chance of retaining the
+base selector. Both bounds pass to expected conditional
+shortfall by monotonicity and the unit Lipschitz constant of
+the positive part.
+
+For a fixed target choose $H$ sufficiently large. When
+$w\le2H$ we have $L=\sqrt m|ab|\le 2H$.
+The unanimity bound of Theorem~\ref{th:scale} gives an
+arbitrarily small shortfall with a sufficiently large constant
+number of draws. In particular, for $c=1$ and $H=5$ the
+two charges total less than $.0002$ (the first is maximal
+at $w=0$). At $w\le10$ the finite bound with $t=55$
+gives base shortfall below $.009$ and $R_m^0<.24$.
+At $w>10$ the entire conditional expected loss is below
+$.00001$. This proves both fixed-target claims.
+
+\paragraph{Complementary predictions at shrinking tolerance.}
+A fixed label threshold alone could spend a constant error
+allowance even at exact balance. We use the variance gain in
+\eqref{eq:unbalanced} to pay for the switch. Take the corrected
+base selector and put
+\[
+ \bar A=m^{-1}\sum_i h_+(X_i),\quad
+ \bar Y=m^{-1}\sum_i Y_i,\quad W=\sqrt m|\bar Y-b|.
+\]
+For sufficiently large fixed $H$ depending only on $c$, now
+switch to the constant of sign $\bar Y$ with probability
+\[
+             \min(1,m\bar A^2\bar Y^2/H^2)
+\]
+using an independent coin.
+Any harmful switch either has the wrong sign, in which case
+$w\le W$, or has $w<c$. In both cases
+$\sqrt m|\bar Y|\le W+c$, and the possible loss increase is
+at most $1+W/c$. Hence conditional on any $S$ the switch
+can increase mean loss by at most
+\[
+ \frac{\E[\bar A^2(W+c)^2(1+W/c)\mid S]}{H^2}
+ \le \frac{C_c}{H^2}(a^2+1/m).
+\]
+Indeed use Cauchy--Schwarz, $\E[\bar A^4\mid S]\le C(a^4+m^{-2})$
+and bounded sixth moment of $W$ by the iid margins and Hoeffding's
+inequality. The margins need not be independent of each other.
+
+Choose $H$ so this absorbs at most half the $d_ca^2$ saving
+in \eqref{eq:unbalanced}. When $|a|w\le4H$ we have
+$D=1+|a|w\le1+4H$. The near-balance proof in
+Appendix~\ref{app:sametarget} now gives expected conditional
+shortfall $O_c(1/m)$ at $t=\lceil C_c'\log m\rceil$.
+Indeed the low-absence charges are still absorbed by $v$,
+and the remaining nonnegative charges have expectation
+$O_c(1/m)$. The switch was charged \emph{before} taking a
+positive part.
+
+When $|a|w>4H$, both $\sqrt m|a|$ and $w$ exceed $4H$.
+The chance of retaining the base selector is at most
+$2e^{-ma^2/8}+2e^{-w^2/8}\le4e^{-2H^2}$ conditional on any
+$S$. Indeed if both empirical means are within half their
+population magnitudes the switch probability equals one.
+The correct constant has negative excess. Add the same
+$C_c(a^2+1/m)/H^2$ bound for harmful switches. For sufficiently
+large $H$ the sum is below $R_m^0$ for all sufficiently large
+$m$, since the clean limit is positive. This proves the logarithmic upper bounds.
+
+\paragraph{Recovering the one-draw comparison.}
+For mean excess we use the \emph{benefit} of a switch as well.
+Keep the same switch probability. As base selector, independently
+mix two procedures with equal weights using the binary file of
+Appendix~\ref{app:flag} with all secondary slots available.
+The first treats all secondary observations as unused, reshuffles
+the two resulting unused lists independently and applies the
+corrected rule to the unanimous pairs. The second takes the
+perturbed weighted vote in that appendix with modified weights
+given below. Use the same original file for either procedure.
+Constants in this proof may depend on $c$.
+
+Condition on truth, samples, selected edges, marks and shuffles.
+In the weighted vote let $U$ be the total true weight beyond
+the $k$ designated unit votes, divided by $m$. Write $F,V$
+for the sum of wrong weights and the sum of their squares,
+respectively, each divided by $m$. Then $F^2\le V$. Write
+$L=\sqrt m|ab|$. For weights in $[0,1]$ the second base
+selector has conditional error at most
+\[
+         R_m^0-d U+C(V+L F)+C/m
+\]
+for some $d>0$. First omit all wrong votes.
+Independent true products have mean $\theta\eta$, regardless of
+margins. With their unit jitter, the normal approximation of
+Appendix~\ref{app:direct} has uniform CDF error $O_c(1/m)$,
+using at least $k$ unit votes. Their extra sum of squared
+weights divided by $m$ is at most $U$, giving a gain of at least
+$dU-O_c(1/m)$ by \eqref{eq:credit}. The wrong votes are
+independent of the true votes as a group. After dividing the
+score by $\sqrt m$ they have total mean of magnitude $LF$
+and variance at most $3V$. Indeed each can depend on at most
+two others by true edges between endpoints. Bound each covariance
+by one before weighting and use $2xy\le x^2+y^2$.
+The normal CDF of the true score on this scale has uniformly
+bounded first and second derivatives. Shift by the mean of the
+wrong score using the first derivative, then use Taylor's bound
+for its centered part. This proves the inequality.
+
+Suppose first that $L\le4H$. Wrong unanimous edges have
+weight one, so $r/m\le V$ in the corrected base rule.
+Averaging the two bounds and charging harmful switches leaves
+\[
+ R_m^0-d_1 U-d_2 a^2+C_1(V+LF)+C_1/m
+\]
+with positive constants, increasing $H$ if needed.
+We claim that, after accounting for beneficial switches, we can
+replace $-d_2a^2$ by $-d_3L^2$ for some $d_3>0$.
+When $w<10$, use $L^2=a^2w^2\le100a^2$.
+When $w\ge10$, put $s=\E\bar A^2=a^2+(1-a^2)/m$.
+All marginal moment bounds still hold under our conditioning.
+Hoeffding's inequality gives $\E(\bar A-a)^4\le16/m^2$,
+so $\E\bar A^4\le136s^2$. By Paley--Zygmund and a union bound,
+\[
+ \Pr\left\{\bar A^2\ge s/2,\ |\bar Y-b|\le|b|/2\right\}
+ \ge 1/544-2e^{-w^2/8}>1/600.
+\]
+On this event the switch probability is at least
+$\min(1,L^2/(8H^2))\ge L^2/(16H^2)$.
+The correct constant saves at least $(w/c-1)/2$ relative to
+\emph{either} selector for these observations, proving the claim.
+Absorb $C_1 L F$ by completing the square and using $F^2\le V$.
+For $L>4H$ the earlier concentration argument works for any base
+selector, even under the present conditioning. In the bounded
+regime we have obtained a conditional upper bound
+\[
+                 R_m^0 + C_2(V-\epsilon U)+C_2/m,\qquad \epsilon>0 .
+\]
+
+Take a sufficiently large fixed integer $K$ with
+$1/K\le\epsilon$. Use the levels and $D_i$ from
+Appendix~\ref{app:flag} and weights
+\[
+ b_t=1,\qquad b_i=K(D_{i+1}/D_i)b_{i+1}^2
+               =2K(t-i)b_{i+1}^2/i .
+\]
+For large enough $t$ the secondary weights are
+$O_K(1/t)$, by $b_{t-1}=2K/(t-1)$,
+$b_{t-2}=16K^3/((t-2)(t-1)^2)\le1/(2K(t-1))$
+and downward induction. Before trimming, an edge of
+probability $p$ beyond the designated $k$ contributes to
+$m\,\E(V-U/K)$ exactly
+\[
+ \begin{split}
+ &\sum_{i=1}^t D_i p^i(1-p)^{t-i}
+           \left((1-p)b_i^2-p b_i/K\right)\\
+ &=D_1 p(1-p)^t b_1^2-p^{t+1}/K .
+ \end{split}
+\]
+Only \emph{wrong} squared weights are charged. This makes the
+interior cancellation exact. The new $b_1$ is the old weight
+times $K^{2^{t-1}-1}$. Hence
+$D_1 b_1^2\le(7K/t)^{2^t}$. Sum using $\sum_e p_e\le m$.
+Trimming fewer than $t$ secondary pairs reduces $U$ by at most
+$O_K(1/m)$ and cannot raise $V$. Rounding down after each
+recursion on the grid of denominator $G=384tm^3$ leaves
+an interior remainder at index $i$ bounded above by
+$D_i p^{i+1}(1-p)^{t-i}/(KG)$ for $i<t$ since
+$D_{i+1}b_{i+1}^2\le D_i(b_i+1/G)/K$ for the rounded weights.
+Its sum costs at most $p/(KG)$ per edge before scaling.
+Consequently
+\[
+ \E Z\le R_m^0+C_c/m+C_c(7K/t)^{2^t}.
+\]
+Apply the proof of Corollary~\ref{cor:one} with this fixed
+constant in the upper bound and the same fair-sign direct
+lower bound. This completes the proof.
+\end{proof}
+
+\subsection{Removing the bias of wrong links using the flag count}\label{app:calibrated}
+We now close the remaining order question from
+Appendix~\ref{app:sametarget}. The learner must select one of the
+two candidates. The bias of wrong votes can be as large as the
+signal on a true vote. The flag count estimates that bias
+without an additional draw.
+
+\begin{theorem}[Selection with local imbalance]\label{th:localmargin}
+Fix $0<c\le1$, $0<\gamma<1$ and $0\le L_0<\infty$.
+Suppose disagreements occur in both directions, the assignment
+samples are exact and iid, and $\sqrt m|ab|\le L_0$.
+For mean selection error at most $R_m^0+m^{-\gamma}$,
+in either matching class the draw counts satisfy
+\[
+ \lceil x-A/H_0\rceil\le T_{\rm dir}\le T_{\rm bit}
+ \le \left\lceil x+\log_2(4/3)+A/H_0\right\rceil ,
+\]
+for all sufficiently large $m$, with $x=T+\log_2\gamma$
+as in Corollary~\ref{cor:one}, $H_0=\log\log\log m$ and
+$A=A(c,\gamma,L_0)$. In particular they have order
+$\log\log m$ and differ by at most one. The plain threshold
+and all three variable conditional shortfall thresholds have order
+$\log m$.
+\end{theorem}
+\begin{proof}
+The lower bound and the logarithmic orders were proved above.
+It remains to show a signed binary upper bound. All constants
+here may depend on $c,L_0$. The learner can be given the bound
+$L_0$. It does not need the population means.
+
+\paragraph{Matching the bias in expectation.}
+Use the very same file as in Appendix~\ref{app:flag}.
+Recall $D_i=\lambda_i\binom{t-1}{i-1}$ and $D_t=1$.
+For a fixed edge of probability $p$ the chance it is selected
+before trimming with $i$ hits is $D_i p^i(1-p)^{t-i}$.
+Use calibration coefficients $d_0=d_t=0$,
+$d_{t-1}=1/D_{t-1}$ and other nonnegative $d_i$ chosen below.
+Define vote weights $w_i$ by
+\[
+             D_i w_i=D_i d_i+D_{i-1}d_{i-1}
+             \qquad(1\le i\le t),
+\]
+where the second term is zero for $i=1$. In particular $w_t=1$.
+For every $p$, including zero and one,
+\begin{equation}
+ \sum_{i=1}^t D_i p^i(1-p)^{t-i}\big((1-p)w_i-d_i\big)=0 .
+ \label{eq:flagbias}
+\end{equation}
+This is the elementary degree elevation identity for binomial
+polynomials. The two terms in $D_iw_i$ give factors $1-p$ and $p$
+after reindexing. The unknown $p$ never enters the rule.
+With $N$ secondary slots of decoded level $j$, put $B=Nd_j/m$
+or zero if $N=0$. Write $U,F,V$ as in the proof of
+Theorem~\ref{th:prediction}. Thus $F$ is the total wrong weight
+divided by $m$. Truth is independent of the draws, so
+\eqref{eq:flagbias} gives $\E(F-B)=0$ before trimming.
+There is no assertion of equality conditional on the file.
+The secondary weights will be at most $C_K/t$ for a fixed
+integer $K$ chosen later. Thus after trimming
+\[
+ |\E(F-B)|\le C_K/m,\qquad B^2\le V+(C_K/t)U .
+\]
+For the second inequality, $0\le d_j\le w_j$. Apply
+Cauchy--Schwarz and split the secondary squares by truth.
+
+\paragraph{From the identity to an error bound.}
+Randomize agreements once. Use the same equal mixture of
+corrected and weighted selectors as in the preceding proof,
+without the switch to a constant. In the weighted branch
+subtract $m B\widehat a\widehat b$ from the score before the
+unit jitter, where both sample means use the first
+$\lfloor m/8\rfloor$ unanimous pairs.
+
+For analysis condition on all assignments, marks and shuffles.
+Write $h=a^2+b^2$. Replacing $\widehat a\widehat b$ by $ab$
+changes error by at most
+\[
+ C\sqrt m B\,\E|\widehat a\widehat b-ab|
+ \le C B(\sqrt h + m^{-1/2}).
+\]
+Indeed each margin consists of iid observations and the
+product of the two centered estimation errors has expected
+absolute value $O(1/m)$ by Cauchy--Schwarz. At least
+$k-\lfloor m/8\rfloor$ unit certain votes are outside the pilot.
+They are independent of the pilot and of all other votes.
+After jitter their sum has density bounded by $C/\sqrt m$
+by the maximal atom estimate. This gives the first inequality.
+
+With the population correction, the wrong score including
+the subtraction, normalized by $\sqrt m$, has mean
+$\sqrt m ab(F-B)$ and variance at most $3V$.
+Put $J$ equal to the extra true squared weights divided
+by $m$, so $J\le U$. As in the preceding proof the normal
+CDF with this shift is
+\[
+ \Phi\left(\frac{-c(\alpha+U)-\theta\sqrt m ab(F-B)}
+                 {\sqrt{\alpha+J}}\right)
+\]
+up to error $O(V+1/m)$ after integrating the centered
+fluctuation. Expand to first order in $F-B$ at zero.
+The remainder is $O(V+B^2)$ since $\sqrt m|ab|\le L_0$.
+The linear coefficient differs from the one at $U=J=0$
+by at most $CU$ by smoothness. Set
+$\beta=-\theta\sqrt m\,ab\,\phi(c\sqrt\alpha)/\sqrt\alpha$.
+For each fixed population and sign this coefficient is
+independent of the draw history and of truth. For some
+$d>0$ the population-corrected branch thus has upper bound
+\[
+ R_m^0-dU+\beta(F-B)
+       +C\big(V+B^2+U|F-B|+1/m\big),\qquad |\beta|\le C.
+\]
+
+The other branch has error at most
+$R_m^0-d' h+C(V+1/m)$ by \eqref{eq:unbalanced} since $r/m\le V$.
+Use $U^2\le U$, $F^2\le V$ and Young's inequality to absorb
+$CU|F-B|$ into $d U/2+C'(V+B^2)$ and the pilot cost into
+$d'h/2+C'(B^2+1/m)$. Average over all randomness, using
+$\E(F-B)=O_K(1/m)$. Since $B^2\le V+(C_K/t)U$ we obtain
+for sufficiently large $t$ the upper bound
+\[
+ R_m^0+C_2(\E V-\epsilon \E U)+O_K(1/m).
+\]
+Here $\epsilon>0$ and $C_2$ can be chosen independently of $K$.
+Only the lower cutoff for $t$ and the last remainder need depend
+on the secondary weight bound.
+
+\paragraph{Squared weights with exact calibration.}
+Fix an integer $K\ge1/\epsilon$ with $K\ge1$. At the relevant
+threshold $t\to\infty$ and $t\le m$. Put $G=384tm^3$ and
+write $[z]_G=\lfloor Gz\rfloor/G$. Keep $d_{t-1}$ exact. Use
+\[
+ d_{t-2}=[K/D_{t-2}]_G,\qquad
+ d_i=[4K(D_{i+1}/D_i)d_{i+1}^2]_G\quad(1\le i<t-2).
+\]
+Compute $w_i$ exactly from these rounded values. This preserves
+\eqref{eq:flagbias}. Since $D_{t-2}=(t-1)(t-2)/8$,
+$d_{t-2}=O_K(t^{-2})$ and the earlier terms are no larger
+by induction using $D_{i+1}/D_i=2(t-i)/i$.
+For $i\le t-2$, $w_i\le d_i+4K d_i^2\le2d_i$ eventually,
+and $1/D_{t-1}\le w_{t-1}\le(1+K)/D_{t-1}=O_K(1/t)$.
+
+For all $1\le i<t$ and sufficiently large $t$,
+\[
+              K D_{i+1} w_{i+1}^2\le D_i(w_i+1/G).
+\]
+Through $i=t-3$ use the rounded recursion. At $i=t-2$ use
+$K(1+K)^2/D_{t-1}\le K$ and
+$D_{t-2}(d_{t-2}+1/G)\ge K$. At $i=t-1$ use
+$D_{t-1}w_{t-1}\ge1+K-D_{t-2}/G\ge K$.
+For example $t\ge64K^2+2$ and $m\ge t$ suffice for these
+weight inequalities alone. Indeed $8K(t-1)d_{t-2}\le1$,
+so earlier coefficients cannot increase, and $D_{t-1}\ge(1+K)^2$.
+The same adjacent-level summation as in
+Theorem~\ref{th:prediction} now gives
+\[
+ \E(V-U/K)\le D_1 w_1^2 + O_K(1/m),
+\]
+including trimming. For $r\ge3$,
+$d_{t-r}\le (16Kr^2/t)d_{t-r+1}^2$ since $r(t-r)\ge t-1$.
+Iterating from $d_{t-2}=O_K(t^{-2})$ gives
+\[
+ d_{t-r}\le t(C_K/t)^{3\cdot 2^{r-2}}
+ \quad(2\le r<t),
+\]
+since $\sum_{j\ge3}2^{2-j}\log(16Kj^2)$ converges.
+Thus $D_1 w_1^2\le(C_K'/t)^{(3/4)2^t}$, absorbing $t^2$
+in the constant inside the power. Substitute this exponent
+in the proof of Corollary~\ref{cor:one}. It costs the displayed
+$\log_2(4/3)$ in the upper endpoint. The real interval has
+length less than one eventually, proving the integer claim.
+We have not shown the narrower interval of exact balance.
+\end{proof}
+
+\paragraph{What if beating both candidates earns no credit?}
+In Theorem~\ref{th:prediction} one can replace $Z$ by
+$Z_+=\max(Z,0)$ \emph{before} averaging over validation data,
+so the criteria are $\E Z_+$ and
+$\E[(\E[Z_+\mid S]-R_m^0)_+]$. This retains the orders,
+the finite guarantees and the bound of at most one extra draw. For unrestricted complementary prediction
+at shrinking mean tolerance use the wider integer interval of
+Theorem~\ref{th:localmargin}. This clipping is different from
+charging the positive part of a conditional gap over $R_m^0$.
+
+Indeed clipping can only strengthen lower bounds, and it
+leaves selectors unchanged. The finite, fixed-target and
+plain switch proofs charged only positive losses by constants,
+so all these upper bounds persist. For the remaining binary
+rule use the randomized switch from Theorem~\ref{th:prediction}
+but replace its base by the calibrated mixture just proved.
+If $\sqrt m|ab|>4H$, a correct switch now costs zero and the
+same concentration bound applies. Otherwise take $L_0=4H$.
+Before any averaging over assignments the possible switch
+cost is at most $C_c(h+1/m)/H^2$. This is absorbed by the
+$-d'h$ term from the corrected half of the mixture, retaining
+a fixed fraction for the pilot. Here $d'$ in \eqref{eq:unbalanced}
+can be chosen independently of $L_0$. Thus we can choose $H$
+first with $C_c/H^2\le d'/8$, reserve $d'h/4$ for the pilot,
+then fix $L_0$ and choose $K$. The calibrated proof yields the asserted
+upper interval, and the fair subfamily supplies the lower endpoint.
+
+\subsection{How certain must the links be?}\label{app:selectionrobust}
+Keep the two disagreement directions and the fixed target $\tau$
+of Theorem~\ref{th:scale}. In this subsection the reference remains
+$R_m^0$ even when there are no perfectly certain rows. All error budgets below lie in $[0,1]$.
+Set $D=\lceil1+\lambda_m\sqrt m\rceil$ and $|ab|\le\lambda_m$.
+Use $D$ for this integer only here. For a matching $J$ define
+\[
+  g(J)=\E_{M\sim\pi}\min\{1,D|J\setminus M|/m\}.
+\]
+A few missing pairs cost proportionally to their number.
+Failure of a whole file costs at most one. Suppose there is
+an unidentified matching $J_0$ of size $k$ with $g(J_0)\le u$.
+
+Let $S_i$ be the clean iid draws from $\pi$. The observed
+matchings $\widetilde S_i$ may be altered by any channel applied
+jointly to the clean draws, independently of truth and task
+values at the fixed design. Suppose
+\begin{equation}
+ \E\left[\frac1t\sum_{i=1}^t
+ \min\{1,D|\widetilde S_i\triangle S_i|/m\}\right]\le v .
+ \label{eq:corruption}
+\end{equation}
+In particular one may replace an expected fraction $v$ of the
+draws arbitrarily. Independent draws from a law within TV $v$
+of $\pi$ admit this coupling by the definition of TV.
+The conditional criterion now conditions on the observed
+assignment samples.
+
+\begin{theorem}[Robustness at a fixed target]\label{th:selectionrobust}
+For permutations or partial assignments, there are constants
+$0<q<1<Q$ depending only on $c,\tau$ such that the following
+hold for sufficiently large $m$.
+\begin{enumerate}
+\item If $u+v\le q$, a plain file attains mean selection error
+at most $\tau$ and expected conditional shortfall at most
+$\tau-R_m^0$ with $\lceil QD\rceil$ samples. For both fixed-quota formats, both variable
+formats and direct access, the minimax cost is $\Theta_{c,\tau}(D)$.
+A minimum cut gives a plain variable file with shortfall
+$O_c(u+v+D/t+1/m)$. A possibly expensive fixed-quota
+minimization gives the same bound.
+\item Alternatively suppose some $k$ disjoint edges have average
+absence probability at most $\varepsilon$ in truth. Take iid samples
+from a law $\nu$ with $\max_e|\nu_e-p_e|\le\delta$, where $\nu_e$
+is the sample inclusion probability. If
+$D(\varepsilon+\delta)\le q$, the same fixed-target orders hold using empirical frequencies.
+If $D(\varepsilon+\delta)\ge Q$, even direct access with any
+number of draws cannot guarantee the mean target. The worst-case
+error tends to $1/2$ if $D(\varepsilon+\delta)\to\infty$.
+For the obstruction from $\varepsilon$ alone the learner can even
+know $\pi$. For the one from $\delta$ alone, truth has $k$ actual
+certainties but the sampled edge probabilities can be wrong.
+\end{enumerate}
+\end{theorem}
+The small and large constants are different. We do not identify a sharp transition constant. Part 1 permits a fixed small TV
+discrepancy even for large $D$. Part 2 shows why controlling each
+edge to that accuracy need not work.
+
+\begin{proof}
+The exact subclass gives all the fixed-target draw lower bounds
+at small radii. Consider product majority on any matching $J$
+selected without values, using randomized agreements and fair ties.
+Fix the assignments and selected matching. Write
+$n=|J|$, $r=|J\setminus M|$, $x=(n-k)/m$ and $d=c/16$.
+We use the conditional bound
+\begin{equation}
+ \text{error}-R_m^0\le4(-x)_+-d x_+ +d/m+
+                 16\min(1,Dr/m).
+ \label{eq:clippedvote}
+\end{equation}
+For $n<m/4$ it is trivial. With $n\ge m/4$, if $n-r<m/8$
+the last term covers the comparison with $n$ genuine votes.
+Otherwise use $l=n-r$ independent genuine products to smooth
+each repair in Theorem~\ref{th:scale}. Their maximal atom
+is at most $\sqrt{\pi/l}$ by the Fourier bound, using
+$\sin y\ge2y/\pi$ on $[0,\pi/2]$ and $1-\eta^2\ge1/2$.
+After marginalizing unused values there are at most $r$
+erasures and $r$ insertions. Each changes the remaining
+score by at most four with probability at most
+$D/(2\sqrt m)$ independently of the smoothing votes.
+At most three lattice atoms can matter, so the cost is
+at most $3\sqrt{8\pi}\, Dr/m$, also bounded by one.
+
+For the remaining comparison with $k$ genuine votes, let
+$R_l$ denote the error on $l$ genuine votes and $Z_l$ their
+sign-aligned sum. Fair ties give
+$R_l-R_{l+1}=\eta\Prob(Z_l=0)/2$ by conditioning on the sum.
+This vanishes at odd $l$. For even $m/4\le l\le m$,
+\[
+ \frac1{2\sqrt{2m}}\le
+ \binom{l}{l/2}2^{-l}(1-\eta^2)^{l/2}\le\sqrt{\pi/l}.
+\]
+The fair central probability is at least $1/\sqrt{2l}$ by
+induction from $l=2$, and the other factor is at least
+$1-l\eta^2/2$. For $n<k$ sum the upper bound. For $n>k$
+there are at least $\lfloor(n-k)/2\rfloor$ even steps.
+This proves \eqref{eq:clippedvote} including the parity term.
+
+\paragraph{A uniform bound using random rows.}
+Write $\widehat g,\widetilde g$ for the empirical analogues
+of $g$ on clean and observed samples. Their absolute difference
+for every $J$ is bounded by the random average $\Delta$
+inside \eqref{eq:corruption}, by the triangle inequality.
+With $\beta=1-e^{-1}$, there is a nonnegative random $\Gamma$
+depending only on the clean samples such that simultaneously
+\begin{equation}
+ \beta g(J)\le2\widehat g(J)+\Gamma,\qquad
+ \E\exp(t\Gamma/2)\le 1+2^{D+1}e^{1/2}.
+ \label{eq:robvc}
+\end{equation}
+In particular $\E\Gamma\le 5D/t$ by Jensen's inequality.
+
+Project onto $D$ independent uniform left rows with replacement.
+Each clean assignment restricts to a set $T$ of at most $D$
+edges. Consider the containment queries of \cite{riondato}
+including the empty set. For any required set $A$ on these rows
+write $q_A=\Prob(A\nsubseteq T)$ and
+$W_A=tq_A/2-\sum_i{\bf1}\{A\nsubseteq T_i\}$.
+A strictly positive maximum requires the maximizing set
+to occur in over half the samples. Thus for every history
+\[
+ e^{\max_A W_A}\le 1+\frac2t\sum_{i=1}^t\sum_{A\subseteq T_i}e^{W_A}.
+\]
+Given $T_i$ there are at most $2^D$ terms in its sum, each
+of conditional expectation
+$e^{tq_A/2}(1-\beta q_A)^{t-1}\le e^{1/2}$.
+Take $\Gamma$ to be $2/t$ times the projection average of
+$\max_A W_A$. This proves the exponential bound by Jensen.
+For $A$ the restriction of $J$ and $y=|J\setminus M|/m$,
+the probability over projections of finding a missing edge
+is $1-(1-y)^D$, between $\beta\min(1,Dy)$ and
+$\min(1,Dy)$. Average $W_A\le\max W$ over projections
+to get \eqref{eq:robvc}. The procedure never needs to project.
+
+\paragraph{The release by a minimum cut.}
+Let $E$ be the set of edges in a strict majority of observed
+assignments. These edges already form a matching. Over $J\subseteq E$
+minimize
+\[
+              |E\setminus J|/m+B\widetilde g(J)
+\]
+with $B=\lceil2048/c\rceil$. This is the truncated linear
+cost in Theorem~1 of \cite{kohli}. Make nodes for edges of $E$ and
+for observed samples. Add arcs of capacity $t$ from the source
+to each edge, arcs of capacity $Bm$ from each sample to the sink,
+and an arc of capacity $BD$ from an edge to each sample missing it.
+Keep the edge nodes on the source side of a minimum cut.
+Indeed at fixed retained set each sample can pay $Bm$ or $BD$
+per missing link, whichever is smaller. Divide by $tm$ for
+the objective. Release $J$ with the usual three random orders.
+
+Each edge of $J_0\setminus E$ is missing from at least half
+the observed assignments, and the clipped loss is at least
+the missing fraction $|J_0\setminus M|/m$. Hence
+$|J_0\setminus E|/m\le2\widetilde g(J_0)$. Compare the
+minimum with $J_0\cap E$ to get
+\[
+ (-x)_+\le(B+2)\widetilde g(J_0),\qquad
+ \widetilde g(J)\le x_+/B+(1+2/B)\widetilde g(J_0).
+\]
+Average \eqref{eq:clippedvote} over truth at fixed clean
+and observed histories, using independence. By \eqref{eq:robvc}
+the $x_+$ coefficient is at most $-d+32/(\beta B)\le0$.
+Dropping this term gives a nonnegative upper bound.
+Take the positive part and then expectations. Jensen allows
+conditioning just on the observed samples. As
+$\E\widetilde g(J_0)\le u+v$, expected shortfall is at most
+\[
+ \left[4(B+2)+\frac{32}\beta(1+2/B)\right](u+v)
+ +\frac{32}\beta v+\frac{80}\beta\frac{D}{t}+\frac{d}{m}.
+\]
+For the fixed quota simply minimize $\widetilde g$ among all
+$k$-matchings. Use $\widetilde g(J)\le\widetilde g(J_0)$
+with $x=0$ in the same argument. Enumeration suffices.
+We claim no efficient implementation of that minimization.
+Since $\tau-\Phi(-c/\sqrt2)>0$, these bounds prove part 1.
+
+\paragraph{An edgewise promise.}
+Write $q_e=\nu_e$ and $\widehat q_e$ for its empirical
+frequency. Keep the $k$ most frequent strict majorities,
+or all if fewer, and fill to $k$ arbitrarily on free endpoints.
+The empirical deficit $\sum_{e\in J}(1-\widehat q_e)$ is at
+most twice that of $J_0$. Indeed, order both sets by decreasing
+frequency. At a rank where the comparator exceeds $1/2$ the
+selected frequency is at least as large. At the other ranks
+the comparator deficit is at least $1/2$.
+For all edges,
+\[
+ 1-q_e\le 2(1-\widehat q_e)+
+             \frac{(\widehat q_e-q_e)^2}{1-q_e}
+\]
+with last term zero when $q_e=1$. This follows by squaring
+$1-\widehat q_e$. Bound the last terms by their sum over
+all edges. Its expectation is at most $\sum_e q_e/t\le m/t$.
+Hence
+\[
+ \E r/m=\frac1m\E\sum_{e\in J}(1-p_e)
+ \le\frac{k}{m}(4\varepsilon+5\delta)+1/t.
+\]
+Use \eqref{eq:clippedvote} at $n=k$, where the parity term
+can be dropped. This rule needs neither the error budgets
+nor $D$. For a variable file plain unanimity also suffices
+using a prefix of length $t=\lceil C D\rceil$. Its expected
+relative count deficit is at most $t(\varepsilon+\delta)$
+by a union bound on designated edges, and
+\[
+ \E r/m=\frac1m\sum_e q_e^t(1-p_e)\le 1/t+\delta
+\]
+by $q^{t-1}(1-q)\le1/t$. In contrast, one adversarial
+replacement by a derangement breaks unanimity even for
+deterministic identity truth.
+
+\paragraph{An obstruction even with infinitely many samples.}
+It suffices to prove convergence to chance along every sequence
+with $zD\to\infty$, where $z=\max(\varepsilon,\delta)$.
+Indeed failure of a uniform large constant for the impossibility
+at any fixed $\tau<1/2$ would give a contradicting sequence.
+Set $p=\min(\lambda_m,9/64)$ and $a=b=\sqrt p$.
+Then $z p\sqrt m\to\infty$. Use the hidden pool pair law
+from Appendix~\ref{app:pool} with these margins.
+For any fixed positive integer $h$ take
+$\ell=\lfloor2c\sqrt m/p\rfloor$.
+Truth chooses $j$ uniformly in $\{0,\ldots,h\}$ and uniformly
+permutes a uniform $j\ell$-subset of the pool, fixing all
+other positions.
+
+If $z=\varepsilon$, use all $m$ rows as the pool.
+Every diagonal edge is absent with probability at most
+$h\ell/(2m)\le\varepsilon$ eventually. The entire law is
+known, the same at both signs, and the samples are exact.
+If $z=\delta>\varepsilon$, take a uniform hidden pool of
+$d=m-k$ positions once as a prior over designs. Every design
+has $k$ certainties. Set $\nu$ to the point mass on the identity.
+For the pool diagonals the absence probability is at most
+$h\ell/(2d)\le\delta$ eventually, and each off-diagonal entry
+is bounded by the same number. No sample identifies the pool.
+After averaging over the prior the truth subset at level $j$
+is again uniform over the entire list.
+
+In both cases the samples can be omitted in the two-sign test.
+Apply \eqref{eq:hiddenperm} and the first use of
+\eqref{eq:hiddeniid} on all $m$ indices with $K=j\ell=o(m)$.
+These costs vanish by the uniform bounds in Theorem~\ref{th:scale}.
+The resulting iid pair law has product mean
+$\theta\eta+(j\ell/m)(p-\theta\eta)$. Pair opposite signs
+on adjacent levels. Their product means differ by
+\[
+             2\eta-(\ell/m)(p+(2j+1)\eta)=o(m^{-1/2})
+\]
+since $\eta/p\to0$. The root-distance bound in
+Appendix~\ref{app:pool} gives vanishing TV for each paired
+component, leaving at most $1/(h+1)$ in the limit.
+Take $h$ arbitrarily large. Random guessing gives the reverse
+bound. This proves part 2.
+\end{proof}
+
+\paragraph{Why the two linear error terms matter.}
+Even with direct access, the minimax mean error under part 1
+is at least
+$R_m^0+a_c\max(u,v)-O_c(1/m)$ for $u,v\in[0,1]$ and
+some $a_c>0$. Use the fair sign subclass. Always permute the
+last $m-k$ rows uniformly, independently at each assignment.
+For $u$, keep the first $k$ diagonal links except with
+probability $u$ when this block is uniformly permuted too.
+Take clean samples. The clipped promise holds. Disclose the
+law and the truth component. For $v$, fix an unknown uniform
+bijection on the first $k$ positions as a prior over designs,
+so these links are certain. With probability $v$ replace the
+entire history by independent uniform permutations within both
+blocks. Disclose that event. This uses the \emph{mean} budget
+in \eqref{eq:corruption}.
+
+In either test the bad component leaves two independent
+uniform truth blocks after averaging over the prior. Its
+balanced error is at least $1/2-O_c(m^{-1/2})$ by the
+second moment bound in Lemma~\ref{lem:hard}. Even revealing
+the first $k$ links on the good component gives error at least
+$R_m^0-O_c(1/m)$ by Appendix~\ref{app:criterion}. Take the
+larger of the two lower bounds. We do not infer that $D/t$
+is optimal as tolerance vanishes.
+
+\paragraph{Identical edge probabilities can give opposite decisions.}
+Here is a finite comparison with the same $R_m^0$ and
+\emph{no} perfect certainties. It is separate from the model
+in Section~2.
+
+\begin{proposition}\label{prop:sameprob}
+Fix $m=10^6$, $c=1$ and two directions of disagreement.
+Allow unrestricted validation margins. The lower bounds hold
+already for $\lambda_m=9/64$.
+There are two laws on permutations with exactly the same edge
+probabilities. Both are invariant under simultaneous relabeling
+and give positive mass to every permutation. Every diagonal has probability $.97900075$.
+Under one law a single plain release of one draw guarantees
+mean selection error below $.194$ over all validation laws.
+Under the other the minimax error exceeds $.364$ with both
+original lists, the entire assignment law and even the marginal
+means given. If an agreement input exists, under this second
+law the minimax mean normalized excess for arbitrary binary
+prediction exceeds $.352$.
+\end{proposition}
+
+\begin{proof}
+Start with the pool law $H$ given by the preceding construction on all
+$m$ positions with $h=3$ and $\ell=14{,}000$. At positive
+level $j$ each index moves with probability $(j\ell-1)/m$,
+allowing fixed points within the selected set. Thus the
+unconditional movement probability is
+$z=83{,}997/(4m)$. By symmetry each off-diagonal has
+probability $z/(m-1)$. Write $r=zm/(m-1)$, let $U$
+be the uniform law on permutations and use the laws
+\[
+ E=(1-r)\delta_{\rm id}+rU,\qquad
+ H'=(1-1/m)H+E/m .
+\]
+Both have the same edge probabilities as $H$, since
+$r/m=z/(m-1)$. Under $E$ the true and sampled assignments
+are both the identity with probability at least $(1-r)^2$. On this event
+product majority has $m$ genuine votes. Charging one elsewhere
+gives mean error at most
+\[
+  1-(1-r)^2(1-\Phi(-1)-1.1/m)<.194 .
+\]
+One draw suffices here. We do not assert its necessity.
+
+For $H'$ disclose the component of truth and charge zero
+loss on its $E$ branch. On its $H$ branch use the preceding two-point comparison
+with $p=9/64$ for selection. For arbitrary prediction with
+an agreement input, use instead the law of
+Theorem~\ref{th:prediction} on $X',Y$ with $b_0=9/32$.
+Here the better candidate is Bayes on the support. Both
+tests keep the marginal distributions unchanged between signs.
+The supplied assignment samples have the same law at either
+sign, independently of the lists. They can be simulated.
+
+Index the two tests by $s=1,2$, respectively. The product
+parameter of the independent marginals differs from the genuine
+parameter by at most $s\cdot.142$. The bounds
+$(I_*,H,|\rho|)$ in the permutation and replacement comparisons
+are $(1.65,1.57,.165)$ and $(1.25,1.66,.30)$, respectively.
+Use the cell ratios and the two endpoint values of the convex
+information function as in the preceding finite calculations.
+With $x_j=.014j$ use \eqref{eq:hiddenperm} at $N=m$ and
+$K=mx_j$, then \eqref{eq:hiddeniid} with
+$D\le I_*(s\cdot.142)^2$ and replacement fraction $x_j$.
+Call the total allowance $E_j$, with $E_0=0$.
+On opposite adjacent levels the product parameters differ by
+$2s\eta[1-7(9/64+(2j+1)\eta)]$. Thus the product-law TV
+allowance $C_j$ is $s\sqrt{I_*}$ times the absolute value of
+the bracket. The following are upper bounds, using $e<2.72$.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$s$ & $E_1$ & $E_2$ & $E_3$ & $C_0$ & $C_1$ & $C_2$\\\midrule
+1 & .004795 & .009931 & .015536 & .011080 & .006905 & .024888\\
+2 & .010563 & .022692 & .036747 & .019287 & .012019 & .043324\\
+\bottomrule
+\end{tabular}
+\end{center}
+As in \eqref{eq:poolvalue}, TV is at most
+$(1+\sum_{j=0}^2 C_j+2E_1+2E_2+E_3)/4$. The bounds
+are $.27196525$ and $.29447175$. Balanced testing error
+on this branch is at least half of one minus the bound.
+After multiplying by $1-1/m$ this gives more than $.364017$
+and $.352763$, respectively.
+For the second row, prediction on the disagreement input
+costs at least this much normalized excess, as shown in
+Theorem~\ref{th:prediction}.
+\end{proof}
+
+For every proposed matching $J$ and every $\beta>0$,
+even the expected linkage $F_\beta$ score of \cite{bai}
+is identical in the two problems. Since truth always has size
+$m$, the score in expectation is
+$(1+\beta^2)\sum_{e\in J}p_e/(\beta^2m+|J|)$. Thus knowing
+these scores for all $J$ does not determine achievable
+validation accuracy.
+
+The example persists as the common diagonal probabilities tend
+to one. Take $p=\min(\lambda_m,9/64)$ with $p\sqrt m\to\infty$,
+$h=\lfloor\sqrt{p\sqrt m}\rfloor$ and
+$\ell=\lfloor2c\sqrt m/p\rfloor$. Use all positions as the
+pool. Define $E,H'$ as above with $z$ the resulting average
+movement probability. Then $r$ is $O_c(h/(p\sqrt m))=o(1)$.
+One-draw minimax selection error under $E$ tends to $\Phi(-c)$.
+For the lower bound simulate the two lists from $m$ genuine
+pairs in the fair subclass, then simulate a draw independently. In the pool proof all
+comparison costs vanish uniformly in $j$ since $h\ell/m=o(1)$
+and the adjacent parameter difference times $\sqrt m$ is
+$O_c(h/(p\sqrt m)+m^{-1/2})$. The unpaired mass and the added $1/m$ component both vanish. Thus even with the law supplied, minimax selection
+error tends to $1/2$. For prediction with an agreement input
+use $b_0=2p$ as in the finite example. The parameter differences
+double and all cell probabilities remain bounded away from zero,
+so the minimax normalized mean excess has the same limit.
+
+\subsection{Auditing a vote without validation values}\label{app:voteaudit}
+Can a provider check a decision risk without identifying any
+certain links? This subsection needs no certainties. It does
+need \emph{fresh iid} samples from the conditional law of truth.
+This is a separate testing problem with additional draws and
+the option of returning no certificate.
+
+Fix a matching $J$ and nonnegative weights before the check,
+without access to task values. Use weighted product majority,
+allowing a symmetric independent perturbation and fair ties.
+Risk averages over truth, validation data and vote randomness
+conditional on the pilot draws and coins used to choose $J$ and
+weights. Order does not matter as long as weights follow their
+pairs. Keep $\eta$ fixed and take the worst classification law
+with $|ab|\le\lambda$, including the sign. No validation values
+are needed to run the check. It cannot verify the sampling law.
+
+\begin{theorem}[A common least favorable population]\label{th:order}
+Suppose $m\ge2$ and $0<\eta\le1/\sqrt m$. Align the sign by replacing $B$ by
+$\theta B$ and write $q=\theta ab$, so the true mean product
+is $\eta$. Conditional on any truth and selected matching, the
+vector of aligned products on $J$ increases in $q$ in the usual
+stochastic order. That is, the expectation of every coordinatewise
+nondecreasing function increases weakly with $q$.
+The worst error of the fixed vote is attained at
+\[
+           q_*=-\min\{\lambda,(1-\eta)^2/4\}.
+\]
+The same aligned pair law attains this bound for every truth,
+selected matching and such choice of weights.
+\end{theorem}
+\begin{proof}
+Let $a,b$ now denote the aligned means. Pair masses are
+$(1+ax+by+\eta xy)/4$. Feasibility is $|a\pm b|\le1\pm\eta$,
+so $-(1-\eta)^2/4\le q\le(1+\eta)^2/4$.
+All these $q$ are feasible. Put $u=(1-\eta)/2$ and
+$v=(1+\eta)/2$. Take $b=u,a=q/u$ when $q\le0$, and
+$a=b=\sqrt q$ otherwise. By the
+subset moments in Appendix~\ref{app:choice}, the distribution
+of the products does not depend on the representation.
+
+Number the pairs of $J$ diagonally. Draw the arrow $j\to i$
+if $B_j$ is truly linked to $A_i$. Ignore edges leaving
+the selected coordinates by taking marginals. For a set $H$
+of slots write $d$ for the number of arrows internal to $H$.
+Then $|H|-d$ counts the $i\in H$ with no predecessor in $H$.
+Each such $i$ contributes one term to the derivative
+of the moment $\eta^d q^{|H|-d}$.
+
+For each nonloop vertex $i$, remove $i$ and make its
+predecessor (if any) an independent fair sign with no
+incident arrows. If the successor of $i$ survives this
+operation, it starts a path of $L\le m-1$ vertices. On this
+special path generate signs $X_1,\dots,X_L$ with successive
+conditional means
+\begin{equation}
+ z_1=\eta,\qquad z_{j+1}=\frac{q+\eta X_j z_j}{1+X_jz_j},
+                   \quad j<L.
+ \label{eq:orderpath}
+\end{equation}
+All other components independently retain their ordinary
+marginal laws. In a two-cycle only the fair sign remains.
+
+To check feasibility let $G(x)=(q+\eta x)/(1+x)$.
+If $q\ge\eta$, then $G$ decreases weakly on $[-v,v]$
+and takes values in $[\eta,v]$ there by $q\le v^2$.
+Otherwise $G$ is increasing. Set
+$\rho_1=\max(u,\eta)$ and
+$\rho_{j+1}=(u^2+\eta\rho_j)/(1-\rho_j)$.
+As long as $\rho_j<1$, on $[-\rho_j,\rho_j]$ the function
+takes values between $-\rho_{j+1}$ and $\eta\le\rho_{j+1}$
+by $q\ge-u^2$ and
+$\rho_{j+1}-\rho_j=(\rho_j-u)^2/(1-\rho_j)$.
+Thus $|z_j|\le\rho_j$. If $\eta\le u$, the bound stays at $u$.
+Otherwise $1/(\rho_{j+1}-u)=1/(\rho_j-u)-1/(1-u)$, so
+$\rho_L\le1$ with strict inequality earlier provided
+$L(3\eta-1)\le1+\eta$. This follows from $L\le m-1$ and
+$m\sqrt m-3m+4=(\sqrt m-2)^2(\sqrt m+1)\ge0$.
+A deterministic last sign causes no division by zero.
+
+Conditional on the past before $j$ the means of $z_{j+1}$
+and $X_j z_{j+1}$ are $q$ and $\eta z_j$, respectively.
+Eliminating the last selected index recursively, each selected
+run of length $l$ on this path contributes $q\eta^{l-1}$ to
+the moment except one starting at the first vertex, which
+contributes $\eta^l$. This supplies exactly the missing
+internal arrow when the successor of $i$ belongs to $H$.
+
+Let $\E_i$ denote expectation in this auxiliary law.
+With $\partial_i F$ half the difference of $F$ at $+1$
+and $-1$ in slot $i$, the aligned product vector $W$ obeys
+\begin{equation}
+ \frac{d}{dq}\E_q F(W)=\sum_{i:\ i\to i\ {\rm absent}}
+                              \E_i\partial_i F .
+ \label{eq:votederivative}
+\end{equation}
+Indeed on a monomial indexed by $H$ the $i$ term vanishes
+if $i\notin H$ or the predecessor belongs to $H$.
+Otherwise it equals $\eta^d q^{|H|-d-1}$ by the path
+calculation, including the case of no surviving successor.
+This proves the identity for all functions by linearity.
+Nonnegative differences prove the order. The conditional
+probability of vote error is nonincreasing, and two opposite
+disagreement inputs realize the extremal sign law.
+\end{proof}
+
+\paragraph{Scope of the order.}
+Path and cycle calculations for two matchings have precedents
+in \cite[Appendix A.1]{cullina}. A general characterization
+of finite stochastic order by nonnegative flows is in
+\cite[Theorem 2.1]{gabrielli}. Here \eqref{eq:votederivative}
+constructs the positive coordinate differences for this family.
+
+The local signal restriction matters. Take eight slots forming
+one directed cycle and let $F$ indicate at most one negative
+product, or exactly two at circular distance at least three.
+This event is increasing. At $q=0$ only nonempty proper cyclic
+intervals contribute to the derivative, by the moment formula.
+For interval lengths $1$ through $7$, summing the monomials
+over accepted configurations gives respectively
+$13,5,-3,-7,-7,-3,1$ for each fixed interval. Thus the derivative is
+\[
+ (13+5\eta-3\eta^2-7\eta^3-7\eta^4-3\eta^5+\eta^6)/32,
+\]
+negative at $\eta=.99$. This example concerns stochastic order
+outside the stated range. It makes no claim about majority there.
+
+\paragraph{A binomial test with no fitted nuisance parameters.}
+For each of $N$ additional assignment draws simulate fresh
+binary signs from the single law at $q_*$, using that draw
+as truth. Simulate all vote randomness independently and
+count errors $K$ with aligned sign positive. Conditional
+on the pilot, $K\sim{\rm Bin}(N,R)$ where $R$ is the
+\emph{exact} worst-population error. The supremum and average
+commute because the same endpoint works for every truth.
+Use the standard one-sided binomial test, as in risk
+calibration \cite{learntest}. Certify error below $\tau$
+only if
+\[
+               \Prob\{{\rm Bin}(N,\tau)\le K\}\le\delta .
+\]
+At any $R\ge\tau$, the chance of issuing a certificate is
+at most $\delta$ by binomial monotonicity. A failed check is
+inconclusive. Fix $N$ before the check. Reusing the same
+draws to choose the rule or stopping after repeated attempts
+is outside this guarantee. It controls the probability of
+a false certificate. It gives no bound on risk conditional
+on a pass, a particular realization of truth or the observed
+validation values.
+
+\begin{corollary}[Number of fresh draws]\label{cor:audit}
+Distinguishing $R\ge .25$ from $R\le .25-\xi$ with both
+error probabilities at most $\delta$ costs
+$\Theta(\xi^{-2}\log(1/\delta))$ assignment draws in the worst
+case for $0<\xi\le .02$, $0<\delta\le1/4$. Even a fixed
+identity vote, $m=10^6$, $c=1$, unrestricted margins
+and known assignment edge probabilities suffice for the lower
+bound. No perfect links are assumed.
+\end{corollary}
+\begin{proof}
+For the upper bound use $N\ge2\xi^{-2}\log(1/\delta)$.
+Every count with $K/N\le .25-\xi/2$ passes by Hoeffding's
+inequality. Such a count occurs with probability at least
+$1-\delta$ under the alternative.
+
+For the lower bound use Proposition~\ref{prop:sameprob}.
+Keep $J$ fixed at the identity with unit weights.
+The two worst errors $r_0,r_1$ satisfy
+\[
+ r_0\le 1-(1-r)(1-.1587)<.177,\qquad r_1>.364.
+\]
+Here $r$ is the mixing rate in $E$, and the all-genuine
+error at this size is below $.1587$. For
+$\pi_z=(1-z)E+zH'$ all edge probabilities are the same.
+By the common extremal law the worst error is \emph{linear}
+in $z$. The two rates giving risks $.25-\xi$ and $.25$
+lie in $[.05,.95]$ and differ by at most $\xi/.187$.
+Even revealing the component of every draw gives only
+$N$ Bernoulli observations of this rate. Their relative
+entropy is at most $N(\xi/.187)^2/(.05\cdot .95)$ by
+$\log x\le x-1$. For the output bit, relative entropy is
+at least $(1-2\delta)\log((1-\delta)/\delta)$ by the
+two error constraints. Data processing proves the lower bound.
+\end{proof}
+
+\paragraph{One pilot, two possible audit designs.}
+Use the \emph{first draw} as $J$, all weights one, and
+unrestricted margins in Proposition~\ref{prop:sameprob}.
+Take $\tau=.25$ and $\delta=.05$. Denote the lower
+binomial tail through $k$ by $F_{n,p}(k)$.
+With 400 fresh audit draws pass for $K\le85$.
+The next integer fails the cutoff.
+Under $E$, with probability greater than $.979$ the pilot
+is identity, hence $R<.177$. Under $H'$ every pilot has
+$R>.364$. Thus the pass probabilities satisfy
+\[
+ \Pr_E(\text{pass})\ge .979 F_{400,.177}(85)>.9503,\qquad
+ \Pr_{H'}(\text{pass})\le F_{400,.364}(85)<4\cdot10^{-11}.
+\]
+
+There is also a conservative shortcut for this example.
+For a full permutation $J$, put $z=\Pr(M\ne J)$.
+Even charging error one on every mismatch gives
+$R\le .1587+(1-.1587)z$. If $R\ge.25$ then
+$z\ge913/8413$. Pass if at most five of 96 further draws
+differ from $J$. The false certificate probability is at
+most $F_{96,913/8413}(5)<.044$. Under $E$ the pass probability
+exceeds $.979 F_{96,.021}(5)>.9633$. This shortcut does
+not use the stochastic ordering and can fail to certify
+highly accurate files when exact repeats are rare.
+Choose one test before sampling. Neither check changes the
+original one-draw error or the minimax costs without auditing.
+
+\subsection{Which rule and how many draws?}\label{app:choosecode}
+At $c=1$ and $m=10^6$, consider the sufficient budgets for
+mean selection error at most $.25$ in Theorem~\ref{th:scale}.
+A bound on $|ab|$ is a population promise. Sampling the
+linkage law cannot verify it. At $\lambda_m=.001$ the
+permitted mean loss difference on an unrelated pair is as
+large as the actual gap between the two classifiers.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Bound on $|ab|$ & $L_m$ & Sufficient plain draws\\\midrule
+Zero & $0$ & $3$\\
+$.000012$ & $.012$ & $3$\\
+$.001$ & $1$ & $10$\\
+$.01$ & $10$ & $55$\\
+$.1$ & $100$ & $505$\\
+No promise beyond binary support & $\le250.50025$ & $1{,}258$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the first two plain counts in the table are established
+as minimal. In the first row a binary file or direct access
+requires just two draws. We have no comparable constant-factor
+precision on the last row.
+
+\paragraph{From draws to a decision.}
+For the plain table, \code{unanimous\_draws} in \code{src/choice.py}
+takes $m$ and a bound on $|ab|$. It uses integer comparisons for
+the ceilings, with the support cap and the small-imbalance
+shortcut. Supply that many draws to \code{hard\_file} with
+the unanimous rule. Use \code{choose\_unanimous} for the decision.
+At the shrinking tolerance with unrestricted margins,
+\code{choose} instead uses the correction of denominator $4p$ and
+an integer randomization ticket as in Appendix~\ref{app:direct}.
+Both decoders use predictions in the order of the released features.
+Their guarantees differ despite using the same file.
+
+Use \code{choose\_agreement} with \code{agreement\_file} for
+the balanced two-draw result. Use \code{choose\_nested} on
+a plain release of the first assignment for nested positive
+sets with balanced labels. Do not use the agreement decoder
+on flags encoding a level in their count.
+
+When the classifiers disagree everywhere and a third prediction
+is allowed, \code{predict\_complements} uses all labels and
+the plain unanimous file. Its default is the finite 55-draw
+rule. For the asymptotic plain rule supply a positive integer
+\code{product\_threshold} $H$. The result specifies a candidate
+index or a constant label. The analyst must check the complement
+condition on the domain, beyond the observed validation rows.
+
+For the two asymptotic binary results use an uncapped
+\code{flagged\_file}. In \code{choose\_calibrated}, supply the
+integer \code{scale} $K$ from Theorem~\ref{th:localmargin}.
+For the other rule, \code{predict\_flagged\_complements}, use $H$ and
+$K$ from Theorem~\ref{th:prediction}. For the variant with clipped excess
+set \code{clip\_excess=True} and use the scale from
+Theorem~\ref{th:localmargin} at $L_0=4H$. The switch uses
+a uniform ticket out of $H^2m^3$ and compares it with the
+square of the product of the two sign totals. The procedure
+computes rational scores, then draws the jitter decision with
+integer arithmetic. Both guarantees require sufficiently large
+fixed constants and sufficiently large sample sizes. The code checks ranges and the
+adjacent weight inequalities. It cannot certify a risk target.
+
+For imperfect links use \code{src/stable.py} with
+\code{stable\_choice}. Under the clipped promise, use
+\code{stable\_file} with penalty $B$, or
+\code{clipped\_quota\_file} on tiny examples only.
+The cut code combines edges with the same absence pattern.
+At any choice of sample nodes each such group has a common
+optimal decision, so ties may be resolved together.
+For the iid edgewise promise, \code{quota\_file} reuses
+the fixed empirical frequency rule. With a preselected
+sample count one may also use \code{consensus\_file}.
+The inputs to all procedures exclude private shuffle keys.
+
+\paragraph{Checks.}
+The tests exercise the shuffled feature order, tied predictions,
+the two orientations, exact jitter probabilities and draw budgets.
+The script \code{src/verify\_choice.py} checks the product identity
+by enumeration of partial matchings, the corrected variance and
+TV cost on a grid of feasible sign laws, the hidden-block comparisons
+and sample history posteriors on small arrays. It uses rational
+enclosures for the finite lower and upper bounds. It checks the
+likelihood norm for both forms of the nested example through four
+rows, and the two lattice differences with and without ties. It also
+compares all binary predictions on the two-point examples,
+checks the finite switch and testing constants, and verifies
+\eqref{eq:flagbias} and the squared-weight bounds on rounded
+examples. The robust selection tests compare the cut with
+enumerated minima on every three-row multiset of three
+partial assignments, and check both quota rules on small
+arrays. The script \code{src/verify\_stable.py} checks
+the majority increments, projected-set counting step and
+finite bounds in Proposition~\ref{prop:sameprob}.
+
+For a fixed vote chosen before any audit draws,
+\code{audit\_vote} in \code{src/vote\_audit.py} takes a matching
+in the provider's original coordinates, integer weights and jitter
+width, rational gap and fresh assignment draws. It simulates only
+the least favorable population by exact categorical sampling.
+The default uses unit weights with fair ties and unrestricted
+margins. Supply weights $5,1$ and jitter width $5$ in integer
+units for the two-draw rule. Compare the returned one-sided
+$p$-value with a prespecified significance level. The function
+\code{audit\_repeats} implements the separate million-row shortcut.
+The verification script \code{verify\_vote\_audit.py} checks both
+finite examples, the derivative on all increasing events through
+four positions on a rational grid, the auxiliary path moments in
+\eqref{eq:orderpath}, the eight-cycle exception and inequalities
+for Theorem~\ref{th:literal}.

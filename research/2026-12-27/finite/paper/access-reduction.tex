@@ -1,0 +1,135 @@
+\section{From arbitrary simulation to positions}\label{app:reduction}
+We give the comparison arguments in full. They also cover $b$ blocks of
+length $m$, for fixed $b$. The anchor has a joint law with the tuple of
+partial matchings. The tuple may have arbitrary dependence across blocks.
+Conditional on the tuple and anchor, linked pairs and all remaining
+individual endpoints are mutually independent, including across blocks.
+The blocks can use different laws $B_{i,\theta}$ obeying the same budget in every block. An
+ideal count is now a vector and posterior draws are iid draws of the
+\emph{whole tuple}. In every cost use sums over blocks, and $\ell_1$
+transport of the joint vector laws. In particular, one cannot replace
+the vector law by a product of marginals.
+
+\subsection{Why the same lower bound applies to algorithms using values}
+A positional rule sees the available anchor (including supplied matching
+draws), samples an output anchor and one left and one right permutation
+per block jointly, then applies those permutations. It never inspects a
+task value to make these choices.
+
+\begin{lemma}[Finite hidden names]\label{lem:lift}
+Fix any finite menu of admissible row-law tuples on finite alphabets of size at most
+$a$ per side. There is a single admissible family with at most $4bm^2a$
+names per side with the following property. For a common kernel on this
+family, one common positional rule has, at each design, error on every
+menu member at most four times that kernel's worst parameter error at
+the design. Targets can vary with design. Source and target use the same
+native row tuple, list sizes and visible spaces across designs.
+\end{lemma}
+\begin{proof}
+Pad each alphabet to $a$. Give every endpoint an independent uniform
+tag in $[D]$, $D=2bm^2$, including the two endpoints of the same edge.
+Inject each list's $aD$ symbols separately into $[N]$, $N=2aD$.
+Every tuple and choice of injections is a parameter of one family.
+Splitting preserves density ratios on positive mass cells.
+Average the kernel over independent permutations of each ambient alphabet,
+undoing the permutations on output. This cannot increase the worst error
+at any design by convexity and parameter closure.
+
+On inputs distinct within each list, the equivariant kernel's sublaw of
+output anchor and positions on the event of permuting every list depends
+only on the available anchor, by transitivity. The permutations are then
+unique. Complete this sublaw with a fixed fallback. This defines a rule
+on positions, also used on inputs with collisions. It is the same rule
+for all designs because no design-dependent posterior compression was made.
+
+Fix a parameter and design and let $\delta$ bound its symmetrized error.
+Let $U$ be the event of using an output name unseen on its own input list,
+and $B$ the event of using a name outside the corresponding injection image.
+Then $B\subset U$ and $\Prob(B)\le\delta$. On $U$, take the first unseen
+output coordinate in a fixed order. Conditional on the input and this choice
+of coordinate, its value is uniform among the unused names, by invariance
+under the stabilizer of the input. If $u$ distinct names were seen there,
+the probability of a valid name is $(aD-u)/(N-u)\le\gamma=aD/N$.
+Consequently $\Prob(U\setminus B)\le\gamma\delta/(1-\gamma)$.
+
+Let $C$ denote distinctness of the \emph{tags} within each list, even across
+different native symbols. Under both the genuine input and genuine target
+its probability is $\alpha=((D)_m/D^m)^{2b}\ge1-bm(m-1)/D\ge1/2$,
+where $(D)_m$ is the falling factorial. This event is independent of all
+native observations. Attach a true target by maximal coupling to the
+simulated output. On target $C$, success and absence of unseen names, the
+output permutes the entire input of each list, so input $C$ also holds.
+These successes have mass at least $\alpha-\delta/(1-\gamma)$.
+Couple our completed rule to take exactly the simulated permutations and
+anchor on the permutation event whenever inputs are distinct. On input
+$C$ this coupling has the required marginal rule conditional on the input.
+The successes thus give a common submeasure of the two laws restricted to
+their respective tag events. Project to native symbols and divide both
+restricted measures by $\alpha$. They become the positional simulation and
+true target, of TV distance at most $\delta/[\alpha(1-\gamma)]\le4\delta$.
+\end{proof}
+
+The multiplicative form matters for designs near exact recovery. Bounding
+all collisions by an additive error would lose it. These are alphabet
+bounds. The family of relabelings can be very large.
+
+\subsection{Exact oracle identity and its boundary}
+For fixed designs $E,F$ the following stronger identity holds, with the
+output anchor law \emph{free}:
+\begin{equation}\label{eq:pos}
+ d(E,F)=\min_{R\ \mathrm{positional}}\sup_{B}\TV(RE_B,F_B).
+\end{equation}
+The supremum on the right is over individual tuples. A known single tuple
+alone can be simulated by drawing its target, so interchanging the
+quantifiers changes the statement.
+
+For completeness, replace each anchor by its conditional probability vector
+on the finite space of whole matching tuples. Conditional on this vector,
+the original anchor can be regenerated independently of the lists. Fix
+measurable versions extended arbitrarily on null sets. The maps in both
+directions are exact on the genuine laws. Composition and TV contraction
+give the same infima, including when the simulated anchor leaves the true
+support. For posterior vectors $p,q$ with laws $\alpha_E,\beta_F$,
+a rule is a joint measure on the two compact simplices and a finite
+permutation group with \emph{only} first marginal $\alpha_E$ prescribed,
+by disintegration. These measures form a weakly compact set. On finite
+alphabets the simulated law is weakly continuous in the rule, since given
+$p$ array probabilities are linear in $p$ at fixed permutation. Hence
+TV has closed sublevel sets by its continuous-test representation.
+
+Restriction gives the upper inequality in~\eqref{eq:pos}. In
+Lemma~\ref{lem:lift} let $D$ and $N/(aD)$ tend to infinity to get factor
+one on every finite menu using near-optimal kernels. Compactness and
+finite intersection yield one rule for all finite tuples. To pass to
+general tuples approximate a TV event in the sum of the two measures
+by finite unions of rectangles. This is valid by the monotone class theorem.
+Use a common refinement across positions on each side of each block, keeping
+the anchor. Coarsening commutes with permutations and conditional Jensen
+preserves the budget. The bound on all finite tuples proves the claim.
+
+For $L>0$, exact simulation is equivalent to $q\sim\beta_F$ and
+$\E[g_\#p\mid q]=q$ for some such rule, where $g_\#p$ reindexes the latent
+matching law. Sufficiency is mixing. For necessity use uniform labels on
+$m+1$ symbols and density $1+\tau((m+1)\ind_{\{X=Y\}}-1)$ with
+$0<\tau\le\min(1,\sqrt L/m)$. Give each edge of a test matching a distinct
+centered orthonormal contrast within its block. The product of the two
+endpoint contrasts over each test edge has joint moment
+$\tau^{|J|}\ind_{\{J\subseteq M\}}$ conditional on $M$, since isolated
+contrasts and unequal contrast pairs integrate to zero. Integrate against
+every output anchor event and invert by descending matching size.
+Equivalently, for separately uniform random reindexings $U,V$ independent
+of their respective posteriors, $\law(V_\#q)\le_{\rm cx}\law(U_\#p)$.
+Indeed draw $V$ independently and take $U=Vg$ in one direction. In the
+other, use a martingale coupling \cite{convex}, sample $(p,U),(q,V)$
+independently given their respective images, and take $g=V^{-1}U$.
+
+Exact comparison must not impose the target frequency at nonzero error.
+At $b=m=1,L=1/2$ let the source hide a fair link coin and the target
+reveal it. For $Z=dB/dQ-1$ and reporting frequency $u$ the TV cost is
+$\E_Q|u(1+Z/2)-(1+Z)/2|$. At $u=1/2$ its supremum is
+$1/(4\sqrt2)$ by Cauchy--Schwarz and fair signs with $Z=XY/\sqrt2$.
+At $u=5/9$ the second-moment bound gives $1/6$.
+Uniform ternary labels with $Z=1$ on equality and $-1/2$ otherwise force
+$(|u-1/3|+|u-2/3|)/2\ge1/6$. For order bounds one may instead repair
+the simulated marginal by maximal coupling, holding arrays fixed. This
+at most doubles the TV error.

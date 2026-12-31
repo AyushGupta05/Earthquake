@@ -1,0 +1,328 @@
+\section{General training files and the oracle}\label{app:files}
+A design $\pi$ gives the joint law of a visible auxiliary record $A$ (the
+anchor) and a hidden partial matching $M$ between $m$ left and $m$ right
+positions. In a \emph{full} design $M$ is a permutation almost surely.
+Given $A,M$, place an independent pair of law $B_\theta$ on each edge and
+independent draws from the respective marginals at every unmatched endpoint.
+The observed experiment $E_\pi$ consists of $A$ and the two lists in position
+order. The linkage law is independent of the task parameter $\theta$.
+In $E_\pi^{[t]}$ we also receive $t$ independent copies of $M$ conditional
+on $A$, independent of the actual matching and rows given $A$. We cannot
+query at other anchors. Only the oracle knows $\pi$.
+
+The ideal experiment $H_\nu$ reports a count $N\sim\nu$ and two lists of
+the same lengths with the first $N$ diagonals matched and no other links.
+Use $H_k$ for a fixed count. Marginals may vary with $\theta$ and are
+unknown. For the product $Q_\theta$ of the marginals require
+\[
+ B_\theta\ll Q_\theta,\qquad
+ \chi^2(B_\theta\Vert Q_\theta)=
+ \E_{Q_\theta}(dB_\theta/dQ_\theta-1)^2\le r=L/m,\qquad 0<L\le L_0<\infty.
+\]
+This keeps the total dependence budget bounded as the file grows.
+At $L=0$ the lists are already independent. All spaces are standard Borel.
+The class of families $\mathcal B=(B_\theta)_\theta$ includes arbitrarily
+large finite alphabets. No common parametric model is imposed.
+
+\heading{Oracle benchmark.}
+For a simulation kernel $T$ write
+$e_{\mathcal B}(T;E,F)=\sup_\theta\TV(TE_{\mathcal B,\theta},F_{\mathcal B,\theta})$,
+using $\TV(P,Q)=\sup_C|P(C)-Q(C)|$. Define
+\[
+ d(E,F)=\sup_{\mathcal B}\inf_T e_{\mathcal B}(T;E,F),\qquad
+ \Delta(E,F)=\max\{d(E,F),d(F,E)\},\qquad
+ \opt_\pi=\inf_\nu\Delta(E_\pi,H_\nu).
+\]
+The two kernels may differ. The oracle knows the design and family, never
+the true matching or parameter. A TV error $\epsilon$ transfers any rule for
+the target with at most $\epsilon$ additive risk for every $[0,1]$ loss by
+integration of level sets. The converse here is about worst-family simulation.
+It need not hold for a particular loss or a fixed low-dimensional family.
+
+\heading{Which algorithms compete?}
+For a class of designs on a common anchor space, $\rho_t(k)$ is the infimum
+of $c\ge1$ such that for every $\mathcal B$ a single kernel $T_{\mathcal B}$
+works for \emph{all} $\pi$ in the class by satisfying
+\[
+ e_{\mathcal B}(T_{\mathcal B};E_\pi^{[t]},H_k)\le c\,d(E_\pi,H_k).
+\]
+For adaptive counts $\rho_t^\star$, require a choice of laws $(\nu_\pi)_\pi$
+such that for every family one common kernel satisfies
+\[
+ \max\{e_{\mathcal B}(T_{\mathcal B};E_\pi^{[t]},H_{\nu_\pi}),
+              d(H_{\nu_\pi},E_\pi)\}\le c\,\opt_\pi\qquad\text{for all }\pi.
+\]
+The kernel is never given $\nu_\pi$. For our constructions it is the law of
+the count produced. Reconstruction measures information loss and has oracle
+access. Only forward extraction pays for calls. Zero benchmark requires
+zero error. Throughout $\lesssim,\asymp$ hide constants depending on $L_0$
+and, for several blocks, their fixed number.
+
+\subsection{The sample requirements}
+\begin{theorem}[Fixed quota]\label{th:quota}
+For $1\le k<m$, $h=m-k$, $t\ge1$,
+\[
+\begin{aligned}
+ \rho_t(k)&\asymp 1+\frac1t\max\left\{\frac{h}{\sqrt k},\frac{\sqrt k}{h}\right\}
+ &&\text{over all partial designs},\\
+ \rho_t(k)&\asymp 1+\sqrt k\min\left\{1,\frac{\log(m/k)}{t}\right\}
+ &&\text{over full designs}.
+\end{aligned}
+\]
+At $k=0$ no draws are needed for a constant factor and at $k=m$ one suffices.
+\end{theorem}
+\begin{theorem}[Adaptive count]\label{th:free}
+For $m\ge2$ the two-way comparison gives
+\[
+\begin{array}{rcc}
+ & t=1 & t\ge2\\
+\text{partial designs}\qquad \rho_t^\star\asymp & m&1+\sqrt m/t\\
+\text{full designs}\qquad \rho_t^\star\asymp &\sqrt m&1 .
+\end{array}
+\]
+Both bounds allow arbitrary simulators, including those inspecting task
+values. Our upper bounds use positions only. The same adaptive rates hold
+for a fixed number of possibly dependent blocks with joint posterior draws.
+\end{theorem}
+These statements characterize the factor up to constants, with no characterization of excess
+above one at large $t$. The complete-design promise matters. Observing only
+complete draws does not establish that promise. This promise changes which designs the
+common rule must handle. The oracle benchmark at a given design and
+quota is unchanged.
+
+\heading{The two prices behind the rates.}
+Let $P=(p_e)$ contain conditional probabilities of edges given $A$.
+For a size-$k$ matching $J$ let $U(J)$ be the square of unused rows and
+unused columns. Define
+\[
+ x_J=\sum_{e\in J}(1-p_e),\quad y_J=\sum_{e\in U(J)}p_e,\qquad
+ G(P,k)=\min_{|J|=k}\left\{\frac{x_J}{\sqrt k}+\frac{y_J}{h}\right\}.
+\]
+Empty ratios are zero. To release $J$, permute its prefix pairs jointly and the two unused
+lists separately and independently. Discard all routing information. Conditional on truth, the
+prefix errors are dispersed over $k$ locations while dependence in the
+unused square is dispersed over $h^2$.
+
+\begin{theorem}[Directional comparison]\label{th:dir}
+For every partial design and prescribed count law,
+\[
+ d(E_\pi,H_\nu)\asymp \sqrt r\,
+ \underbrace{\inf_{(A,N)}\E G(P(A),N)}_{\Gamma_\nu},
+\]
+where the coupling keeps the anchor law and $N\sim\nu$. For fixed $k$
+this is $\sqrt r\,\E G(P,k)$ up to constants. The shuffle above achieves
+the upper bound with any candidate in place of the minimizing matching.
+\end{theorem}
+This oracle result builds on our earlier finite comparison. The new question
+is what a rule can achieve when $P$ itself is unavailable. A proof including
+the unrestricted-kernel reduction is in Appendices~\ref{app:reduction}
+and~\ref{app:geometry}.
+
+\subsection{Extraction without posterior probabilities}
+\label{sec:algorithm}
+For any pilot matching $J_0$ write $x_0,y_0$ for its two costs and $x_*,y_*$
+for those of an optimizer. The expected number $n$ of true links satisfies
+$k-x_J\le n-y_J\le k+x_J$: each wrong proposed pair has at most two
+incident true edges. Consequently
+\[
+ y_0\le y_*+x_*+x_0,\qquad \sum_{e\notin J_*}p_e\le 2x_*+y_* .
+\]
+These inequalities allow a fast rule. All empirical frequencies below are
+computed within the supplied joint draws.
+
+\heading{Step 1. Choose a pilot.}
+Take the most frequent edges occurring in strictly more than half the
+draws, up to $k$. They are disjoint. Complete to $k$ arbitrarily. For
+$h\ge\sqrt k$ or a full-design promise, use all draws. Otherwise use just
+the first draw, reserving the rest for Step 2. At $k=m$ use all draws.
+For $v$ pilot draws this gives
+\begin{equation}\label{eq:pilot}
+ \E x_0\le 5x_*+(2x_*+y_*)/v.
+\end{equation}
+Indeed the empirical miss count is within twice its value at $J_*$.
+For deficit $d_e=1-p_e$ and empirical version $\widehat d_e$,
+$(d_e-2\widehat d_e)_+\le(d_e-\widehat d_e)^2/d_e$, with zero at $d_e=0$.
+Its expectation is at most $p_e/v$. Charge common edges at their true
+deficit, then apply this inequality only to selected edges outside $J_*$.
+This proves~\eqref{eq:pilot} without independence among edges.
+
+\heading{Step 2. Repair a short unused list.}
+If $0<h<\sqrt k$ and the full-design promise holds, exchange all $h$
+unused right endpoints with a uniformly chosen size-$h$ subset of selected
+right endpoints. Otherwise, for partial designs in this range, scan up to
+$\lceil\sqrt k/h\rceil$ fresh draws. Keep every edge in the original unused
+square whose two vertices have not yet been kept during this scan. For
+each kept edge exchange its two endpoints into \emph{different} prefix slots,
+using $2g$ uniformly sampled distinct slots for $g$ kept edges. This is
+possible because $2g\le2h\le k$. In all other cases skip repair.
+
+\heading{Step 3. Hide the selected positions.}
+Apply the three shuffles of Theorem~\ref{th:dir} and return only the count
+and the two lists. Counting and sorting with a frequency dictionary takes
+expected $O(tm+m\log m)$ time, excluding the cost of posterior generation
+and copying record contents. Only $m$ edges can pass the strict majority
+test. No table of $m^2$ probabilities is needed.
+
+\heading{Why the scan works.}
+It implements a sampled vertex cover, an established idea
+\cite{gupta,bonn}. Each fresh draw is a matching, so the expected number
+of additions given the past equals the currently uncovered edge mass.
+It decreases on average. After $u>0$ fresh draws the expected residual
+mass is therefore at most $\E g/u$. The hard part is comparing this local
+cover with a different pilot chosen by an oracle. The vertices unused by
+$J_0$ but used by $J_*$ number at most $2(x_0+x_*+y_*)$. All edges avoiding
+these vertices in the original square lie in $U(J_*)$. Thus
+$\E[g\mid J_0]\le2(x_0+x_*+y_*)+u y_*$. Appendix~\ref{app:quota}
+accounts for the newly displaced endpoints and proves both upper rates.
+
+\subsection{Lower-bound designs}\label{app:twocases}
+\heading{Too many plausible pairs.}
+Fix $0<k<m$ and $d=\min(k,h)$. Start with $k-d$ certain diagonals.
+In each of $d$ groups of two further diagonals one is protected, the other
+independently missing with probability $1/(2t)$. Which is protected is
+fixed within a design and initially hidden by a fair orientation in each
+group. All other positions are unmatched. An oracle keeps the $k$ protected
+or certain links. Its cost $G$ is at most $d/h$.
+
+A group looks perfect in all draws with probability at least $1/2$.
+Given $U$ such groups, at most $k-U$ edges are known to be certain.
+Each other candidate has conditional miss probability at least $1/(4t)$,
+even if the learner can allocate quota across groups. Thus every positional
+rule misses at least $d/(8t)$ links in expectation over orientations. This
+gives the $h/(t\sqrt k)$ term. Averaging over orientations produces a
+\emph{single} design with the draws as its anchor. By convexity of TV and
+Theorem~\ref{th:dir} the same order lower bound holds for arbitrary
+kernels. No swap of the worst-family and best-simulator quantifiers is needed.
+
+\heading{An almost empty unused square.}
+Conversely, keep $k$ certain diagonals and a single optional extra diagonal.
+If its probability is zero a finite competitive factor requires exact
+simulation. Hence a positional rule seeing only draws with that edge absent
+must keep all $k$ certain edges. At probability $1/(2t)$ the same transcript
+has probability at least $1/2$, leaving expected unused mass at least $1/(4t)$.
+An oracle can always swap one right endpoint for cost at most $1/\sqrt k$.
+This gives the opposite term $\sqrt k/(th)$. Appendix~\ref{app:reduction}
+justifies the common positional rule, including at zero error.
+For full permutations these optional deletions are unavailable. Independently
+switching pairs of rows instead yields the logarithmic term in
+Theorem~\ref{th:quota}.
+
+\subsection{A characterization for arbitrary missing links}
+The forward criterion alone would encourage discarding information. We now
+ask how accurately the original and replacement experiments simulate
+\emph{each other}. Three quantities suffice.
+
+\heading{Effective size and uncertainty.}
+Write $s=\|P\|_F$, so $s^2$ is the expected number of common edges in
+two independent posterior draws. With $p$ the flattened matrix, set
+\[
+ D(P)=\max\left\{\sum_e w_e p_e(1-p_e):
+ w\ge0,\ \|w\|_2\le1,\ s\|w\|_\infty\le1\right\}.
+\]
+The coordinate cap discounts isolated ambiguity when many pairs can absorb
+it. In particular $D=0$ for a deterministic partial matching.
+
+\heading{Cost of dependence among unused records.}
+Let $J_H$ consist of all edges with $p_e>1/2$, let $H=|J_H|$ and $a=m-H$.
+On the unused square choose a set $V$ of row and column vertices. Define
+\[
+ C(P)=\min_V\left\{\frac{|V|}{\sqrt H}+
+    \frac1a\sum_{e\in U(J_H):\,e\cap V=\varnothing}p_e\right\}.
+\]
+At $H=0$ permit only $V=\varnothing$. At $H=m$ take $C=0$.
+This is a minimum cut. Choosing a vertex pays the cost of moving its
+endpoint into a prefix slot. Each remaining edge pays for dependence left
+behind. For full permutations $C\lesssim D$. For partial matches it can
+be much larger.
+
+\begin{theorem}[Two-way oracle error]\label{th:geometry}
+For every partial design, with $W_1$ the ordinary absolute-distance
+transport cost and $N\sim\nu$,
+\[
+ \Delta(E_\pi,H_\nu)\asymp
+ \sqrt r\left\{\E[D(P)+C(P)] + W_1(\law(s),\law(\sqrt N))\right\}.
+\]
+Consequently $\opt_\pi\asymp\sqrt r\,\E(D+C)$. Either the count of majority
+edges or the count of agreements between two posterior draws induces a
+law attaining this order. Neither law requires solving for $\nu$.
+\end{theorem}
+
+\heading{What the cut detects.}
+Let $m\ge3$, $k=m-1$ and $p=1/m$. Keep $k-1$ fixed pairs. In the last
+two rows and columns the common choice is $(1,1)$, with probability $1-p$.
+The rare choice differs between two designs.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \off/\r/\title in {0/0/A,6/1/B}{
+\begin{scope}[shift={(\off,0)}]
+\draw[sea,line width=1.6pt] (0,1)--(1.45,1);
+\draw[rust,line width=1.5pt,dashed] (0,\r)--(1.45,0);
+\foreach \x in {0,1.45} \foreach \y in {0,1}
+ {\fill[ink] (\x,\y) circle (2.3pt);}
+\node[anchor=west,font=\sffamily\bfseries,text=ink] at (1.8,.84){Design \title};
+\end{scope}}
+\node[anchor=west] at (1.8,.24){$C=p$};
+\node[anchor=west] at (7.8,.24){$C=0$};
+\end{tikzpicture}
+\end{center}
+The dashed link in A lies entirely outside the common pair. In B it shares
+a row with it. Both designs have the same true count, sorted edge probabilities
+and joint laws of all pairwise overlap counts. Yet $D=2p(1-p)/s$ when
+$s\ge\sqrt2$, of order $p/\sqrt m$. The best errors differ by order
+$\sqrt m$, the largest possible factor for a shared positive $D$ since
+$C\le2\sqrt m D$.
+
+\subsection{Choosing the quota from the draws}\label{app:agreement}
+For $t\ge2$ start with the common edges of the first two draws. Matching
+two indicators of absence never counts as a pair. Use their count $k$ and
+apply Steps 2 and 3 of Appendix~\ref{sec:algorithm} with the remaining draws.
+For $t=1$ keep the actual edges of the draw, then shuffle. The adaptive
+implementation takes $O(tm)$ time on arrays of indices.
+
+\heading{Why the count works.}
+Let $K$ be the agreement count and $u$ the number of agreements absent from
+truth. Conditional on $A$, each agreement indicator has mean $p_e^2$.
+Taking $w=p/s$ in $D$ for $s>0$ gives
+\[
+ \E|K-s^2|\le2\sum_e p_e^2(1-p_e^2)\le4sD,\qquad
+ \E u=\sum_e p_e^2(1-p_e)\le sD.
+\]
+Hence $\E|\sqrt K-s|\le4D$ and $\E[u/\sqrt K]\le5D$, using
+$u/\sqrt K\le u/s+(s-\sqrt K)_+$ when $K>0$. The estimates are trivial
+when $s=0$. They rely on independent posterior draws, with no requirement
+of independent edges within a draw.
+
+\heading{Where the additional samples go.}
+For a long unused list, the pilot's error is controlled by the two
+inequalities above and the optimal cost at $K$. On a short unused list the
+greedy scan bounds the residual, with a possible loss of order
+$1+\sqrt m/t$. A full-design promise removes that need because every
+unused row still has a partner. Conditional on $K$, their specific
+locations need not be known for the uniform exchange to work.
+The reverse direction is more delicate. To reconstruct the files, sample
+a matching conditional on a suitably chosen number of marked edges and
+route genuine pairs there. Evaluating the approximation requires averaging
+out that number. Conditioning on it in the error calculation can expose
+the very dependence that the mixture hides.
+
+\heading{Why a single draw can be much worse.}
+Every deterministic matching admits exact two-way replacement by its count.
+One draw from such a design is the whole matching. For the lower bound, Lemma~\ref{lem:lift}
+supplies one common positional rule. On each possible single-draw
+transcript, the deterministic design at that matching forces this rule
+to keep all its edges and report their count. With one true edge
+uniformly placed among $m^2$ positions this forces the positional rule
+to release one purported pair even though that guess almost always fails.
+The best replacement has cost only $O(\sqrt r/m)$, obtained by releasing
+independent lists. For $t\ge2$ the rare optional edge example at $k=m-1$
+still forces the extra $\sqrt m/t$ factor. Appendix~\ref{app:adaptive}
+makes these arguments uniform over arbitrary kernels.
+
+\heading{Practical interpretation.}
+The agreement count can be excellent even when naively releasing just the
+agreements and separately shuffling leftovers is poor. The cut decides
+which residual dependencies are expensive. A discarded shuffle key is a
+statistical assumption here. If the learner can recover the route from
+persistent identifiers, or the task rows themselves were used to generate
+the supposed anchor-only draws, these guarantees need not hold.
+

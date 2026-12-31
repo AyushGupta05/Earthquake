@@ -1,0 +1,72 @@
+\subsection{A sharper risk remainder than the TV bound}\label{app:margin}
+The TV estimate above is useful by itself. We need a smaller
+\emph{decision} remainder to handle very accurate procedures. Let
+$T=\sum_{i\le n}X_iY_i$ after the shuffle. For $n\ge m/100$,
+majority on the actual file has risk
+$\Phi(-c s/\sqrt{mn})+O_c(1/m)$. Indeed the smoothed-sum proof of
+Appendix~\ref{app:direct} applies to any fixed matching matrix $A=J$
+with $n$ unit columns. It requires only $V/m\ge (1-\eta^2)/100$
+in the variance and $n$ in place of $k$ for the characteristic function
+bound. The normalized mean and variance traces become $cs/m$ and
+$n/m+O_c(1/m)$. The perturbation breaks integer ties fairly.
+
+Suppose first $s\ge m/100$. We show that any further gain from using
+the whole file is $O_c(1/m)$. Against independent fair signs write
+$D$ for the difference of the positive and negative actual densities,
+$D_0$ for that difference in the comparison experiment. Given the
+uniform set $S$ of correct slots, let $K_S=\sum_{i\in S}X_iY_i$,
+$L_{S,\theta}=\prod_{i\in S}(1+\theta\eta X_iY_i)$ and $R_{S,\theta}$
+the likelihood on the remaining endpoints. Thus $D-D_0$ is the
+difference between the two subset averages of
+$L_{S,\theta}(R_{S,\theta}-1)$.
+
+Under the null $\E_0(R_{S,\theta}-1)^4=O_c(m^{-2})$ uniformly.
+For a multilinear polynomial $P=\sum_A b_A\chi_A$ in independent fair
+signs, with $\chi_A$ the product on $A$, the standard fourth-moment
+bound is $\|P\|_4^2\le\sum_A3^{|A|}b_A^2$. To verify it, write
+$P=U+XV$ separating the last sign. Expansion and Cauchy--Schwarz give
+$\E P^4\le(\|U\|_4^2+3\|V\|_4^2)^2$ and induction finishes.
+Each residual subset of size $l$ has degree $2l$, so the right side
+is precisely the squared norm calculation in Lemma~\ref{lem:hard} with
+$3\eta$ replacing $\eta$ in the polynomial. It is $O_c(1/m)$.
+
+Next $\sup_a\E_0[L_{S,\theta}^4\ind_{\{K_S=a\}}]=O_c(m^{-1/2})$.
+The normalizing factor $(1+6\eta^2+\eta^4)^s$ stays bounded.
+After tilting, product signs are iid with probabilities bounded away
+from zero and one for large $m$, so Stirling bounds the maximal atom.
+Conditional on residual endpoints, $T-K_S$ is fixed. By independence
+from the correct slots under the null, then Jensen over $S$,
+\[
+ \sup_a\E_0[|D-D_0|^4\ind_{\{T=a\}}]=O_c(m^{-5/2}).
+\]
+
+At $T=a>0$ put $b=\operatorname{atanh}\eta$. We have
+\[
+ D_0=2(1-\eta^2)^{s/2}\E_S\sinh(b K_S)
+ \ge2(1-\eta^2)^{s/2}bsa/n\gtrsim_c a/\sqrt m.
+\]
+Indeed $K_S$ stochastically dominates its reflection by sampling common
+indices after sorting the two populations of product signs. Apply this
+to the increasing odd function $\sinh(bx)-bx$. Negative $a$ follows by
+symmetry. At zero $D_0=0$.
+
+The majority regret against Bayes is
+$\E_0(|D|-\operatorname{sign}(T)D)/4$, with zero sign at a tie.
+On a nonzero atom, disagreement requires $|D-D_0|\ge|D_0|$ and then
+$|D|\le|D-D_0|$. The contribution is bounded by
+$O_c(m^{-5/2}(\sqrt m/|a|)^3)=O_c(1/(m|a|^3))$.
+At zero use H\"older and $\Prob_0(T=0)=O(m^{-1/2})$ to get $O_c(1/m)$.
+Summing proves the regret bound.
+
+For all $n\ge m/100$ the lower proofs need only
+\begin{equation}\label{eq:tangent}
+ R_{\rm Bayes}\ge\Phi(-c\sqrt\alpha)
+ +c\phi(c\sqrt\alpha)(\sqrt\alpha-s/\sqrt{mn})-O_c(m^{-1}).
+\end{equation}
+For $s\ge m/100$ this follows by convexity and the preceding argument.
+Otherwise $s/\sqrt{mn}\le1/10$. On that interval the convex normal risk
+is strictly above its tangent at $\sqrt\alpha$, by a uniform positive
+amount for fixed $c$ and $\alpha\in[1/2,2/3]$. This absorbs the weaker
+remainder in Lemma~\ref{lem:hard} for large $m$. Take the tangent
+\emph{before} averaging over random hits. At $n<m/100$ the positive
+constant gap proved earlier suffices.

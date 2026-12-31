@@ -1,0 +1,84 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.0in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{rust}{HTML}{AE421B}
+\definecolor{muted}{HTML}{4A6272}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{grid}{HTML}{CFDBDF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={The cost of simulating linked samples from partially matched files},
+pdfauthor={Research working draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}STATISTICAL EXPERIMENTS\quad / \quad FINITE COMPARISONS}
+\fancyhead[R]{\small\sffamily DRAFT\quad\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\begin{document}
+{\color{ink}\LARGE\bfseries The cost of simulating linked samples\\from partially matched files\par}
+{\sffamily\color{sea}Companion working paper\quad / \quad 27 December 2026}
+\medskip
+
+\textbf{Abstract.}
+A file may contain both sides of a training sample without revealing which rows belong together. How closely can one simulate a prescribed random number of correctly paired rows while preserving both lists? We study worst-case directional deficiency when marginal laws are unknown and each pair is locally close to independence. We reduce arbitrary simulation exactly to randomized permutations chosen from auxiliary information. The reported auxiliary law must be free in this optimization. For arbitrary partial matches we derive matching upper and lower bounds up to constants. A missed link and a surplus link have different prices. For fully matched sources we also characterize two-way error. In a separate finite decision audit an ideal replacement exhibits a reversal at all four sizes, while the original uncertain files certify it at none. The audit reuses the original simulations.
+
+\section{What information must survive?}
+Suppose one genuine pair is hidden among $m$ otherwise independent slots, and its position is known. To release independent lists, separately shuffling the lists spreads its dependence over $m^2$ positions. In reverse there is no dependence to concentrate into a genuine pair. Our bounds give respective errors of orders $\sqrt{L/m}/m$ and $\sqrt{L/m}$. With known marginal samplers the first simulation would be exact. The cost arises because the learner must also preserve information about the marginals.
+
+This question grew out of a proposed reduction from uncertain correspondence to missing training rows. A comparison in total variation (TV) simultaneously transfers all losses in $[0,1]$ using the same randomized rule, by integration of level sets. A normalized tail loss may require rescaling. A small error bound alone cannot protect a strict decision whose margin is smaller.
+
+\paragraph{Model.}
+Each design has its own known, parameter-independent law of an observed anchor $A$ and a latent tuple $M$ of $b$ partial bipartite matchings on $m$ left and $m$ right positions per block. Dependence across matchings is unrestricted. Conditional on this draw, each edge in block $i$ receives an independent pair of law $B_{i,\theta}$ and each unmatched endpoint an independent draw from its corresponding marginal. Only the anchor and ordered arrays are visible. Across the two designs the row laws at a common parameter coincide. Write $Q_i$ for the product of the two marginals, suppressing $\theta$, and require
+\[
+ K_i=dB_i/dQ_i,\qquad E_{Q_i}(K_i-1)^2\le r=L/m,\qquad 0\le L\le L_0<\infty .
+\]
+All spaces are standard Borel. We allow all such families $\mathcal B$, including arbitrarily large finite alphabets, varying marginals and independent refinements and relabelings on every side. Define
+\[
+ d(E,F)=\sup_{\mathcal B}\inf_T\sup_\theta
+ \operatorname{TV}(TE_{\mathcal B,\theta},F_{\mathcal B,\theta}),
+ \qquad \operatorname{TV}(P,Q)=\sup_C|P(C)-Q(C)|.
+\]
+A kernel may depend on the family but must work for all its parameters. Throughout, $\asymp$ permits constants depending only on $b,L_0$.
+
+\section{A lossless restriction on simulation}
+\begin{theorem}[Positional reduction]
+Let $g$ consist of one left and one right permutation per block. Then
+\[
+ d(E,F)=\min_R\sup_B \operatorname{TV}(R E_B,F_B).
+\]
+Here $B$ ranges over individual admissible tuples and $R$ sees only the source anchor, chooses an output anchor and $g$ jointly, and outputs the permuted lists. The output anchor marginal is unrestricted.
+\end{theorem}
+\begin{proof}
+Replace each anchor by its posterior vector on the \emph{whole} matching tuple. Conditional on that vector the original anchor can be resampled independently of the arrays, since its conditional matching law is the vector itself. Compose these reductions and reconstructions on both sides. They preserve unrestricted and positional infima by contraction, including for simulated anchors outside the true support, where we fix arbitrary measurable extensions. Write $p,q$ for the two posterior vectors and $\alpha,\beta$ for their laws. Channels are precisely joint measures on two compact simplices and the finite group with first marginal $\alpha$, by disintegration. This is a weakly compact set. For finite alphabets the simulated law varies weakly continuously since conditional array probabilities are linear in $p$ at each $g$. TV is lower semicontinuous by its bounded continuous test representation.
+
+Restriction gives $d$ at most the right side. For the converse take any finite menu of finite tuples with at most $a$ symbols per side after padding. Split every symbol into $D$ equiprobable copies with independent copy indices. Embed each list alphabet separately into $[D^3]$, for sufficiently large $D$. Make all menu choices and all injections parameters in one family. This preserves density ratios on positive mass cells and each atom now has mass at most $1/D$.
+
+Average a kernel of error at most $d+\epsilon$ over independent permutations of each ambient alphabet, undoing the permutations on output. Convexity and closure under relabeling preserve the bound. On inputs distinct within every list the equivariant kernel's sublaw of output anchor and permutations on the event of permuting every list depends only on $p$, by transitivity. Complete that sublaw by any fixed fallback. Use the completed rule even on collision inputs.
+
+At each parameter attach a genuine target by maximal coupling to the equivariant output. Input and genuine target collisions together cost at most $2bm(m-1)/D$ by the union bound. Given a distinct input, the stabilizer makes each output coordinate, when unseen in its own list, uniform over unused names. The probability of any unseen valid guess is at most $2bmaD/(D^3-m)$. These are unconditional error charges before restricting to coupling success. Outside these events, success forces permutation of each entire list. Couple the completed rule to use precisely that permutation and anchor on the permutation event and the fallback otherwise on distinct inputs. Thus after projecting copies to categories the common rule has error at most
+\[
+ d+\epsilon+2bm(m-1)/D+2bmaD/(D^3-m)
+\]
+on every menu member. Projection commutes with the rule. Let $D$ grow and $\epsilon$ decrease. Compactness and closed sublevels give a rule at error $d$ for this menu, hence by finite intersection for all finite tuples.
+
+Finally any measurable TV event can be approximated in the sum of the two laws by finite unions of rectangles, by the monotone class theorem. Use common finite partitions across positions of each list, keeping the anchor intact. Coarsening commutes with permutations and conditional Jensen preserves the budget. The same rule therefore works for every tuple, proving attainment.
+\end{proof}
+
+\paragraph{Why the output frequency matters.}
+Take $m=b=1,L=1/2$. A fair coin chooses a linked or independent pair. Only the target reveals the coin. With $G=K-1$ and reported link probability $t$ the joint TV is
+$E_Q|t(1+G/2)-(1+G)/2|$, since the two anchor discrepancies are opposite.
+At $t=1/2$ the worst value is $1/(4\sqrt2)$ by Cauchy, attained by fair signs with $G=XY/\sqrt2$. At $5/9$ it is at most $\sqrt{1/18^2+(2/9)^2/2}=1/6$. For uniform ternary marginals set $G=1$ on equality and $-1/2$ elsewhere. The cost is $(|t-2/3|+|t-1/3|)/2\ge1/6$. Thus the free optimum is exactly $1/6$. For rates only, maximal coupling of the output marginal to the target changes the anchor with probability at most the joint TV, at most doubling error.
+
+\paragraph{Exact comparison.}
+For $L>0$, zero error is equivalent to a rule with $q\sim\beta$ and
+$E[g_\#p\mid q]=q$, where $g_\#p$ reindexes the matching law. Sufficiency follows by mixing. For necessity take the attaining rule and uniform labels on $m+1$ symbols on each side, with
+$K=1+\tau((m+1){\bf1}_{X=Y}-1)$ and $0<\tau\le\min(1,\sqrt L/m)$.
+Assign distinct centered orthonormal contrasts to edges of a test partial matching in each block and multiply their endpoint values. A lone endpoint integrates to zero and different contrasts paired together integrate to zero. Thus the conditional moment is $\tau^{|J|}{\bf1}_{J\subseteq M}$ for the whole test tuple $J$. Integrate against each output anchor event and invert the inclusion probabilities by descending size. This gives the asserted conditional identity. At $L=0$ all arrays have product law. At $m=3$ uniform full permutations and uniform even permutations have identical edge probabilities, yet reindexing a hidden uniform permutation always leaves it uniform. Only the reverse simulation is exact for positive budget with constant anchors.
+
+\input{direction}
+\input{reverse}
+\input{evidence}
+\clearpage\input{discussion}
+\end{document}

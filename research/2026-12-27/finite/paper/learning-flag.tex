@@ -1,0 +1,144 @@
+\section{A binary flag on each retained pair}\label{app:flag}
+\subsection{Sufficiency with a variable number of pairs}
+The preprocessor chooses the flags from its sampled matchings and
+independent coins. It cannot inspect the values. Each bit travels with
+its pair under the private joint permutation. The classifier sees the
+flags aligned to the shuffled prefix. It sees no sampled matching,
+individual hit count, position in the original files or shuffle key.
+The unrestricted learner can simulate this entire procedure, giving
+the same lower bound as in Appendix~\ref{app:lower}.
+
+For $t\ge8$, choose an independent level $j\in\{0,\ldots,t-1\}$ once
+for the file, with probabilities $\lambda_j=2^{j-t}$ for $1\le j<t$
+and $\lambda_0=2^{1-t}$. Retain all unanimous edges with bit zero.
+When $j>0$, additionally take the edges of the \emph{first} draw
+with exactly $j$ hits and give them bit one. These are called secondary
+pairs. Every selected edge belongs to the first draw, so no conflicts
+ever need to be broken.
+
+First give the learner $j$. With $b_t=1$, define
+\begin{equation}\label{eq:flagweight}
+ b_i=2(t-i)b_{i+1}^2/i\qquad (1\le i<t).
+\end{equation}
+Give the unanimous pairs unit weight, secondaries weight $b_j$, and
+use the perturbed sign as in~\eqref{eq:normal}. The nonunit weights
+are at most $2/(t-1)\le 1/2$. Indeed $b_{t-1}=2/(t-1)$,
+$b_{t-2}=16/((t-2)(t-1)^2)\le 1/(2(t-1))$, and all earlier weights
+satisfy the latter bound by induction. Thus the normal and signed
+bounds of Appendix~\ref{app:direct} apply.
+
+For an edge of probability $p$, the probability that it belongs to
+$M_1$ given $i$ hits is $i/t$. Put $\lambda_t=1$ as shorthand for keeping
+unanimous edges always. With $D_i=\lambda_i\binom{t-1}{i-1}$ the
+edge contributes, in units of $C_0/m$, at most
+\[
+ \sum_{i=1}^t D_i p^i(1-p)^{t-i}(b_i^2-a p b_i),\qquad a=3/2,
+\]
+outside the $k$ fixed certainties. No independence across edges is
+used. By construction $D_{i+1}b_{i+1}^2=D_i b_i$. Splitting the
+squares using $1=p+(1-p)$ leaves interior coefficients
+$D_i b_i(1+b_i-a)\le0$ and top coefficient $1-a<0$.
+The only possible positive term is at most $\lambda_1 b_1^2 p$.
+Since $2i/(t-i)\le 2i^2/(t-1)$, iterating the square and applying
+the Jensen estimate in Appendix~\ref{app:direct} gives
+\[
+ \lambda_1 b_1^2\le
+ 2^{1-t}\left(\frac{t-1}{2}\right)^2
+ \left(\frac{6}{t-1}\right)^{2^t}
+ \le (7/t)^{2^t}.
+\]
+
+\paragraph{Eliminating the level message.}
+If the preliminary secondary count $N$ is less than $t$, discard all
+secondaries. Otherwise discard $(N-j)\bmod t$ of them by any fixed
+draws-only order. Return both endpoints of every discarded pair to their
+respective unused lists before the shuffles. Whenever the observed
+secondary count is positive its residue modulo $t$ is $j$. When it is
+zero there is no secondary weight to compute. Thus only the two arrays,
+the total count and one bit per selected pair are sent. Discarding fewer
+than $t$ secondaries decreases $v$ and reduces $u$ by at most $2/m$.
+The upper bound~\eqref{eq:credit} rises by at most $3C_0/m$. Alternatively
+a public level would avoid any discards.
+
+Use denominator $H=384tm^3$ and round down after each recursion as in
+Appendix~\ref{app:direct}. For the resulting $x_i$ put
+$e_i=(D_{i+1}/D_i)x_{i+1}^2-x_i\in[0,1/H)$ at $i<t$.
+The interior coefficient is $D_i[x_i(1+x_i-a)+e_i]\le D_i/H$.
+This bounds the positive allowance after rounding. It need not bound
+the change in a negative coefficient. Since $D_i\le\binom{t-1}{i-1}$,
+the total allowance is at most $p^2/H$ per edge before scaling.
+The integer perturbation rule is unchanged. Summing over edges proves
+the asserted upper bound. At $4\le t<8$ it holds trivially by using
+unanimity. The preprocessor need only count hits on the first draw,
+in $O(tm)$ operations and $O(m)$ working words for a stream of
+index arrays. A running recursion suffices for the one decoded weight.
+The implementation accepts a materialized input and can also allocate
+space for its conversion.
+
+\paragraph{Why position matters.}
+Revealing any description generated from the transcript and selection
+coins \emph{before} the private shuffles, with no alignment to output
+slots, would already be covered by the unflagged lower bound. It is
+the association of bits with output slots that changes the comparison.
+Allowing the preprocessor to sort the transmitted pairs instead could
+send the same partition using two runs and a boundary count. The
+private uniform shuffles are part of the observation model.
+
+\subsection{A fixed quota still loses information}\label{app:fixedtag}
+Even disclosure of all selected endpoint identities cannot improve
+the fixed-count order, provided both unused lists still undergo private
+independent uniform shuffles. We prove this stronger claim because it
+isolates the cost of choosing which endpoints to retain. Use the full
+two-unit swap prior in Appendix~\ref{app:hard} with $p=1/(2t)$.
+After the preprocessor selects $k$ pairs, give the classifier the
+design, transcript, selection coins and every prefix identity.
+This covers arbitrary pair labels made by the original preprocessor.
+The classifier can rematch selected endpoints as it likes.
+
+Within a two-row unit let $a,b$ count selected left and right endpoints
+and put $w=(a+b)/2$. Use the same convention for fixed singletons. The
+sum of all $w$ is $k$. In an incompletely selected unit reveal the true
+routing before the private suffix permutations. Internal true links
+supply clean products, numbering at most $w$. In a switchable unit
+their expected count is at most $(1-p)w$. If $a\ne b$ the deficit
+is at least $1/2\ge pw$, and if $a=b=1$ the best probability is
+$1-p$. Fully selected certain units provide two clean products.
+
+For a fully selected switchable unit, decompose the true routing as
+identity with probability $1-2p$ and uniform on identity and swap
+with probability $2p$. Reveal which component was used, keeping the
+second component's routing hidden. The first gives two clean products.
+For the second condition on whether the two left signs coincide, a
+sign-parameter-independent event of probability $1/2$. If equal, both
+products are independent clean signs. If opposite, conditional on the
+left signs, the probability of $(Y_1,Y_2)$ is
+$(1-\eta^2Y_1Y_2)/4$, independent of the sign parameter. This unit
+therefore provides an expected $2(1-p)$ informative products.
+
+Conditional on these revelations there are $s$ independent clean
+products, ancillary observations and a residual matching independent
+of these products given $\theta$. Indeed the fully selected units have
+no outside links. In incomplete units the extracted links use disjoint
+endpoints and the remaining links run to a suffix. With $h=m-k$,
+both cross rectangles have entries at most $1/h$ and total mass at
+most $h$. The suffix square is uniform with mass at most $h$. Thus the
+squared Frobenius norm is at most three even with every prefix identity
+revealed. The likelihood calculation in Lemma~\ref{lem:hard} bounds
+the residual centered second moment by $O_c(1/m)$.
+
+Grant additional independent clean products up to
+$s'=\max(s,\lceil k/2\rceil)$. The posterior gain bound in
+Appendix~\ref{app:lower} applies since $s'\ge m/4$, and limits the
+residual benefit to $O_c(1/m)$. Applying the clean normal approximation
+at $s'$ gives conditional excess at least
+\[
+ \frac{c\phi(c\sqrt\alpha)}{2m\sqrt\alpha}(k-s')-O_c(1/m).
+\]
+Here $k-s'\ge(k-s)/3$ for $k\ge2$. Finally, given the original draws
+and selection coins, let $U$ be the number of unresolved groups.
+At least $(2U-2)_+$ units of endpoint mass lie outside known fixed
+rows by the same capacity count as in Appendix~\ref{app:hard}.
+Each such unit of mass is switchable with probability at least $1/2$
+under the orientation prior. Consequently $\E(k-s)\gtrsim mp$
+and the asserted fixed-count lower bound follows. Giving post-selection
+information in this proof does not authorize the selector to use it.

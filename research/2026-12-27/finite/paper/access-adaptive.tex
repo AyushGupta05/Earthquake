@@ -1,0 +1,145 @@
+\section{Adaptive counts and access to marginals}\label{app:adaptive}
+\subsection{A sampler-only forward rule}
+\begin{proof}[Proof of Theorem~\ref{th:free}]
+Condition on the anchor and work block by block. At $t\ge2$ take the
+agreement pilot of Appendix~\ref{app:agreement}. Write $K$ for its size, $x_0$ for its
+expected misses given the pilot, and $h=m-K$. The estimates there and
+Lemma~\ref{lem:cut} imply
+\[
+ \E\frac{x_0}{\sqrt K}\le5D,\qquad
+ \E G(P,K)\le G(P,H)+6\E|\sqrt K-\sqrt H|\lesssim D+C
+\]
+by~\eqref{eq:lipschitz}. By Theorem~\ref{th:geometry} the reverse error
+for this joint count law already has the desired order.
+
+For forward extraction condition further on the pilot and let $x_*,y_*$
+refer to an optimal size-$K$ candidate. At $K=0$ or $h=0$ simply shuffle.
+If $h\ge\sqrt K>0$ shuffling suffices since $y_0\le y_*+x_*+x_0$.
+Otherwise put $\sigma=\sqrt K/h$. In full designs use the uniform right
+exchange of Appendix~\ref{app:quota}, costing at most
+$x_0/\sqrt K+2h/\sqrt K$ on the routing objective. Since $h/\sqrt K\le
+G(P,K)$, the claimed constant follows. For partial designs with $t=2$
+the unrepaired cost is at most
+$(1+\sigma)(x_0/\sqrt K+G(P,K))$. With more draws use
+$u=\min(t-2,\lceil\sigma\rceil)$ fresh draws in~\eqref{eq:scan}.
+Since $u\le2\sigma$ and $\sigma/u\le1+3\sigma/t$, this bounds conditional
+expected cost by a constant times
+\[
+ (1+\sqrt m/t)\big(x_0/\sqrt K+G(P,K)\big).
+\]
+Apply the shuffle bound and average. No estimation of the count law is
+required to run the extractor.
+
+For $t=1$ use the count and edges of the only draw. Its count law permits
+exact reverse simulation by sampling the anchor and truth given true counts.
+The expected misses equal $\sum_e p_e(1-p_e)\le mD$ by constant weights
+$1/m$. Expected unused mass is at most this, since all unused true edges
+are absent from the draw and truth and draw are exchangeable. Dropping
+nonzero denominators costs at most $2mD$. For full designs $K=m$ and
+the price is at most $\sqrt m D$. Theorem~\ref{th:geometry} proves the
+upper bounds relative to the optimal two-way error.
+
+\paragraph{Necessity.}
+Take constant anchors. With any deterministic matching and finite ratio
+the forward and reverse errors must vanish. The posterior transcript is
+then fixed. Since the experiment is equivalent to its true ideal count,
+the ideal count comparison forces the proposed count law to be the true
+count. On the common positional rule of Lemma~\ref{lem:lift} the binary
+test forces the prefix to be that precise matching in any order.
+For $t=1$ this argument applies to every possible transcript.
+
+For one uniformly placed edge among $m^2$ possibilities the resulting
+expected miss count is $1-1/m^2$. Yet $s=1/m,D\le s,C=1/m$ so the optimal
+two-way error is $O(\sqrt r/m)$. For a uniform permutation it is
+$O(\sqrt r)$ since $D\le s=1$ and $C\le1$, but the prescribed prefix has
+$m-1$ expected misses, priced at $(m-1)/\sqrt m$. These examples prove
+the one-draw lower bounds.
+
+For $t\ge2$ the deterministic partial matching of $m-1$ certain diagonals
+forces the whole prefix on the transcript showing this matching every
+time. Add a last optional diagonal of probability $p=1/(2t)$.
+The same transcript occurs with probability at least $1/2$. Its
+conditional expected unused mass is $p$, in a square of side one.
+The binary test $f(K)-U+V$ has nonnegative conditional mean on every
+other transcript and zero mean at \emph{every} ideal count, so this cost
+cannot be canceled by changing the count law. The induced TV error is
+$\gtrsim\sqrt r/t$. Meanwhile $H=m-1$, $D\le p/s$ and $C\le1/\sqrt H$
+by buying one vertex. Thus the oracle pays $O(\sqrt r/\sqrt m)$.
+Taking the larger of these ratio bounds and one finishes the proof.
+In multiple blocks keep all other matchings empty or deterministic full,
+as appropriate. The forcing argument uses joint ideal count comparison,
+and the same one-block test suffices.
+\end{proof}
+
+\subsection{What changes if one marginal is available?}
+\begin{corollary}\label{cor:known}
+Suppose at least one designated side per block has a marginal constant
+over the family, supplied to the simulator. Take the supremum over such
+families with arbitrary supplied marginals. Retain the lengths of both
+lists. Theorem~\ref{th:dir} holds with $G$ replaced by
+$\min_{|J|=k}x_J/\sqrt k$, and Theorem~\ref{th:geometry} holds with
+$C$ removed. Two draws now suffice for constant-factor adaptive extraction
+even for partial matchings. For a fixed $0<k<m$ over all partial designs
+no finite ratio is guaranteed by any finite number of draws.
+\end{corollary}
+\begin{proof}
+Permit on a known side a partial injection from output slots to input
+slots, filling every other output slot independently from the supplied
+marginal. A rule chooses patterns and the output anchor without seeing
+task values. We first justify~\eqref{eq:pos} with this modification.
+
+Take a finite menu with at most $a$ symbols per side. On a known side
+partition the unit interval into consecutive subintervals of the native
+category masses. Given the category sample uniformly within its subinterval
+and record the bin in an equal partition into $D$ bins. This is a uniform
+marginal for every tuple, and the transformation does not increase
+chi-square by conditional Jensen. Midpoint decoding costs probability
+at most $a/D$ because only boundary bins matter. Include arbitrary
+permutations on these known alphabets as parameters, and on unknown
+alphabets use the injections of Lemma~\ref{lem:lift}. Thus all parameters
+share the same known marginals.
+
+Symmetrize. On distinct inputs take the sublaw of distinct outputs which
+permute all unknown lists. On a known list record which output slots
+reuse which names. Conditional on these patterns and the output anchor,
+new names are uniform without replacement outside the input, independently
+across lists by the product stabilizer. Complete the pattern sublaw by a
+fixed fallback. Under maximal coupling, failures to retain successful
+simulations cost at most the input and genuine target collision probabilities
+$O(bm^2/D)$ and the unseen valid guess bound of Lemma~\ref{lem:lift} on
+unknown lists. Couple new uniform names to independent fresh names at
+additional cost $O(bm^2/D)$ by the probability of repetitions or overlap
+with inputs. Decoding input, target and fresh categories costs in total
+$O(bma/D)$ by coupling with the underlying uniforms. Send $D$ and the
+unknown ambient-to-injected size ratios to infinity. The patterns are
+finite and the compactness and refinement proof of~\eqref{eq:pos} applies.
+This statement does not hold uniformly from below for every fixed known
+law, for instance a point mass.
+
+Refresh the unused slots of one known side. This erases the unused square
+and the prefix argument is unchanged. In the converse complete the
+preimage of retained prefix pairs to $k$ pairs arbitrarily. This can
+only increase hits, so the binary prefix test still charges at least the
+minimum miss price. For ideal counts the directional cost becomes
+$(k-n)_+/\sqrt k$, which still gives root-count transport in two directions.
+
+For the two optimized statistics, complete a partial injection to a
+permutation. In expectation given the truth this only adds genuine
+edges. Distinctness has the same probability and $F$ is increasing in
+active nonnegative weights, so the completed source choice dominates
+the pulled-back statistic in conditional expectation. Applying this
+argument in each direction gives the same $D$ lower bound. The reverse
+upper bound still holds. The agreement pilot followed by refreshing and
+shuffling costs at most a constant times $\sqrt r\,\E\sum_i D_i$ using
+Appendix~\ref{app:agreement}. Comparison through this agreement count law gives the remaining
+transport bound as before.
+
+Finally take the two-choice partial designs of Appendix~\ref{app:twocases}. Each has
+$k$ certain edges, so exact simulation is possible for the oracle.
+Averaging over orientations leaves positive expected minimum misses after
+any finite transcript length. The known-side directional lower bound
+applied to this mixture rules out a common zero-error procedure.
+\end{proof}
+If both marginals are known the independent unused lists can be regenerated
+from scratch. With just one supplied marginal we retain the other list.
+Reconstruction in this corollary still has oracle access.

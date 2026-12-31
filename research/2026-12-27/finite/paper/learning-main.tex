@@ -1,0 +1,574 @@
+{\sffamily\color{sea}\small RESEARCH DRAFT\quad / \quad STATISTICAL LEARNING THEORY}
+\medskip
+
+{\color{ink}\LARGE\bfseries What should a matched file remember?\par}
+{\color{muted}\large Predicting the sign of an association from sampled record linkages\par}
+\medskip
+
+\textbf{Abstract.}
+How many draws of a matching suffice to predict a weak association?
+Two binary lists of size $m$ have true-link correlation of unknown
+sign and magnitude $c/\sqrt m$, $0<c\le1$ fixed. Truth and samples
+are iid assignments. At least half the links are certain but unidentified.
+For $c=1$ and $m\ge10{,}000$, reaching $25\%$ worst-case sign error
+takes three draws with a variable-size shuffled matching
+and two with an agreement flag per pair. Full access also takes two.
+For $0<\gamma<1$, a binary rule and full access need order
+$\log\log m$ draws to come within $m^{-\gamma}$ of the clean
+half-sample error. Charging only shortfalls at each draw history
+raises both costs to order $\log m$. Removing balance can raise
+the cost of classifier choice to order $\sqrt m$. We study
+dependent proposals and test a correction using a single agreement
+count. It passes one of four primary comparisons.
+
+\section{A choice faced by a data provider}
+A service links measurements to outcomes and sends an analyst one file.
+CenSoc-Numident v2.0 flagged links that also passed a stricter rule
+\cite{censoc,breen}. Version 3.0 kept only those stricter matches
+\cite{censoc}. Official guidance recommends retaining quality information
+\cite{quality}. What can such a field buy? Our two-draw rule uses agreement alone.
+Our asymptotic rule also sends information through the flag count.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist,rounded corners=2pt] (0,-.16) rectangle (13.7,1.29);
+\foreach \y/\name/\avg/\pos in {2.54/Fixed $k$ with or without flags/$m^\gamma$/$m^\gamma$,1.82/Variable count without flags/$\log m$/$\log m$,1.1/Variable count with flags/$\log\log m$/$\log m$,.38/Original positions and draws/$\log\log m$/$\log m$}{
+ \node[anchor=west,text=ink,font=\sffamily\small] at (.10,\y) {\name};
+ \node[text=sea] at (8.04,\y) {\avg};
+ \node[text=rust] at (11.8,\y) {\pos};
+}
+\draw[color=grid] (.1,2.91)--(13.6,2.91) (.1,2.18)--(13.6,2.18) (.1,1.46)--(13.6,1.46) (.1,.74)--(13.6,.74);
+\node[anchor=west,text=muted,font=\sffamily\scriptsize] at (.1,3.29) {DRAWS NEEDED BY ACCESS TYPE};
+\node[text=sea,font=\sffamily\scriptsize] at (8.04,3.29) {AVERAGE ERROR};
+\node[text=rust,font=\sffamily\scriptsize] at (11.8,3.29) {SHORTFALL ONLY};
+\end{tikzpicture}
+\end{center}
+\notes{Orders for the same clean reference and tolerance. The first
+criterion averages errors across sampled assignments. The second
+averages only the positive gaps after conditioning on those draws.}
+
+If the service knew which half to trust, zero draws would suffice.
+Hu and Reiter \cite[Section 3.1]{hu} suggest using match frequency
+as confidence. For two draws this recodes our literal bit. Here the service
+can only sample and must select before seeing the values.
+It shuffles retained pairs with their flags and shuffles the two
+unused lists separately. Fitting links using task values or reusing
+dependent samples can violate these assumptions. Propagating linkage
+uncertainty \cite{average} and choosing links from posterior samples
+\cite{sadinle,bai} are established approaches.
+
+Chen et al.\ \cite{chen} and Dewasurendra \cite{dewa} study learning
+given a graph guaranteed to contain truth. For permutations the exact
+support reveals certain links by degree one. Sampled edges can omit
+true links and suggest false certainties. Even small errors in the sampler can
+change the rate. Section~\ref{sec:criteria} separates errors in
+individual link probabilities from errors in the entire distribution.
+
+\topic{A sign decision with an unknown linkage law}
+Fix $m\ge2$, $k=\lceil m/2\rceil$, $\alpha=k/m$. An unknown law $\pi$
+on bipartite matchings has edge probabilities $p_e=\Prob_\pi(e\in M)$.
+The assumption is
+\[
+             |\{e:p_e=1\}|\ge k .
+\]
+Which edges are certain is unknown. We study permutations and the larger
+class of partial matchings separately. Truth $M$ and samples
+$S=(M_1,\ldots,M_t)$ are iid from $\pi$, for instance given fixed
+external linkage information. $S$ alone carries no sign information.
+
+As in \cite[Section 7.2]{chen}, given $M$ draw independent pairs for $(i,j)\in M$
+\[
+ \Prob_\theta(X_i=x,Y_j=y\mid M)
+ =\tfrac14(1+\theta\eta xy),\quad
+ \eta=c/\sqrt m,\quad 0<c\le1,\quad x,y,\theta\in\{-1,1\}.
+\]
+Unmatched signs are independent and fair. Optimal error on $k$ genuine
+pairs is $R_m^0=\Phi(-c\sqrt\alpha)+O_c(1/m)$, by majority of products with fair ties.
+Here $\Phi$ is the standard normal CDF.
+
+In this sign reduction, for any binary predictor $h$ of a fresh genuine response, take an
+independent fair sign $U$ and let $\widehat\theta=Uh(U)$. Then
+$\Prob(h(X)\ne Y\mid S)=(1-\eta)/2+\eta\Prob(\widehat\theta\ne\theta\mid S)$.
+Conversely use $h(x)=x\widehat\theta$. Both criteria below thus transfer
+at prediction tolerance $c m^{-\gamma-1/2}$ above the clean learner.
+
+\heading{Access to the evidence.}
+A preprocessor uses the draws and independent coins to select a matching
+$J$ and, if allowed, one bit per selected pair. It jointly shuffles the
+selected pairs with their bits into a prefix and separately shuffles
+the remaining lists. All three shuffles use independent uniform keys
+hidden from both parties. Any classifier can use the resulting lists,
+count and permitted bits. The count is $k$ or freely chosen. Direct
+access means both original lists and all draws. The sizes $m,t$ are public.
+
+\begin{theorem}[Draw complexity]\label{th:learning}
+In each class separately, let $R_{m,t}$ denote the infimum over
+randomized procedures of the indicated type of their worst sign error
+over $\pi,\theta$. For $t\ge4$ and large $m$, their signed excesses
+$R_{m,t}-R_m^0$ satisfy
+\[
+\begin{array}{lcc}
+ \text{Procedure}&\text{Lower bound}&\text{Upper bound}\\[2pt]\hline
+ \text{Fixed, with or without bits}& a/t-C/m& b/t+C/m\\
+ \text{Variable, no bits}&a\,2^{-t}t^{-3/2}-C/m& b\,2^{-t}t^{-3/2}+C/m\\
+ \text{Variable, binary flags}&(K t)^{-2^t}-C/m&(7/t)^{2^t}+C/m\\
+ \text{Direct}&(K t)^{-2^t}-C/m&(4/t)^{2^t}+C/m .
+\end{array}
+\]
+Positive constants may differ and depend only on $c$.
+\end{theorem}
+We seek the least $t$ with $R_{m,t}\le R_m^0+m^{-\gamma}$. The
+known-law minimax benchmark differs from $R_m^0$ by at most $C_c/m$.
+The partial class includes just $k$ true pairs. A fresh uniform
+permutation on the other rows gives the full-class bound (Appendix~\ref{app:criterion}).
+Set $H=\log\log\log m$, $T=\log_2\log m-\log_2 H$ and
+$x=T+\log_2\gamma$. Eventually the last two thresholds satisfy
+\[
+ \lceil x-A/H\rceil\le T_{\rm dir}\le T_{\rm bit}\le\lceil x+A/H\rceil
+\]
+for fixed $A=A(c,\gamma)$ (Corollary~\ref{cor:one}). The two thresholds differ by at
+most one. The finite risks need not agree. Unmarked logs are natural.
+
+\topic{Why a quota and an unflagged file cost more}
+For an unflagged file, given the chosen matching $J$ and the truth $M$, put $n=|J|$ and
+$s=|J\cap M|$. When $n\ge m/100$, optimal balanced error on this shuffled
+file, even with truth and selection disclosed before shuffling, is
+\[
+ \Phi\left(-c\,\frac{s}{\sqrt{mn}}\right)+O_c(m^{-1/2}).
+\]
+The squared signal uses $s^2/n$, retained count times squared
+precision. O'Brien et al.\ and Solomon \cite{obrien2020,solomon2020}
+use this criterion for small effects. For categorical tests see also
+\cite[Proposition 3 and (9)]{zhangcat}. Solomon's Lemma 2.5.1 gives
+the benefit of adding pairs above half precision. Here $s$ is realized
+overlap, and the bound covers every classifier on the shuffled file.
+Majority on the paired prefix suffices without knowing $s$. After conditioning on
+which slots are correct, the remaining edges are spread over rectangles
+by the shuffles. Their matrix of probabilities has squared Frobenius
+norm at most five. A likelihood second moment shows that removing them
+costs only $O_c(m^{-1/2})$ in total variation (TV). Mixing back over the
+correct slots leaves a monotone likelihood in the number of positive
+products. Appendix~\ref{app:hard} proves this for arbitrary partial truth.
+
+\heading{Fixed size.}
+Expected excess therefore scales with the fraction of misses up to the
+remainder. To improve the remainder to $O_c(1/m)$ we localize a fourth
+moment bound near the decision boundary (Appendix~\ref{app:margin}).
+Any $k$ edges occurring in all $t$ draws suffice for the
+upper bound because $\sup_p p^{t-1}(1-p)\le1/t$. For necessity take
+groups with two pairs of rows. One pair always stays fixed, the other
+occasionally switches its two columns with probability $1/(2t)$.
+Which pair can switch is unknown. In at least half the groups in
+expectation no switch occurs in the supplied draws. A fixed quota forces
+the learner to guess among them. Even giving prefix identities to the
+classifier leaves this order unchanged. A fully selected switchable unit
+can lose both informative products when its two left signs differ, while
+links into the shuffled suffix offer little help
+(Appendix~\ref{app:fixedtag}).
+
+\heading{Variable size.}
+Keeping every unanimous edge instead allows uncertain pairs to contribute
+signal. When there are $mv$ extra edges of which $mu$ are correct, the
+normal risk becomes
+\[
+ f(v,u)=\Phi\left(-c\frac{\alpha+u}{\sqrt{\alpha+v}}\right).
+\]
+At $u=v/2$ the gain is already quadratic in $v$, as seen by comparing
+the chord endpoints $u=0,v$. This is why only candidates with probabilities
+slightly below one half create the worst problem. Unanimity costs at most
+order $2^{-t}/t$ plus the approximation error.
+
+Occasionally lowering the threshold saves a further factor
+$\sqrt t$. The converse hides nearby probabilities on a fraction
+of order $t^{-1/2}$ of the rows. See Appendix~\ref{app:vary}.
+
+\heading{What can a second draw buy?}
+One draw gives equal minimax error in all three variable formats.
+At $c=1$, $m\ge10{,}000$ the one-fifth vote with a disagreement
+flag has error below $24.8048\%$ versus above $25.02692\%$
+for every plain file. We chose $25\%$ between earlier bounds.
+At $m\ge50{,}000$ the analogous target $24.62\%$ separates
+direct access from every binary file. See Corollary~\ref{cor:sharpnum}.
+At two draws the sharp limiting errors are $25.10093\%$ plain,
+$24.78326\%$ binary and $24.60160\%$ direct. Even a sublinear
+alphabet of at least two symbols has the binary limit
+(Theorems~\ref{th:sharp} and~\ref{th:levels2}).
+
+\topic{A nonlinear rule for the original lists}\label{sec:weight}
+Let $Z_{ij}$ count how often $(i,j)$ appears in the sampled matchings.
+Use a weight for each possible count. Set $w_t=1$, $w_0=0$ and work
+backwards from $j=t-1$ to one.
+\[
+ \boxed{\displaystyle w_j=\frac{t-j}{j+1}\,w_{j+1}^2}\qquad
+ A_{ij}=w_{Z_{ij}},\qquad
+ \widehat\theta=\operatorname{sign}(X^\top A Y+U).
+\]
+Here $U$ is independent uniform on $[-1,1]$. For a fractional score this
+randomizes even some nonzero votes. It controls the approximation error
+from the discrete signs. Only observed edges need to be counted, taking
+expected $O(tm)$ operations with a dictionary and $O(tm)$ space.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Hits in four draws & 0 & 1 & 2 & 3 & 4\\\midrule
+Strict majority & 0 & 0 & 0 & 1 & 1\\
+Raw frequency & 0 & $1/4$ & $1/2$ & $3/4$ & 1\\
+Nonlinear weight & 0 & $1/384$ & $1/24$ & $1/4$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+A one-hit edge gets just $1/384$ of a vote here. The implementation
+can round still smaller terms to zero with a proved error allowance.
+
+\heading{Why squaring works.}
+Because $w_j\le j/t$, both row and column sums of $A$ are at most one.
+For the $k$ certain links set aside in the analysis, $A$ equals one.
+Conditional on the sampled matchings and truth, the risk again has the
+form $f(v,u)$ up to $O_c(m^{-1})$, now with
+\[
+ v=\|A\|_F^2/m-\alpha,\qquad u=\langle A,M\rangle/m-\alpha,
+\]
+where $M$ is the matching matrix. Edge products share signs whenever
+they share endpoints. To handle this dependence, condition first on the
+left signs and control the mean and variance as quadratic forms.
+Appendix~\ref{app:direct} gives the normal approximation and shows
+$f(v,u)-f(0,0)\le C_0(v-\tfrac32u)$ for a positive $C_0$ depending on
+$m,c$.
+
+For an edge of probability $p$, $Z\sim\mathrm{Bin}(t,p)$. Write
+$C_j=\binom tj$. Multiply the squared terms by $p+(1-p)$ and use
+$C_{j+1}w_{j+1}^2=C_jw_j$ to obtain
+\[
+\begin{aligned}
+ \E[w_Z^2-\tfrac32p w_Z]
+ &=t w_1^2p(1-p)^t-\tfrac12 p^{t+1}\\
+ &\quad+\sum_{j=1}^{t-1} C_j w_j(w_j-\tfrac12)p^{j+1}(1-p)^{t-j}.
+\end{aligned}
+\]
+Only the first term can be positive since $w_j\le 1/t$ for $j<t$.
+By independence of truth and $\sum p_e\le m$, summing outside the
+$k$ certain links gives $\E(v-\tfrac32u)\le t w_1^2$.
+Iterating the recursion gives $t w_1^2\le(4/t)^{2^t}$.
+Raw frequencies have worst-case excess of order $1/t$ up to
+$O_c(1/m)$. A uniform residual permutation gives the lower bound.
+The frequency matrix and $t$ still determine our weights.
+
+\heading{Does the difference show up at finite size?}
+On the ten-row groups of Appendix~\ref{app:plain2} at $m=10{,}000$,
+$t=2,c=1$, errors are $24.73207\%$ with the agreement flag,
+$25.09997\%$ for unanimity and $25.11717\%$ for raw frequencies.
+At $m=64,t=8,c=1$, keep half the pairs fixed and draw a uniform
+permutation on the rest. Raw frequency error is $24.7965\%$.
+Our rounded rule, the binary rule below and simple unanimity are
+all within $0.00004$ percentage points of the clean $24.0599\%$.
+Raw frequencies win on other laws (Section~\ref{sec:finite}).
+Appendix~\ref{app:checks} gives the calculations.
+
+\topic{One matching can carry enough evidence}
+The direct vote uses many edges per row. To use just one matching, start
+with the first draw. Keep its unanimous edges. Then allow at most one
+additional \emph{hit count} across the entire file.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\title in {0/First draw,4.50/Keep 8 or 6 hits,9.2/Private shuffle}{
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (\x,1.05){\title};}
+\foreach \x/\v in {0/6,1/8,2/3,3/8}{
+\node[fill=mist,draw=grid,rounded corners=1.5pt,minimum size=.75cm] at (.45+.88*\x,.3) {\v};}
+\foreach \x/\v/\c in {0/6/rust,1/8/sea,2/8/sea}{
+\node[fill=\c!8,draw=\c,rounded corners=1.5pt,minimum size=.75cm,text=\c] at (5.0+.88*\x,.3) {\v};}
+\foreach \x/\v/\c in {0/0/sea,1/1/rust,2/0/sea}{
+\node[fill=\c!8,draw=\c,rounded corners=1.5pt,minimum size=.75cm,text=\c] at (9.64+.88*\x,.3) {\v};}
+\draw[->,thick,muted] (3.62,.30)--(4.4,.30);
+\draw[->,thick,muted] (7.62,.30)--(9.06,.30);
+\node[font=\sffamily\scriptsize,muted] at (1.78,-.43) {Hits for four example pairs};
+\node[font=\sffamily\scriptsize,muted] at (5.85,-.43) {One secondary level};
+\node[font=\sffamily\scriptsize,muted] at (10.52,-.43) {Bits sent with pairs};
+\end{tikzpicture}
+\end{center}
+\notes{An excerpt at level six. Of eight secondary pairs keep six,
+including the one shown. Their count recovers the level. Zeros denote
+unanimous matches. Neither bit verifies the link.}
+
+\heading{How to use the bit.}
+For $t\ge8$ choose level $j$ with probability $2^{j-t}$ for each
+$1\le j<t$. With the remaining probability select no secondary level.
+Give unanimous pairs weight one and secondaries weight $b_j$ with
+\[
+ b_t=1,\qquad b_i=\frac{2(t-i)}{i}b_{i+1}^2,\quad i=t-1,\ldots,1.
+\]
+Use the perturbed vote of Section~\ref{sec:weight}. Why change the
+recursion? An edge with $i$ hits occurs in the first draw with probability
+$i/t$. Including level selection replaces $\binom ti$ by
+$2^{i-t}\binom{t-1}{i-1}$. Adjacent coefficients again cancel. The
+learner can recover $j$ from the number of flagged pairs. Drop fewer
+than $t$ of them to make the count zero or congruent to $j$ modulo $t$.
+The resulting cost is $O_c(1/m)$ because all secondary weights are at
+most $2/(t-1)$. Appendix~\ref{app:flag} proves the bound.
+
+\heading{What if every row must be paired?}
+Any binary annotation of a full matching costs order $\log m$ in
+draws. The intact first draw with a bit for unanimity attains the
+same order. A third symbol for ignored pairs recovers the one-extra-draw
+guarantee (Theorem~\ref{th:literal} and discussion).
+
+\heading{How many ones are needed?}
+Let $B$ cap their number. The lower bound allows any meaning for a bit.
+For $L=\log((m+1)/(B+1))$ the extra draws above $T$ remain bounded
+exactly when $L=O(\log T)$. Keeping the order $\log\log m$ needs only
+$L=O(T)$, which is also necessary. Theorem~\ref{th:sparse} gives the leading
+overhead even allowing arbitrary annotations on flagged positions.
+
+\heading{Without coding a level.}
+Keep only pairs missing at most once for $t\ge5$. One flag for
+a single miss, with weight $1/t$, gives worst-case signed excess
+of order $t^{-t}$ up to $O_c(1/m)$. Even revealing all retained
+identities cannot improve this order under the same restriction.
+It costs asymptotically $\gamma\log m/\log\log m$ draws
+(Theorem~\ref{th:onemiss}).
+
+\begin{center}
+\begin{tikzpicture}[x=2.18cm,y=.82cm,font=\sffamily\scriptsize]
+\foreach \v in {1,2,3,4}{
+ \draw[grid] (0,\v)--(3.08,\v);
+ \node[anchor=east,muted] at (-.04,\v){\v};
+}
+\foreach \v in {0,1,2,3}{
+ \node[muted] at (\v,.52){\v};
+}
+\draw[muted] (0,4.48)--(0,.8)--(3.08,.8);
+\draw[sea,very thick] (0,1)--(.0079,1.001)
+ plot[domain=.001:1,samples=100,variable=\u]
+ ({(1+\u)*ln(1+\u)-\u*ln(\u)},{1+\u});
+\draw[rust,very thick] (1.386294,2)--(3,4.328085);
+\fill[sea] (.693147,1.293815) circle (1.7pt);
+\draw[sea,thin] (.693147,1.293815)--(.52,2.32);
+\node[anchor=west,ink] at (.09,2.59){$B\sim m/\log m$};
+\fill[rust] (1.386294,2) circle (1.7pt);
+\node[ink,anchor=west] at (.05,4.36){Relative draw count $T_B/T$};
+\node[muted,anchor=west] at (1.42,.08){Increasing scarcity $L/T$};
+\node[anchor=west,text width=4.95cm,align=left,font=\small,text=muted]
+ at (3.32,2.42){For fixed limiting $L/T$, the curve gives the limiting ratio
+ from the entropy equation in Section 6. At $L/T=2\log 2$ the draw
+ count doubles. These are asymptotic predictions.};
+\end{tikzpicture}
+\end{center}
+
+\topic{Why even an unrestricted learner needs draws}
+The hard question is how to hide just enough about the certain rows
+\emph{without} giving away useful evidence elsewhere. Fix a random
+permutation on $k+l$ positions, with $l=\lfloor m/4\rfloor$. A hidden
+uniform subset of $l$ rows is uncertain. In each assignment, including
+truth, this subset uses its part of the fixed permutation with probability
+$q$ and a fresh uniform bijection on the same columns otherwise.
+The other $k$ rows stay fixed. Positions outside this block always
+use a fresh independent uniform permutation.
+
+\heading{Cost of a misleading consensus.}
+Mark a sample if the uncertain rows use the fixed component.
+A uniform draw can still agree by chance. Put a prior on $q$ and
+write $h_j=\E q^j$. When all samples are marked, an event of probability
+$h_t$, every row of the first block looks certain. No position is
+more suspect than another, even if we disclose that all samples were
+marked. The probability that truth uses the fixed component is
+$q_*=h_{t+1}/h_t$. The first block now has exactly the symmetry of
+an anonymous file. By Section 3 the balanced sign error exceeds the
+clean reference by at least
+\[
+ c\phi(c\sqrt\alpha)\left(\sqrt\alpha-
+ \frac{\alpha+q_*v}{\sqrt{\alpha+v}}\right)-O_c(1/m),\qquad v=l/m .
+\]
+For $q_*\le1/4$ this is a positive constant for large $m$.
+
+\heading{Benefit on the other histories.}
+If the mark count $N<t$, reveal the uncertain set and, only if $N\ge2$,
+the mark positions. Let $P$ be the posterior mean permutation on
+the $l$ uncertain rows and $U$ the matrix with every entry $1/l$.
+Put $A_j=\E q^j(1-q)^{t-j}$, $B_j=\E q^{j+1}(1-q)^{t-j}$. Then
+\[
+ \frac{\E[\mathbf 1_{\{N<t\}}\|P-U\|_F^2]}{l-1}
+ =\frac{tB_1^2}{A_0+tA_1}+\sum_{j=2}^{t-1}\binom tj\frac{B_j^2}{A_j}.
+\]
+For $j\ge2$ the marks expose the favored permutation with posterior
+weight $B_j/A_j$. With zero or one mark the samples look iid uniform.
+A possible mark is equally likely at any index, so the centered
+empirical permutation has squared norm $(l-1)/t$ in expectation.
+This explains why pooling these histories puts $A_0$ in the denominator.
+
+Because clean evidence is rarely near a tie, the total gain on $N<t$
+is at most a constant times this display plus $O_c(1/m)$.
+Appendix~\ref{app:lower} chooses a prior with
+$h_j\asymp (Kt)^{-F_j}$, $F_j=2^t-2^{t-j+1}+1-j$ for $2\le j\le t$.
+Then $2F_{j+1}-F_j=F_t+t-j$. The extra powers pay for the $\binom tj$
+patterns, leaving gains strictly below the cost on $N=t$.
+
+\heading{The cost of a cap.}
+A smaller hidden subset allows $q_*$ close to $1/2$ from below.
+Within $d$ marks of unanimity, on histories with the subset revealed,
+$B$ flags allow improvements of at most $O_c((B+1)/m)$ here.
+The number of such patterns matters. In the upper rule, skip the
+top $d-1$ secondary levels and admit candidates from $B$ random rows.
+The factor $\binom{t-1}{d}$ must compensate for the fraction $B/m$.
+Both counts lead to the same entropy equation for overhead $D$,
+\[
+ (T+D)\mathcal H\left(\min\left\{\frac{D}{T+D},\frac12\right\}\right)
+ =\log\frac{m+1}{B+1},
+\]
+where $\mathcal H$ is binary entropy in nats. When $D\to\infty$,
+the extra draws are asymptotic to $\min\{D,\gamma\log_2 m\}$.
+The second option comes from ignoring the flags.
+
+\topic{When the saving shrinks}\label{sec:criteria}
+\heading{Can good draws offset bad ones?}
+Fix a linkage law and sign. Given sampled assignments $S$, let
+$\Delta(S)$ be the procedure's conditional sign error minus $R_m^0$.
+This averages over truth, values, shuffles and all rule coins.
+Theorem~\ref{th:learning} charges $\E_S\Delta(S)$. A user concerned
+about the cost of bad samples may prefer
+\[
+ Q_{m,t}=\inf_A\sup_{\pi,\theta}\E_S[(\Delta_A(S))_+].
+\]
+The positive part has precedent in learning \cite{gopfert}. Strong
+cancellations are known for particular regression estimators
+\cite{mourtada}. Here the choice affects the best achievable rate
+over \emph{all} procedures in each format.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Access & Conditional shortfall $Q_{m,t}$ & Draws to reach $m^{-\gamma}$\\\midrule
+Fixed quota & $\asymp1/t$ & $\Theta(m^\gamma)$\\
+Variable, no flags & $\asymp2^{-t}/t$ &
+ $\gamma\log_2 m-\log_2\log m+O(1)$\\
+Variable, flags or direct & $\asymp2^{-t}/t^2$ &
+ $\gamma\log_2 m-2\log_2\log m+O(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\notes{Risk orders have additive $O_c(1/m)$ remainders on both sides
+(Theorem~\ref{th:short}). The last two thresholds differ by
+$\log_2\log m+O(1)$ draws. These are averages of conditional
+shortfalls, with no guarantee for every file.}
+
+In fact any procedure meeting the signed goal at $t=T+O(1)$ must,
+on some single design and sign, have \emph{both} average losses and
+average gains of at least order $2^{-t}/t^2$, much larger than
+$m^{-\gamma}$. Apply the last lower bound and use
+$\E(-\Delta)_+=\E\Delta_+-\E\Delta$ at the same design.
+
+\heading{Why the answer changes.}
+Take the hidden subset in Section 6 with $v$ near $1/(2t)$ and
+$q=(1-1/t)/2$. Complete consensus from the fixed component costs
+order $1/t^2$ with probability of order $2^{-t}$. We can ignore gains
+on the remaining events. For the binary upper bound keep unanimous
+pairs, then add pairs from a random sampled assignment with at least
+$7t/16$ hits and weight $1/128$. When many near-half pairs could hurt,
+their overlap forces enough useful secondary pairs to appear.
+Without flags a construction using three random arcs per group creates
+order $t$ disjoint costly events. Appendix~\ref{app:criterion} shows that to achieve
+the unrestricted shortfall rate it suffices to be able to flag a
+fraction $C(\log t/t)^2$ of the rows. A sufficiently small constant
+in place of $C$ fails as $t\to\infty$ with $2^tt^2=o(m)$.
+
+\heading{What if no link is guaranteed?}
+Suppose $k$ links have probabilities at least $1-\delta$,
+$0<\delta\le .1$. Here the benchmark changes too. Compare signed risk
+with the best majority on $k$ eligible links for each known design. For both
+binary and unrestricted access the draw order becomes
+\[
+ \Theta_{c,\gamma}\left(\log\log m+
+                 \frac{\log m}{\log(1/\delta)}\right).
+\]
+Theorem~\ref{th:robust} uses a $7/8$ threshold without knowing $\delta$.
+
+\heading{What if the sampler is wrong?}
+Keep the original certainties and benchmark. This rate still holds
+if every sampler link probability differs from truth by at most
+$\delta\le .1$. At $\delta=1/4$ the binary and direct costs rise to
+order $m^\gamma$, versus $m^\gamma\log m$ without flags. If the
+\emph{joint} law is within $1/4$ in TV, the first two need just order
+$\log m$. At $c=1$ their critical joint TV radius is about
+$.27053$. Between $1/4$ and this radius a binary file
+needs order $\log m$ draws while every unflagged file retains
+a positive limiting gap. At the radius the binary costs are
+$m^\gamma$ and $m^{2\gamma}$ in order (Theorem~\ref{th:joint}).
+
+\topic{Where a binary flag loses information}\label{sec:finite}
+A one-draw overhead for reaching the clean benchmark can coexist
+with a permanent loss in accuracy. Let $4\mid m$. Fix half the pairs
+and divide the rest into two-row blocks. On each assignment flip
+independent fair coins to choose the alignment in each block. The
+positions are unknown. Let the selector give each retained pair one
+of $r$ labels, with the same private shuffles as before.
+
+\heading{How many labels recover direct access?}
+Let $m,t$ grow. At $c=1$, optimal worst-sign errors for unknown
+relabelings have the following limits.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Observation & Limiting information $J$ & Error $\Phi(-\sqrt J)$\\\midrule
+Clean reference & $1/2$ & $23.98\%$\\
+One matching without labels & $9/16$ & $22.66\%$\\
+Binary or $2\le r=o(m)$ & $5/8$ & $21.46\%$\\
+$r\sim m/4$ or direct access & $3/4$ & $19.32\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct access lets the analyst use both possible partners in each
+identified block. A binary flag can downweight one proposed alignment
+but loses the grouping. For $r\ge2$ the information is
+$\min(3/4,5/8+r/(2m))+o(1)$ as $m,t$ grow
+(Theorem~\ref{th:alphabet}). At every finite $m$ and $t\ge2$ direct
+error at that same $t$ is attainable \emph{exactly} if and only if
+$r\ge m/4$ (Theorem~\ref{th:saturation}). Leave one whole block
+in the two unused lists to save a label. At one draw a single
+label suffices.
+
+\heading{What if the task is choosing a classifier?}
+Take two fixed classifiers with both directions of disagreement
+and risk gap $c/\sqrt m$. Bound the absolute mean loss difference
+on unrelated pairs by $\lambda$. A balanced label or equal rates
+of positive predictions give $\lambda=0$ and the page-one orders.
+At a fixed target between $\Phi(-c/\sqrt2)$ and chance, all
+three flexible formats cost order $1+\lambda\sqrt m$
+(Theorem~\ref{th:scale}). At $c=1$, $m\ge10^6$ and
+$t\le\sqrt m/500$ even direct worst-case selection error exceeds
+$26\%$ with no balance promise. When $\lambda=O(1/\sqrt m)$,
+calibrating with the flag count recovers the one-draw comparison
+at shrinking tolerance (Theorem~\ref{th:localmargin}).
+
+If any predictor is allowed, charge its excess over the better
+candidate divided by the gap. The fixed-target order persists if
+the two classifiers agree on any input. For complementary
+classifiers a switch to a constant prediction cuts the worst-case
+cost to order one (Theorem~\ref{th:prediction}).
+
+\heading{If no link is certain.}
+With the same clean target the fixed-target order survives if
+the mean failure probability of some $k$ links is at most
+a sufficiently small multiple of $1/(1+\lambda\sqrt m)$.
+A sufficiently large multiple can make the target impossible
+even given the law. At $m=10^6,c=1$ two laws agree on every
+edge probability, with $.97900075$ on the diagonal. Under
+one, one draw gives selection error below $19.4\%$. Under the
+other, even knowing the law leaves worst-case error above
+$36.4\%$ (Proposition~\ref{prop:sameprob}).
+
+\heading{Raw frequencies can win.}
+At sixteen rows with eight permanent diagonals and the rest
+appearing together with probability $1/3$, take $\eta=1/4$ and
+eight draws. The binary rule gives $24.2999\%$ and raw frequencies
+$23.0818\%$ (Appendix~\ref{app:checks}).
+
+\heading{Limits.}
+A copied second draw can erase the advantage of a richer format
+(Section~\ref{app:copy}). A count helps in some validation tasks
+(Section~\ref{app:period}). Shuffling offers no privacy guarantee.
+A separate frozen study \cite{prior} found four reversals in four
+ideal replacements and zero in four original simulations.
+Neither establishes an earthquake forecasting gain.
