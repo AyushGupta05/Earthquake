@@ -13,14 +13,13 @@ are iid assignments. At least half the links are certain but unidentified.
 For $c=1$ and $m\ge10{,}000$, reaching $25\%$ worst-case sign error
 takes three draws with a variable-size shuffled matching
 and two with an agreement flag per pair. Full access also takes two.
-At tolerance $m^{-\gamma}$ above the clean half-sample error, with
-$0<\gamma<1$, a binary rule using its flag count comes within one draw of
-full access for all sufficiently large $m$. Both need order
-$\log\log m$ draws. Charging only shortfalls at each draw history
-raises both costs to order $\log m$. With inaccurate sampling a flag
-can determine whether the target is attainable at all.
-In choosing between two classifiers, removing a balance assumption
-can raise the cost even with all draws to order $\sqrt m$.
+For $0<\gamma<1$, a binary rule and full access need order
+$\log\log m$ draws to come within $m^{-\gamma}$ of the clean
+half-sample error. Charging only shortfalls at each draw history
+raises both costs to order $\log m$. Removing balance can raise
+the cost of classifier choice to order $\sqrt m$. We study
+dependent proposals and test a correction using a single agreement
+count. It passes one of four primary comparisons.
 
 \section{A choice faced by a data provider}
 A service links measurements to outcomes and sends an analyst one file.
@@ -567,8 +566,9 @@ eight draws. The binary rule gives $24.2999\%$ and raw frequencies
 $23.0818\%$ (Appendix~\ref{app:checks}).
 
 \heading{Limits.}
-Real samplers can be dependent or miscalibrated. Private shuffling
-provides no privacy or fairness guarantee. A separate frozen study
-\cite{prior} found a reversal at four of four sizes for an ideal
-replacement and zero for the original synthetic files. Neither result
-validates the draw rates or establishes an earthquake forecasting gain.
+A copied second draw can erase the advantage of a richer format
+(Section~\ref{app:copy}). A count helps in some validation tasks
+(Section~\ref{app:period}). Shuffling offers no privacy guarantee.
+A separate frozen study \cite{prior} found four reversals in four
+ideal replacements and zero in four original simulations.
+Neither establishes an earthquake forecasting gain.

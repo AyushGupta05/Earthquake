@@ -1,0 +1,989 @@
+\begin{abstract}
+A learner sees sampled assignments between indexed features and labels. How much can we learn when almost every
+proposed pair is wrong? Suppose each hidden group has $b$
+possible partners per row, and truth and proposals are independent
+uniform matchings within groups. With $G$ groups, one sampled
+matching gives the worst-case learning rate of order $1+G/b$
+clean examples. Two give order $G$, as many as knowing the
+groups. Our rule pools all cross-pairs within cycles of the two
+assignments and corrects for class imbalance. It reduces training
+to weighted binary classification. For a local binary test we
+derive the exact limiting cost of restricting the released file.
+Averaging signed scores needs about $b$ draws to match
+two pooled draws in this test. With randomized links on real flights, pooling gave
+$98.30\%$ accuracy versus $94.00\%$ for corrected averaging.
+A fixed distance cutoff did better than both on average.
+\end{abstract}
+
+\section{What is lost by averaging?}
+
+Suppose two files hold the training inputs and the outcomes.
+A linkage service returns possible assignments. An analyst,
+or an intermediary preparing one file for the analyst, sees
+only those samples. Rows on each side have stable positions
+across samples, but the grouping keys are missing.
+One response is to score each
+candidate classifier on every linked file and average its scores.
+Yet just two assignments can show which rows must have
+come from the same group.
+Averaging the \emph{scores} can discard most of that
+information. Keeping the full average assignment matrix
+would preserve its support and hence the components.
+
+Consider a service matching within equal-sized groups, for
+example records sharing a coarsened key. Follow one proposed
+edge from left to right and the other in reverse. A return
+to the starting row identifies a cycle. Every left and right
+row visited must have the same key. We can therefore use
+products between rows that \emph{neither} proposal linked
+(Figure~\ref{fig:idea}). A true partner can still be outside
+the cycle. This last point changes how a learner should
+weight the evidence.
+
+\begin{figure}[t]
+\centering
+\resizebox{.99\columnwidth}{!}{%
+\begin{tikzpicture}[x=.46cm,y=.46cm,font=\sffamily\small]
+\foreach \shift/\name in {0/Sampled,6/Pooled,12/Eligible} {
+ \begin{scope}[xshift=\shift*.46cm]
+ \node[anchor=south,text=ink] at (2.5,5.12) {\bfseries \name};
+ \ifnum\shift>0
+ \fill[sea!20] (0,2) rectangle (3,5);
+ \fill[sea!20] (3,0) rectangle (5,2);
+ \fi
+ \ifnum\shift>6
+ \fill[sea!20] (0,0) rectangle (5,5);
+ \fi
+ \ifnum\shift<12
+ \foreach \i/\j in {0/0,1/1,2/2,3/3,4/4,0/1,1/2,2/0,3/4,4/3}{
+ \fill[sea] (\j,4-\i) rectangle +(1,1);}
+ \fi
+ \draw[grid,line width=.45pt] (0,0) grid[step=.46cm] (5,5);
+ \ifnum\shift=6
+ \draw[sea,thick] (0,2) rectangle (3,5);
+ \draw[sea,thick] (3,0) rectangle (5,2);
+ \fi
+ \ifnum\shift=12
+ \foreach \i/\j in {0/3,1/4,2/1,3/0,4/2}
+ \fill[rust] (\j+.5,4.5-\i) circle[radius=2.6pt];
+ \fi
+ \end{scope}}
+\node[text=muted] at (2.5,-.78) {10 pairs};
+\node[text=muted] at (8.5,-.78) {13 pairs};
+\node[text=muted] at (14.5,-.78) {25 pairs};
+\end{tikzpicture}}
+\caption{One hidden group of five. Rows are inputs, columns
+are outcomes. Two assignments (dark) give cycles of lengths
+three and two. Pooling fills their squares. The last panel
+shows the hidden group and one possible truth (dots). Four
+of its five edges leave their cycle.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{Who has the keys?}
+If the holder can send a common anonymous group number
+on both lists, it should do so. That gives all the group
+information with $G$ symbols for $G$ groups. We ask how much
+an intermediary can recover once only the assignments remain.
+This distinction affects our sharp limit. An intermediary
+with keys can beat the two-sample bound.
+
+Sampled assignments are a real software interface. For instance, \citet[Sections 5.3--5.5]{farley8} describe
+software returning sampled permutations and combining estimates
+computed within each linked dataset. Their sampler uses study
+variables. \citet{hu} consider secondary analysts restricted
+to linked files. They fit a mixture in each file and combine
+the resulting estimates. Such interfaces motivate our question.
+We require access to the assignment indices at the pooling
+step. Our comparison concerns a specific score under
+task-blind sampling. It does not apply to all methods for
+multiple imputation.
+
+We show that one sample can leave even a choice between
+two classifiers unresolved, while two recover the learning
+rate available with the keys. A weighted training rule
+achieves this without knowing group size. It also works
+with a single shuffled file carrying marks on the pairs.
+For a binary decision we give the sharp limit over all
+allowed encodings of those marks.
+
+\section{Learning from assignments}\label{sec:object}
+
+Let $m=Gb$. Two lists of $m$ positions have fixed unknown
+partitions into $G$ corresponding groups of size $b$.
+An assignment matches the lists by independent uniform
+bijections within the groups. Take truth $P_0$ and proposals
+$P_1,\ldots,P_t$ as independent assignments.
+Conditional on them,
+\[
+ (X_i,Y_{P_0(i)})\ \stackrel{\rm iid}{\sim}\ \mathcal D,
+ \qquad Y\in\{-1,+1\}.
+\]
+The group labels, or \emph{keys}, are hidden. A proposed
+partner is correct with probability $1/b$. This is a model
+of a controlled release or exchangeable ambiguity inside
+keys. It is a strong assumption about a fitted linker.
+In particular, proposal probabilities cannot depend on
+the values to be learned.
+
+\paragraph{Goal.}
+For a class $\mathcal H$ of classifiers with outputs $\pm1$ define
+$R(h)=\Pr_{\mathcal D}\{h(X)\ne Y\}$. Charge
+$\E[R(\widehat h)-\inf_{h\in\mathcal H}R(h)]$ on fresh data.
+Write $V_d$ for the worst, over public classes of VC dimension
+at most $d$, of the minimax excess. The learner and release
+rule are chosen for the class before the worst distribution
+and partitions. We assume the usual measurability of suprema
+and empirical maximizers. We also study choosing among $N$
+classifiers fixed before observing the file. A model trained
+on the same file needs the class guarantee instead.
+
+\paragraph{Who sees what?}
+Under direct access the analyst sees both lists and the
+$t$ proposals on their original positions.
+Both lists need stable positions across draws. Independently
+shuffled linked files with only binary labels and no common
+right indices cannot in general identify the cycles. In a marked file
+the downstream provider uses only the proposals and independent coins.
+It chooses any partial matching between the lists, even
+one containing unproposed pairs. It puts one of $K$ symbols
+on each selected pair. A trusted renderer then independently
+and uniformly permutes the paired list, the unused feature
+list and the unused outcome list. A mark travels with its
+pair. Every value is retained and no shuffle key is disclosed.
+The analyst sees these three lists. The provider can use
+variable length and arbitrary joint coding. A fixed-width field
+costs $\lceil\log_2 K\rceil$ bits per selected pair.
+Our bounds concern the number of distinguishable marks
+after shuffling. They do not bound the total number of bits
+in a message. Random reordering gives no general privacy
+guarantee.
+
+\subsection{A sharp change at the second proposal}
+
+\begin{theorem}[Effective sample size]\label{th:mainrate}
+For $d\ge1$,
+$V_d\asymp\min(1,\sqrt{d/n_*})$ with universal constants,
+where the following values of $n_*$ suffice.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Available information&$n_*$\\
+\midrule
+One proposal, even direct&$\min(G,1+G/b)$\\
+At least two, $K$ symbols&$\min(G,K+G/b)$\\
+Two or more, direct&$G$\\
+True groups, no pairing&$G$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rates hold for proper and improper learning. For the
+worst pool of at most $N\ge2$ classifiers replace $d$ by
+$\log N$. The one-proposal upper bound assumes known $b$.
+One two-proposal procedure attains the marked rate for
+every $b$ dividing $m$, without knowing $b$.
+\end{theorem}
+
+Consider $b=G=\sqrt m$. One proposal can leave constant
+excess for two candidates. With two proposals a field of
+$\lceil\log_2 G\rceil$ bits suffices for excess $O(m^{-1/4})$.
+Even a provider given the keys cannot achieve that rate
+with $o(G)$ symbols in a shuffled file. If it can release
+the keys on displayed rows directly, give the learner
+the groups and use the last row.
+
+This is learning without recovering links. Even if given
+the keys \emph{and} the correct label on each feature row,
+a matching estimator has at most $2/b$ expected fraction
+of positions correct. Within each group, right positions with
+the same label are exchangeable. Each nonempty label cell
+contributes at most one expected hit. For the local experiment
+below, without the genie labels the strongest posterior
+edge probability is at most $(1+o(1))/b$ even after observing
+the values (Appendix~\ref{app:groups}).
+
+\section{One weighted training pass}\label{sec:method}
+
+Align columns by $P_1$ and form the relative permutation
+$P_1^{-1}P_2$. Each of its cycles belongs to one hidden
+group. Write $H$ for its number of fixed points, the
+agreements of the proposals. Each group contributes mean
+one and variance at most one to $H$. We can therefore
+estimate the \emph{number} of groups without finding them.
+
+\paragraph{Provider.}
+For $K\ge2$ retain all $P_1$ pairs, giving agreements mark
+1. Assign distinct marks from 2 onward to up to $K-2$
+longest nontrivial cycles, breaking ties by smallest original
+left position. Give all remaining pairs mark 0. For direct
+access simply keep all cycles and compute $H$ locally.
+
+\paragraph{Analyst.}
+Let $W$ be the indicator of the cross-pairs to use.
+For a complete marked file $H$ is the number of pairs
+carrying mark 1. For each higher mark use the square between
+inputs and outcomes with that mark. Elsewhere use the
+displayed pairs individually. Write $L=\sum_{ij}W_{ij}$,
+$v_h=(h(X_i))_{i\le m}$, $\bar h=m^{-1}\sum_i h(X_i)$,
+and $C=I-\mathbf1\mathbf1^\top/m$. For $m>1$ maximize
+\begin{equation}\label{eq:main}
+ S_h=L^{-1}v_h^\top C W C Y+r\,\bar h\bar Y,
+ \qquad r=\frac{H-1}{m-1}.
+\end{equation}
+Use the untruncated comparison even if $H\le1$.
+When $K=2$ this uses individual pairs only. For
+$K=1$, send $m-\lfloor H/2\rfloor$ pairs in total and
+substitute twice the number of unused outcomes for $H$.
+Use all values for both means (Appendix~\ref{app:adaptive}).
+When $m=1$ any decision suffices for the rate.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{.97\columnwidth}
+\hrule\smallskip
+\textbf{Turning the file into training data}\par
+\smallskip\small
+1. Center the displayed outcomes by subtracting $\bar Y$.\par
+2. For a distinguished cycle replace each centered outcome
+by the sum for that cycle. Leave every other row unchanged.
+Call this vector $a$.\par
+3. Set $z_i=(a_i-\bar a)/L+r\bar Y/m$.\par
+4. Train with target $\operatorname{sign}(z_i)$ and weight
+$|z_i|$. A zero-weight row contributes nothing.\par
+\smallskip\hrule
+\end{minipage}
+\caption{Decoding a complete marked file. Since
+$S_h=\sum_i h(X_i)z_i$, minimizing weighted zero-one error
+maximizes the proposed score.}
+\label{fig:decode}
+\end{figure}
+
+Figure~\ref{fig:decode} requires linear time after routing,
+then one call to a weighted classifier. No $m$-by-$m$ matrix
+is materialized. For routing, one can traverse the permutation and
+sort cycles by length. The reference code instead finds
+representatives by doubling the path length in each of
+$\lceil\log_2 m\rceil$ vectorized passes. Both implementations
+use linear storage. Exact weighted empirical risk minimization gives
+the guarantee. Using a surrogate loss would require its own
+analysis.
+
+\subsection{Why correct the margins?}
+
+Write $\mu_h=\E[h(X)Y]$, $\beta_h=\E h(X)\E Y$,
+$\kappa_h=\mu_h-\beta_h$. Accuracy equals $(1+\mu_h)/2$.
+A raw eligible pair has expected product
+$\beta_h+\kappa_h/b$. Thus even the raw average over
+\emph{all} eligible pairs may reward predicting the majority.
+Moreover, if a cycle has size $s$, a row's true partner
+is inside with probability $s/b$. Using $1/s$ as the
+probability of each internal pair can be badly wrong.
+
+Every selected cross-pair has conditional hit probability
+$1/b$ given the proposals. Empirical centering therefore
+leaves mean $(1/b-1/m)\kappa_h$ for the first term of
+\eqref{eq:main}. Also $\E[\bar h\bar Y]=\beta_h+\kappa_h/m$,
+even conditional on the assignments. Since $\E H=G$,
+\[
+ \E S_h=\frac{G-1}{m-1}\mu_h .
+\]
+This identity holds for each fixed $h$ with $K\ge2$ or
+direct access, despite reusing the proposals for calibration.
+With one symbol a rounding term remains. A uniform error
+bound is needed for the data-dependent optimizer.
+
+\paragraph{Partial groups change the answer.}
+A complete bag contains every partner of its members.
+Applying a complete-bag correction to cycle fragments can
+reverse a ranking. For instance, use prevalence $1/4$,
+sensitivity $7/8$ and false positive rate $11/48$. Then
+$\mu_h=38/64$, $\beta_h=7/64$, and $h$ beats the constant
+negative rule by $3/64$ in accuracy. Along $b=o(G)$,
+$b\to\infty$, the average fraction of a row's group in its
+cycle tends to $1/2$. Under the transferred correction
+of \citet{easyllp} the limiting score is
+\[
+ \beta_h+\kappa_h/2=45/128 < 1/2 ,
+\]
+where $1/2$ is the constant rule's score. Hence the
+probability of choosing the better classifier tends to zero
+(Appendix~\ref{app:edgeavg}). Formula~\eqref{eq:main}
+uses the total number of eligible pairs included, together
+with a common scale across all cycles. Its probability of
+choosing the better rule tends to one by Theorem~\ref{th:mainrate}.
+
+\section{Which part is new?}\label{sec:prior}
+
+\paragraph{Known graphs and bags.}
+The closest general learning model is \citet{chen}.
+They observe a compatibility graph containing truth. Their
+Theorem 1 gives a known-group upper bound, Proposition 6 uses
+the same hard binary family for two classes, and their
+uniform bilinear inequality underlies our VC bound.
+Even the double centering has a direct precedent. For
+$r>0$, $S_h/r$ is exactly the empirical signed product
+using their Eq.~(34) with $A=W/(rL)$ substituted for
+their graph-based weight matrix. Their Eq.~(42) already
+reduces the binary problem to weighted classification.
+\citet{dewa} separates direction and scale on a known graph.
+Neither the sampled edges nor their completed cycle squares
+are required to contain truth here. The expected fraction of
+true edges in the squares is only $(b+1)/(2b)$, since the cycle
+length at a fixed row is uniform on $1,\ldots,b$.
+
+Learning from label proportions already gives corrected
+targets and rates for complete bags \citep{easyllp,apple}.
+The known-group scale $(G-1)/(m-1)$ also appears by expanding
+the cross term in the squared objective of
+\citet[Theorem 2]{linchen8}. \citet{ferman8} study outcome
+ambiguity in experiments with coverage of the true outcome.
+We need to find usable partial groups, estimate a common
+scale and bound the information lost in a release.
+
+\paragraph{Repeated assignments.}
+\citet[Appendix C.2]{aleshin8} threshold posterior matching
+probabilities and find connected components for estimating a
+linkage. With empirical probabilities and a positive threshold
+below $1/t$, this gives the union graph used here.
+\citet[Eqns.~12--13]{wang8} minimize loss averaged over
+sampled permutations in a Monte Carlo EM step. For a model
+assigning fixed probability $p>1/2$ to its predicted sign,
+averaging log loss and maximizing mean accuracy rank
+classifiers identically. Those draws depend on the data and
+current iterate. Our comparison changes the sampling model
+and does not analyze EM.
+\citet{patki8} use one imputation as an instrument for another.
+\citet{hu} use mixture models with repeated linked files.
+Our results compare predictive uses of the same proposals,
+including a limit for averaging a specified per-file score.
+More generally, \citet{hof8} already fit a mixture
+pseudo-likelihood over all cross-pairs. Here the challenge
+is to infer which additional pairs are eligible using only
+indexed assignments.
+
+\paragraph{Shuffled samples.}
+Learning a parameter while matching remains impossible
+already occurs in Gaussian regression \citep{gong8}.
+Cross-pair tests and limiting likelihoods with a missing global
+permutation are also established \citep{paslev,jiao}.
+Our contribution is the dependence of learnability on the
+number of sampled assignments and distinguishable marks.
+It includes a converse for providers that can redesign
+the entire file before the private shuffle.
+
+\section{Where the learning rate comes from}
+
+We give the main steps of Theorem~\ref{th:mainrate}.
+Appendix~\ref{app:groups} supplies the finite-pool
+proof, the VC argument and the precise observations used
+in each converse.
+
+\paragraph{Signal from large cycles.}
+Conditional on proposals, $W$ has $L$ nonzero entries of
+unit weight, each eligible. Its number $Z$ of true hits has
+conditional mean $L/b$. More precisely, $Z$ is a sum of
+independent group counts in $[0,b]$, so
+$\operatorname{Var}(Z\mid P_1,P_2)\le L$.
+After conditioning on truth and aligning its pairs, the
+matrix in the centered term has Frobenius norm at most
+$\sqrt L$ and trace $Z-L/m$. By \citet[Theorem 7]{chen}
+the expected uniform deviation from the conditional mean
+of the unnormalized term is $O(\sqrt{dL})$.
+Dividing the score by $(G-1)/(m-1)$ for analysis, variation
+of $H$ and the empirical means brings the expected error
+to order
+\[
+ \E\!\left[b\sqrt{d/L}\right]
+       +\sqrt{d/m}+1/\sqrt G
+\]
+for $G\ge2$. A standard comparison with the best classifier
+turns this into an excess bound.
+
+For $b\ge2$, each group independently has a cycle longer
+than $b/2$ with probability $\sum_{s>b/2}^b1/s\ge1/2$.
+At most one such cycle fits in a group. Each adds order
+$b^2$ pairs to the $m$ displayed ones. Thus for $K\ge4$,
+except with exponentially small probability in $G$,
+$L/b^2\gtrsim G/b+\min(K,G)$. A single proposal uses
+$L=m$ and a known scale. This explains both terms in
+the rate. For $K\le3$ the individual pairs suffice if
+$G/b\ge1$, and otherwise the constant risk bound suffices.
+For $b=1$ the first proposal is correct throughout.
+
+\paragraph{Converse for arbitrary releases.}
+Let $X$ be a vector of $N$ independent fair signs. Under
+alternative $i$ let $\E[Y\mid X]=\lambda X_i$.
+Each candidate predicts one coordinate. Even an improper
+classifier with small excess identifies the index, since
+the coordinates have pairwise disagreement $1/2$.
+It suffices to bound the relative entropy to the independent
+null for each index.
+
+For each $i$ first drop all other feature coordinates,
+independent of the remaining observations in this
+comparison. Only then grant all pre-shuffle routing
+information, truth in original coordinates, and the
+original vector of $i$th signs.
+Within each mark, split output positions by the displayed
+feature sign. Outcomes are shuffled uniformly within
+these cells, plus one cell for the unused suffix. A
+cell of size $n$ with conditional label means
+$\lambda v_j$ before shuffling, $v_j=\pm1$, costs at most
+\[
+ O\left(\lambda^2(\textstyle\sum_j v_j)^2/n+\lambda^4\right)
+\]
+in relative entropy for $\lambda\le1/4$. This follows by
+expanding the permutation mixture in sign monomials
+(cf.\ \citealp{han}). Within a mark, an assigned outcome
+whose true owner is the displayed feature contributes a
+coherent sign. Other terms cancel in the second moment
+except for equal and reversed edges. Summing yields
+\begin{equation}\label{eq:kl-intro}
+ D(\mathbb P_i\Vert\mathbb Q)\lesssim
+ \lambda^2\left(K+\E\sum_{a:n_a>0}s_a^2/n_a\right),
+\end{equation}
+where $\mathbb P_i,\mathbb Q$ are the observed alternative
+and null laws and mark $a$ has $n_a$ pairs and $s_a$ true hits.
+The shuffle is crucial. A code describing a proposed pairing
+on original positions gives no inverse for this random order.
+Even given the true keys the provider can only arrange
+$\E s_a\le n_a/b$ and $\operatorname{Var}s_a\le n_a/b$
+conditional on routing and keys, before revealing truth.
+This gives $O(\lambda^2(K+G/b))$.
+
+Two other bounds close the argument. Give the analyst the
+groups on the observed rows. The group likelihood has
+second moment $\sum_{j=0}^b\lambda^{2j}$ against the null.
+The total relative entropy is $O(\lambda^2G)$.
+For a single direct proposal take a uniform prior on
+partitions. After aligning the lists, the proposal is
+ancillary and the paired rows exchangeable, so a fresh
+joint shuffle changes no law. Use \eqref{eq:kl-intro}
+with $K=1$. Fano's inequality, with a separate small-pool
+argument, now gives the lower bounds. A class of $2^d$
+coordinate functions suffices for the VC lower bound.
+
+\begin{figure*}[t]
+\centering
+\resizebox{.98\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\small,x=3.48cm,y=3.20cm]
+\foreach \xoff/\what in {0/Scoring only sampled edges,8.65/Best marked file} {
+ \begin{scope}[xshift=\xoff cm]
+ \node[anchor=west,text=ink,font=\sffamily\bfseries\small] at (-.05,1.18) {\what};
+ \foreach \j/\lab in {0/0,.25/.25,.5/.50,.75/.75,1/1}{
+    \draw[grid] (0,\j)--(2,\j);
+    \node[anchor=east,text=muted] at (0,\j) {$\lab$};}
+ \foreach \x in {0,0.5,1,1.5,2} {
+    \draw[muted] (\x,0)--(\x,-.021);
+    \node[anchor=north,text=muted] at (\x,-.028) {$\x$};}
+ \draw[muted] (0,1)--(0,0)--(2,0);
+ \end{scope}}
+\node[rotate=90,text=muted] at (-.31,.5) {Squared signal $J$};
+\draw[sea,thick,densely dotted] (0,.5)--(2,.5);
+\draw[ink,line width=1.1pt] plot coordinates {(0.000,0.000000) (0.025,0.024690) (0.050,0.048771) (0.075,0.072257) (0.100,0.095163) (0.125,0.117503) (0.150,0.139292) (0.175,0.160543) (0.200,0.181269) (0.225,0.201484) (0.250,0.221199) (0.275,0.240428) (0.300,0.259182) (0.325,0.277473) (0.350,0.295312) (0.375,0.312711) (0.400,0.329680) (0.425,0.346230) (0.450,0.362372) (0.475,0.378115) (0.500,0.393469) (0.525,0.408445) (0.550,0.423050) (0.575,0.437295) (0.600,0.451188) (0.625,0.464739) (0.650,0.477954) (0.675,0.490844) (0.700,0.503415) (0.725,0.515675) (0.750,0.527633) (0.775,0.539296) (0.800,0.550671) (0.825,0.561765) (0.850,0.572585) (0.875,0.583138) (0.900,0.593430) (0.925,0.603469) (0.950,0.613259) (0.975,0.622808) (1.000,0.632121) (1.025,0.641204) (1.050,0.650062) (1.075,0.658702) (1.100,0.667129) (1.125,0.675348) (1.150,0.683363) (1.175,0.691181) (1.200,0.698806) (1.225,0.706242) (1.250,0.713495) (1.275,0.720569) (1.300,0.727468) (1.325,0.734197) (1.350,0.740760) (1.375,0.747160) (1.400,0.753403) (1.425,0.759492) (1.450,0.765430) (1.475,0.771221) (1.500,0.776870) (1.525,0.782379) (1.550,0.787752) (1.575,0.792992) (1.600,0.798103) (1.625,0.803088) (1.650,0.807950) (1.675,0.812692) (1.700,0.817316) (1.725,0.821827) (1.750,0.826226) (1.775,0.830517) (1.800,0.834701) (1.825,0.838782) (1.850,0.842763) (1.875,0.846645) (1.900,0.850431) (1.925,0.854124) (1.950,0.857726) (1.975,0.861239) (2.000,0.864665)};
+\draw[rust,line width=1.1pt,dashed] plot coordinates {(0.000,0.000000) (0.025,0.024390) (0.050,0.047619) (0.075,0.069767) (0.100,0.090909) (0.125,0.111111) (0.150,0.130435) (0.175,0.148936) (0.200,0.166667) (0.225,0.183673) (0.250,0.200000) (0.275,0.215686) (0.300,0.230769) (0.325,0.245283) (0.350,0.259259) (0.375,0.272727) (0.400,0.285714) (0.425,0.298246) (0.450,0.310345) (0.475,0.322034) (0.500,0.333333) (0.525,0.344262) (0.550,0.354839) (0.575,0.365079) (0.600,0.375000) (0.625,0.384615) (0.650,0.393939) (0.675,0.402985) (0.700,0.411765) (0.725,0.420290) (0.750,0.428571) (0.775,0.436620) (0.800,0.444444) (0.825,0.452055) (0.850,0.459459) (0.875,0.466667) (0.900,0.473684) (0.925,0.480519) (0.950,0.487179) (0.975,0.493671) (1.000,0.500000) (1.025,0.506173) (1.050,0.512195) (1.075,0.518072) (1.100,0.523810) (1.125,0.529412) (1.150,0.534884) (1.175,0.540230) (1.200,0.545455) (1.225,0.550562) (1.250,0.555556) (1.275,0.560440) (1.300,0.565217) (1.325,0.569892) (1.350,0.574468) (1.375,0.578947) (1.400,0.583333) (1.425,0.587629) (1.450,0.591837) (1.475,0.595960) (1.500,0.600000) (1.525,0.603960) (1.550,0.607843) (1.575,0.611650) (1.600,0.615385) (1.625,0.619048) (1.650,0.622642) (1.675,0.626168) (1.700,0.629630) (1.725,0.633028) (1.750,0.636364) (1.775,0.639640) (1.800,0.642857) (1.825,0.646018) (1.850,0.649123) (1.875,0.652174) (1.900,0.655172) (1.925,0.658120) (1.950,0.661017) (1.975,0.663866) (2.000,0.666667)};
+\draw[ink!70,densely dotted] (.693147,0)--(.693147,.5);
+\draw[rust!70,densely dotted] (1,0)--(1,.5);
+\fill[ink] (.693147,.5) circle[radius=2.2pt];
+\fill[rust] (1,.5) circle[radius=2.2pt];
+\node[anchor=west,text=ink] at (.58,.86) {Distinct edges};
+\node[anchor=east,text=rust] at (2,.36) {Average};
+\node[anchor=west,text=sea] at (.005,.588) {Two draws pooled};
+\node[text=muted] at (1,-.29) {Draws per candidate partner $t/b$};
+\begin{scope}[xshift=8.65cm]
+\draw[ink,line width=1.1pt] (0,0)--(1,1)--(2,1);
+\draw[sea,line width=1.3pt] plot coordinates {(0.000,0.000000) (0.025,0.024385) (0.050,0.047581) (0.075,0.069646) (0.100,0.090635) (0.125,0.110600) (0.150,0.129591) (0.175,0.147656) (0.200,0.164840) (0.225,0.181186) (0.250,0.196735) (0.275,0.211525) (0.300,0.225594) (0.325,0.238977) (0.350,0.251707) (0.375,0.263817) (0.400,0.275336) (0.425,0.286293) (0.450,0.296715) (0.475,0.306629) (0.500,0.316060) (0.525,0.325031) (0.550,0.333564) (0.575,0.341682) (0.600,0.349403) (0.625,0.356748) (0.650,0.363734) (0.675,0.370380) (0.700,0.376702) (0.725,0.382715) (0.750,0.388435) (0.775,0.393876) (0.800,0.399052) (0.825,0.403975) (0.850,0.408658) (0.875,0.413113) (0.900,0.417351) (0.925,0.421381) (0.950,0.425216) (0.975,0.428863) (1.000,0.432332) (1.025,0.435633) (1.050,0.438772) (1.075,0.441758) (1.100,0.444598) (1.125,0.447300) (1.150,0.449871) (1.175,0.452315) (1.200,0.454641) (1.225,0.456853) (1.250,0.458958) (1.275,0.460959) (1.300,0.462863) (1.325,0.464674) (1.350,0.466397) (1.375,0.468036) (1.400,0.469595) (1.425,0.471078) (1.450,0.472488) (1.475,0.473830) (1.500,0.475106) (1.525,0.476321) (1.550,0.477475) (1.575,0.478574) (1.600,0.479619) (1.625,0.480613) (1.650,0.481558) (1.675,0.482458) (1.700,0.483313) (1.725,0.484127) (1.750,0.484901) (1.775,0.485638) (1.800,0.486338) (1.825,0.487004) (1.850,0.487638) (1.875,0.488241) (1.900,0.488815) (1.925,0.489360) (1.950,0.489879) (1.975,0.490373) (2.000,0.490842)};
+\draw[rust,line width=1.1pt,dashed] (0,0)--(2,0);
+\node[anchor=east,text=ink] at (2,.91) {Three or more draws};
+\node[anchor=east,text=sea] at (2,.38) {Two draws};
+\node[anchor=east,text=rust] at (2,.095) {One draw};
+\node[text=muted] at (1,-.29) {Available symbols per group $K/G$};
+\end{scope}
+\end{tikzpicture}}
+\caption{Information retained in the local binary decision, relative to
+knowing the groups. Left, two unrestricted draws pooled by cycles
+reach $J=1/2$. The distinct-edge and average votes reach this
+level at $t/b=\log 2$ and $1$, respectively. Right, even an
+optimal release of two draws has a ceiling of $1/2$. Three
+draws suffice for $J=1$ with $G$ symbols. These curves are
+large-sample limits. The horizontal scales measure different resources.}
+\label{fig:curves}
+\end{figure*}
+
+\section{How close are two draws to knowing the groups?}\label{sec:binary}
+
+Rates hide constants. Consider fair binary $X,Y$ with
+$\E[XY]=\theta c/\sqrt G$, where $\theta=\pm1$ is unknown
+and $c>0$ fixed. Choosing between $h(x)=x$ and $h(x)=-x$
+amounts to guessing $\theta$. Their accuracy gap is $c/\sqrt G$.
+The aim is to minimize the worst error probability over signs
+and group partitions. Write $\Phi$ for the standard normal cdf.
+
+\begin{theorem}[Information retained]\label{th:maincurve}
+As $b,G\to\infty$ at arbitrary relative speeds and
+$K/G\to\kappa\in[0,\infty]$, for fixed $t$ the minimax sign error with
+$t$ draws is $\Phi(-c\sqrt{J_t})+o(1)$, where
+\[
+ J_t=
+ \begin{cases}
+ 0 & t=1,\\
+ (1-e^{-2\kappa})/2 & t=2,\\
+ \min(\kappa,1) & t\ge3.
+ \end{cases}
+\]
+Use $\kappa=\infty$ for direct access. Known groups have
+$J=1$. Ties may use a fair coin. The provider has no
+keys. The lower bounds even allow extra messages determined
+by proposals and independent coins before shuffling.
+\end{theorem}
+
+At $c=1$, one direct sample leaves $50\%$ error. Two give
+$23.98\%$ and three give $15.87\%$. With $G$ symbols, two
+already retain $1-e^{-2}\simeq86.5\%$ of their direct
+squared signal. These constants are specific to this local
+test. Here $J$ measures the squared signal relative to the
+known groups. The general learning guarantee is up to constants.
+
+\paragraph{A cost in draws.}
+What if the analyst averages the $t$ signed scores, using
+all the assignments? Let $t/b\to\tau$. Using the same scale
+as Theorem~\ref{th:maincurve}, the resulting vote and its
+distinct-edge variant give
+\[
+ J_{\rm avg}=\frac{\tau}{1+\tau},\qquad
+ J_{\rm distinct}=1-e^{-\tau}.
+\]
+This holds for every fixed partition
+(Proposition~\ref{prop:edgeavg}). Both procedures are also
+product-of-marginals likelihood votes on their respective
+edge sets \citep{slawski}. Scoring each proposed edge with
+the correct marginal probability does not rescue them.
+To equal the limiting performance of two pooled samples,
+the first needs about $b$ samples and the second about
+$b\log 2$ (Figure~\ref{fig:curves}).
+For example, average the permutation matrices. The squared
+Frobenius norm of this average concentrates around
+$G(b+t-1)/t$. Its inner product with the true group
+averaging matrix is always $G$. Normalizing the squared
+inner product gives precisely the first limiting fraction.
+This cost applies to the specified votes. A nonlinear use of
+the same edge products can do more. For signs, multiplying
+the edge products along a path recovers the product of the
+endpoints, since every internal sign squares to one.
+
+\subsection{Why no other coding of the file does better}
+
+Here are the key steps. The complete proof is in
+Appendix~\ref{app:power}. Take a uniform prior on partitions
+and equal prior odds. Align columns by the first proposal.
+For now condition on the groups and proposals, leaving
+truth random. Let $P$ be $1/b$ within each
+true group square and zero elsewhere. It is a projector with
+$\|P\|_F^2=G$. For any candidate matrix $A$ put
+\begin{align*}
+ S_A&= X^\top A Y/\sqrt G,\quad J_A=\|A\|_F^2/G,\\
+ L_\theta(A)&=\exp(\theta c S_A-c^2 J_A/2).
+\end{align*}
+Against the independent fair null, the likelihood given
+the groups is within $o(1)$ of $L_\theta(P)$ in $L^2$.
+For nonnegative matrices with row and column sums at most
+one and squared Frobenius norm at most $G$, the key identity is
+\[
+ \E_0 L_\theta(A)L_\theta(B)=
+ e^{c^2\langle A,B\rangle/G}+O_c(G^{-1}).
+\]
+It follows by conditioning on one sign list, expanding
+the logarithm of each hyperbolic cosine
+and controlling the quadratic form by a Gaussian integral.
+The same argument gives a normal limit for $S_A$.
+
+\paragraph{Unknown groups.}
+For two proposals, let $A$ be $1/b$ on their cycle squares
+and zero elsewhere. Any feasible $P$ contains $A$ entrywise.
+The only potential extra information comes from different
+cycles being in the same group. Take two independent
+conditional draws $P,P'$ of the group projector given
+the proposals $T$. For distinct cycles of lengths $s_i,s_j$
+let $q_{ij}$ be their posterior probability of sharing a group.
+The expected extra overlap given $T$ is
+\begin{align*}
+ &\E[\langle P,P'\rangle-\|A\|_F^2\mid T]/G\\
+ &\hspace{10mm}=(Gb^2)^{-1}\sum_{i\ne j}s_i s_j q_{ij}^2.
+\end{align*}
+We need this quantity to vanish on average. Then the
+exponential identity replaces the entire mixture likelihood
+by $L_\theta(A)$ in mean square. For $b=o(G)$, exchanging
+equal-length cycles bounds this sum after normalization by
+$2b/G$. For large $b$ almost all long cycles can have
+different lengths.
+
+The key step for unrestricted growth is to exchange
+\emph{sets} of cycles. All feasible allocations to groups
+of size $b$ are equally likely given $T$. Start with two
+cycles together, event $E_{ij}$. For each other group
+uniformly reallocate the union of the two groups subject
+to their sizes and keeping $i$ in place. Sum the probabilities
+of separating $i,j$ over these other groups to get $\Delta$.
+A separated allocation identifies both groups, so it receives
+total weight at most one. Counting and Cauchy--Schwarz give
+\[
+ q_{ij}^2\le\E[\ind_{E_{ij}}/(1+\Delta)\mid T].
+\]
+Weighting by $s_i s_j$ lets us sample two rows from a true
+group before exposing other groups. Their potential exchanges
+are then independent conditional on this source. Bounds on
+random subsets of cycles give expected normalized overlap
+$O(G^{-1/4})$ (Lemma~\ref{lem:residual}). We cannot
+condition on an arbitrary pair of proposals or release
+the true keys in this step.
+
+\paragraph{Private shuffling.}
+Grant the entire routing before shuffling. Average the
+permuted versions of $A$ over the remaining symmetries to
+get $B$. Two independent shuffles have concentrated normalized
+inner product, by a transposition bound. The exponential
+identity now gives likelihood $L_\theta(B)$ up to vanishing
+error. The mean matrix is constant on rectangles indexed
+by marks and unused lists, except possibly on the diagonals
+of paired classes. The rectangle averages have rank at most
+$K+1$. The diagonal exceptions add at most $1/b$ to $J_B$.
+Orthogonal projection thus gives
+\[
+ J_B\le G^{-1}\sum_{j=1}^{K+1}\sigma_j(A)^2+1/b .
+\]
+The singular values are cycle lengths divided by $b$.
+A uniform permutation has $1/s$ cycles of length $s$ in
+expectation. Consequently the leading normalized sum tends to
+$\int_0^1 2x\min(\kappa,-\log x)\,dx$, the middle curve of
+Theorem~\ref{th:maincurve}. Labeling the largest cycles achieves
+this bound. Estimating the margins in \eqref{eq:main}
+changes the normalized sign statistic by $o_{\Pr}(1)$.
+
+\paragraph{Third draw.}
+The two relative permutations now have joint orbits.
+Within a group their action is transitive except with
+probability $O(1/b)$ \citep{dixon8,cameron8}. Thus most
+groups can be marked whole. For the converse we can even
+give the provider the groups, replacing $A$ by $P$ with
+$G$ singular values equal to one. This gives the last curve.
+
+\begin{figure*}[t]
+\centering
+\resizebox{.975\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
+\fill[sea] (3.1,3.7) circle[radius=2.2pt];
+\node[text=ink,anchor=west] at (3.26,3.7) {vs. corrected average};
+\fill[rust] (8.6,3.7) ++(-.065,-.065) rectangle +(.13,.13);
+\node[text=ink,anchor=west] at (8.76,3.7) {vs. matching prevalence};
+\begin{scope}[xshift=0cm]
+\node[anchor=west,text=ink,font=\sffamily\bfseries\small] at (-.5,3.13) {Distance threshold};
+\node[anchor=east,text=muted] at (6.78,3.13) {Accuracy gain (pp)};
+\draw[muted,thick] (0.56500,-.43)--(0.56500,2.58);
+\node[anchor=north,text=muted] at (0.56500,-.45) {$0$};
+\draw[grid] (1.69500,-.43)--(1.69500,2.58);
+\node[anchor=north,text=muted] at (1.69500,-.45) {$1$};
+\draw[grid] (2.82500,-.43)--(2.82500,2.58);
+\node[anchor=north,text=muted] at (2.82500,-.45) {$2$};
+\draw[grid] (3.95500,-.43)--(3.95500,2.58);
+\node[anchor=north,text=muted] at (3.95500,-.45) {$3$};
+\draw[grid] (5.08500,-.43)--(5.08500,2.58);
+\node[anchor=north,text=muted] at (5.08500,-.45) {$4$};
+\draw[grid] (6.21500,-.43)--(6.21500,2.58);
+\node[anchor=north,text=muted] at (6.21500,-.45) {$5$};
+\node[anchor=east,text=ink] at (-.04,2.1) {$b{=}4$};
+\draw[sea,line width=.92pt] (0.55873,2.285)--(0.67813,2.285);
+\fill[sea] (0.61843,2.285) circle[radius=2.2pt];
+\node[anchor=west,text=sea,fill=white,inner sep=1pt] at (0.7681,2.285) {$0.05$};
+\draw[rust,line width=.92pt] (1.59500,1.915)--(1.71607,1.915);
+\fill[rust] (1.65554,1.915) ++(-.065,-.065) rectangle +(.13,.13);
+\node[anchor=west,text=rust,fill=white,inner sep=1pt] at (1.8061,1.915) {$0.97$};
+\node[anchor=east,text=ink] at (-.04,1.1) {$b{=}16$};
+\draw[sea,line width=.92pt] (0.68129,1.285)--(0.93902,1.285);
+\fill[sea] (0.81015,1.285) circle[radius=2.2pt];
+\node[anchor=west,text=sea,fill=white,inner sep=1pt] at (1.0290,1.285) {$0.22$};
+\draw[rust,line width=.92pt] (1.30372,0.915)--(1.45828,0.915);
+\fill[rust] (1.38100,0.915) ++(-.065,-.065) rectangle +(.13,.13);
+\node[anchor=west,text=rust,fill=white,inner sep=1pt] at (1.5483,0.915) {$0.72$};
+\node[anchor=east,text=ink] at (-.04,0.10000000000000009) {$b{=}64$};
+\draw[sea,line width=.92pt] (4.71332,0.285)--(6.12020,0.285);
+\fill[sea] (5.41676,0.285) circle[radius=2.2pt];
+\node[anchor=west,text=sea,fill=white,inner sep=1pt] at (6.2102,0.285) {$4.29$};
+\draw[rust,line width=.92pt] (1.02765,-0.085)--(1.24332,-0.085);
+\fill[rust] (1.13549,-0.085) ++(-.065,-.065) rectangle +(.13,.13);
+\node[anchor=west,text=rust,fill=white,inner sep=1pt] at (1.3333,-0.085) {$0.50$};
+\end{scope}
+\begin{scope}[xshift=8.8cm]
+\node[anchor=west,text=ink,font=\sffamily\bfseries\small] at (-.5,3.13) {Destination lookup};
+\node[anchor=east,text=muted] at (6.78,3.13) {Accuracy gain (pp)};
+\draw[grid] (0.56500,-.43)--(0.56500,2.58);
+\node[anchor=north,text=muted] at (0.56500,-.45) {$-5$};
+\draw[muted,thick] (1.50667,-.43)--(1.50667,2.58);
+\node[anchor=north,text=muted] at (1.50667,-.45) {$0$};
+\draw[grid] (2.44833,-.43)--(2.44833,2.58);
+\node[anchor=north,text=muted] at (2.44833,-.45) {$5$};
+\draw[grid] (3.39000,-.43)--(3.39000,2.58);
+\node[anchor=north,text=muted] at (3.39000,-.45) {$10$};
+\draw[grid] (4.33167,-.43)--(4.33167,2.58);
+\node[anchor=north,text=muted] at (4.33167,-.45) {$15$};
+\draw[grid] (5.27333,-.43)--(5.27333,2.58);
+\node[anchor=north,text=muted] at (5.27333,-.45) {$20$};
+\draw[grid] (6.21500,-.43)--(6.21500,2.58);
+\node[anchor=north,text=muted] at (6.21500,-.45) {$25$};
+\node[anchor=east,text=ink] at (-.04,2.1) {$b{=}4$};
+\draw[sea,line width=.92pt] (1.53073,2.285)--(1.54958,2.285);
+\fill[sea] (1.54016,2.285) circle[radius=2.2pt];
+\node[anchor=west,text=sea,fill=white,inner sep=1pt] at (1.6396,2.285) {$0.18$};
+\draw[rust,line width=.92pt] (1.64856,1.915)--(1.66580,1.915);
+\fill[rust] (1.65718,1.915) ++(-.065,-.065) rectangle +(.13,.13);
+\node[anchor=west,text=rust,fill=white,inner sep=1pt] at (1.7558,1.915) {$0.80$};
+\node[anchor=east,text=ink] at (-.04,1.1) {$b{=}16$};
+\draw[sea,line width=.92pt] (2.43134,1.285)--(2.53506,1.285);
+\fill[sea] (2.48320,1.285) circle[radius=2.2pt];
+\node[anchor=west,text=sea,fill=white,inner sep=1pt] at (2.6251,1.285) {$5.19$};
+\draw[rust,line width=.92pt] (1.40819,0.915)--(1.44299,0.915);
+\fill[rust] (1.42559,0.915) ++(-.065,-.065) rectangle +(.13,.13);
+\node[anchor=west,text=rust,fill=white,inner sep=1pt] at (1.5330,0.915) {$-0.43$};
+\node[anchor=east,text=ink] at (-.04,0.10000000000000009) {$b{=}64$};
+\draw[sea,line width=.92pt] (6.00112,0.285)--(6.29606,0.285);
+\fill[sea] (6.14859,0.285) circle[radius=2.2pt];
+\node[anchor=west,text=sea,fill=white,inner sep=1pt] at (6.3861,0.285) {$24.65$};
+\draw[rust,line width=.92pt] (0.50398,-0.085)--(0.59873,-0.085);
+\fill[rust] (0.55135,-0.085) ++(-.065,-.065) rectangle +(.13,.13);
+\node[anchor=west,text=rust,fill=white,inner sep=1pt] at (0.6887,-0.085) {$-5.07$};
+\end{scope}
+\end{tikzpicture}}
+\caption{Mean gain from full corrected cycle pooling on May flights. Each comparison uses the same training draws and test rows.
+Lines extend $2.498$ paired Monte Carlo standard errors in both directions and can be smaller than the symbols. Only $b=64$
+was primary. The panels use different scales. The prevalence rule uses distance in both panels. A separate fixed cutoff
+beats all the trained rules on average.}
+\label{fig:airchanges}
+\end{figure*}
+
+\section{Finite checks}\label{sec:checks}
+
+\paragraph{How far from the exact optimum?}
+We integrated over every sign pattern, truth and second
+proposal in each group and combined the resulting integer
+laws. For two proposals the multiset of cycle lengths and
+two positive counts per cycle suffices for the likelihood.
+This gives the finite optimum under the uniform prior,
+also minimax by symmetry. Across six small designs the raw
+cycle vote beats the best one-draw decision but loses
+$1.45$--$3.84$ percentage points to the best two-draw
+decision. For two groups of five at correlation magnitude
+$1/2$, averaging, pooling and the two-draw optimum have
+errors $35.68\%$, $30.53\%$ and $26.68\%$. Correcting
+unnecessary margins here raises pooling error to $36.98\%$.
+Appendix~\ref{app:exactgroups} gives all cases and a six-row
+counterexample to exact optimality.
+
+\begin{table}[t]\centering
+\caption{Two controlled tasks with $G=256$. Left, percent
+sign error ($c=1$). Right, regret in percentage points for
+an imbalanced pool. The first three rows are raw in both
+tasks. The next four use the adaptive correction. The
+group row uses raw signs and the true count for the pool.}
+\label{tab:maincontrolled}
+\small\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Sign error}&\multicolumn{2}{c}{Pool regret}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Group size &16&64&16&64\\
+\midrule
+First & 40.34 & 44.65 & 4.69 & 4.69 \\
+Agreements & 48.39 & 49.46 & 4.54 & 4.55 \\
+Average & 37.24 & 43.23 & 4.69 & 4.69 \\
+$K=32$ & 33.64 & 36.43 & 1.49 & 1.65 \\
+$K=256$ & 24.66 & 25.49 & 0.89 & 0.96 \\
+All cycles & 23.49 & 24.83 & 0.88 & 0.94 \\
+Three draws & 15.65 & 15.77 & 0.57 & 0.49 \\
+Known groups & 15.38 & 15.65 & 0.58 & 0.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Large hidden groups.}
+For 4,096 replications with $G=256$, $b=64$ and $c=1$,
+the adjusted cycle score cuts sign error by $18.40$ points
+relative to the two-score average (paired Monte Carlo
+standard error $0.95$). Agreement filtering approaches
+chance (Table~\ref{tab:maincontrolled}). A third sample
+nearly recovers the known-group performance.
+
+\paragraph{Imbalanced predictions.}
+In 1,024 independent files per size we also compare 18
+fixed classifiers at $25\%$ positive prevalence. We vary
+sensitivity and accuracy independently, including both
+constant rules. At $b=64$ the raw average and even the
+uncorrected full cycle score miss every optimum on every
+file. Correcting the average reduces regret from $4.69$
+to $2.08$ points. Adding cycle pooling cuts a further
+$1.14$ points (paired standard error $0.067$).
+EasyLLP with true groups and empirical prevalence does
+better at $0.525$ points. Appendix~\ref{app:synthetic}
+includes $b=4$, the full budget grid and controls.
+
+\section{Training on real values with imposed ambiguity}\label{sec:air}
+
+Can a learner exploit this difference on a real task?
+We use public New York flight records \citep{nyc}. The
+target, three hours or more in the air, is real. The
+unlinking is artificial. We fixed the protocol before
+scoring this target, after earlier work with different
+labels on the same source.
+
+For each of 512 repetitions draw 16,384 flights without
+replacement from January--April 2013. Form uniformly
+random groups and independently permute within them.
+Predict on 28,128 correctly paired flights in May. Fit
+two classes by weighted empirical risk minimization.
+The first predicts positive at or above a learned distance
+threshold. The second learns an arbitrary binary function
+of destination, one sign per airport. A no-link alternative
+chooses a distance threshold matching the positive share
+of the unpaired labels. Another uses a fixed cutoff of
+1,350 miles, assuming 450 miles per hour. The prevalence rule uses the same
+increasing distance order and marginal data as the threshold
+learner. Both no-link distance baselines use a feature
+outside the destination class. The fixed cutoff also
+adds a quantitative assumption about speed.
+
+\begin{table}[t]
+\centering
+\caption{May accuracy (\%) at group size 64. The blocks use
+up to two proposals, richer linkage information and no
+links, respectively. The bottom two entries are shared
+references using distance.}
+\label{tab:mainair}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method&Distance&Destination\\
+\midrule
+First & 72.92 & 72.91 \\
+Average of two & 72.92 & 72.91 \\
+Average, corrected & 94.00 & 68.07 \\
+IV-style scale & 93.08 & 68.13 \\
+Cycles, raw & 72.92 & 72.92 \\
+Cycles, equal rows & 97.81 & 86.06 \\
+$K=256$ & 98.23 & 91.82 \\
+Cycles, corrected & 98.30 & 92.72 \\
+\midrule
+Three-draw orbits & 98.45 & 95.71 \\
+Groups, corrected & 98.46 & 95.70 \\
+EasyLLP plug-in & 98.46 & 95.71 \\
+Correctly paired & 98.98 & 98.83 \\
+\midrule
+Match prevalence & 97.79 & 97.79 \\
+Fixed 1,350 miles & 99.07 & 99.07 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What does a fair comparison use?}
+The corrected average uses the same $H$ and both
+assignments. In \eqref{eq:main} replace $W$ with the sum
+of their two permutation matrices, giving $L=2m$. An
+instrumental-variable alternative estimates the scale from
+the correlation between the two assigned label vectors
+\citep[cf.][]{patki8}. Another control gives the average
+the true $G$ in place of $H$. These comparisons separate
+the value of pooling from that of knowing the correct
+scale. All scores rank the same class on the same files.
+
+\paragraph{What the assignments buy.}
+At $b=64$, just $1.56\%$ of sampled pairs are correct.
+Against the corrected two-score average, the full cycle
+score gains $4.29$ points on thresholds and $24.65$ on
+destination lookup. Giving the average the exact group count
+changes those baseline accuracies by less than $0.06$ points.
+On destination even the majority beats the corrected
+average. A closer alternative uses the same cycles and
+correction, but weights each entry in a cycle of size $s$
+by $1/s$ to give all rows equal weight. The gains against
+this alternative are $0.48$ and $6.66$ points, respectively.
+These are descriptive comparisons.
+Even a single file with one byte per mark ($K=256$)
+retains most of the improvement (Table~\ref{tab:mainair}).
+At $b=4$, where the average is much more informative,
+the distance gain from all cycles is only $0.047$ points
+and the marked file trails the average. Figure~\ref{fig:airchanges}
+shows both classes across all three sizes.
+
+\paragraph{What if we skip linkage?}
+Against matching the training prevalence, pooling gains
+$0.50$ points on thresholds and loses $5.07$ on destination.
+Three of the four planned contrasts pass the criterion
+of at least $0.1$ point and a positive adjusted lower bound.
+Only the threshold learner passes both. The adjusted interval
+for its gain over prevalence matching is $[0.41,0.60]$.
+These intervals concern randomization on the fixed files.
+The fixed cutoff has higher mean May accuracy than
+\emph{every} trained rule, including correctly paired training. There is no reason to request
+linkages for this task if that rule is already available.
+Appendix~\ref{app:flight} reports all sizes, intervals and
+alternative objectives.
+
+\section{Limits and a practical decision}
+
+\paragraph{When to ask for another sample.}
+First try to solve the prediction task without links.
+An ordering and the marginal label distribution can
+already be competitive. If group identifiers can be
+released on both sides, use them. If only indexed
+proposals are available under the model, preserve
+their connections. Two suffice for the rate. A third
+can still be valuable for the constant or for unequal
+group sizes. Spending that third draw on another
+per-file score misses this benefit.
+
+\paragraph{How to budget the marks.}
+Theorem~\ref{th:maincurve} gives a design calculation.
+For a fraction $p$ of the unrestricted two-draw squared
+signal one needs asymptotically
+\[
+ K/G \ \ge\ -\tfrac12\log(1-p),\quad 0<p<1.
+\]
+For $p=0.9$ this is about $1.15$ symbols per group in
+the alphabet. For $G=256$ it suggests $295$ distinct
+symbols, hence a nine-bit field. The count $H$ can stand
+in for $G$ in planning since $H/G\to1$ in probability.
+This calculation concerns a local binary experiment
+and a fixed alphabet budget. It gives no finite guarantee
+on the fraction of excess risk saved in another task.
+
+\paragraph{Which assumptions matter?}
+
+The main risk is that keys or matching scores may depend
+on task values. Even a perfect uniform sampler can fail
+to meet the assumptions. Suppose pairs are iid within
+each group $g$, with prediction and label means $a_g,d_g$.
+On false edges the mean product averaged over groups is
+$\overline{ad}$. It differs from $\bar a\bar d$ by the
+covariance of the group means. Knowing the exact hit rate
+does not in general correct this bias.
+
+In a separate validation study with
+time and route keys on flights and an author-based matcher
+on bibliographic records, one assignment plus a count
+passed just one of four primary comparisons. The count
+improved next-week accuracy by $0.106$ points against the
+first proposal on flights but lost $0.017$ against agreements.
+It lost both comparisons on papers. That study
+tested the margin correction alone, with a different goal
+and no cycle rule (Appendix~\ref{app:count}).
+Neither study establishes gains for a deployed linker.
+
+\paragraph{Scope.}
+The sharp curve is open for unequal sizes. With direct
+access two draws attain the rate for sizes with bounded
+coefficient of variation. Three attain the known-group
+rate for any sizes by averaging within components
+(Appendix~\ref{app:unequal}). Correlated draws, false
+edges between groups, task-dependent keys and missing
+partners all require separate analysis. Even a single swap matters. Take one cycle of length $b$
+in each of two groups. Swapping the destinations of two
+second-proposal edges, one per group, merges the cycles
+and adds $2b^2$ ineligible products. Check the sampling law before pooling.

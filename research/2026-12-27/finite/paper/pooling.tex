@@ -1,0 +1,81 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.9in,textheight=9.24in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,xcolor,tikz,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{rust}{HTML}{AE421B}
+\definecolor{muted}{HTML}{4A6272}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{grid}{HTML}{CFDBDF}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{\par\textbf{#1}\enspace}
+\newcommand{\topic}[1]{\section{#1}}
+\newcommand{\notes}[1]{\par#1\par}
+\newcommand{\code}[1]{\texttt{#1}}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Learning from Sampled Matchings Without Recovering the Links},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}LEARNING FROM SAMPLED MATCHINGS}
+\fancyhead[R]{\small\sffamily\color{muted}RESEARCH DRAFT\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\columnsep}{.25in}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi: \nolinkurl{#1}}}
+\begin{document}
+\twocolumn[
+\begin{center}
+{\sffamily\color{sea}\small STATISTICAL LEARNING THEORY\quad / \quad RESEARCH DRAFT}\par\medskip
+{\color{ink}\LARGE\bfseries Learning from Sampled Matchings\\[3pt]Without Recovering the Links\par}
+\end{center}\vspace{12pt}]
+\input{pool-main}
+\clearpage
+\section*{Impact Statement}
+The contribution is a learning guarantee for an explicit sampling
+mechanism. It could help a data holder avoid distributing many
+complete linked files. The release does not protect confidentiality.
+Features, labels, the groups suggested by a mark, or agreement
+information can themselves reveal identity or sensitive attributes.
+Errors in a fitted linkage procedure may affect subpopulations
+differently. No safety, privacy or fairness guarantee is implied.
+Access controls, independent validation of the linkage mechanism
+and subgroup audits would be needed before use with sensitive data.
+
+\section*{AI Disclosure Statement}
+Generative AI tools (OpenAI Codex and additional AI sessions)
+were used extensively to develop the questions, model, methods
+and proofs, identify counterexamples, compare the literature,
+design the studies, implement the procedures, check the evidence
+and write the text, figures and tables. Separate AI sessions
+challenged the proofs and independently reproduced selected
+calculations, including exact enumeration and integer checks.
+Such checks can share errors. The mathematical claims stand
+on the proofs in this draft. All numerical results are
+reproducible without a generative model, model judgments or
+nonpublic data. Independent human verification of the proofs,
+implementation, attribution and interpretation remains outstanding.
+
+\input{pool-citations}
+\clearpage\appendix\onecolumn\setlength{\parskip}{3pt plus 1pt}\setlength{\parindent}{0pt}
+\input{pool-guide}
+\input{learning-groups}
+\input{learning-power}
+\clearpage
+\input{pool-synthetic}
+\input{pool-training}
+\input{pool-diagnostic}
+\end{document}

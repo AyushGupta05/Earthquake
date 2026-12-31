@@ -1,0 +1,211 @@
+\section{Training on public data with controlled linkage}\label{app:flight}
+
+\paragraph{What was fixed and when.}
+This is a test of whether extracted components help train an
+actual classifier. We fixed \code{TRAINING.md} before inspecting
+the distribution of the new target or computing training results
+for it. The design follows the synthetic experiments and an earlier
+validation study. It reuses the training segment of that study,
+with a different target, time split and feature restrictions.
+This is one public source, with randomized corruption. The data
+are neither a fresh independent source nor a naturally linked
+pair of tables. No model, task, release or size was selected after
+scoring. An independent implementation reconstructed all primary
+comparisons with integer decision scores. A helper for reporting
+alternative sample sizes in tests was amended after scoring. The
+fixed training size was unchanged and all three tables replayed
+byte for byte.
+
+\paragraph{Population and splits.}
+Use January--May from the 2013 New York flights data \citep{nyc}.
+Retain observed destination, positive finite airport distance and
+observed air time. Delays never enter. The target is at least
+180 minutes in the air. We take a uniformly ordered sample of
+$m=16{,}384$ without replacement from 105,475 eligible flights
+in January--April. Use all 28,128 eligible May flights with correct
+labels for evaluation. Positive prevalence in the two periods was
+$27.413\%$ and $27.080\%$. There are no outcome imputations.
+An intended application under changing time or sampling conditions
+would need its own evidence.
+
+\paragraph{Randomization.}
+For each of 512 independent repetitions use the same training subset
+at $b=4,16,64$. Form fresh uniformly random groups of size $b$ for
+each size. Truth fixes which two entries came from one flight and
+three independent uniform assignments within groups generate the
+proposals. Equivalently, uniformly relabel the right rows in each
+group first, which makes truth independent and uniform given the
+groups. The algebra below is invariant under this relabeling.
+Each method receives only the indicated assignments or summaries.
+Group order in the simulator is an implementation detail. The
+rank used for length ties is random and independent of the grouping.
+Row-order invariant reductions replace the final shuffle in the
+main run. Tests reproduce them using independently relabeled
+columns and private shuffles. No key or row number is a predictor.
+PCG64 uses seed sequence $(2026123119,i,0)$ for the subset and
+$(2026123119,i,b)$ for assignments, $0\le i<512$.
+The realized first-proposal precisions were $25.026\%$,
+$6.247\%$ and $1.559\%$.
+
+\paragraph{Two learning problems.}
+The first class consists of increasing distance thresholds
+on the observed training distances with both constant predictions.
+Represent the smallest cutoff by the always-positive function,
+including for shorter distances in May. Use the next distinct
+observed distance for each other internal cutoff. To evaluate
+the entire class, sort by distance, start with every sign
+positive and subtract twice the signed weights as each distance
+bin becomes negative. Average uniformly among scores within
+$10^{-10}$ of the maximum in objective units.
+The second class uses destination alone, with an arbitrary
+binary prediction for each observed destination. There are
+$2^q$ classifiers for $q$ observed destinations. Sum signed
+weights within each destination and take the sign. Treat a sum
+within $10^{-10}$ of zero as a fair tie. Predict the training
+majority for an unseen destination, also with fair ties.
+The hindsight comparator optimizes on May given these same
+training-defined choices and fallback. It is not used in training.
+The external distance rules can exceed the destination class
+optimum.
+
+\paragraph{Comparison rules.}
+For a nonnegative $W$ with total mass $L>0$, use either
+$h^\top WY/L$ (raw) or \eqref{eq:cycle-target} (corrected).
+In matrix notation $(P_k)_{ij}=\ind\{P_k(i)=j\}$.
+Zero raw mass ties all candidates. The first, average, agreement
+and distinct-edge matrices are, respectively, $P_1$,
+$P_1+P_2$, $\min(P_1,P_2)$ and $\max(P_1,P_2)$ entrywise.
+The two-proposal corrected scores use $H$ even when small,
+except the known-$G$ controls. For an additional comparison
+replace $r$ on the average by the empirical covariance of the
+two assigned label vectors divided by their common empirical
+variance, ranking by the product of margins alone if the variance
+or ratio is nonpositive. This adapts repeated imputation as
+an instrument \citep{patki8} to a binary ranking.
+It does not reproduce a full regression procedure.
+Under the iid model the population covariance of the two
+proposed labels for one row is $\operatorname{Var}(Y)/b$.
+For a fixed population permuted uniformly into groups,
+the covariance over placements and proposals is instead
+$(G-1)/(m-1)$ times the population's empirical variance
+(with divisor $m$).
+
+For full cycle pooling use unit weights on every square.
+The equal-row alternative gives each entry in a square of
+size $s$ weight $1/s$. The marked release has $K=256$,
+so at most 254 nontrivial cycles receive separate symbols.
+Three-draw comparisons use the sum of the three permutation
+matrices or the unit squares of the joint orbits. Both retain
+$H$ from the first two by direct access.
+True groups allow the exact average over all assignments,
+its correction with $G$, and the EasyLLP plug-in with
+empirical prevalence. In sign units the latter uses target
+$\sum_{j\in g}Y_j-(b-1)\bar Y$ on each row of group $g$.
+For thresholds we also minimize the mean absolute error
+between predicted and observed positive fractions in each group.
+
+Without links, predict the training majority, use the fixed
+threshold 1,350 miles (a three-hour distance at an assumed
+450 miles per hour), or match training prevalence by minimizing
+the absolute difference between predicted and observed positive
+fractions over distance thresholds. The last two use knowledge
+of the direction of ordering. The fixed rule needs no labels.
+We include both even when considering the destination class.
+
+\begin{table}[!htbp]
+\centering
+\caption{May accuracy in percent, averaged over 512 randomized
+training files per size. All comparisons are on identical test
+rows. The first three rules are the same external references
+for both classes. The fixed speed rule wins among deployable
+controls here. Correctly paired training need not be best in
+a different month.}\label{tab:airall}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Distance threshold} & \multicolumn{3}{c}{Destination lookup}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Group size $b$ &4&16&64&4&16&64\\
+\midrule
+Majority & 72.920 & 72.920 & 72.920 & 72.920 & 72.920 & 72.920 \\
+Fixed 1,350 miles & 99.072 & 99.072 & 99.072 & 99.072 & 99.072 & 99.072 \\
+Match prevalence & 97.791 & 97.791 & 97.791 & 97.791 & 97.791 & 97.791 \\
+\midrule
+First & 73.075 & 72.927 & 72.923 & 74.821 & 72.948 & 72.906 \\
+Agreements & 74.094 & 73.112 & 73.603 & 78.122 & 72.034 & 66.915 \\
+Average of two & 72.989 & 72.922 & 72.920 & 73.988 & 72.930 & 72.915 \\
+Distinct edges & 72.988 & 72.922 & 72.920 & 73.840 & 72.929 & 72.914 \\
+First, corrected & 98.630 & 97.871 & 91.620 & 98.063 & 87.815 & 62.590 \\
+Average, corrected & 98.709 & 98.296 & 94.002 & 98.412 & 92.175 & 68.071 \\
+Distinct, corrected & 98.727 & 98.298 & 94.189 & 98.444 & 92.380 & 68.130 \\
+Average, IV scale & 98.722 & 98.274 & 93.079 & 98.410 & 92.064 & 68.132 \\
+Average, known $G$ & 98.709 & 98.286 & 94.029 & 98.405 & 92.177 & 68.017 \\
+\midrule
+Cycles, raw & 72.964 & 72.920 & 72.920 & 73.469 & 72.921 & 72.922 \\
+Cycles, equal rows & 98.733 & 98.472 & 97.814 & 98.465 & 96.135 & 86.060 \\
+Cycles, corrected & 98.756 & 98.513 & 98.296 & 98.590 & 97.361 & 92.719 \\
+Cycles, known $G$ & 98.763 & 98.513 & 98.310 & 98.588 & 97.367 & 92.743 \\
+Marked, $K=256$ & 98.652 & 98.364 & 98.233 & 98.196 & 95.777 & 91.824 \\
+\midrule
+Three, corrected & 98.722 & 98.393 & 95.153 & 98.472 & 94.070 & 71.340 \\
+Orbits, corrected & 98.796 & 98.596 & 98.447 & 98.643 & 98.063 & 95.711 \\
+\midrule
+Groups, raw & 72.947 & 72.920 & 72.920 & 73.214 & 72.920 & 72.920 \\
+Groups, corrected & 98.821 & 98.607 & 98.462 & 98.701 & 98.071 & 95.696 \\
+EasyLLP plug-in & 98.821 & 98.609 & 98.462 & 98.701 & 98.073 & 95.707 \\
+Bag proportion $L^1$ & 98.953 & 98.615 & 97.954 & --- & --- & --- \\
+Correctly paired & 98.978 & 98.978 & 98.978 & 98.826 & 98.826 & 98.826 \\
+Hindsight & 99.086 & 99.086 & 99.086 & 99.060 & 99.060 & 99.060 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Endpoints and uncertainty.}
+We report May accuracy and hindsight regret, both in percentage
+points. For a paired difference $\Delta_i$, use its average
+and sample standard deviation divided by $\sqrt{512}$.
+The four primary comparisons use the full corrected cycle
+score at $b=64$, against the corrected average and the no-link
+prevalence threshold for both classes. Use the two-sided
+Bonferroni normal quantile $\Phi^{-1}(.99375)=2.497705\ldots$
+for family level $95\%$. Call a contrast a win if the
+point estimate is at least 0.1 and the lower endpoint exceeds
+zero. Both comparisons must pass for a class-level advantage
+over those alternatives. These intervals measure randomization
+on fixed records only. They do not quantify year-to-year or
+population uncertainty.
+
+\begin{table}[!htbp]\centering
+\caption{All four primary gains in May accuracy at $b=64$.
+A positive number favors the corrected cycle rule.}
+\label{tab:trainprimary}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Class&Alternative&Gain&Std.\ error&Adjusted interval&Pass\\
+\midrule
+Threshold & Corrected average & $4.294$ & 0.249 & $[3.671,4.916]$ & Yes \\
+Threshold & Match prevalence & $0.505$ & 0.038 & $[0.409,0.600]$ & Yes \\
+Lookup & Corrected average & $24.647$ & 0.313 & $[23.864,25.430]$ & Yes \\
+Lookup & Match prevalence & $-5.072$ & 0.101 & $[-5.324,-4.821]$ & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpretation.}
+Only distance thresholds passed both comparisons.
+The largest gain against the corrected average occurs for
+a destination lookup. Yet that class lost to ordering on distance
+and matching prevalence. With distance thresholds and $b=4$
+the gain over the corrected average was only $.047$ points.
+At that size there were $4{,}096$ groups but only $256$
+symbols. The marked release even trailed the corrected average.
+At $b=64$ there were $256$ groups. The same budget retained
+most of the gain. Raw pooling on cycles, or even over all
+true groups, performed close to the majority rule.
+A simple fixed distance cutoff had higher mean May accuracy
+than every trained threshold rule, including paired training. This is evidence for using
+structure in the samples when learning is required. It does
+not show that learning is necessary for this particular task.
+See \code{training\_scores.csv} for standard errors, regret
+and paired comparisons for every method.

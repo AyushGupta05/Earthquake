@@ -1,0 +1,486 @@
+\subsection{When the second draw may repeat the first}\label{app:copy}
+
+Consider the stationary transition
+$q I+(1-q)\Pi$, where $\Pi$ redraws from $\pi$.
+This is the Le\'on--Perron kernel
+\cite[equation (15)]{leon}, \cite[Definition 18]{fan}.
+Truth is still independent of the two proposals.
+One coin decides whether to copy the entire assignment.
+The repeat coin is hidden. Two independent proposals can
+also coincide, so agreement does not identify the coin.
+The same hidden mechanism occurs in missing-mass estimation
+\cite{sticky}. Here the repeat changes what the analyst can
+learn about a relationship between two lists.
+
+\begin{theorem}[Value of a second draw]\label{th:copy}
+Write $R_j(\rho)$ for the minimax error with a plain file,
+a binary file and direct access, respectively $j=0,1,2$.
+Use the hypotheses of Theorem~\ref{th:sharp} except for the
+specified transition. Assume either $q=\rho$ or only that
+$0\le q\le\rho$, with $\rho$ given in either problem.
+Put $x_0=1/5$ and use $x_1,x_2$ from that theorem.
+On $0\le x\le x_j$ let $\nu$ interpolate $x^2$ linearly
+between consecutive reciprocal integers, with $\nu(0)=0$.
+Set
+\[
+ Q=\frac{1+\nu}{1+x},\quad P=\frac{x-\nu}{1-x},\quad
+ z_j(x)=\sqrt{\{(1+x)Q^2+j(1-x)P^2\}/2},
+ \qquad r(x)=\frac{1+x}2 .
+\]
+Uniformly in $0\le\rho\le1$,
+\begin{equation}\label{eq:refresh}
+ R_j(\rho)=V_j(\rho)+O_c(1/m),\quad
+ V_j(\rho)=\max_{0\le x\le x_j}
+   \{(1-\rho) f_c(z_j(x))+\rho f_c(r(x))\}.
+\end{equation}
+Use unanimity for $j=0$. Otherwise use the votes of
+Theorem~\ref{th:sharp} with weight $P/Q$ on each available
+disputed proposal evaluated at the unique maximizing $x$.
+
+The limits satisfy $V_0>V_1>V_2$ below
+\[
+ \rho_* = (1+\sqrt2\,\exp(c^2/8))^{-1}.
+\]
+At and above $\rho_*$ they all equal
+$(1-\rho) f_c(1/\sqrt2)+\rho f_c(1/2)$.
+The two successive differences vanish quadratically
+as $\rho$ approaches $\rho_*$ from below.
+The same conclusions apply to the two unknown-gap problems
+in Corollary~\ref{cor:baunknown}, using the weighted covariance
+vote and replacing $c$ by $c_*$ for balanced accuracy.
+The bounds on repeat probability, gap and, where applicable,
+class shares are inputs to the rule.
+The remainder constant can then also depend on $\delta$.
+\end{theorem}
+
+The threshold concerns the value of the \emph{format}.
+At $c=1$ it is about $.384244$. Above it but below one, the
+limiting error still beats one draw. An independent refresh can
+help even when extra marks cannot. Table~\ref{tab:refresh}
+gives numerical examples.
+
+\begin{table}[htbp]
+\centering
+\caption{Limiting error percentages and weight per disputed edge
+at $c=1$. Computed with \code{limiting\_error} and \code{weight}
+in \code{refresh.py}. The direct rule can use two disputed
+proposals for one row.}\label{tab:refresh}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+& \multicolumn{3}{c}{Error (\%)} & \multicolumn{2}{c}{Weight} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Copy bound & Plain & Binary & Direct & Binary & Direct\\
+\midrule
+0   &25.100927&24.783256&24.601603&.174377&.131712\\
+.10 &25.345597&25.151422&25.040963&.138462&.104406\\
+.20 &25.671877&25.579474&25.528111&.098361&.072616\\
+.30 &26.114679&26.092835&26.080715&.047423&.036505\\
+.38 &26.589146&26.589085&26.589050&.002552&.001984\\
+.40 &26.726505&26.726505&26.726505&0&0\\
+1 &30.853754&30.853754&30.853754&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We start with lower bounds at every $x$. The same law must
+make both outcomes of the repeat coin hard. For upper bounds
+the key observation is that overlap of a single proposal
+with truth has exactly the same distribution as overlap of
+two independent proposals. This allows us to use a single
+quadratic comparison for both branches.
+
+\paragraph{A common prior for both outcomes.}
+Take $q=\rho$. Reveal the coin to both parties for this lower
+bound. Use uniform independent names on the two sides as in
+Theorem~\ref{th:sharp}. First take $x>0$ and choose $n$
+with $e=1/(n+1)\le x\le a=1/n$, $n\ge5$. Put $d=m-k$.
+Partition the $d$ nonpermanent positions into groups of
+size $L$, the least power of two at least $n+1$.
+On each full group use the translation construction of
+Theorem~\ref{th:sharp} on binary vectors of length $\log_2 L$.
+Sample the support size once per group from $\{n,n+1\}$
+with mean reciprocal $x$, then a uniform support of that size.
+Each fresh assignment takes independent uniform shifts on
+the chosen supports. On the $\ell=d\bmod L$ remaining positions
+use an independent uniform permutation in every fresh assignment,
+including truth. Put $u_0=d-\ell$.
+The bounds $L\le2n$ and $\ell x\le2$ will ensure uniformity.
+At $x=0$ use only a uniform residual permutation, with
+$\ell=d$ and no translation groups. This also covers $L>d$
+at a cost $O_c(1/m)$ because then $x\le2/d$ and the
+one-sided derivatives are bounded.
+
+\paragraph{Overlap on a redraw.}
+Exclude the leftover positions from the following counts.
+Let $N$ be the unchanged count and $D_0=m-\ell-N$ the moved
+count, with $s$ true unchanged diagonals and $C_0,C_1$ moved
+rows true at their respective proposals. At $x>0$ write
+$A_0=\nu/x$. Within an unchanged translation group the
+true relative shift is zero with probability $A_0$.
+In a moved group the true shift hits either specified proposal
+with probability $P$, and each of the $L-2$ others with
+probability $(1-2P)/(L-2)\le P$. Indeed the observed translations
+are in the support, the remaining choices are exchangeable and
+conditioning on equality or inequality weights the reciprocal
+by itself or its complement. Here
+$1/L\le e\le P\le x\le A_0\le a$. Set $A_0=P=0$ at zero and take all translation-group
+counts below identically zero there.
+
+Put $Y=k+A_0(N-k)$ and $q_N=Y/N$. For a redraw
+$N-k$ has law $L\operatorname{Bin}(u_0/L,x)$.
+Given $N$, the marginal laws of $s-k$ and $C_i$ are
+$L\operatorname{Bin}((N-k)/L,A_0)$ and
+$L\operatorname{Bin}(D_0/L,P)$ by conditioning on the
+moved groups. Thus $\operatorname{Var}N\le2m$ and
+\[
+ \E[s^2/N\mid N]=N q_N^2+O(1),\qquad
+ \E[C_i^2/D_0\mid N]=D_0P^2+O(1)
+\]
+since $LA_0,LP\le2$. Empty contributions are zero here
+and below. With $v=\E Y/\E N$ we have
+$\E[N q_N^2]=(\E Y)^2/\E N+\E[(Y-vN)^2/N]$.
+The second term is bounded since $Y-vN=(A_0-v)(N-\E N)$
+and $N\ge m/2$. Consequently
+\[
+ \E[Nq_N^2+jD_0P^2]
+ =\frac{(k+u_0\nu)^2}{k+u_0x}+ju_0(1-x)P^2+O(1)
+ =m z_j(x)^2+O(1).
+\]
+Although $\ell$ may be large, $\ell x$, $\ell\nu$ and
+$\ell P^2$ are bounded. Replacing the moved fraction itself
+by $(1-x)/2$ could have constant error.
+
+\paragraph{Files on a redraw.}
+For the information calculation condition on the draws, the
+leftover positions, moved groups and selection coins.
+Keep the unchanged partition hidden. The permanent positions
+are uniform among the $N$ unchanged rows. In a mark class of
+size $n_i$ denote the true count by $s_i$. For bounding
+$mI=\sum s_i^2/n_i$ ignore true hits in the leftover block
+and on unchanged off-diagonals, leaving $t_i$. The expected
+loss in $mI$ is at most twice the expected ignored count,
+at most $2(1+N/(N-1))$ by uniformity.
+
+The conditional variance of $t_i$ is at most $3n_i$.
+As in the binary proof of Theorem~\ref{th:sharp}, first
+condition also on the conjugating permutation. In any
+nonpermanent group with $w$ selected rows the hit count has
+mean at most $wa$, variance at most $w^2a\le 2w$.
+Groups contribute independently. On undoing this conditioning
+the only variation of the aggregate mean is from the number
+of selected permanent diagonals, with hypergeometric variance
+at most $n_i$. By Cauchy--Schwarz on the row probabilities,
+$\sum(\E t_i)^2/n_i\le Nq_N^2+D_0P^2$, with the expectations
+still conditional on the initial disclosures. For a single
+class of size $w$ use instead
+\[
+ \E t_1\le q_N\min(w,N)+P(w-N)_+,\qquad
+ (\E t_1)^2/w\le Nq_N^2 .
+\]
+Indeed the first bound divided by $\sqrt w$ increases up
+to $N$ and then decreases since $P(w+N)<k\le Nq_N$.
+Now average to obtain $\E I\le z_j(x)^2+O(1/m)$
+in each file format. With $K\ge2$ arbitrary classes use
+$j=1$ and $O(K/m)$. The conditional testing lower bound
+in Appendix~\ref{app:ba} applies even after giving the
+decoder truth and pre-shuffle choices while keeping shuffle
+keys hidden. Use the tangent of $f_c(\sqrt I)$ at
+$z_j(x)^2\ge5/12$, with uniform strict slack at $I\le1/4$.
+This proves the redraw term up to $O_c(K/m)$.
+
+\paragraph{Direct access and the repeat branch.}
+For a direct redraw disclose just the leftover positions and
+$s,C_0,C_1$ beyond the proposals. The same conjugation
+argument as in Theorem~\ref{th:sharp} makes the placements of
+the correct singletons and the transposition types uniform.
+The remaining mean matrix has squared norm at most five,
+since the independent leftover permutation adds at most one.
+Use zero weights there. Conditional testing as in
+Appendix~\ref{app:ba} now gives information
+$\{s^2/N+(C_0^2+C_1^2)/D_0\}/m\ge1/4$.
+Apply Jensen using the count bounds.
+
+On a copy give every analyst the original lists, the repeated
+proposal and the number $S$ of its true pairs, with no
+disclosure of leftover or permanent positions. The first
+proposal alone preserves uniform conjugation of relative truth.
+At fixed $S$ genuine positions are uniform and the residual
+mean has squared norm at most two. The same testing calculation
+with a single population yields error at least
+$f_c(S/m)-O_c(1/m)$. Since $\E S=k+u_0 x+\ind_{\{\ell>0\}}$,
+Jensen gives $f_c(r(x))-O_c(1/m)$. The lower bounds therefore
+hold for the mixture, even with the coin revealed.
+Throughout, the fair case uses $\delta=1/2$ in the testing
+calculation, and for balanced accuracy use its biased
+alternative with effective coefficient $c_*$.
+
+\paragraph{Finding the maximum.}
+Write $z=z_j(x)$, $J=z^2$, $d_0=a+e$, $L_1=-J'$.
+On an open chord, $\nu=d_0 x-ae$ and
+\[
+ J'=d_0Q-Q^2/2+j\{(1-d_0)P+P^2/2\},\qquad
+ J''=\frac{(Q-d_0)^2}{1+x}+j\frac{(1-d_0+P)^2}{1-x}.
+\]
+The jump of $J'$ at an interior knot is the increase in
+$d_0$ times $Q-jP>0$. Hence $J'\le0$ up to the clean
+minimizer, using the left derivative at $1/5$ for plain.
+We have $0\le L_1\le Q(Q/2-d_0)$ and
+$r^2<J\le1/2$. For $\rho<1$ the derivative in
+\eqref{eq:refresh} has the sign of $T(x)-\rho/(1-\rho)$, where
+\[
+ T=\frac{L_1}{z}\exp(c^2(r^2-J)/2),\qquad
+ -T'=\frac{\exp(c^2(r^2-J)/2)}{z}
+ \left[J''-\frac{L_1^2}{2J}
+          -\frac{c^2 L_1(r+L_1)}{2}\right].
+\]
+The bracket is bounded below by
+\[
+ \frac{Q^2}{4(1+x)}+j\frac{(1-a)^2}{1-e}
+       +L_1\left(\frac1{1+x}-\frac{r+L_1}{2}\right)>0.
+\]
+Indeed $(Q-d_0)^2-L_1^2/Q^2\ge Q^2/4+L_1$,
+$1-d_0+P\ge1-a$ and $x\ge e$. For $j=1,2$ we have
+$x\le.155$, $a\le1/6$, so the first two terms exceed
+$.16+.81j$ and the prefactor exceeds $1.24$.
+In particular $-T'>1.20,2.20$ respectively.
+
+Thus $T$ decreases strictly and jumps down at knots. Its
+limit at zero is $\exp(-c^2/8)/\sqrt2$.
+The maximizing $x$ is unique. It is zero exactly at
+$\rho\ge\rho_*$, including pure copy. Below that threshold
+it is the crossing, possibly a knot or the right endpoint.
+At any positive maximizer for $j+1$, evaluating $j$ there
+gives a strict increase since $P>0$ and $x_{j+1}<x_j$.
+This proves the ordering of the candidate limits.
+
+\paragraph{Combining the normal upper bounds.}
+First take the actual copy probability equal to $\rho$.
+Use a chord at a positive $x$ where the corresponding
+one-sided derivative of the objective vanishes. Set
+\[
+ b=jP/Q,\quad u=b^2/\max(1,j),\quad g=1-b,\quad
+ D=\frac{1+u}{1-u}+x,\quad S_0^2=2(1-u)D,\quad N=1+bx+g\nu,
+\]
+\[
+ A=N/(2D),\qquad C=b+gd_0,\qquad
+ \lambda=A-C=\frac{\rho S_0\phi(cr)}{2(1-\rho)\phi(cz)} .
+\]
+Indeed $N=Q S_0^2/2$, $J'=Q(C-A)$ and $z'=(C-A)/S_0$.
+
+In the redraw proof use the residual fractions $V,U,W_X$ of
+Theorem~\ref{th:sharp}, with $s=V-x$ and
+$y=bW_X+gU-(N-1)$. The conditional normal and convexity
+steps bound redraw error by the expectation of
+$f_c((N+y)/\sqrt{2(1-u)(D+s)})$, up to $O_c(1/m)$.
+On a copy the squared weight per row is at most one, and
+the true weight fraction is at least $(1+V)/2$ in distribution
+because truth is an independent draw. Use this same $V$
+in the upper bounds on the two expectations. This step does
+not require a procedure that observes the repeat coin.
+
+Subtract the candidate value and normalize by
+$(1-\rho)c\phi(cz)/S_0$. Taylor bounds the copy contribution
+to the normalized normal difference by
+\[
+ -\lambda s+\lambda \frac{c\phi(1)}{4\phi(cr)}s^2
+ \le -\lambda s+.182\lambda s^2,
+\]
+since $r\le .6$. For the redraw term use the quadratic
+argument of \eqref{eq:sharpquad} with
+\[
+ k_0=l=.145,\qquad h=.29-.11x,\qquad
+ K=.276-.18x+.15x^2.
+\]
+After adding the two bounds the polynomial whose expectation
+must be nonpositive is
+\[
+ Cs-y-k' s^2+l s y+h y^2,\qquad k'=.145-.182\lambda .
+\]
+
+\paragraph{Uniform scalar verification.}
+Here are the details needed to check a continuum of chords.
+First $K>\exp((J-1)/2)/(2S_0)$ by the certificate below.
+This also bounds the normalized Taylor coefficient for any
+$c\le1$. Write $\tau=\sqrt{1+s/D}$. For the same
+$a_0,b_0,c_0$ as in the proof of \eqref{eq:sharpquad},
+the certificate gives $a_0,4a_0c_0-b_0^2>0$ on
+$[1-.43(N-1),\sqrt{1+(1-x)/D}]$. From
+$\sqrt{1-x/D}$ to one it gives
+$a_0\ge.427$, $-.166\le b_0\le-.105$,
+$c_0\ge-.29(1-\tau)$. Here $N-1\le.048$ and
+$-(N-1)\le y\le b+gx-(N-1)\le.32$. When
+$1-\tau\ge.43(N-1)$, for $y\ge0$ use $.105>.29\cdot.32$.
+For $y<0$ use $.427\cdot.43>.166+.29\cdot.048$.
+This proves the redraw quadratic.
+
+Next $\E y=C\E s+g\bar\delta$, where
+$\delta(p)=(p-a)(p-e)$ and $\bar\delta$ is the same
+row average as before. Apply the two square completions
+of Theorem~\ref{th:sharp} with $C$ replacing $A$ and
+$k'$ replacing $k_0$ throughout the expectation argument,
+including in $w_\pm$. The certificate gives
+$0<C_m\le C_v\le5.2$ and $g\ge.735$. It suffices in
+each row with realized probability $P_i$ to prove
+\[
+ \E R(P_i)+(C_v-C_m)(\E\delta(P_i))^2\ge0,\qquad
+ R(p)=g\delta(p)-C_v\delta(p)^2-p(1-p)^2W(p).
+\]
+Here $W=\max(0,w_+,w_++w_-)$ as before.
+
+Put $t=.08+.78a$, $H=(a-e)^2/4$ and $B=(g+C_vH)H$.
+For $0\le p\le t$ the certificate gives $W(p)=0$ by
+monotonicity of $w_+$. On this range $R(p)\ge-B$ since
+$-H\le\delta(p)\le .236^2$. At $p\le .3a$ we have
+$.7(5/6-.3)a^2\le\delta(p)\le1/30$, giving
+$R(p)\ge a^2/6\ge ga(a-e)$. For $.3a\le p\le t$
+and either ordering $(r_1,r_2)$ of $(a,e)$,
+\[
+ pR(p)-gr_1(r_1-r_2)(p-r_1)=
+ (p-r_1)^2\{g(p+r_1-r_2)-C_vp(p-r_2)^2\}\ge0 .
+\]
+The braces are at least
+$p\{.735(1-1/(6\cdot.3))-5.2\cdot.236^2\}$.
+When no entry exceeds $t$, count the $M$ entries at
+least $.3a$ with total mass $v$. At $M\le n$ the tangent
+at $a$ and the smaller entries give $ga(a-e)(1-Ma)\ge0$.
+At $M\ge n+1$ the tangent at $e$ gives $ge(a-e)(Me-v)\ge0$.
+
+For $t\le p\le1$ the certificate gives
+\[
+ p\delta(p)>H,\qquad
+ pR(p)+(C_v-C_m)(p\delta(p)-H)^2>B.
+\]
+If the set of large entries is nonempty, the sum of
+$p\delta(p)-H$ on it is at most $\E\delta(P_i)$, since the
+remaining negative contribution has magnitude at most $H$.
+Square and sum the displayed bounds. They cover the full
+negative contribution of the small entries, at most $B$.
+This completes the expectation argument even when some rows
+are not matched.
+
+\paragraph{Reproduction of the inequalities.}
+The script \code{verify\_refresh.py} uses rational intervals
+and the univariate Bernstein test in Appendix~\ref{app:plain2}.
+Start with $a=1/n$ for each $n$ from $5,6,8$ respectively
+through 30 and with $a\in[0,1/31]$. Bound $x$ from the
+lowest $e$ to the highest $a$, clipped above at
+$.2,.15481,.1194$ respectively. Bisect the $a$ interval if
+nontrivial, otherwise the $x$ interval, whenever a test is
+inconclusive. Within each box one may choose the constants
+$C_m,C_v$ separately. Parameter bounds use interval arithmetic with
+$x^2\le \nu\le x^2+H$ and the chord formula.
+For the exponential compare $4K^2 S_0^2$ to the sixth-order
+Taylor upper bound at an upper endpoint of $J-1$.
+Bound $a_0,c_0$ below coefficient by coefficient and use both
+bounds for $b_0$ in the determinant test.
+For the large-entry test it suffices to certify positivity of
+\[
+ g(p\delta-H)-C_v p(1-p)\delta^2
+ -2C_vp\delta H-C_m p^2\delta^2-p^2(1-p)^2W(p)
+\]
+for each of the three candidates for $W$. This drops the
+nonnegative $C_mH(2p\delta-H)$. Use the lower bound for
+$\delta$ in the positive term and the upper bound in all
+subtracted terms, since $p$ exceeds both roots throughout
+each accepted box. These polynomial tests have degree at
+most six. The three covers use 48, 39 and 37 boxes with at
+most four parameter bisections on any branch. For an individual
+Bernstein test allow up to four additional midpoint subdivisions
+of the univariate interval.
+
+\paragraph{Endpoints and an unknown repeat rate.}
+At a knot use the two adjacent one-sided equalities.
+The vote is the same at both endpoints of the resulting
+interval in $\rho$. Its error at each law and the candidate
+bound there are affine in $\rho$, so interpolation suffices.
+At $x=1/5$ for plain, interpolate with the clean unanimity
+bound at zero repeat probability. At $x=0$ pass to the limit
+in the normal inequalities and interpolate with pure copy,
+whose bound follows from the same overlap comparison.
+All conditional approximation allowances were uniform in
+the chosen weights. Only the normal differences were normalized.
+
+Now take an unknown actual rate $0\le q\le\rho$. For any
+fixed law and the rule tuned to $\rho$, risk is affine in $q$.
+It remains to check $q=0$. For plain this follows immediately
+from $z>r$ at every $x$. For $j=1,2$ put $Z_j=z_j(x_j)$,
+$F_j=f_c(Z_j)$, $b_j=jP(x_j)/Q(x_j)$ and write $b$ for
+the weight sum chosen at $\rho$. At fixed clean draws and truth
+the auxiliary signal for total disputed weight $w$ is
+\[
+ \frac{a'+wd'}{\sqrt{B'+E'w^2}},\quad
+ a'=1+U,\quad d'=W_X-U,\quad B'=2(1+V),\quad E'=2(1-V)/j .
+\]
+For direct access this applies after the same convex averaging.
+The second derivative has the sign of
+$-E'[(a'+3wd')B'-2a'E'w^2]\le0$ on $[0,b_j]$.
+Composing with $f_c$ gives a convex function. By interpolation
+the clean normal bound is
+$F_j+(1-b/b_j)(F_0-F_j)$.
+
+Two estimates place this below $V_j(\rho)$.
+First $f_c(r(x_j))-F_j>8(F_0-F_j)$ by monotonicity of
+$c\phi(ct)$ on the positive axis and
+$8Z_0-7Z_j>r(x_j)$, where $Z_0=.52/\sqrt{.6}$.
+For the latter use $Z_0>.6713$, $Z_1<.6814$, $Z_2<.6871$,
+$r(x_1)<.5775$ and $r(x_2)<.5597$.
+Second $1-b/b_j\le8\rho$. It suffices to check $0<\rho<1/8$.
+From the bounds on $-T'$ the distance of the maximizer to
+$x_j$ is at most $\rho/((1-\rho)L'_j)$ with
+$L'_1=1.20,L'_2=2.20$ here. The continuous function $jP/Q$
+has derivative between zero and $1.4j$ on each chord by
+$P'=(1-a)(1-e)/(1-x)^2\le36/35$,
+$-Q'=(Q-d_0)/(1+x)$ and $P\le x\le.155$.
+Now $1.4j/((1-\rho)L'_j b_j)<8$, using $b_1>.174$ and
+$b_2>.263$. The desired bound follows by evaluating the
+maximum at the clean $x_j$. This argument avoids assuming
+that repeats hurt under every law.
+
+For either unknown-gap conclusion, the conditional upper
+comparison in Corollary~\ref{cor:baunknown} only needs the
+unit edges, bounded sums and nonnegative weights. Use it
+before averaging over the two branches with the effective
+coefficient at the lower gap. For a fixed gap with one
+balanced margin, the direct centering proof applies since
+the individual disputed weight is no larger than at $\rho=0$.
+The decoders in \code{refresh.py} use the fully centered vote
+with jitter on $[-2,2]$ from Appendix~\ref{app:ba}, including
+when the gap is known. The weight calculation bisects on the sign of $T$
+minus the required odds, taking left derivatives at knots.
+For rational $\rho,c^2$ the positive comparisons reduce after
+squaring to an exponential of a nonzero rational against a
+rational. Alternating Taylor bounds terminate by irrationality.
+The routine brackets $x$ and $b$ to width $1/m^2$.
+Rounding changes the normal comparison by $O_c(1/m^2)$.
+
+\paragraph{Rate of closure.}
+Write $\xi=\rho_*-\rho>0$, $D_j'=11+4j-c^2$,
+$B(\rho)=(1-\rho)f_c(1/\sqrt2)+\rho f_c(1/2)$.
+At small $x$ we have
+$\nu=x^2+(a-x)(x-e)=x^2+O(x^4)$ and $d_0=2x+O(x^2)$.
+Consequently
+\[
+ z_j(x)=2^{-1/2}\{1-x/2+(11+4j)x^2/8\}+O(x^3).
+\]
+The one-sided derivatives have the corresponding expansion
+to $O(x^2)$ by the formula for $J'$. Subtracting $B(\rho)$
+from the objective gives
+\[
+ \frac{c\phi(c/2)}{2(1-\rho_*)}\xi x-
+ \frac{c\rho_*\phi(c/2)}8D_j'x^2+O_c(\xi x^2+x^3).
+\]
+By uniqueness at $\rho_*$ the maximizing $x$ tends to zero.
+The one-sided derivative signs first give $x=O_c(\xi)$ and
+then $x=2\xi/[\rho_*(1-\rho_*)D_j']+O_c(\xi^2)$.
+Thus
+\[
+ V_j(\rho)=B(\rho)+
+ \frac{c\phi(c/2)}{2\rho_*(1-\rho_*)^2 D_j'}\xi^2+O_c(\xi^3).
+\]
+In particular both differences remain strictly positive for
+all sufficiently large $m$ along sequences with
+$\xi\downarrow0$ and $m\xi^2\to\infty$. The expansion does
+not resolve the finite ordering inside the $m^{-1/2}$ window.
+\end{proof}

@@ -1,0 +1,245 @@
+\section{Exact and simulated comparisons}\label{app:synthetic}
+
+The following calculations check the learning mechanism and its
+limits at finite sizes. The numerical designs in \code{GROUPS.md}
+were set after preliminary checks and before the reported grid.
+We also show centered cycle pooling in the exact table, an extra
+check computed after the raw results. These experiments illustrate
+theorems, without a formal empirical success criterion.
+
+\subsection{An exact optimum for small files}\label{app:exactgroups}
+
+Use fair signs with correlation $\pm1/2$ and equal priors.
+Under the uniform prior on partitions, align the first proposal
+to identity. In one group of $b$ rows let $u,v$ be the two
+positive counts. The mass of one specified pair of sign arrays
+under the positive alternative, after averaging truth, is
+\[
+ \frac{v!(b-v)!}{b!\,8^b}
+ \sum_{h=\max(0,u+v-b)}^{\min(u,v)}
+ \binom uh\binom{b-u}{v-h}3^{b-u-v+2h}.
+\]
+Choose the $h$ positive and $v-h$ negative left rows sent to
+positive right positions, then permute within the two sign
+classes. The exponent counts equal signs. Flip the right signs
+for the other alternative.
+
+With known groups, the likelihood ratio is determined by the
+multiset of $(b,u,v)$ across groups. With one proposal it is
+determined by the total positive counts and number of double
+positives in aligned rows, since the law is invariant under
+a simultaneous permutation. With two proposals, record a triple
+$(s,u,v)$ of size and two positive counts for each cycle in the
+first alignment. The multiset of these triples suffices.
+Indeed the conditional likelihood averages over all assignments
+of the cycles to groups with the required totals. In each
+allocation, a group's likelihood uses just its two counts.
+Cycle order and the individual arrangement of signs within
+cycles disappear. The proposals themselves have a common law.
+
+Enumerate one group under the positive sign, including all $b!$
+second proposals. Combine $G$ copies by convolution, using multiset
+union for the triples and addition for counts and scalar votes.
+Crucially, discard group separators before computing the Bayes
+risk for hidden groups. For final masses $p_+,p_-$ on the
+sufficient statistic the error is $\frac12\sum_z\min(p_+(z),p_-(z))$.
+The equal-prior optimum is also minimax. Symmetrizing over
+independent relabelings and a right-sign flip makes its risk
+constant, since those operations act transitively on partitions
+and alternatives. Simple votes use fair ties and the positive-law
+error. All numerators are integers until the final division.
+
+\begin{table}[!htbp]\centering
+\caption{Exact sign error in percent. The three optimum columns
+allow arbitrary decisions on the indicated observations.
+The remaining columns use raw votes except the last, which
+uses the full centered score.}\label{tab:smallgroups}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Optimum} & \multicolumn{5}{c}{Raw votes}& Adjusted\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-10}
+$G$&$b$&One&Two&Groups&First&Agree&Avg.&Distinct&Cycles&Cycles\\
+\midrule
+4 & 2 & 23.48 & 19.36 & 18.26 & 26.04 & 33.68 & 22.91 & 20.92 & 20.92 & 21.73 \\
+6 & 2 & 19.52 & 14.11 & 12.19 & 21.43 & 29.70 & 17.82 & 15.56 & 15.56 & 15.93 \\
+3 & 3 & 27.76 & 21.87 & 18.91 & 31.56 & 39.59 & 27.72 & 27.34 & 24.60 & 28.37 \\
+4 & 3 & 25.75 & 19.07 & 15.54 & 29.64 & 37.85 & 25.93 & 24.08 & 21.80 & 23.81 \\
+3 & 4 & 28.78 & 22.86 & 20.67 & 34.20 & 41.93 & 30.88 & 29.54 & 25.80 & 29.26 \\
+2 & 5 & 31.49 & 26.68 & 24.79 & 38.28 & 44.80 & 35.68 & 34.68 & 30.53 & 36.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raw cycle pooling beats the best one-proposal decision in all six
+examples. It remains $1.45$ to $3.84$ percentage points above the
+two-proposal optimum. Estimating margins under known balance
+raises expected error in each of these six designs. When $b=2$,
+cycle squares equal the union, explaining the ties.
+
+\paragraph{An explicit finite failure.}
+Take two groups of three with identical proposals.
+In the aligned order let $X=(-,-,+,+,+,+)$ and
+$Y=(+,+,-,-,+,+)$. The uncentered cycle statistic
+$X^\top W Y$ with diagonal $1/3$ is $-2/3$.
+For correlation magnitude $0<\lambda<1$, averaging the likelihood
+$\prod_i(1+\theta\lambda X_iY_{\pi(i)})$ over the 20 labeled
+group allocations and 36 compatible truths $\pi$ per allocation
+gives
+\[
+ (g_+-g_-)/2=(2/15)\lambda+(52/45)\lambda^3+(2/15)\lambda^5>0 .
+\]
+Hence the Bayes choice is positive. This event has positive
+probability under both signs. The integer expansion is in
+\code{verify\_cycles.py}.
+
+\subsection{More groups and a finite release budget}
+
+At $G=256$, $b\in\{4,16,64\}$, draw 4,096 fresh files per
+size with $c=1$. Use the positive sign. Reversing all labels
+negates each vote, so fair ties give the same error under the
+negative sign. Compare decisions with the same signs and proposals
+in each repetition. For the marked rule give agreements one symbol,
+reserve the default and assign up to $K-2$ other symbols to the
+longest nontrivial cycles. Direct access to three draws retains
+the agreement count independently of the orbit squares. In the
+separate three-draw fair-sign implementation every positive mark
+designates an orbit and there is no agreement count. An orbit
+can contain a first-two agreement.
+
+\begin{table}[!htbp]\centering
+\caption{Percent sign error and Monte Carlo standard error.
+The final column evaluates the relevant limiting curve at
+$K/G$ or the unrestricted limit. These are references, with
+no finite-size error guarantee. The $K$ rows use the adjusted
+rule. Small $K/G$ means few distinct symbols per hidden group.}
+\label{tab:signgrid}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ &\multicolumn{2}{c}{$b=4$}&\multicolumn{2}{c}{$b=16$}&\multicolumn{2}{c}{$b=64$}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Rule&Error&SE&Error&SE&Error&SE&Limit\\
+\midrule
+First & 31.05 & 0.71 & 40.34 & 0.76 & 44.65 & 0.77 & 50.00 \\
+Agreements & 40.14 & 0.76 & 48.39 & 0.77 & 49.46 & 0.77 & --- \\
+Average of two & 25.79 & 0.67 & 37.24 & 0.75 & 43.23 & 0.77 & 50.00 \\
+Distinct edges & 25.07 & 0.67 & 36.74 & 0.75 & 43.05 & 0.77 & 50.00 \\
+$K=2$ & 31.24 & 0.72 & 40.43 & 0.77 & 44.70 & 0.78 & 46.49 \\
+$K=8$ & 31.03 & 0.72 & 38.60 & 0.76 & 42.46 & 0.77 & 43.09 \\
+$K=32$ & 28.10 & 0.70 & 33.64 & 0.74 & 36.43 & 0.75 & 36.97 \\
+$K=128$ & 22.83 & 0.66 & 26.88 & 0.69 & 28.22 & 0.70 & 28.70 \\
+$K=256$ & 21.12 & 0.64 & 24.66 & 0.67 & 25.49 & 0.68 & 25.54 \\
+$K=1024$ & 21.36 & 0.64 & 23.49 & 0.66 & 24.83 & 0.68 & 23.98 \\
+Cycles, raw & 21.26 & 0.63 & 23.43 & 0.66 & 24.78 & 0.67 & 23.98 \\
+Cycles, corrected & 21.36 & 0.64 & 23.49 & 0.66 & 24.83 & 0.68 & 23.98 \\
+Orbits, raw & 16.32 & 0.57 & 15.54 & 0.56 & 15.56 & 0.57 & 15.87 \\
+Orbits, corrected & 16.46 & 0.58 & 15.65 & 0.57 & 15.77 & 0.57 & 15.87 \\
+Groups, raw & 14.66 & 0.55 & 15.38 & 0.56 & 15.65 & 0.57 & 15.87 \\
+Correctly paired & 2.54 & 0.24 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When ordinary pairs are relatively informative ($b=4$),
+the $G/b$ contribution is still appreciable. The limiting curve
+omits this contribution. The true-link reference has vanishing
+error by concentration since $\lambda\sqrt m=\sqrt b$.
+At $b=64$ the 1,024-symbol file and all cycles made identical
+decisions, although some files had more nontrivial cycles than
+could be marked. The equality is empirical.
+
+\clearpage
+\subsection{A deliberately imbalanced pool}
+
+Generate 1,024 new files per size with $\Pr(Y=1)=1/4$.
+For each row draw 16 binary predictions independently given the
+true label, with sensitivities $t$ and false positive rates
+$(t-4a)/3$, crossing
+$t\in\{1/4,1/2,3/4,7/8\}$ with
+$a\in\{0,1/64,2/64,3/64\}$. Each has population accuracy
+$3/4+a$. Add both constants. This specifies a common
+feature law and 18 fixed classifiers. It does not simulate
+how any model was fitted. There are four population optimizers.
+The population regret of a decision is the difference in accuracy
+from these optimizers. A miss means selecting none of them.
+
+Use the raw and corrected scores in
+Appendix~\ref{app:flight}, with frequency weighting applied
+to the first proposal only (weight one on agreements and
+one half on disputes). The uniform and best-constant decisions
+use no proposals. Average uniformly over scores tied within
+$10^{-10}$ in accuracy units, equivalent to $2\cdot10^{-10}$
+in signed products. For bag proportion error use $10^{-10}$
+on the proportion scale. The all-cycle and three-proposal scores
+use the full displayed data in direct access. A paired difference
+in the accompanying tables always subtracts a reference loss.
+Negative values favor the row method.
+
+\begin{table}[!htbp]\centering
+\caption{All 18-classifier comparisons. Regret is in percentage
+points and miss is in percent. EasyLLP and group proportion loss
+receive the true groups. The $K$ rows use the adaptive score.}
+\label{tab:poolgrid}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ &\multicolumn{2}{c}{$b=4$}&\multicolumn{2}{c}{$b=16$}&\multicolumn{2}{c}{$b=64$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Rule&Regret&Miss&Regret&Miss&Regret&Miss\\
+\midrule
+First & 4.556 & 97.22 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Agreements & 3.751 & 84.90 & 4.536 & 97.80 & 4.555 & 97.61 \\
+First, frequency & 4.530 & 96.73 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Average of two & 4.658 & 99.37 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Distinct edges & 4.674 & 99.71 & 4.688 & 100.00 & 4.688 & 100.00 \\
+First, corrected & 1.237 & 49.12 & 1.863 & 65.23 & 2.293 & 73.54 \\
+Average, corrected & 1.003 & 42.48 & 1.625 & 59.86 & 2.078 & 69.43 \\
+Distinct, corrected & 0.943 & 41.21 & 1.593 & 59.57 & 2.112 & 70.31 \\
+First, known $G$ & 1.232 & 49.12 & 1.848 & 64.79 & 2.278 & 73.44 \\
+Average, known $G$ & 1.022 & 42.87 & 1.619 & 59.86 & 2.077 & 69.43 \\
+\midrule
+$K=2$ & 1.237 & 49.12 & 1.863 & 65.23 & 2.293 & 73.54 \\
+$K=8$ & 1.210 & 49.22 & 1.714 & 61.52 & 2.075 & 69.34 \\
+$K=32$ & 1.083 & 44.92 & 1.492 & 56.93 & 1.649 & 59.18 \\
+$K=128$ & 0.864 & 39.16 & 1.045 & 44.63 & 1.085 & 43.65 \\
+$K=256$ & 0.772 & 35.45 & 0.891 & 38.87 & 0.958 & 40.14 \\
+$K=1024$ & 0.787 & 36.04 & 0.883 & 38.87 & 0.943 & 39.16 \\
+Cycles, raw & 4.688 & 100.00 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Cycles, corrected & 0.787 & 36.04 & 0.883 & 38.87 & 0.943 & 39.16 \\
+Cycles, known $G$ & 0.790 & 36.52 & 0.893 & 39.65 & 0.916 & 38.09 \\
+Orbits, raw & 4.683 & 99.90 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Orbits, corrected & 0.543 & 27.83 & 0.572 & 29.30 & 0.493 & 25.29 \\
+\midrule
+Groups, raw & 4.685 & 99.95 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Groups, corrected & 0.549 & 28.32 & 0.581 & 29.25 & 0.529 & 26.27 \\
+EasyLLP plug-in & 0.548 & 28.32 & 0.575 & 29.00 & 0.525 & 26.17 \\
+Bag proportion $L^1$ & 0.633 & 31.14 & 1.836 & 69.04 & 3.835 & 100.00 \\
+Correctly paired & 0.153 & 9.64 & 0.005 & 0.34 & 0.000 & 0.00 \\
+Best constant & 4.688 & 100.00 & 4.688 & 100.00 & 4.688 & 100.00 \\
+Uniform choice & 5.382 & 77.78 & 5.382 & 77.78 & 5.382 & 77.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The raw objective can fail even with every eligible edge.
+The correction and the cycle structure play different roles.
+At $b=64$, for example, correcting the two-draw average helps,
+but the corrected rule still misses all optimizers on more than
+two thirds of the files. Pooling with a small alphabet can also
+lose to that average. Known-group EasyLLP reduces regret further
+than pooling two proposals. A third proposal brings the orbit
+rule close to that reference.
+
+\paragraph{Reproduction.}
+The two simulations use PCG64 with seed sequence
+$(2026123107,t,b)$, $t=0$ for signs and $t=1$ for the pool.
+Align by the first proposal. Generate the corresponding truth,
+second and third permutations independently, then the task signs.
+Ties in length use independent random original positions.
+Estimate each standard error by the sample standard deviation
+divided by the square root of the replication count, using
+paired differences for contrasts.
+\code{cycles\_sign.csv} and \code{cycles\_pool.csv} include
+errors for means and differences against averaging and
+groups. See \code{cycles\_exact.csv} for exact fractions.

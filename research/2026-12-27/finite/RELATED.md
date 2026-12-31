@@ -1,8 +1,44 @@
-# Which claim survives comparison with earlier work?
+# Which claims survive comparison with earlier work?
 
-Reviewed 27–29 December 2026. This note accompanies [What should a matched file remember?](paper/posterior-draws.pdf). It reports a targeted comparison of primary versions, including recent preprints. The search cannot certify priority.
+## Learning from sampled matchings
 
-## The narrow claim
+Targeted review through 31 December 2026. The [focused paper](paper/pooling.pdf) addresses a learner that receives stable indexed permutations, without access to the true group keys. An intermediary can instead use the assignments to prepare one shuffled marked file. A direct reduction from an earlier result covering that observation would change the assessment below. No search can establish priority definitively.
+
+### The closest overlap
+
+[Chen, Gentile, Kaplan and Koren](https://arxiv.org/pdf/2612.02241) already give the empirical double-centering formula and weighted binary classification step. Using the notation of our article, for `r>0` their [Eq. (34)](https://arxiv.org/pdf/2612.02241#page=28) with `A = W/(rL)` in place of their graph-specific matrix gives the signed-product score `S/r` exactly. Their [Eq. (42)](https://arxiv.org/pdf/2612.02241#page=31) handles binary classification. Theorem 1 supplies a known-group upper bound, Proposition 6 the two-class obstruction and Theorem 7 the uniform bilinear bound we use. The challenge here is to construct weights and estimate the scale from samples when the available graph can omit truth. Their optimal graph weights are chosen for a graph that contains it.
+
+Two sampled permutations yield partial components. On average only `(b+1)/(2b)` of true links lie in the completed squares. A true partner of a row in an `s`-cycle is inside with probability `s/b`. Treating this fragment as a complete bag can select the wrong classifier with probability tending to one. A separate [manuscript by Dewasurendra](https://andotheror.github.io/p/hidden-correspondences-the-price-of-learning-a-direction-and-its-scale.html) also studies the distinction between direction and calibration with a supplied graph. The paper does not claim that distinguishing those tasks is new.
+
+### What is already established?
+
+| Closest work | Existing result or procedure | Difference tested here |
+|---|---|---|
+| [EasyLLP, Definition 4.1](https://proceedings.neurips.cc/paper_files/paper/2023/file/3085fd61063840fdb2e6eafac58589f8-Paper-Conference.pdf#page=5), [Applebaum et al.](https://proceedings.mlr.press/v306/applebaum26a.html), [Chen et al., Theorem 2](https://arxiv.org/pdf/2305.09557#page=8) | Corrected labels, centered bag learning and a complete-group scaling precedent for a squared objective. | Recover and weight fragments. The flight comparison includes complete-group EasyLLP, the integrated score and a hard proportion loss as stronger-information controls. |
+| [Aleshin-Guendel and Sadinle, Appendix C.2](https://arxiv.org/pdf/2110.03839#page=31) | Threshold posterior link probabilities and find components to compute a linkage estimate. With empirical weights and threshold strictly between zero and `1/t` this yields the union components. | Use them to learn a classifier while allowing most original links to remain unknown. |
+| [Hof and Zwinderman](https://doi.org/10.1002/sim.6315), [Slawski et al., Eqs. (2)–(4)](https://arxiv.org/pdf/2306.00909#page=6) | Pairwise mixture pseudo-likelihoods and marginal match/mismatch models. | Infer additional eligible pairs from draws. In the local binary case a product of marginal likelihoods on proposed edges gives the corresponding vote. It need not equal the joint likelihood. |
+| [Patki and Shapiro, `4](https://doi.org/10.1093/jssam/smad005) | Repeated imputations can serve as instruments in regression. | We include an adapted covariance-scale control. It is a ranking rule, with no claim to reproduce their regression estimator. |
+| [Gong, Wu and Xu, `3.1](https://arxiv.org/pdf/2611.29186#page=12), [Ferman and Finamor](https://arxiv.org/pdf/2610.15063) | Estimation without accurate matching already occurs in shuffled Gaussian regression. Ambiguous candidate sets also support experimental estimation under coverage assumptions. | Worst-class excess, optimal release and the number of proposals for a specified binary test when the component may omit the true partner. |
+| [Paslev and Huleihel](https://doi.org/10.1109/TIT.2024.3442977), [Jiao, Wu and Xu](https://arxiv.org/pdf/2503.14619v2), [Dixon](https://doi.org/10.37236/1953) | Cross-pair association statistics, likelihood limits for broken samples and transitivity of random permutations. | The posterior over hidden group allocations and the second private shuffle both matter for the optimal marked file. The proof needs an average overlap estimate even when equal cycle lengths rarely repeat. |
+
+### Which averaging practice is being compared?
+
+[Farley and Gutman, ``5.3–5.6](https://arxiv.org/pdf/2012.00601#page=12) return permutations and combine per-file analyses. [Hu and Reiter, ``3–4](https://arxiv.org/pdf/2511.12343#page=5) combine fitted mixture analyses and discuss empirical link frequencies. [Wang, Ben-David and Slawski, Eqs. (12)–(13)](https://proceedings.mlr.press/v206/wang23a/wang23a.pdf#page=4) average training loss over sampled assignments during Monte Carlo EM. If all candidates predict their chosen sign with the same fixed probability greater than a half, their negative log loss is an affine increasing function of classification error. That binary specialization is an algebraic observation. Their proposals depend on outcomes and the current iterate, outside the model studied here.
+
+These are precedents for a workflow. We found no evidence establishing routine classifier choice by the exact task-blind mean-accuracy rule. The demonstrated failure is specific to reducing each assignment to a scalar score and voting by its average. Retaining the full mean permutation matrix preserves the support and, with two draws, the agreement count. A nonlinear procedure given the products can even recover missing sign products along paths. The result cannot refute multiple imputation, EM, or all uses of link frequencies.
+
+### The remaining claim
+
+The proposed contribution is the transition in worst-case learning rates from one sampled assignment to two, together with the sharp sign experiment for one, two and three draws and arbitrary routing under the specified shuffled interface. The exact curve for two draws requires an encoder that only sees proposals. A data holder with the key can send group numbers directly. The proof bounds the residual gain from inferring which cycles can share a group, then bounds the information any marked file retains under shuffling. Neither the number of bits in arbitrary messages nor every predictive loss has this curve. We found no matching result for these combined assumptions. The [public-data checks](VALIDATION_RESULTS.md) test a limited practical use and include stronger alternatives that win.
+
+## Scope of the longer report
+
+The rest of the review concerns [What should a matched file remember?](paper/posterior-draws.pdf). The earlier sections were checked on 27–29 December. The two updates below concern Sections M.17–M.19.
+
+* Copying a whole draw or refreshing it is an established [León–Perron transition](https://arxiv.org/pdf/math/0405296) and a [sticky channel](https://arxiv.org/pdf/2202.02772). [De Sa et al.](https://proceedings.mlr.press/v48/sa16.pdf) use discrepancies of projected laws. The longer report computes when a hidden copy erases the limiting format differences in its specific decision and quantifies how dependence across two-row projections can cost information despite independent single-row histories.
+* [Natarajan et al., Lemma 1](https://proceedings.neurips.cc/paper_files/paper/2013/file/3871bd64012152bfb53fdf04b401193f-Paper.pdf) give class-conditional noise correction. [Scholtus et al.](https://doi.org/10.1016/j.jspi.2021.10.004) examine correcting linkage errors in tables. The single-count rule uses the same marginal inverse once a scale is supplied. It estimates that scale from agreement and uses a finite-population placement argument. The experimental fallback for a nonpositive scale has no unbiasedness guarantee. Only one primary comparison passed.
+
+## The earlier claim for half-certain links
 
 Hold fixed two lists of $m$ values each. An analyst must learn the sign of a weak association. The unknown law of the actual pairing also generates independent candidate assignments. Some links recur with probability one, but their identities are unknown. The scarce resource is the **number of independent assignments sampled at fixed list size**.
 
@@ -129,4 +165,4 @@ The contribution under study is the lower bound when the provider can group pair
 
 The search covered hidden correspondences and candidate graphs, record linkage decisions and imputation, linked-data regression, binary quality flags, statistical testing with restricted communication, expert weights and binomial mixtures, coarsening, invariant decisions, positive-part risk, permutation mixtures, agreement across imputations, learning from label proportions, validation with unpaired labels, control variates, corrupted training samples, robust likelihood-free tests, Gaussian projections, reconstruction on the hypercube, asymptotic experiments after information loss and sample amplification. We checked published articles, public manuscripts and relevant technical documentation. The theorem numbers refer to the linked versions. Recent preprints may change. This is a focused novelty review with no claim to exhaustive coverage. An equivalent result for a general decision problem, or a reduction from one, would change the assessment.
 
-The examples in the paper are exact finite calculations under stated laws. Frequency votes and threshold votes are internal controls inspired by earlier ideas. They do not reproduce the published algorithms on their own tasks. In particular the raw vote wins all three nontrivial rows of the four-draw table. The project has no demonstrated gain for a new earthquake forecaster.
+The earlier examples in the long report are exact finite calculations under stated laws. Section M.19 adds a separate comparison on real public records with deliberately hidden links. Frequency votes and threshold votes are internal controls inspired by earlier ideas. They do not reproduce the published algorithms on their own tasks. In particular the raw vote wins all three nontrivial rows of the four-draw table. The project has no demonstrated gain for a new earthquake forecaster.

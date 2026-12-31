@@ -1,0 +1,690 @@
+\section{Learning when the groups themselves are hidden}\label{app:groups}
+
+Here no positive fraction of the links needs to be certain.
+Think of a service that knows two rows can match only if a
+coarsened key agrees, such as a date and route. Suppose each
+key occurs $b$ times on each side, so there are $G=m/b$ groups.
+The analyst knows the sizes but receives no keys.
+Can two samples restore the statistical value of the missing
+groups even though each proposed link is right only $1/b$ of
+the time?
+
+\paragraph{Experiment.}
+Fix two arbitrary partitions of $m=Gb$ positions into $G$
+corresponding groups of size $b$, with $b,G\ge1$.
+Independently for each group draw a uniform bijection to its
+corresponding group. Truth and each proposal are independent
+repetitions. Generate iid task pairs $(X,Y)$ along
+truth, with $Y\in\{-1,1\}$. The law of a pair is unrestricted.
+Fix a pool $\mathcal H$ of $N\ge2$ binary classifiers before
+seeing the file. A learner chooses a classifier for a fresh
+pair. Charge the expectation of
+\[
+ \mathcal R(\widehat h)-\min_{h\in\mathcal H}\mathcal R(h),
+ \qquad \mathcal R(h)=\Pr(h(X)\ne Y).
+\]
+The feature space may be arbitrary. The lower bound needs only
+that the worst pool may use $\{-1,1\}^N$. All logarithms here are natural. The file provider uses only
+the proposals and independent coins. It may choose \emph{any}
+partial matching, then one of $K\ge1$ marks per selected pair.
+All aligned pairs travel with their marks through a private
+uniform shuffle. The two unused lists travel through separate
+independent uniform shuffles. Conditional on the routing, transcript,
+truth and task variables, these three shuffles are mutually independent
+and uniform and their keys stay hidden. Direct access means seeing both
+lists and all proposals on their original positions. Neither
+party receives group membership unless explicitly stated.
+
+Take a supremum over public pools of size at most $N$. For
+each pool take the infimum over admissible procedures
+(provider and learner jointly) of the supremum of expected
+excess over task laws and partitions. An improper learner
+may return any classifier. The proper learner must return
+a pool member.
+
+\begin{theorem}[Value of sampled group structure]\label{th:hidden}
+For proper or improper learning the worst-pool minimax excess is
+\[
+  \asymp \min\{1,\sqrt{(\log N)/n_*}\}
+\]
+with universal constants. The following choices of $n_*$ work.
+\[
+\begin{array}{ll}
+ \text{Information available}&n_*\\ \hline
+ \text{One proposal, even direct} &\min(G,\,1+G/b)\\
+ \text{Two or more proposals, $K$ marks} &\min(G,\,K+G/b)\\
+ \text{Two proposals, direct} &G\\
+ \text{Known groups} &G
+\end{array}
+\]
+One proposal in a plain file already attains the first rate if $b$
+is known. With two proposals the second rate is attainable even
+without knowing $b$ (Proposition~\ref{prop:adaptive-groups}).
+In the second row two proposals suffice. The lower bound
+there allows the provider to know the groups, see arbitrarily
+many proposals, and send any additional message determined
+\emph{before} the shuffles by this information and independent
+coins, without seeing task values or truth. Known groups in the
+last row means the analyst knows group membership on the
+positions it receives.
+\end{theorem}
+
+The quantity $n_*$ is an equivalent number of clean observations
+\emph{up to factors}. The result does not assign an exact
+asymptotic constant. For known groups, see the VC upper bound and the two-class
+obstruction of \citet[Theorem 1 and Proposition 6]{chen} and
+learning from label proportions \citep{easyllp,apple}. We extend
+the sign construction to many alternatives and arbitrary files.
+Here the interface hides the groups and returns only proposals. Their union need not contain truth.
+We give a self-contained proof.
+
+\begin{proof}
+We first build two proper procedures, then give a common lower
+bound allowing improper prediction. Use signs for predictions.
+For candidate $h$ write $\mu_h=\E[h(X)Y]$, $\beta_h=\E h(X)\E Y$
+and $\kappa_h=\mu_h-\beta_h$. Maximizing estimates of $\mu_h$
+gives excess at most the largest absolute estimation error since
+$\mathcal R(h)=(1-\mu_h)/2$.
+
+\paragraph{A single file.}
+Release the first proposal. In the displayed order put
+\[
+ A_h=m^{-1}\sum_i h(X_i)Y_i,\quad
+ B_h=\overline{h(X)}\,\overline{Y},\qquad
+ T_h=bA_h-(b-1)B_h .
+\]
+This familiar marginal correction uses $b$ and no group labels.
+Condition on truth and the proposal. If $Z$ of their links
+coincide, then
+\[
+ \E[T_h\mid\text{assignments}]-\mu_h
+ = \big[b(Z-G)/m-(b-1)/m\big]\kappa_h .
+\]
+Indeed $\E A_h=\beta_h+(Z/m)\kappa_h$ and
+$\E B_h=\beta_h+\kappa_h/m$ under this conditioning.
+Each independent group contributes the number of fixed points
+of a uniform permutation, with mean one and variance at most one.
+Hence $\E|Z-G|\le\sqrt G$. Also $|\kappa_h|\le1$ by
+Cauchy--Schwarz. Replacing any of the $m$ independent task
+pairs changes each of $A_h,B_h$ by at most $4/m$. Bounded
+differences and the exponential maximum inequality give
+\[
+ \E\max_h|T_h-\mu_h|\le
+ b(\sqrt G+1)/m+ (8b/m)\sqrt{m\log(2N)/2}.
+\]
+This suffices for effective size $G/b=m/b^2$. When $G/b<1$,
+the trivial bound one suffices for $1+G/b$.
+
+\paragraph{Recovering information from two proposals.}
+Write $P_1,P_2$ for the bijections from left to right.
+Follow $P_2$ forward and $P_1$ backward. Every cycle of
+$P_1^{-1}P_2$ is contained in a single left group.
+Call a cycle long if its size exceeds $b/2$. Two long cycles
+must be in different groups. Within each group the relative
+permutation is uniform, independently across groups. The
+expected number of cycles of length $s$ is $1/s$ by counting
+the possible supports and cyclic orders. Thus the probability
+of one long cycle in a group is
+\[
+ p_b=\sum_{s=\lfloor b/2\rfloor+1}^b 1/s\ge1/2 .
+\]
+
+Keep up to $K$ long cycles, ordered deterministically by their
+smallest left position. Assign one distinct symbol per cycle,
+retaining the first proposal there. The private shuffle
+leaves two sets of values per symbol. The analyst has no
+use for the pairing within those sets. Denote by $V_{h,i}$
+the average prediction on the left of the $i$th symbol and
+by $W_i$ the average outcome on its right.
+
+Conditional on the proposals these vectors are independent
+between the selected cycles. Their means are the population marginal means,
+and $\E V_{h,i}W_i=\beta_h+\kappa_h/b$ since each potential
+cross-pair has probability $1/b$ of being genuine.
+Pair the retained symbols in a fixed order, dropping an odd
+last one. For each pair $i,j$ compute
+\begin{equation}\label{eq:cycle-score}
+ T_{h,ij}=\tfrac12\big[V_{h,i}W_i+V_{h,j}W_j+
+ (b-1)(V_{h,i}-V_{h,j})(W_i-W_j)\big].
+\end{equation}
+Average over disjoint pairs and maximize. With no complete
+pair choose any candidate. The expectation of the last
+product before multiplication by $b-1$ is $2\kappa_h/b$.
+Thus every $T_{h,ij}$ is conditionally unbiased for $\mu_h$.
+This differencing is important when both margins are unbalanced.
+
+For a cycle of length $s$, each marginal mean separately is
+an average of $s$ iid bounded variables. The difference $U$
+between two prediction means, or two outcome means, therefore
+satisfies $\Pr(|U|>t)\le2\exp(-bt^2/8)$ by Hoeffding's
+inequality since $1/s_i+1/s_j\le4/b$. These two differences
+need not be independent. A union bound gives
+\[
+ \Pr(|T_{h,ij}-\mu_h|>t)\le 7e^{-t/4},\qquad t\ge0.
+\]
+Indeed the first two terms after averaging differ from $\mu_h$
+by at most two, and the product term exceeds $u$ in absolute
+value only if one factor exceeds $\sqrt{2u/b}$.
+The absolute moments of order $l\ge2$ are bounded by
+$7\,4^l l!$. Expanding the exponential gives a centered
+log moment at most $224\lambda^2$ for $|\lambda|\le1/8$.
+For $L$ complete pairs the expected maximum absolute error is
+at most $\log(2N)/(L\lambda)+224\lambda$ for $0<\lambda\le1/8$.
+Optimizing and using the bound one on excess gives the
+required order at effective size $L$.
+
+The number of long cycles before capping is binomial $(G,p_b)$.
+Except with probability at most $e^{-G/16}$ it is at least
+$G/4$. If $\min(K,G)\ge8$, then $L\ge\min(K,G)/12$ on this
+event. Smaller values cost only a universal factor by the trivial
+bound. Use the single file when $G/b\ge\min(K,G)$ and the cycle
+rule otherwise. This proves the asserted upper bounds since
+direct access can implement the $G$-symbol release and an analyst
+given the groups can generate its own proposals.
+
+\paragraph{An elementary permutation-mixture bound.}
+For the lower bound we need to control the information that
+survives a private shuffle. We give a binary proof of the
+relevant permutation-mixture estimate, related to
+\citep[Theorem 1.2]{han}. Write $D$ for relative entropy and
+$Q$ for independent fair signs of the appropriate length.
+Start with $n\ge1$ independent signs of means $\lambda v_i$,
+$v_i\in\{-1,1\}$. Shuffle uniformly. If $P$ is the resulting
+law, $d=|\sum_i v_i|$ and $0\le\lambda\le1/4$, then
+\begin{equation}\label{eq:cell-kl}
+ D(P\Vert Q)\le
+ \frac{2e\lambda^2 d^2}{n}
+ -\log(1-4e^2\lambda^4).
+\end{equation}
+Indeed every degree-$l$ monomial in the likelihood against $Q$
+has coefficient $\lambda^l e_l(v)/\binom nl$, where $e_l$
+is the elementary symmetric polynomial. By orthogonality,
+\[
+ 1+\chi^2(P,Q)=\sum_{l=0}^n\lambda^{2l}
+                 \frac{e_l(v)^2}{\binom nl}.
+\]
+Pair opposite signs in $\prod_i(1+v_i z)$ to obtain
+$(1-z^2)^{(n-d)/2}(1\pm z)^d$. Consequently
+\[
+ |e_l(v)|\le\sum_{a+2j=l}\frac{d^a(n/2)^j}{a!j!}.
+\]
+Use Cauchy--Schwarz with weights $\binom la$ of total at most
+$2^l$, and $\binom nl\ge n^l/(e^l l!)$ from
+$\binom nl\ge(n/l)^l$ and $l!\ge(l/e)^l$ for positive $l$.
+This gives
+\[
+ \frac{e_l(v)^2}{\binom nl}
+ \le(2e)^l\sum_{a+2j=l}\frac{(d^2/n)^a}{a!}
+                    \frac{\binom{2j}{j}}{4^j}.
+\]
+Bound the last ratio by one and sum the exponential and
+geometric series. Taking logarithms proves \eqref{eq:cell-kl}
+by Jensen.
+
+\paragraph{Turning arbitrary marks into cells.}
+For each of $N$ alternatives, let $X$ have $N$ independent fair
+coordinates and use the coordinate classifiers. In alternative
+$i$, independently on each true pair, the sign $Y$ has mean
+$\lambda X_i$ given $X$. The null has $\lambda=0$. For a fixed
+alternative, all other feature coordinates can be dropped in
+the relative entropy calculation. In the actual output they are
+independent fair signs even conditional on the displayed
+$i$th coordinates and outcomes. Every shuffle is independent
+of all values. We drop them \emph{before} introducing any
+auxiliary information. The augmentation below can depend on $i$,
+since each relative entropy is bounded separately against the
+same original null experiment.
+
+Condition on all pre-shuffle routing decisions, any pre-shuffle message,
+and even truth in the original positions. All have the same
+distribution under the null and alternative. Also reveal the
+original unshuffled vector $x$ of the $i$th feature signs,
+and the displayed signs and marks. These data also have a
+common law. The remaining $Y$ signs undergo independent
+permutation mixtures in the following cells. In each mark
+class split the paired positions by the sign on the displayed
+left. There is also one cell for all unused right positions.
+Within each cell the conditional permutation is uniform since
+no displayed value distinguishes the original slots with the
+same mark and left sign. This uses the private shuffle even
+when the pre-shuffle assignment graph was disclosed.
+
+For a class of $n$ selected edges, index by their left endpoints
+$u$ and let $\sigma(u)$ be the true left owner of the assigned
+outcome. This is an injection. Write $s$ for the number of
+hits, so $\sigma(u)=u$ there. The two cells use $n_\pm$
+positions and have absolute sums
+\[
+ d_\pm=|T\pm U|/2,\quad
+ T=\sum_u x_{\sigma(u)},\qquad U=\sum_u x_u x_{\sigma(u)} .
+\]
+Here $\E T^2=n$ and $\E U^2\le s^2+2n$, since a nonconstant
+monomial can occur twice only on a reversed pair.
+On $n_\pm\ge n/4$ the sum $d_+^2/n_++d_-^2/n_-$ is at most
+$2(T^2+U^2)/n$. On its complement use the bound $n$ and
+probability at most $4/n$ by Chebyshev. Omitting empty terms
+therefore gives
+\[
+ \E\sum_{\pm} d_\pm^2/n_\pm\le 10+2s^2/n.
+\]
+For unused right positions the corresponding expectation is
+at most one. Summing \eqref{eq:cell-kl} over at most $2K+1$
+cells and using the chain rule yields a universal constant $C$
+with
+\begin{equation}\label{eq:class-cost}
+ D(P_i\Vert Q_0)\le C\lambda^2
+     \left(K+\E\sum_{a:n_a>0}s_a^2/n_a\right)
+\end{equation}
+for the observed file law $P_i$ and its null $Q_0$.
+Here $n_a,s_a$ count the pairs and hits in mark class $a$.
+For this calculation the routing law can be arbitrary if it
+is independent of task values apart from generating their
+alignment. We next use the uniform group model to bound the hits.
+
+\paragraph{What the provider can retain.}
+Conditional on the groups and provider decisions, truth is
+still uniform independently in each group. Suppose $l$ selected
+edges of one class are eligible in one group. Their hit count
+has mean $l/b$ and variance at most $l/b$. Indeed for $b>1$
+its second factorial moment is $l(l-1)/(b(b-1))\le(l/b)^2$.
+For $b=1$ the count is deterministic. Ineligible edges cannot
+hit. Summing over independent groups, the class hit count
+has mean at most $n_a/b$ and variance at most $n_a/b$.
+Hence $\E\sum s_a^2/n_a\le m/b^2+K/b$. Equation~\eqref{eq:class-cost}
+gives the desired bound of order $\lambda^2(K+G/b)$.
+
+For one direct proposal put a prior on the fixed groups.
+Uniformly and independently permute two copies of the
+canonical partition, retaining the correspondence of groups.
+After aligning by the proposal, the left partition is still
+uniform, independent of the proposal. Indeed the proposal
+is uniform given the left partition by right relabeling.
+Within the hidden left groups the relative truth is an
+independent uniform permutation in each. Thus its law is
+invariant under simultaneous relabeling of rows and aligned
+columns. The aligned data are exchangeable and independent
+of the proposal itself. Applying a fresh private joint shuffle
+in these aligned coordinates does not change their marginal
+law. Equation~\eqref{eq:class-cost} with one mark and the
+preceding hit bound now give $C'\lambda^2(1+G/b)$ even for
+this direct experiment. Every one-proposal file is obtained
+by further processing that experiment.
+
+Finally give the analyst both partitions and their correspondence.
+Any proposals are now ancillary. Within each group the right
+list is a permutation mixture of $b$ signs conditional on the
+left feature signs. Equation~\eqref{eq:cell-kl} with
+$\E d^2=b$ gives a bound of order $\lambda^2 G$ in total.
+Equivalently the symmetric-polynomial second moment in a
+group, averaged over the independent left signs, is
+$\sum_{l=0}^b\lambda^{2l}$. This is the known-group obstruction
+\citep[Proposition 6]{chen}. It covers every experiment in the
+theorem by data processing.
+
+\paragraph{From information to prediction.}
+Take $i$ uniform on the $N$ coordinates, and
+$\lambda=c_0\min\{1,\sqrt{(\log N)/n_*}\}$ for a sufficiently
+small universal $c_0\le1/4$. The preceding bounds give
+$N^{-1}\sum_i D(P_i\Vert Q_0)\le(\log N)/8$, which also upper
+bounds mutual information. Each bound needed for a particular
+experiment holds under the same random-partition prior.
+For $N\ge4$, Fano's inequality bounds the probability of
+misidentifying $i$ below by $1-1/8-(\log 2)/\log N\ge3/8$.
+For $N=2,3$, compare the joint law to a uniform independent
+index and null file. Pinsker gives error at least
+$1-1/N-\sqrt{(\log N)/16}>1/5$.
+The Bayes classifier is coordinate $i$. Any learned classifier
+has excess $\lambda$ times its probability of disagreeing
+with that coordinate on a fresh uniform feature vector.
+Decode the closest coordinate in disagreement probability,
+conditioning on any learner randomness. Distinct coordinates
+have distance $1/2$, so a decoding error implies disagreement
+at least $1/4$. Thus the mean excess is at least
+$\lambda/20$ even for an improper learner. A worst partition
+and task law do at least this badly, completing the proof.
+\end{proof}
+
+\paragraph{How much matching is possible after seeing the values?}
+Take $G=b\to\infty$ and fix the pool size.
+One proposal cannot guarantee vanishing excess. Neither can
+any fixed number of bits per pair before the private shuffle,
+even with a provider that knows the groups. Two proposals
+with $G$ symbols, or direct access, give excess $O(G^{-1/2})$.
+
+Yet any estimator of a full assignment has expected fraction
+correct at most $2/b$, \emph{after} seeing the task data.
+Even give it the true groups, all proposals, and the actual
+binary label for every left position. Within a group, right
+positions having the same label remain interchangeable.
+Each nonempty group-by-label cell contributes at most one
+expected hit. This observation uses the fact that the right
+list contains only binary outcomes.
+
+There is a sharper statement for the fair sign experiment
+below, which does not rely on identical values alone.
+Now withhold the true labels on the left. Given groups, both
+observed lists, all proposals and the task parameter, the posterior probability of any given edge is at most
+\begin{equation}\label{eq:edge-cap}
+ \frac{R}{R+b-1},\qquad
+ R=\left(\frac{1+\lambda}{1-\lambda}\right)^2 ,
+\end{equation}
+for $0\le\lambda<1$, the absolute correlation.
+Indeed assignments sending a given row to distinct eligible
+columns $j,k$ correspond by swapping these columns.
+Only two likelihood factors change, each by a ratio at most
+$(1+\lambda)/(1-\lambda)$. Sum over the bijection, then over
+the $b-1$ alternatives to $j$. At $\lambda=c/\sqrt G$ this
+is $(1+o(1))/b$. Selecting only a few rows cannot improve
+this bound on expected precision conditional on the data
+and on a nonempty selection. These arguments refer to
+recovering \emph{positions}. Learning the conditional law or
+guessing a label is a different objective.
+
+The communication restriction needs care. If the analyst
+receives group membership on the displayed positions, or if
+the order of the data reveals it, the lower bound for
+anonymous files no longer governs that experiment.
+
+\subsection{A release that does not require the group size}\label{app:adaptive}
+
+The simple argument used $b$ to find at most one long cycle per
+group. We now give a practical version that pools the largest
+cycles without a length threshold. It works even if the service
+and analyst are told neither $b$ nor $G$.
+
+\begin{proposition}[Unknown group size]\label{prop:adaptive-groups}
+With two proposals the following $(m,K)$-dependent rule
+attains the rate in Theorem~\ref{th:hidden} for all $b$ dividing
+$m$, simultaneously in the sense of a single procedure.
+\end{proposition}
+
+For $K\ge2$ retain the entire first proposal. Mark its agreements
+with the second by symbol 1. Of the other cycles of the relative
+permutation select up to $K-2$ longest ones, using one distinct
+symbol starting from 2 per selected cycle. Break length ties
+by smallest original left position. Use symbol 0 elsewhere.
+
+Write $H$ for the agreement count. Form a set of cross pairs
+$\mathcal E$ in displayed coordinates. For marks 0 and 1 include
+only the displayed pairs. For each higher mark include the
+complete square of all left and right rows with that mark.
+In original positions a square for cycle $S$ is $S\times P_1(S)$.
+Let $L=|\mathcal E|$. Use the full-list means $\bar h,\bar Y$.
+Score classifier $h$ by
+\begin{equation}\label{eq:cycle-adaptive}
+ S_h=\frac{1}{L}\sum_{(i,j)\in\mathcal E}
+ (h(X_i)-\bar h)(Y_j-\bar Y)
+ +\frac{H-1}{m-1}\bar h\bar Y .
+\end{equation}
+Maximize even for $H\le1$. The first term uses products
+of centered sums within each cycle, so it needs linear time
+per candidate and no dense matrix. For $K=2$ this ranks
+by the untruncated score in \eqref{eq:count} after translating
+products to accuracy. When the group count is supplied, the
+version using $G$ in place of $H$ has the same rate.
+
+For $K=1$, keep the first $n=m-\lfloor H/2\rfloor$ pairs
+by original left index from the first proposal. Let
+$\mathcal E$ contain these pairs only. Use
+$\widehat H=2(m-n)$ in the last term in place of $H$.
+The unused values still contribute to the means.
+For $m=1$ choose arbitrarily.
+
+For every $K$ the rule scores ordinary accuracy. In particular
+it does not need the two classifiers to disagree equally in
+both directions or the outcome to have zero mean. It does
+require iid task pairs and uniform assignment within equal
+groups. The marks specify which rows to average together.
+The numeric order of these marks has no statistical meaning.
+
+\begin{proof}
+Assume $G\ge2$, since otherwise the bound is trivial.
+Condition only on proposals. In original positions write
+$W$ for the indicator of $\mathcal E$, so $W$ is fixed under
+this conditioning. Every entry belongs to an eligible group
+square when nonzero, $L=\|W\|_F^2\ge m/2$, the maximum row
+and column sums are at most $b$, and $\|W\|_{\rm op}\le b$.
+Write $a_h=\E h(X), d=\E Y$, and $U_i=h(X_i)-a_h$,
+$V_j=Y_j-d$. For all candidates
+\[
+ \E[U^\top W V\mid P_1,P_2]=L\kappa_h/b .
+\]
+Put $x=\log(2N)$. We prove the conditional bound
+\begin{equation}\label{eq:cycle-dev}
+ \E\max_h|U^\top W V-L\kappa_h/b|
+      \lesssim\sqrt{Lx}+b x .
+\end{equation}
+
+Condition further on truth, permuting columns for this argument
+so that task pairs are aligned. The diagonal terms, centered
+by $Z\kappa_h$ where $Z$ is the number of included true links,
+have log moment at most $8t^2L$ by Hoeffding's lemma for
+independent variables in $[-4,4]$. For the off-diagonal sum
+independently place each index on one of two sides with fair
+probabilities. The sum equals four times the expectation over
+this partition of its restriction from the first side to the
+second. By Jensen it suffices to bound the exponential moment
+of four times that restriction. For its matrix $A$ the two
+vectors are independent with independent centered coordinates
+of range at most two. For independent standard Gaussian $g$,
+\[
+ \E e^{u U^\top A V}\le
+ \E e^{u^2\|A^\top U\|^2/2}
+ =\E e^{u U^\top A g}
+ \le\E e^{u^2\|Ag\|^2/2}\le e^{u^2 L}
+ \quad(2u^2 b^2\le1).
+\]
+Use $\|A\|_{\rm op}\le b$, $\|A\|_F^2\le L$ and
+$-\log(1-z)\le2z$ for $0\le z\le1/2$ on the singular values.
+
+Combining by Cauchy--Schwarz gives a log moment at most
+$48 t^2L$ for the whole sum centered at $Z\kappa_h$, for
+$|t|\le1/(16b)$. Remove the conditioning on truth.
+The overlap $Z$ is a sum of independent group contributions
+in $[0,b]$, with mean $L/b$ and total variance at most
+$b\E Z=L$. Since $|\kappa_h|\le1$, Bernstein's exponential
+bound adds at most $t^2L$ to the log moment. Applying the
+exponential maximum bound with either sign and optimizing
+over this range of $t$ gives \eqref{eq:cycle-dev}.
+
+Replacing $U,V$ by empirically centered versions costs
+at most a constant times
+$x\sqrt{bL/m}+x L/m$ in expected maximum for the unnormalized
+sum. Indeed the expected squared maximum of each mean error
+is $O(x/m)$ by the sub-Gaussian tail and union bound. For the
+weighted sums of centered coordinates the corresponding bound
+is $O(xbL)$ since the sum of squared row or column weights is
+at most $bL$. Expand the product and use Cauchy--Schwarz.
+As $L\le mb$, these costs are $O(bx)$.
+
+Write $r_0=(G-1)/(m-1)$ so $1/r_0\le2b$.
+The analyst need not know $r_0$. For analysis divide each
+score by $r_0$. When the last term uses $G$, the resulting
+estimate is unbiased for $\mu_h$ conditional on proposals,
+because the empirical centered average has mean
+$(1/b-1/m)\kappa_h$ and
+$\E\bar h\bar Y=\beta_h+\kappa_h/m$. Also
+$\E\max_h|\bar h\bar Y-\beta_h|\lesssim\sqrt{x/m}$ and
+$|1/(b r_0)-1|\le1/(G-1)$. The conditional expected maximum
+absolute error is thus bounded, up to a universal factor, by
+\[
+ \sqrt{x b^2/L}+xb^2/L+\sqrt{x/m}+1/G+
+                (|H-G|+1)/(G-1).
+\]
+To see exactly what the last term covers, let $H_*$ be
+$H$ for $K\ge2$ and $2\lfloor H/2\rfloor$ for $K=1$. Then
+\[
+ \E[S_h\mid P_1,P_2]=r_0\mu_h+
+ \frac{H_*-G}{m-1}(\beta_h+\kappa_h/m).
+\]
+Thus for $K\ge2$ the calibration is exact in expectation
+even though the choice of cycles depends on the same proposals.
+For $K=1$ rounding can leave a bias. The bound includes it.
+The expected contribution of the last term is $O(1/\sqrt G)$ since $H$
+is a sum of independent uniform-permutation fixed-point counts.
+
+It remains to bound $L$. We always have $L/b^2\ge G/(2b)$.
+For $b\ge2$ a cycle of size $s>b/2$ contributes
+$s(s-1)\ge b^2/8$ extra pairs. On the event of at least
+$G/4$ such cycles and for $K\ge4$, the longest-cycle policy
+therefore has $L/b^2\gtrsim\min(K,G)$ as well.
+The complement has probability at most $e^{-G/16}$. At $b=1$
+the baseline bound suffices. For $K\le3$, either $G/b$ is
+of order at least one, or the trivial bound suffices.
+Capping excess by one completes the proof.
+\end{proof}
+
+\subsection{A training rule and a VC guarantee}\label{app:trainrule}
+
+The method is also a supervised training procedure.
+Given a two-proposal file, index the displayed features and
+labels so that paired rows form a common prefix. In the full
+$m$ by $m$ matrix of cross pairs from
+\eqref{eq:cycle-adaptive}, use zeros for unused entries.
+Put $C=I-\mathbf1\mathbf1^\top/m$, $r=(H_*-1)/(m-1)$, and
+\begin{equation}\label{eq:cycle-target}
+ z=L^{-1}CWCY+r\bar Y\mathbf1/m .
+\end{equation}
+Then $S_h=\sum_i h(X_i)z_i$. Use the signs of $z_i$ as labels
+with weights $|z_i|$, assigning zero weights either sign.
+Minimizing weighted classification error exactly maximizes
+$S_h$. A learner need only multiply by $W$ once. The operation
+uses one sum per marked cycle and one pass over the rows.
+The pseudo-label approach for observed compatibility graphs is
+due to \citet{chen}. Here the graph used for pooling can omit
+true edges, and its scale is calibrated from proposals.
+A method minimizing a surrogate loss need not inherit the next
+guarantee without a separate argument.
+
+\begin{corollary}[Training]\label{cor:cycle-vc}
+Take the worst over nonempty binary classes of VC dimension
+at most an integer $d\ge1$ on arbitrary feature spaces. Use
+the infimum of population risk in place of a minimum. Assume measurable
+suprema and measurable empirical maximizers. In
+Theorem~\ref{th:hidden} replace $\log N$ by $d$. All rates
+still hold, including for improper learners and for the
+adaptive two-proposal rule.
+\end{corollary}
+
+\begin{proof}
+The lower bound uses $2^d$ coordinate classifiers, a class of
+VC dimension at most $d$. For the upper bound we use the
+uniform bilinear estimate of \citet[Theorem 7(i), Eq.~(28),
+and Lemma 5]{chen}. To specify its use, align the columns by
+truth and condition on all assignments. For any deterministic
+real matrix $A$ in these coordinates put $U_{h,i}=h(X_i)-\E h(X)$
+and $V_j=Y_j-\E Y$. Then
+\begin{equation}\label{eq:cycle-vc}
+ \E\sup_{h\in\mathcal H}|U_h^\top A V-
+ \operatorname{tr}(A)\kappa_h|
+ \ \lesssim\sqrt d\,\|A\|_F .
+\end{equation}
+The pairs are independent and the two centered factors have
+absolute value at most two. The cited complexity is the supremum
+over deterministic unit Euclidean coefficient vectors of the
+expected absolute Rademacher supremum, evaluated on a fixed
+sample. Recoding zero-one functions as signs and subtracting
+their population means increases the bound by at most a factor
+of two and an additive two, since the expected absolute signed
+sum of unit coefficients is at most one. Thus Lemma 5 gives
+the required $O(\sqrt d)$ bound. The same estimate with equal
+coefficients and ordinary symmetrization gives
+$\E\sup_h|\bar h\bar Y-\beta_h|\lesssim\sqrt{d/m}$.
+
+For a nonnegative routing matrix $W$ of mass $L$, condition
+on truth and all task-blind routing and shuffle randomness,
+jointly independent of the original iid task pairs. Then write $\Pi_{ji}=1$ if truth
+maps $i$ to $j$ and zero otherwise. Use $A=CW\Pi C$, or
+equivalently $CWC$ once columns are aligned by truth.
+Here $\|A\|_F\le\|W\|_F$ and
+$\operatorname{tr}(A)=Z-L/m$, where $Z$ sums the weights on
+true edges. In the adaptive rule, conditional on proposals,
+$\|W\|_F=\sqrt L$, $\E Z=L/b$ and $\operatorname{Var}Z\le L$.
+Divide the score by $r_0=(G-1)/(m-1)$ for analysis, assuming
+$G\ge2$. By \eqref{eq:cycle-vc}, empirical mean control and
+$1/b-1/m=r_0(1-1/m)$, expected uniform error conditional on
+the proposals is at most a constant times
+\[
+ \frac{b\sqrt d}{\sqrt L}+\sqrt{d/m}+\frac1m+
+ \frac{|H_*-G|}{G-1}.
+\]
+Use the lower bounds on $L$ above and the trivial cap on
+excess. For a single proposal with known $b$, use $W$ equal
+to that permutation and $H_*=G$, giving $L=m$. The other
+experiments can implement the two-proposal rule. No knowledge
+of the dimension is needed.
+\end{proof}
+
+\subsection{What if the sizes vary?}\label{app:unequal}
+
+Here we give two direct-access guarantees to clarify the
+importance of equal sizes. Let $b_g$ be arbitrary positive
+sizes with $\sum_g b_g=m$. The assignment law is still uniform
+independently within groups and the task pairs are still iid
+independently of the partition. Neither the group labels nor
+their sizes are needed by the learner. Write $R=\sum_g b_g^2$.
+For $m>1$ maximize
+\[
+ h^\top C W C Y + D\,\bar h\bar Y,\qquad
+ D=\frac{mM-L}{m-1},
+\]
+where $h$ denotes its vector of predictions and $L$ is again
+the sum of all entries of $W$. Conditional on assignments the
+mean of this expression is
+$D\mu_h+(Z-M)\kappa_h$. Indeed the two expectations are
+$(Z-L/m)\kappa_h$ and $D(\beta_h+\kappa_h/m)$.
+Use arbitrary choices if $m=1$.
+
+\paragraph{Two proposals.}
+Fill all cycle squares with ones. Set $M=(m+H)/2$.
+The expected excess is $O(\min(1,\sqrt{dR}/m))$, giving
+the known-group rate when the coefficient of variation of
+the sizes is bounded. To see this, a row's cycle length is
+uniform from 1 to $b_g$, and each edge in that square is
+true with probability $1/b_g$ conditional on the proposals.
+Thus $\E Z=(m+G)/2=\E M$. The independent group contributions
+to $Z$ are in $[0,b_g]$ and $\operatorname{Var}H\le G$,
+so $\E|Z-M|\lesssim\sqrt R$. For $R\le m^2/4$ we have
+$D\ge m/4$ since $L\le R$. Divide by $D$ and apply
+\eqref{eq:cycle-vc} with $\|W\|_F^2=L\le R$, together with
+the marginal-mean bound. When $R>m^2/4$ the claim is trivial.
+
+\paragraph{Three proposals.}
+Form the connected components of the three matchings
+(equivalently the orbits described below). Within each component
+of $s$ rows per side fill the corresponding square with $1/s$.
+Use $M=H$ from the first two proposals. The expected excess is
+$O(\min(1,\sqrt{d/G}))$ for \emph{every} size profile.
+
+In fact $L=m$, and $\|W\|_F^2$ is the number of components.
+In a group of size $b_g$ each component except possibly the
+largest is a common invariant subset of size at most $b_g/2$
+of two independent uniform permutations. The expected number
+of such subsets is
+$\sum_{l=1}^{\lfloor b_g/2\rfloor}\binom{b_g}{l}^{-1}\le1$.
+Thus $\E\|W\|_F^2\le2G$. Conditional on the proposals the
+group contribution to $Z$ has mean one by double stochasticity.
+For $b_g>1$ its variance equals
+$(\|W_g\|_F^2-1)/(b_g-1)\le1$, where $W_g$ is that group
+block. Indeed the expected sum of squared selected entries
+is $\|W_g\|_F^2/b_g$. Products of entries from distinct
+rows and columns have total expectation
+$(b_g^2-2b_g+\|W_g\|_F^2)/(b_g(b_g-1))$ by inclusion-exclusion.
+For singleton groups the variance vanishes.
+Hence $\E|Z-H|\le2\sqrt G$. On $H\ge G/2$ and $G\ge4$,
+$D=m(H-1)/(m-1)\ge G/4$. As above use \eqref{eq:cycle-vc},
+now averaging the Frobenius norm by Jensen. The exceptional
+event costs at most $4/G$ by Chebyshev. Bounded $G$ is
+trivial. A known-group lower bound of the same order follows
+by the same group-by-group entropy argument in
+Section~\ref{app:groups}. Neither statement gives the exact
+marked-file curve for unequal sizes.
+
+These are different calibrations even when the realized
+groups happen to be equal. For example, take $P_1$ to be the
+identity, $P_2=(1\,2)(3\,4)(5\,6)$, and $Y=(1,1,1,1,-1,-1)$.
+Then $m=6,H=0,L=12$. The main all-cycle score for the two
+constant classifiers $(+1,-1)$ is $(-1/15,1/15)$.
+The two-proposal unequal-size formula here, divided by
+$m$, gives $(1/15,-1/15)$ since $M=3$. The two finite
+rankings differ despite their asymptotic guarantees.

@@ -1,0 +1,661 @@
+\subsection{What two-row independence buys}\label{app:lag}
+
+The preceding transition uses one coin for the entire matching.
+Here we allow arbitrary dependence between the two proposals
+$X,Y$ with common marginal $\pi$. Their pair is independent of
+truth $Z\sim\pi$ and the coins generating the values. For each
+ordered pair of rows, including repeats, write
+$\pi_{ih}=\law(X_i,X_h)$, counting a missing partner as a separate
+outcome. Use total variation in the convention $\sup_A|P(A)-Q(A)|$.
+Define
+\[
+ d_{ih}=\TV\big(\law(X_i,X_h,Y_i,Y_h),\pi_{ih}\otimes\pi_{ih}\big),
+ \qquad \Delta=m^{-2}\sum_{i,h}d_{ih}.
+\]
+This is an average of low-dimensional discrepancies
+\cite[Figure S8]{raisa}. Related measures take the worst
+projection \cite{desa}. We apply it across successive matchings.
+It is a condition on the sampling law. Two realized proposals
+cannot certify it.
+
+\begin{theorem}[Dependence across proposals]\label{th:lag}
+Use the fair sign problem or selection with one balanced margin
+and gap $c/\sqrt m$ as in Theorem~\ref{th:sharp}. Let $R_j(m,\eps)$
+denote the minimax error over laws with $\Delta\le\eps$, $0\le\eps\le1$,
+in either matching class. Put $S_j=z_j(x_j)$, $F_j=f_c(S_j)$.
+There are $a_{j,c}>0$ such that
+\[
+ F_j+a_{j,c}\eps-O_c(1/m)\le R_j(m,\eps)
+ \le F_j+c C_j\eps+O_c(1/m).
+\]
+The lower bound still holds if the proposals must be successive
+states of a stationary reversible Markov chain of absolute
+spectral gap at least $15/16$, with an iid time series in
+\emph{every individual row and inverse column}. Even the same
+cap on $\Delta$ at every positive lag is possible.
+One may take $(C_0,C_1,C_2)=(.158,.148,.144)$, or
+$(.127,.117,.114)$ at $c=1$.
+A more precise local lower bound is
+\[
+ R_j(m,\eps)\ge F_j+A_j(c)\eps-O_c(\eps^2+1/m).
+\]
+At $c=1$ the constructive slopes $A_j(1)$ round to
+$.01781540,.01613813,.01421469$ respectively.
+We do not identify the optimal slopes.
+\end{theorem}
+
+The upper bound can apply when the full joint law has TV
+distance tending to one from independent proposals. Fix half
+the links and give the remaining $2d$ rows $d$ independent
+fair swap bits for disjoint pairs. To update the bits, XOR
+them with $d$ distinct nonzero binary linear forms of the same
+$\lceil\log_2(d+1)\rceil$ fresh fair bits. Each pair of distinct
+forms is independent. Every projection above is exact, including
+two rows of the same pair. Yet the next assignment has only
+$O(d)$ choices given the first, against $2^d$ for an independent
+draw. Mixing in probability $1/d$ of a fresh draw gives a
+full-support ergodic version still having $\Delta=0$ and full-law
+TV tending to one.
+
+\begin{proof}
+We bound the deterioration of the independent-sampling votes first.
+For the converse we build a stationary chain and bound the gain
+available to an optimal decoder from its hidden counts.
+
+\paragraph{Why two rows suffice for an upper bound.}
+We keep the original votes. Conditional on the three assignments
+the normal estimates are unchanged. We can transfer the quadratic
+upper bounds because their expectations involve at most two rows
+at a time, an instance of the polynomial majorant approach
+\cite[Theorem 3.2]{gkk}. We detail the constants.
+
+For plain take $b=u=0$, $x=.2$, $N=1.04$, $D=1.2$ with
+$A,k_0,l,h$ from \eqref{eq:plane}. For binary and direct use
+\eqref{eq:sharpquad}. Thus $A=N/(2D)$ in all three.
+For fixed truth write $v_i$ for agreement on a nonmissing
+partner in row $i$, and $t_i,r_i$ for the two indicators of
+matching truth on a nonmissing partner. Use
+$w_i=t_i(b+(1-b)v_i)$.
+The polynomial is a constant plus the average over the $d^2$
+ordered residual pairs, $d=m-k$, of
+\[
+ H_{ih}=a(v_i+v_h)/2-e(w_i+w_h)/2-k_0v_i v_h
+     +l(v_iw_h+v_hw_i)/2+h_0 w_i w_h ,
+\]
+where $h_0$ denotes the polynomial coefficient $h$,
+$a=A+2k_0x-l(N-1)$ and $e=1+lx+2h_0(N-1)$.
+For direct keep the average of this expression and its global
+$t,r$ exchange after convexity, since the joint law need not
+be symmetric. Plain is already symmetric. Binary uses the literal
+first draw. For $0<c\le1$ the multiplier of the polynomial is
+$c\phi(cS_j)/\sqrt{2(1-u)D}$ by integrating the increasing
+density ratio $\phi(cz)/\phi(z)$ on the positive axis.
+Under independent proposals the polynomial has nonpositive
+expectation by the respective proofs.
+
+Let $\lambda=.15331,.14158,.13673$ in order. For each pair
+subtract from its kernel, symmetrized where specified,
+\[
+ p(t_i+t_h)+p'(r_i+r_h)+s t_i t_h+s' r_i r_h+G_i+G_h .
+\]
+The first four terms have identical expectation under both
+proposal laws for fixed truth. Use the five states
+$(t_i,r_i,v_i)=111,001,100,010,000$ in this order. For plain and
+direct take
+\[
+ p=p'=(a-e)/4,\quad s=s'=(-k_0+l+h_0-\lambda)/2,\quad
+ G=(0,\lambda,z,z,0),\qquad z=(a+e+b(l-e))/4-2\lambda .
+\]
+For binary take
+\[
+ \begin{aligned}
+ p&=(a+b(l-e))/2-2\lambda,\quad p'=(a-e)/2-p,\quad
+ z=a/2-2\lambda-p',\\
+ s&=-eb+h_0 b^2-2p,\qquad s'=-p'-z,\qquad G=(0,\lambda,0,z,0).
+ \end{aligned}
+\]
+Then both $G$ and the remainder are in $[0,\lambda]$.
+The script \code{verify\_dependence.py} checks all 15 unordered
+state pairs. Each expression is multiaffine in $a,e,b,b^2$
+with the last treated separately, so it checks all endpoints
+of the rational parameter bounds in Appendix~\ref{app:sharp}.
+
+The change in expectation is therefore at most
+\[
+ \lambda\left(d^{-2}\sum_{i,h\in R}d_{ih}
+             +2d^{-1}\sum_{i\in R}d_{ii}\right)
+ \le \lambda(m/d)^2\Delta ,
+\]
+where $R$ is the residual set. A pair including a designated
+certain row has the discrepancy of the other row, and $k\ge d$.
+Multiply by the normal factor and use $m/d\le10001/5000$
+for $m\ge10{,}000$ to obtain the stated upper bounds.
+This step needs no assumption on the temporal structure.
+It transfers to Corollary~\ref{cor:baunknown} with the
+corresponding effective $c$ and its remainder, since that
+upper comparison also precedes averaging over assignments.
+
+\paragraph{Finite implications.}
+For $c=1$ keep the $1.1/m$ and $4/m$ allowances from
+Corollary~\ref{cor:sharpnum}, plus $1/m^2$ for rounding.
+If a third draw is needed, suppose it is fresh, independent of
+both jointly and of truth and the value coins. The two illustrative
+minimum draw counts in order plain, binary and direct remain
+\[
+ \begin{array}{cccc}
+ \text{target} & \text{sizes} & \text{cap on }\Delta &\text{counts}\\
+ .25 &m\ge10{,}000 & .017 &(3,2,2)\\
+ .2462 &m\ge50{,}000 & .0009 &(3,3,2).
+ \end{array}
+\]
+Indeed the independent lower bounds still apply. For the three-draw
+unanimity upper bound in Appendix~\ref{app:few} use the chord
+\eqref{eq:chord}. For an extra edge of probability $p$,
+the retention probability is now $p\Pr(X_i=Y_i=\text{its partner})$.
+The bounded summand for an agreeing row is $p(.5-p)_+\le1/16$.
+The extra error is at most $\sum_i d_{ii}/(16m\sqrt\pi)
+\le\Delta/(24\sqrt\pi)$, since $d_{ih}\ge d_{ii}$ on residual
+pairs and both orders involving certain rows contribute as well.
+The numerical inequalities are in \code{verify\_dependence.py}.
+
+Pairwise independence of three proposals alone would not suffice.
+In the five-shift prior of Appendix~\ref{app:few}, draw the first
+two assignments independently. On each set with shifts $x,y$
+use third shift $2x-y\bmod 5$. Fixed shifts stay fixed, and
+every pair of proposals has the product law at each design.
+Yet the third is determined by the first two on known sets.
+The two-draw plain lower bound still applies.
+
+\paragraph{A counterexample to checking one row at a time.}
+We now prove the lower bounds, using only permutations.
+Our chains have perfectly fresh observations along every row.
+Their dependence enters through which groups change together.
+The number of common proposals will be fixed, while the number
+of those proposals that are true will fluctuate. A key step is
+to keep these fluctuations hidden in the testing problem.
+
+For plain take $r=5$ with proportion $\lambda_5=1$. For $j=1,2$
+take $r=n,n+1$, $n=4+2j$, with positive proportions $\lambda_r$
+summing to one and $\sum_r\lambda_r/r=x_j$. Put $D=5$ for plain
+and $D=16$ otherwise. For each $r$ split
+$D_r=\lfloor m\lambda_r/(2rD)\rfloor$ into positive integers
+$b_{rh}$, indexed by parts $h$. There are
+$k'=m-\sum_r rDD_r=m/2+O(1)\ge k$ fixed links.
+Each part has $r$ groups of $D b_{rh}$ rows. Write
+$g_{rh}=D b_{rh}/m$ for the mass of a single group.
+We choose the split below.
+
+A group uses the same translation on $b_{rh}$ disjoint tiles
+of $D$ rows. Use all cyclic shifts modulo five for plain,
+and any fixed $r$ translations on $\mathbb F_2^4$ otherwise.
+Under $\pi$ the group states are independent and uniform on their
+supports. Hide the two lists under independent uniform renamings
+chosen once in the prior.
+
+Within each part choose one group uniformly to keep and update
+all others independently to uniformly different states.
+Use independent updates across parts. This is a walk on a
+Hamming distance relation \cite[Section 1.1]{hamming}.
+Its kernel is symmetric. Given the entire current state,
+each next group is uniform, since any different state gets
+probability $(1-1/r)/(r-1)=1/r$. Iteration proves the iid
+assertions, including degenerate constant positions.
+On tensors centered in exactly $s$ coordinates and constant
+elsewhere the eigenvalue is $(1-s)(-1/(r-1))^s$, by averaging
+the $r$ choices of the retained group. These spaces span,
+so the absolute spectral gap of the product is at least $15/16$.
+
+A row identifies its group's translation. Only rows in
+different groups of a single part contribute to $\Delta$.
+The two-group transition is
+$\Pi^{\otimes 2}-(I-\Pi)^{\otimes 2}/(r-1)^2$ with $\Pi$
+uniform refresh on $r$ symbols. Indeed, both cannot stay
+fixed and exactly the first or exactly the second stays fixed
+with probability $1/r$ each. Conditional on which change,
+the new nonrepeats are uniform. The projected TV from fresh
+sampling is $2/r^2$ or $2(r-1)^{2-2l}/r^2$ at lag $l\ge1$
+by taking powers. Put
+\[
+ \delta=\Delta=\sum_{rh}\delta_{rh},\qquad
+ \delta_{rh}=\frac{2(r-1)}r g_{rh}^2 .
+\]
+The subsequent proof concerns consecutive draws.
+
+\paragraph{Which counts the proposals hide.}
+Align by the first proposal. The common fraction is the constant
+$v=N/m=k'/m+\sum_{rh}g_{rh}$. The rest of the relative permutation
+consists entirely of five-cycles for plain, or $B=(m-N)/2$
+transpositions in the other two experiments. Conditional on any
+canonical proposals and truth before renaming, the first observed
+assignment is uniform and the relative permutation is independently
+uniform on its conjugacy class. Since the cycle type is constant,
+the following invariant counts keep their original distribution
+given the two observed assignments and the selector's choices
+and coins.
+
+Let $q$ be the true fraction of the common diagonals. In the
+transposition models let $a_i$, $i=0,1$, be the fractions of
+transpositions with truth using respectively the first and
+second orientation. We have
+\[
+ vq=k'/m+\sum_{rh}g_{rh}U_{rh},\qquad
+ (1-v)a_i=\sum_{rh}g_{rh}\sum_{b=1}^{r-1}V_{rhb,i}.
+\]
+The $U$'s are Bernoulli with parameter $1/r$ on each part,
+and each vector of $V$'s records first, second or neither
+with probabilities $1/r,1/r,1-2/r$ on a changed group.
+These vectors and the $U$'s are independent across groups,
+since conditional on the canonical proposals their
+probabilities do not vary. In particular
+\[
+ q\ \text{is independent of }(a_0,a_1),\qquad
+ \operatorname{Var}(vq)=\sum_{rh}\frac{\delta_{rh}}{2r},
+ \qquad \operatorname{Var}(a_i)=O(\delta).
+\]
+With $\nu=\sum_r\lambda_r/r^2$ the means of $v,vq,(1-v)a_i$
+are $(1+x_j)/2,(1+\nu)/2,(x_j-\nu)/2$ up to $O(1/m)$.
+Write $\bar q=\E q=Q+O(1/m)$ and
+$\bar a=\E a_i=P+O(1/m)$ for the last two formats,
+evaluating $Q,P$ at $x_j$.
+
+Conditional on the proposals and counts, the common true
+locations and the transposition types are independent uniform
+placements by the same symmetry as in Theorem~\ref{th:sharp}.
+In the transposition models a specific edge absent in both has probability at most
+$1/(N-1)$ on the common block or $1/[2(B-1)]$ on the moved
+block. An edge crossing blocks is impossible.
+
+\paragraph{Plain files.}
+Given $q$ the common diagonals have probability $q$. In a moved
+five-cycle the truth shift is uniform among all powers of
+the observed relative shift, independently of the copied-group
+hits. No moved edge has probability above $1/5$.
+For selection of fraction $t>0$ the conditional expected
+normalized hit count is at most $q\sqrt t$ for $t\le v$ and
+$(vq+(t-v)/5)/\sqrt t$ otherwise. The latter decreases since
+$(t+v)/5\le .4<vq$. Take the tangent \eqref{eq:tangent} at
+$q\sqrt v$ before averaging over selected hits. The same proof
+is uniform for centers in $[.5,1]$ by the slack at signal
+$\le .1$. For prefixes shorter than $m/100$ the small-prefix
+oracle bound exceeds $f_c(.5)$ for large $m$. Thus every
+rule has Bayes error at least
+$\E f_c(q\sqrt v)-O_c(1/m)$.
+
+\paragraph{Augmenting a binary file.}
+Use a fair prior on the sign. In the binary problem disclose
+the proposals, selector choices and coins. Within the released
+pairs also disclose whether the proposed edge is common, first
+only, second only or other. Crossing with its mark gives at most
+eight classes. Keep the correspondence to original positions
+hidden within these classes. Write $\ell_C,\ell_0,\ell_1$ for
+the numbers of common, first-only and second-only pairs.
+Append $N-\ell_C$ common and $m-N-\ell_0-\ell_1$ first-only
+virtual pairs. Given the hidden counts, these are independent
+of the real signs and each other, with density
+$1+\theta\eta qXY$ or $1+\theta\eta a_0XY$ against a fair
+independent pair of signs. Erasing these observations and
+the disclosures recovers the actual file. The counts remain
+hidden, which will matter even to first order.
+
+\paragraph{A reference vote.}
+Condition on the disclosed design information, including all
+subtype labels, throughout the comparison. In binary use
+independent pairs with correlations $\theta\eta$ times
+$\bar q,\bar a,0$ on common, disputed and other pairs respectively,
+including the virtual pairs. For direct use independent types
+with probabilities $\bar q,\bar a,\bar a$ as in the proof of
+Theorem~\ref{th:sharp}. Put $\lambda=\operatorname{atanh}(\eta\bar q)$.
+Half the reference log likelihood ratio is $\lambda T$, with
+unit weights on the common products and weight per disputed
+edge
+\[
+ w=\begin{cases}
+ \operatorname{atanh}(\eta\bar a)/\lambda & (j=1),\\
+ \operatorname{atanh}(4\eta\bar a/(1+2\eta^2\bar a))/(4\lambda) & (j=2).
+ \end{cases}
+\]
+All other products have weight zero. In both cases
+$w=\bar a/\bar q+O_c(1/m)$. The reference positive-minus-negative
+density against independent fair signs is
+$D_*=2G\sinh(\lambda T)$, where the geometric mean $G$ is
+bounded above and away from zero as in the direct proof.
+Thus $|D_*|\gtrsim_c|T|/\sqrt m$ and $|D_*|=O_c(m^{-1/2})$
+on $|T|\le1$.
+
+Evaluate the vote $\operatorname{sign}(T+U)$ with independent
+uniform $U$ on $[-1,1]$ under the actual augmented experiment.
+Conditional on routing and counts, the proof of \eqref{eq:normal}
+still applies. Virtual pairs add an independent diagonal block
+to the true correlation matrix, with attenuations $q,a_0$.
+The dimension is at most $2m$, conditional sign means are
+bounded by $\eta$, operator norms are bounded and $N\ge m/2$
+unit coefficients remain for the periodic estimate. Thus the
+same Fourier estimate and normalized quadratic form variances
+give $O_c(1/m)$. In binary the true weighted overlap is
+\[
+ s_C+(N-\ell_C)q+
+ w\{s_0+s_1+(m-N-\ell_0-\ell_1)a_0\},
+\]
+where the $s$'s count genuine selected hits by subtype.
+Apply Jensen conditional on the counts and design to replace
+these hits by their respective means
+$\ell_Cq,\ell_0a_0,\ell_1a_1$. The denominator is fixed.
+Direct needs no placement averaging. In both cases the vote
+therefore has error at least $\E f_c(Z_j)-O_c(1/m)$, where
+\[
+ \begin{aligned}
+ Z_j&=\{vq+(1-v)w L_j\}/d_j,
+ &d_j^2&=v+j(1-v)w^2,\\
+ L_1&=t a_0+(1-t)a_1,\quad t=1-\ell_1/(m-N),
+ & L_2&=a_0+a_1 .
+ \end{aligned}
+\]
+The random choice of $t$ is fixed given the disclosed design.
+For plain write $Z_0=q\sqrt v$. We have
+$\E Z_j=S_j+O_c(1/m)$ uniformly in the disclosures.
+
+\paragraph{Why a better decoder cannot remove the linear loss.}
+A direct revelation of the counts could help a decoder. Instead
+we bound the Bayes regret of the reference vote \emph{after}
+integrating them out. Against independent fair signs write $D$
+for the actual contrast of positive and negative densities.
+Write $D_0$ after deleting residual links, and $D_{\rm mix}$
+after also replacing uniform type allocations by independent
+types at their \emph{random} proportions. We show
+\[
+ \|D_0-D_{\rm mix}\|_1=O_c(1/m),\quad
+ \E_0[|D-D_0|^4\ind_{\{T\in I\}}]=O_c(m^{-5/2}),\quad
+ \Prob_0(T\in I)=O(m^{-1/2})
+\]
+for intervals $I$ of length two. All norms here use the null.
+
+In binary, temporarily condition on truth and correct slot
+sets in each class, keeping the remaining shuffle hidden.
+Retain just the correct selected links and the virtual pairs.
+The remaining routing has squared mean norm at most $9^2+8$
+by the rectangle calculation for mark classes, with the
+unused lists as a ninth block. In direct condition temporarily
+on the counts and true type placements. The residual bound
+is four as before. The likelihood of the residual minus one
+has fourth moment $O_c(m^{-2})$ by Appendix~\ref{app:margin}.
+The kept likelihood factors involve disjoint signs from the
+residual. They have bounded fourth moment in product. At least
+$k$ common products are genuine or virtual in binary since
+$s_C+N-\ell_C\ge Nq\ge k$, and at least $k$ are genuine in
+direct. At least $k/2$ are of the same strength. Tilt their
+null law by their likelihood fourth powers. The maximal atom
+of the resulting binomial is $O_c(m^{-1/2})$. Condition on
+everything else and average by Jensen to get the localized
+fourth moment. The null probability needs no tilt.
+
+In binary replace correct locations independently within each
+class of size $n_i>0$ at realized fraction $p_i=s_i/n_i$.
+Keep the virtual strengths. In direct replace the two
+populations at $q,(a_0,a_1)$. The subset estimate for type
+replacement in Theorem~\ref{th:sharp}, telescoped over a
+bounded number of populations and averaged, gives the claimed
+$L^1$ bound.
+
+It remains to replace the random proportions by fixed ones.
+Let $z_u$ be the parameter vector of unit $u$ in the mixture
+and $z_u^*$ its reference value. Units are individual pairs
+or moved transpositions. For vectors $h$ set
+$\mathcal B(h)^2=m^{-1}\sum_u\|h_u\|^2$. We have
+\[
+ \E\mathcal B(z-z^*)^2=O(\delta+1/m),\qquad
+ \mathcal B(\E z-z^*)=O(1/m).
+\]
+For direct and the virtual pairs use the count variances.
+For a selected common class the conditional variance of its
+count given the latent proportions is $O(n_i)$ by uniform
+placement. For a moved class of one orientation each
+transposition carries coefficient $0,1,2$ multiplying its
+type indicator. Distinct indicators of that type have nonpositive
+covariance, so the variance is at most $n_i/2$.
+Conditional mean fractions are $q,a_0,a_1$ respectively.
+Other classes have $\E p_i=O(1/m)$ by the off-partner bounds,
+and $p_i^2\le p_i$.
+
+For a fixed sign the independent likelihood is
+$\mathcal L(z)=\prod_u(1+W_u(z_u))$ with centered linear
+$W_u$ on disjoint sign blocks and $|W_u(h_u)|\le C\eta\|h_u\|$.
+This includes the degree-four term on a transposition, linear
+in $a_0+a_1$. For $p=0,1,2$ the directional derivative satisfies
+$\|\partial_h^p\mathcal L(z)\|_4\le C_c\mathcal B(h)^p$,
+also for products restricted to any subcollection, with
+$\mathcal B(h)^0=1$. To see this, expand by subsets of units.
+Their Walsh supports are disjoint by centering. With
+$U'\le2m$ units, the sum of squared norms at subset size
+$l\ge p$ is at most
+\[
+ (C\eta^2)^l (l)_p {U'-p\choose l-p}
+               \left(\sum_u\|h_u\|^2\right)^p ,
+\]
+by Cauchy--Schwarz over the $(l)_p$ ordered choices of
+differentiated units. Apply the fourth-moment inequality of
+Appendix~\ref{app:margin}, multiplying by at most $3^{4l}$
+before summing. The exponential series gives the bound.
+
+For localization split the units into three fixed blocks, each
+containing order $m$ members of one common class. One such
+class has size at least $N/3$ among the two nonvirtual common
+classes and the virtual common class. For direct take all
+common units. Every product-rule term leaves a block
+undifferentiated. Conditional on the other signs, tilt the
+designated common units in that block by their likelihood
+fourth powers. Their strengths coincide along the entire
+segment from $z^*$ to $z$ within each component of the mixture.
+The atom bound gains $O_c(m^{-1/2})$ in the fourth moment.
+Use the product estimates for the other factors. Hence
+\[
+ \|\ind_{\{T\in I\}}\partial_h^p\mathcal L(z)\|_4
+ \le C_c m^{-1/8}\mathcal B(h)^p .
+\]
+Taylor expansion at $z^*$, averaging the linear term first
+and using Minkowski for the integral remainder, gives
+\[
+ \|\ind_{\{T\in I\}}(D_{\rm mix}-D_*)\|_4
+ \le C_c m^{-1/8}(\delta+1/m).
+\]
+
+Write $a(T)$ for the mean jittered sign. Regret is
+$\E_0(|D|-a(T)D)/4$. Drop $D_0-D_{\rm mix}$ here at
+cost $O_c(1/m)$ by Lipschitz continuity. The combined
+remaining perturbation of $D_*$ has fourth moment on each
+shell $l\le|T|\le l+1$ of order at most $m^{-1/2}e^4$,
+$e=\delta+m^{-1/2}$. For the first $\lceil\sqrt m\,e\rceil$
+shells use H\"older at cost $O_c(e/\sqrt m)$ each, plus
+$O_c(1/m)$ for the reference on the central shell.
+For larger $l$ disagreement requires perturbation of magnitude
+at least a constant times $l/\sqrt m$, so the cost per shell
+is $O_c(me^4/l^3)$. Summation gives regret $O_c(\delta^2+1/m)$.
+
+\paragraph{Spending the dependence budget.}
+Concentrate the budget on the smallest support
+$r=5,6,8$ respectively. Give any other support parts of size
+$b=1$, contributing $O(1/m)$. Divide $D_r$ as evenly as possible
+over $H$ parts. Then
+$D_r^2/H\le\sum_h b_{rh}^2\le D_r^2/H+H/4$. Put
+\[
+ B_r=\frac{2(r-1)}r(DD_r/m)^2,\qquad
+ H=\left\lceil\frac{B_r}{\eps-C/m}\right\rceil .
+\]
+Here $B_r$ tends to a strictly positive constant. With $C$
+large enough to cover the second support and rounding for
+all $H\le D_r$, we have
+$B_r/H\le\delta\le B_r/H+C/m\le\eps$.
+Feasibility holds for $\eps\ge C'/m$ with $C'$ sufficiently
+large. Otherwise the independent lower bound suffices.
+Thus $\delta=\eps+O(\eps^2+1/m)$ and the largest group mass
+is $O(\eps+1/m)$.
+
+In the following coefficient take limiting values
+$v=(1+x_j)/2$, $w=P/Q$ for $j>0$, $w=0$ for plain and
+$d_j^2=v+j(1-v)w^2$. Changing to these limits costs $O_c(1/m)$.
+The common contribution to the numerator variance per active
+part is $(r-1)g_{rh}^2/r^2$. In a changed group the variance
+before scaling by $w^2 g_{rh}^2$ is at least $(r-2)/(2r^2)$
+for binary by $t^2+(1-t)^2\ge1/2$, and equals $2(r-2)/r^2$
+for direct. Hence
+\[
+ \operatorname{Var}(Z_j)\ge
+ \eps\frac{1+w^2\chi_j(r)}{2r d_j^2}-O_c(\eps^2+1/m),
+ \qquad (\chi_0,\chi_1,\chi_2)=(0,(r-2)/2,2(r-2)).
+\]
+Condition throughout on the disclosed design. The signed
+third central moment is $O_c(\eps^2+1/m)$, by independence
+and the sum of cubed group masses. So is the fourth by the
+sum of fourth powers and squared variance. Taylor expansion
+of the normal tail through the cubic term and the regret bound
+prove the stated local inequality with
+\[
+ A_j(c)=\frac{c^3 S_j\phi(cS_j)(1+w^2\chi_j(r))}{4r d_j^2}>0 .
+\]
+Truncate $\eps$ at a sufficiently small positive constant
+depending on $c$ and use nesting of the budget classes for
+the global lower bound.
+\end{proof}
+
+\paragraph{When single-row information is enough.}
+There is a qualitative difference at even lags. Suppose the
+two-proposal law is symmetric and positive semidefinite,
+meaning $\E[u(X)u(Y)]\ge0$ for every real function $u$.
+For actual edges put
+\[
+ c_e=\operatorname{Cov}(X_e,Y_e),\qquad
+ \tau=m^{-1}\sum_e c_e .
+\]
+This is the excess expected fraction of agreeing links over
+independent proposals. For full assignments it averages the
+numerators of lagged categorical agreement coefficients
+\cite[equation (3)]{weiss}. Missing partners earn no credit.
+It is also the trace of the lagged covariance for edge
+indicators scaled by $1/\sqrt m$ \cite{mollenhauer}.
+We have $0\le\tau\le m^{-1}\sum_i d_{ii}$ by positivity and
+the event of a common actual edge.
+
+\begin{corollary}[Even lags]\label{cor:positive}
+Under these conditions the original clean votes satisfy
+\[
+ \operatorname{err}_j\le F_j+c\tau+O_c(1/m)
+\]
+with coefficient $.80$ in place of one at $c=1$.
+For either a cap $\eps$ on $\tau$ or on average single-row
+TV the minimax excess is bounded above and below by positive
+multiples of $\eps$, up to additive $O_c(1/m)$, $0\le\eps\le1$.
+For a stationary reversible chain with iid traces in every
+row, sampling two assignments at any positive even lag gives
+the original minimax errors up to $O_c(1/m)$.
+\end{corollary}
+
+\begin{proof}
+For a reversible transition $P$, the lag-$2a$ kernel satisfies
+$\langle u,P^{2a}u\rangle_\pi=\|P^a u\|_\pi^2$.
+Rowwise iid traces then give $\tau=0$. The independent
+model belongs to this class, so only the upper bound is
+needed for equality of the minimax limits. For the lower
+bound with a positive budget use the kernel of
+Theorem~\ref{th:copy} with $q=\min(1,2\eps)$. At most
+$m/2$ rows contribute to the TV average, each by at most $q$.
+For a cap at a specified lag $l$ take the one-step copy rate
+$q^{1/l}$. Evaluating the maximum at $x_j$ gives excess at
+least $q[f_c((1+x_j)/2)-F_j]-O_c(1/m)$, with positive bracket.
+
+For the upper bound retain the notation of \eqref{eq:plane}
+and \eqref{eq:sharpquad}, $g=1-b$ and $W=W_X$.
+For direct use symmetry after the convexity step. The normal
+excess has the same upper polynomial in $V,L=gU+bW$.
+Its linear part costs at most $a m\tau/d$ more in expectation
+than under independence, for $a=A+2k_0x-l(N-1)$, $d=m-k$.
+Indeed $\E V$ increases by $m\tau/d$, $\E L$ increases by
+$g\sum_e p_e c_e/d\ge0$, and the coefficient on $L$ is negative.
+
+Use the symmetric, positive semidefinite form
+$[u,v]=\operatorname{Cov}(u(X),v(Y))$ obtained by centering.
+For an ordered pair of actual residual edges write
+$p=p_e$, $q=p_f$, $t=\E X_e X_f$, and
+\[
+ D_{ef}=\operatorname{Cov}(X_e X_f,Y_e Y_f),\qquad
+ B_{ef}=\operatorname{Cov}(X_e X_f,Y_e).
+\]
+Then $D_{ef}\ge0$ and $B_{ef}^2\le D_{ef}c_e$.
+The changes to the raw moments of
+$V^2,VU,U^2,VW,UW,W^2$ equal the respective sums of
+$D_{ef},qD_{ef},tD_{ef},qB_{ef},tB_{ef},0$ divided by $d^2$.
+These identities follow by first averaging independent truth.
+Set $\lambda=.015$, $H=hg^2$ and
+$T=-k_0+\lambda+lg(p+q)/2+Ht$. The quadratic change
+therefore sums
+\[
+ (T-\lambda)D_{ef}+(lbq+2hbgt)B_{ef}
+\]
+with the same normalization, symmetrizing the first coefficient.
+
+Drop $Y_f$ in the fourth moment to get
+$D_{ef}\le t(p-t)+B_{ef}$ and similarly with $e,f$ exchanged.
+Thus $T D_{ef}$ is at most $T_+$ times the mean of both
+bounds. For fixed $t$ the function
+\[
+ u\longmapsto t(u-t)[-k_0+\lambda+lgu+Ht]_+
+\]
+is convex on $u\ge t$. Apply it at $(p+q)/2$ and use symmetry
+in the total sum. The first contribution is at most the sum
+of $tV_*(p)$, with
+\[
+ V_*(p)=\frac{[(lg+H)p-k_0+\lambda]_+^2}{4H},
+\]
+by completing the square in $p-t$. For each row of $f$,
+$\sum_f t\le p$. The second contribution sums $T_+B_{ef}$
+by the same exchange. Since $k_0-\lambda\ge lg/2$,
+$T_+\le(lg+H-k_0+\lambda)q$, with nonnegative multiplier.
+Indeed the difference before taking positive parts is
+$(k_0-\lambda-lg/2)(1-q)+(lg/2)(1-p)+H(q-t)$.
+The combined coefficient on $B_{ef}$ lies in $[0,Cq]$,
+$C=l+h(1-b^2)-k_0+\lambda$. Now
+\[
+ Cq|B_{ef}|\le q\{\lambda D_{ef}+C^2c_e/(4\lambda)\}.
+\]
+Cancel the first term using the reserved negative term.
+For the rest sum $q$ over any row of $f$, obtaining at most one.
+Compared with the clean calculation this leaves
+\[
+ d^{-1}\sum_e p_e V_*(p_e)+\frac{m\tau}d
+       \left(a+\frac{C^2}{4\lambda}\right).
+\]
+
+The first term is absorbed in the clean row proof by replacing
+$R$ with $R-V_*$ there. Indeed $V_*$ vanishes through $.26$.
+For larger entries set $G=p(p-.2)$ for plain, $G=\delta(p)$
+otherwise. The same calculation gives
+\[
+ p(R-V_*)+\gamma p^2G^2>.00025 ,
+\]
+where $\gamma=0$ below $.6$ and $.64,1.47,.88$ thereafter,
+increasing $.88$ to $.899$ for direct at $p\ge.9$.
+For plain, $\E G(P_i)\ge pG(p)-.01(1-p)\ge.9pG(p)$
+already at $p\ge.6$.
+For direct on the last interval use
+$\E G(P_i)\ge pG(p)-1/7056\ge.9997pG(p)$ and
+$.9\cdot.9997^2>.899$. These supply the indicated credits.
+All small-entry costs are covered as in the original row proofs.
+
+To check the inequality use all three candidates for $W$
+and degree six on the intervals cut by
+$.26,.4,.6,.8,.9,1$ and the positive-part cutoff.
+Bound $V_*$ above by using the upper $g$ in its numerator
+and the lower in its denominator, using the resulting earlier
+cutoff. In millionths, lower bounds on the minimum Bernstein
+coefficients are $332,2269,577$. Finally
+\[
+ \frac{10001}{5000}\frac{\phi(c S_j)}{\sqrt{2(1-u)D}}
+ \left(a+\frac{C^2}{4\lambda}\right)
+ \le \begin{cases}
+ 1 & (0<c\le1),\\
+ .80 & (c=1).
+ \end{cases}
+\]
+The checks in \code{verify\_dependence.py} use $\phi(0)$ for
+the uniform bound and a lower bracket on $S_j$ at $c=1$.
+This proves the claim. It does not establish stationarity
+of a fitted sampler or allow a data-dependent choice of lag.
+\end{proof}

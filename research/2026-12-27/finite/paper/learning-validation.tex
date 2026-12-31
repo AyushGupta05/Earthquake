@@ -1,0 +1,635 @@
+\subsection{Choosing from a pool with one agreement count}\label{app:count}
+
+The minimax comparison asks how to use a bit on each pair.
+Maximizing accuracy on noisy validation labels is a documented
+ML practice \cite[Section 5.2]{chennoise}. Noise-dependent ranking
+reversals are known \cite[Table 2]{bernhardt}. Single imputation, multiple imputations, and thresholding have
+been compared on linked files \cite{abowd}. Higher precision can
+also change selection bias \cite{harron}.
+Here we give a different reason to ask a service for two draws.
+When the evaluation target is ordinary accuracy and the classes
+are imbalanced, a classifier can look good on wrong links simply
+because it predicts the majority outcome often. Even averaging
+over all key-based assignments need not remove that bias.
+We study one matching and a count, imposing a concentration
+condition for the regret guarantee. There is no requirement of
+a certain half in this section.
+
+\paragraph{Correction for a fixed validation population.}
+Let $m\ge2$. Fix the paired task rows and the predictions of
+$K\ge2$ candidates. Assign these pairs to the left positions by
+a uniform permutation independent of three iid full matchings
+$P_0,P_1,P_2$ of arbitrary common law. Outcomes go to the
+corresponding positions under truth $P_0$. The uniform placement
+assumption concerns the relation between task values and routing
+\emph{before} release. The final shuffle cannot enforce it.
+
+Consider any fixed score of a prediction and an outcome.
+For each candidate let $C$ be its correct-pair average on the
+validation population, $M$ its average over all $m^2$ cross
+pairs, and $A_i$ its apparent average on proposal $i=1,2$.
+Define $H=\langle P_1,P_2\rangle$, $Z_i=\langle P_i,P_0\rangle$
+using permutation matrices, $q(z)=(z-1)/(m-1)$, $r=q(H)$.
+The proposed score is
+\begin{equation}\label{eq:count}
+ S=A_1-(1-r)M .
+\end{equation}
+For binary accuracy, $M=up+(1-u)(1-p)$ from the prediction
+and outcome positive fractions $u,p$. The analyst only needs
+the first matched file and the number $H$, invariant to shuffling.
+Sending $H$ separately takes at most $\lceil\log_2(m+1)\rceil$
+bits in total. With direct access replace $A_1$ by
+$(A_1+A_2)/2$.
+
+\begin{proposition}[Calibration of a ranking]\label{prop:count}
+For each of these two scores
+\[
+ \E S=\rho C,\qquad
+ \rho=(\|\E P_0\|_F^2-1)/(m-1)\ge0 .
+\]
+\end{proposition}
+\begin{proof}
+Condition on the three assignments. At a fixed point of
+$P_0^{-1}P_i$ the mean is $C$, elsewhere $(mM-C)/(m-1)$.
+Therefore $\E_{\rm place}A_i=M+q(Z_i)(C-M)$.
+Now $Z_i$ and $H$ have the same expectation $\|\E P_0\|_F^2$.
+Each row sums to one, giving the bound by Cauchy--Schwarz.
+Equality means every edge marginal equals $1/m$.
+\end{proof}
+
+The scale $r$ is chance-corrected agreement for two permutations
+\cite{cohen}. For $r>0$ the estimated accuracy before clipping
+is $S/r=M+(A_1-M)/r$. For a known scale this correction already
+follows from inverse linkage matrices \cite{scholtus}.
+Indeed, for $Q=\rho I+(1-\rho)\mathbf1\mathbf1^\top/m$
+invert on constants and on their orthogonal complement.
+The normalized trace of the corrected contingency table
+in Section 2.2(b) of that work gives the same formula at $\rho$.
+Our calculation uses the observable agreement of two draws and
+an unnormalized score under arbitrary latent matching laws.
+The expectation identity is unconditional. It does not apply
+to the random ratio, its clipping or the fallback used at $H\le1$.
+
+\paragraph{Equivalence to label-noise corrections.}
+Use $0,1$ coding for this comparison. With both classes present, fix a task pair
+before placement. Its probability of receiving its own outcome record is
+$\E Z_1/m$. The other label, when substituted, is uniform
+over the other $m-1$ tasks. Thus the marginal transition is
+\[
+ \Pr(\widetilde Y=1\mid Y=y)=\rho y+(1-\rho)p .
+\]
+For $\rho>0$, inverse correction for class-conditional noise
+\cite[Lemma 1]{noisy} uses pseudo-label
+$(\widetilde Y-(1-\rho)p)/\rho$, giving
+$S_\rho/\rho$ for accuracy, where $S_\rho=A_1-(1-\rho)M$.
+If also $p\ne1/2$, the two label margins agree, so the optimal
+peer weight in \cite[Theorem 4]{peer} becomes $1-\rho$.
+Using the product of the empirical margins for the peer term,
+the weighted zero-one loss is exactly
+$(1-A_1)-(1-\rho)(1-M)=\rho-S_\rho$.
+At $p=1/2$, $M$ is constant across candidates.
+Our question is how to obtain the weight from two assignments
+instead of knowing the rates, with globally dependent errors
+and a fixed validation population.
+
+\paragraph{What one count can certify.}
+Use ordinary accuracy $\ind\{f=y\}$ for predictions and outcomes in $\{0,1\}$ from here through the counterexamples.
+Write $\Delta_j$ for the difference of a fixed validation optimum
+and candidate $j$, $d_j=f_*-f_j$ for their prediction difference,
+$R_j$ for its range and $D_j=\Delta_j(C-M)$. Put $a=mp$,
+$b=m-a$. With both labels present, let $\mu_+,\mu_-$ denote
+within-label means of $d_j$. Then
+\[
+ D_j=2p(1-p)(\mu_+-\mu_-),\qquad
+ |D_j|\le 2p(1-p)R_j .
+\]
+When a label is absent $C=M=A_i$ and $S=rC$ exactly.
+Suppose for almost every $P_1$, both signs and all $t\ge0$ with
+$Bt<3$ satisfy
+\begin{equation}\label{eq:overlap-moment}
+ \log\E[\exp\{\pm t(H-\E[H\mid P_1])\}\mid P_1]
+ \le Vt^2/[2(1-Bt/3)]
+\end{equation}
+with known $V,B\ge0$. The assumption is on counts, allowing
+dependencies between edges.
+
+\begin{theorem}[Finite validation regret]\label{th:count-regret}
+For either version of \eqref{eq:count} separately, let
+$x=\log((K-1)/\delta)$ for $0<\delta<1$ and
+$s_j^2=R_j^2[5mp(1-p)+3]/m^2$.
+With probability at least $1-\delta$, if $H>1$, every $j$
+within $\eps\ge0$ of the largest score satisfies
+\[
+ r(C_*-C_j)\le
+ \eps+\sqrt{2x\left(s_j^2+\frac{2VD_j^2}{(m-1)^2}\right)}
+          +\frac{xB|D_j|}{3(m-1)} .
+\]
+\end{theorem}
+This is an unconditional event. It is not a confidence statement
+conditional on the count. Use the bound on $|D_j|$ above and maximize
+over possible optima to compute a bound without truth.
+Cap regret at one and use one when $H\le1$. For later accuracies
+$C'_j$, add the range across candidates of $C'_j-C_j$ by adding
+and subtracting validation accuracies. Without a drift assumption
+the bound may say nothing about future decisions.
+
+For $L$ independent uniform nonsingleton blocks of any sizes,
+with arbitrary singletons, one can use $V=L$, $B=1$. Conditional
+on the first draw each block contributes the number $W$ of fixed
+points of a uniform permutation on $s\ge2$ elements. Its first
+two factorial moments are one. Expanding over subsets gives
+\[
+ \E e^{tW}=\sum_{\ell=0}^s(e^t-1)^\ell/\ell!\le\exp(e^t-1),
+ \qquad t\ge0.
+\]
+For the other sign $X=1-W\le1$, Taylor's integral remainder gives
+$e^{tX}\le1+tX+X^2(e^t-1-t)$. Thus both centered log moments are
+at most $e^t-1-t\le t^2/[2(1-t/3)]$ for $0\le t<3$, by the series.
+The mean of $H$ is the total group count $G$. In particular, with
+probability at least $1-e^{-u}$ for $u>0$,
+$H\ge G-\sqrt{2Lu}-u/3$. Fixed bounded block sizes and uniform
+placement therefore give vanishing regret whenever $\log K=o(m)$,
+for exact maximization and fixed confidence. Large blocks and a
+tiny scale can leave the guarantee vacuous.
+
+\begin{proof}[Proof of Theorem~\ref{th:count-regret}]
+Suppress $j$. Put $S_i=A_i-(1-r)M$ and
+$U_i=\Delta A_i-\E_{\rm place}\Delta A_i$. Then
+\[
+ \Delta S_i-r\Delta C=U_i+(Z_i-H)D/(m-1).
+\]
+We first show that conditional on all assignments $U_i$ is
+sub-Gaussian with variance proxy $s_j^2$, meaning its log moment
+generating function is at most $s_j^2t^2/2$ for all real $t$.
+
+Use the transductive bounded-difference argument
+\cite[proof of Theorem 2]{cortes7}, \cite[Appendix B]{yaniv}.
+For a function of a uniform $k$-subset of $n$ changing by at most
+$c$ on a swap, expose the smaller of the set and its complement
+in random order. Put $h=\min(k,n-k)$. At step $v$ the conditional
+expectations for any two choices differ by at most
+$c(n-h)/(n-v)$. Couple the continuations by transposing these
+choices. The final sets coincide if the alternative also appears.
+Hoeffding's lemma applied to the centered increments gives proxy
+$c^2\psi(n,k)/4$, where
+\[
+ \psi(n,k)=(n-h)^2\sum_{\ell=n-h}^{n-1}\ell^{-2}
+ \le h(n-h+1)/n\le k(n-k)/n+1/2 .
+\]
+For the first inequality telescope using
+$\ell^{-2}\le (1+1/(n-h))/[\ell(\ell+1)]$.
+
+Given the relative permutation, let $g$ count positive positions
+sent to negatives. The reverse count is also $g$. Conditional on
+the label positions, row identities within each class are uniformly
+permuted independently. Hence given $g$ the two switched sets
+are independent uniform size-$g$ subsets in their respective classes.
+We have
+\[
+ \Delta A_i=\Delta C+\frac2m
+ \left(\sum_{\text{switched negatives}}d-
+       \sum_{\text{switched positives}}d\right).
+\]
+Its conditional mean given $g$ is
+$\Delta C-2g(\mu_+-\mu_-)/m$. A swap of two label positions changes
+$g$ by at most two since $2g$ counts crossing directed edges and
+at most four edges change. Apply the subset bound to the two
+sums and then to their conditional mean as a function of the
+positive positions. With $R_\pm$ the within-class ranges, a proxy
+times $m^2$ is
+\[
+ 4(\mu_+-\mu_-)^2\psi(m,a)
+ +\max_{0\le g\le\min(a,b)}
+ [R_+^2\psi(a,g)+R_-^2\psi(b,g)] .
+\]
+Bound the ranges and the absolute difference of means by $R$.
+Since $2g-g^2(1/a+1/b)\le ab/m$, the result is at most $m^2s_j^2$.
+
+After integrating out placement, condition on $P_i$. Then $Z_i,H$
+are iid given $P_i$. By symmetry \eqref{eq:overlap-moment} applies
+to both. The log moment of $r\Delta C-\Delta S_i$ is at most
+$vt^2/[2(1-\ell t)]$ for $t\ge0$ and $\ell t<1$, with
+$v=s_j^2+2VD^2/(m-1)^2$ and $\ell=B|D|/[3(m-1)]$.
+Convexity gives the same bound for the averaged score, without
+independence of its two parts. Exponential Markov at
+$t=\sqrt{2x}/(\sqrt v+\ell\sqrt{2x})$ gives upper tail at most
+$e^{-x}$ above $\sqrt{2vx}+\ell x$ (zero proxy is immediate).
+Union over the $K-1$ rivals and use $\Delta S\le\eps$ for every
+eligible candidate.
+\end{proof}
+
+\paragraph{What to check on a released file.}
+For one candidate $j$, intersect $(0,1]$ with all the half-lines
+\[
+ (A_j-A_i)-(1-z)(M_j-M_i)\ge0 .
+\]
+The result is the exact interval of positive scales $z$ for which
+the candidate maximizes the corrected score.
+\code{winning\_scales} does this in rational arithmetic, treating
+ties exactly. It describes sensitivity alone. It cannot tell us
+whether any scale is valid.
+
+If the design assumptions hold, \code{regret\_bound} uses the
+same proof to bound validation regret. For each possible optimum
+$i$, use the penalty in Theorem~\ref{th:count-regret} with
+$R_{ij}=\operatorname{range}(f_i-f_j)$, replacing $|D|$ by
+$2p(1-p)R_{ij}$. Add $S_i-S_j$ instead of $\eps$, maximize over
+$i$ including $j$, divide by $r$ and cap at one. The simultaneous
+event in the proof already covers this calculation against the
+true fixed optimum, regardless of the analyst's choice of $j$.
+The overlap parameters $V,B$ must come from the design.
+
+For example, take an artificial file of 8,192 rows with 2,048
+positives. One model predicts 2,048 positives and agrees with
+704 of the observed positives. A second predicts zero throughout.
+The apparent accuracies are $.671875,.75$ and the independent
+accuracies are $.625,.75$. The first wins for $0<z<3/8$ and
+ties at $3/8$. If $H=1{,}024$, $r=1023/8191$ favors the first.
+With uniform placement in 1,024 independent uniform groups of
+eight, the preceding regret upper bound returns zero at
+$\delta=.05$. This describes a rule with unconditional coverage
+under the design. It is neither a conditional probability given
+this file nor a guarantee for any of the key-based examples below.
+This illustration was constructed to explain the calculation.
+
+\paragraph{Four ways to choose the wrong classifier.}
+Let $m$ tend to infinity through multiples of $800$, let $p=1/4$,
+and compare $f$ to the constant zero. All limits below are in
+probability unless stated otherwise.
+
+\emph{Averaging and filtering.} Take half singletons and half
+in independent uniform blocks of eight. Let $f$ mark all positives
+and another $23\%$ of all rows. Its advantage is $\Delta C=.02$,
+with $\Delta M=-.24$ and $D=.26$. The true match fraction tends
+to $9/16$. The apparent advantage tends to $-3/32$, including
+when integrating over \emph{every} feasible assignment.
+Among the agreements the correct fraction tends to
+$(1+1/64)/(1+1/8)=65/72$. Their apparent advantage tends to
+$-19/3600$. The corrected advantage tends to $9/800$.
+With all rows in eights the correction also works for a perfect
+classifier, for which $\Delta C=1/4$, $\Delta M=-1/8$.
+Both raw and agreement-only advantages tend to $-5/64$ while
+the corrected advantage tends to $1/32$.
+
+Indeed the fraction of correct, agreed and jointly correct links
+concentrates by independence across bounded blocks. Conditional
+on permutations, the diagonal and off-diagonal placement means
+apply to any retained positions. A transposition of placed rows
+changes at most four summands in each unnormalized score, also
+when restricted to agreements. Reveal rows successively and
+couple continuations by transposition to bound the variance after
+division by $m$ by $O(1/m)$. The retained fraction has a positive
+limit. For the integrated score use boundedness and conditional
+Jensen on the one-draw error from its constant limit.
+
+\emph{Nonrandom placement.} Make blocks of eight homogeneous in
+the outcome. Mark all positives and another $35\%$ of all rows.
+Every assignment gives the true advantage $-.10$. Agreement
+still estimates $1/8$ correctly, but $\Delta M=-.30$ so the
+correction tends to $13/80$, choosing the worse classifier.
+
+\emph{Poor concentration.} Restore uniform placement. Each draw
+and truth independently choose identity or one fixed cycle moving
+$7m/8$ positions with equal probability. Then $\rho\to9/16$.
+The event $H=m$, $Z_1=m/8$ has probability $1/4$. On this event
+both corrected versions fail with probability tending to one for
+perfect $f$, by the same placement argument. Even a positive
+expected scale and an observed scale of one do not suffice.
+
+\emph{Copied sample.} Copy the first proposal in uniform blocks
+of eight with uniform placement. Then $H=m$ forces raw scoring
+despite precision tending to $1/8$. An independent proposal matters.
+
+\code{verify\_validation.py} checks 496,960 placements across 196
+size, prevalence and cycle-type cases ($m=2,\ldots,7$), with one
+heterogeneous contrast per case, as well as the fixed-point
+moments, a nonuniform law and reversal arithmetic.
+
+\subsubsection{Choosing a model for the next period}\label{app:period}
+
+We tested this failure mechanism on two public datasets. The
+tasks, matching designs, candidates, controls, seeds, primary
+comparisons and success criteria were fixed before model fitting
+or scoring. We inspected sizes, fields, mappings, key distributions
+and training venue names beforehand. The recordings are real,
+the validation releases are constructed and the decision is
+retrospective. Neither domain is assumed to obey the minimax model.
+
+\paragraph{Departures.}
+From 336,776 NYC flights in 2013 \cite{nyc}, keep 327,346 with
+finite departure and arrival delays. The target is arrival delay
+at least 15 minutes. This conditions on observed arrivals.
+Train on January--May ($133{,}603$), calibrate historical
+controls on June ($27{,}075$). From July 1 take 13 disjoint
+14-day periods. Select on the first week ($82{,}727$ rows total)
+and test on the next ($82{,}229$). Omit the last two days.
+Use departure delay, scheduled departure and arrival hours
+and minutes, distance, weekday, month and one-hot origin,
+destination and carrier. Fit histogram gradient boosting
+(100 steps, 31 leaves, rate .1, no early stopping) and
+standardized logistic regression. Use both with thresholds
+$.1,.2,\ldots,.9$, both constants and departure delay cutoffs
+$0,5,\ldots,30$ minutes ($27$ entries).
+
+Hide order and group by date, origin, destination and four-hour
+scheduled departure bin. Sample independently and uniformly
+within groups. With these keys all feasible point assignments
+tie under the matching law. Repeat with one-hour bins and with
+time suppressed. Two further controls randomly partition rows
+per replication, leaving half or none certain and forming
+uniform groups of eight elsewhere, with any leftover rows
+singletons. In the latter controls uniform placement is by
+design. Truth can be fixed to identity by relabeling the
+right side within each block. In the time and route designs
+the keys may predict the outcome.
+
+\paragraph{Publication venues.}
+Use the structured DBLP--ACM source files distributed with
+DeepMatcher \cite{dblp}. We use the raw reference mapping. We skip the processed classification benchmark.
+Restrict to the $2{,}224$ reference pairs
+with distinct endpoints and matching years. This uses oracle
+knowledge of overlap. From DBLP titles predict whether the ACM
+venue is one of two conferences (International Conference on
+Management of Data or Very Large Data Bases). Train on 1994--96
+($669$), calibrate on 1997 ($203$). Select on each year 1998--2002
+and test on its successor. Years recur across these five
+comparisons. Use lowercase word TF--IDF unigrams and bigrams with
+sublinear term frequency, logistic regression and multinomial
+naive Bayes (smoothing 1), the same thresholds and constants
+($20$ entries). All logistic fits use $C=1$, at most 2,000
+iterations. Predictive preprocessing fits on training data only. No refitting
+uses validation or future labels.
+
+Link only by year and authors. Randomize both orders. For
+lowercase ASCII alphanumeric token sets and for character trigram
+sets of normalized text, measure set Jaccard, overlap divided
+by the smaller size and nonempty exact equality. Score all
+within-year pairs by a class-balanced logistic model trained
+on reference links in 1994--96. Add iid standard Gumbels to
+the logits and maximize the assignment total \cite{mena}.
+This is a perturbation law with no posterior calibration guarantee.
+A secondary version refits with tokens replaced by their initials.
+Withholding titles from the linker is deliberate. This is a
+derived task, easier in coverage and more restricted in fields
+than general citation linkage.
+
+\paragraph{Information given to each method.}
+All two-draw comparisons use the same pair of assignments.
+The one-file analyst receives predictions, the assigned outcomes
+and the specified field only. Scores are invariant under common
+row shuffles so we omit the final shuffle in batched calculations.
+Compare the first assignment, agreements only, frequency weights
+$(1,1/2)$, dispute weight $1/5$, the sharp binary discount, and
+\eqref{eq:count}. Direct methods use both assignments equally,
+the corresponding count correction, or the direct discount split
+equally over alternatives. These practical comparisons use the
+full predictions with no additional random signs or jitter.
+Their setting differs from the local two-candidate theorem.
+For ordinary accuracy, weight the correct indicators and normalize
+by total mass. For secondary balanced accuracy, rank by weighted
+covariance of predicted and observed signs, invariant to a common
+positive scale. Constant-label subsets have zero covariance.
+A zero-mass comparison ties every candidate. For $r\le0$ use
+$M$ for ordinary ranking and estimation. Otherwise clip $S/r$
+to $[0,1]$ for estimation only. No count fallback occurred.
+
+A historical control uses 128 pairs of assignments on clean
+calibration data. Estimate precision $q_1,q_0$ on agreements
+and disputes by pooled hits plus one divided by trials plus two.
+Give disputes weight $q_0/q_1$. Its corrected version replaces
+$H/m$ by the corresponding weighted mean of $q_1,q_0$ on the
+new file. We also select on clean source data alone, use the
+first model at threshold $.5$, select on clean current validation,
+and report hindsight on future data.
+
+The richer flight comparison has group membership. Use singleton
+keys, exact assignment averaging, and averaging corrected with
+$H=G$. Two ordinary accuracy controls use group label proportions.
+Minimize the mean over groups of the absolute difference between
+predicted and observed positive fractions (hard L1 \cite{tsai}).
+For a plug-in EasyLLP comparison \cite{easyllp}, replace each
+outcome in the linear accuracy expression $1-f-y+2fy$ by
+the group sum minus $(k-1)p$, for its group size $k$. We use
+observed prevalence and equal row weights even for unequal sizes.
+For equal sizes the score is $kA_{\rm all}-(k-1)M$ where
+$A_{\rm all}$ integrates over the groups. This corresponds to
+scale $1/k$, close to $(m/k-1)/(m-1)$ at fixed $k$. Optimal rates with random groups
+are studied in \cite{apple}. Informative groups deserve separate checks \cite{franco}. The richer bibliography
+comparison uses the unperturbed optimizer and a separate average
+of 512 extra assignments with and without correction, estimating
+$H$ by mean agreement count over 256 disjoint pairs.
+
+\paragraph{Relation to a known compatibility graph.}
+With $G>1$ complete bipartite blocks of sizes $k_b$,
+the optimal graph weights of \cite[Proposition 2]{chen}
+are constant within each block by symmetry. Minimizing
+$\sum_b k_b^2w_b^2$ subject to $\sum_b k_bw_b=1$ gives
+$w_b=1/(Gk_b)$. For block label fraction $\alpha_b$ the
+centered graph pseudo-label in their Section 6.4 is then
+$p+(m/G)(\alpha_b-p)$. For accuracy this gives
+$M+(m/G)(A_{\rm all}-M)$. Our integrated comparison changes
+the multiplier to $(m-1)/(G-1)$, the finite-population
+version. We did not separately score the $m/G$ version.
+With equal sizes, substituting prevalence from all other
+blocks for $p$ in the EasyLLP adaptation gives exactly the
+finite-population multiplier. All these methods require
+more information than a single assignment and count.
+
+\paragraph{Assessment.}
+Use 512 independent pairs per episode and design (PCG64,
+seed 20261231). Resolve ties within $10^{-10}$ uniformly in
+expectation, including duplicate pool entries. Test regret is
+the best accuracy in the same pool on the next period minus
+accuracy of the selected entry. Also report clean validation
+regret, probability of missing every validation optimum and
+mean absolute accuracy estimation error across entries when
+an estimate exists. Average episodes equally. For each
+replication average paired test regret differences over episodes.
+Use the sample standard deviation of these 512 means divided by
+$\sqrt{512}$ and normal quantile $.99375$ for the four primary
+two-sided comparisons (Bonferroni family level $95\%$). These
+intervals measure simulation error on fixed files only.
+Historical calibration, unperturbed tie order and the auxiliary
+assignment average are held fixed. Report the effect after deleting
+each episode. A gain must average at least $.1$ percentage point,
+have positive adjusted lower bound and remain positive after each
+deletion. Only four-hour flights and full author tokens against
+first and agreement-only decisions are primary.
+
+\subsubsection{Where the correction helped and where it failed}
+
+\begin{table}[htbp]
+\centering
+\caption{Savings from releasing one count with the first assignment.
+Positive favors the correction. Adjusted intervals quantify Monte
+Carlo error only. Deletion shows the range over omissions of one
+period. Wins compare mean regret in each period. Differences in
+percentage points.}\label{tab:primaries}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+File & Alternative & Saving & Adjusted interval & Deletion & Wins \\
+\midrule
+Flights & First & $+.1063$ & $[.0938,.1187]$ & $[.0213,.2276]$ & $7/13$\\
+Flights & Agreements & $-.0171$ & $[-.0280,-.0063]$ & $[-.0846,.0927]$ & $6/13$\\
+Papers & First & $-.0229$ & $[-.0281,-.0177]$ & $[-.0286,0]$ & $0/5$\\
+Papers & Agreements & $-.0519$ & $[-.0690,-.0348]$ & $[-.0674,.0026]$ & $1/5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{One of four comparisons passed} (Table~\ref{tab:primaries}).
+With four-hour flight keys mean link precision across weeks was $54.42\%$.
+Agreement flagged $54.44\%$ of rows with $73.95\%$ precision.
+The count rule chose a classifier averaging $89.747\%$ later
+accuracy against $90.303\%$ in hindsight. Against agreements only,
+it made fewer validation mistakes ($48.18\%$ versus $50.86\%$ missed
+every optimum) and had lower clean validation regret (.092 versus
+.132), yet lost on next-week regret (.556 versus .539).
+Choosing on June alone cost .493. The best clean validation choice
+cost .621 because the next week can favor another candidate.
+
+On papers mean link precision across years was already $95.27\%$ (with
+$94.94\%$ agreement, $97.90\%$ precision among agreements).
+The count rule averaged $66.678\%$ against $68.778\%$ in hindsight.
+Its loss to a single matching came from one year pair, with four
+ties. Both it and the first draw improved descriptively on
+selecting with 1997 labels alone. Both lost to the two weighting
+rules calibrated with historical link truth. The integrated comparison matched the regret of
+clean validation on average.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean next-period accuracy regret in percentage points
+(lower is better). The first two columns are primary designs.
+Other columns use finer and coarser flight keys, random eights
+with half or no designated singletons, and author initials.
+Integration uses exact group averaging for flights and 512
+extra assignments for papers. A dash indicates a method outside
+that design.}\label{tab:allperiod}
+\setlength{\tabcolsep}{3.6pt}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & 4 h & Authors & 1 h & Day & Half & Eights & Initials \\
+\midrule
+Default & 0.589 & 5.771 & 0.589 & 0.589 & 0.589 & 0.589 & 5.771 \\
+Historical validation & 0.493 & 4.065 & 0.493 & 0.493 & 0.493 & 0.493 & 4.065 \\
+\midrule
+First assignment & 0.663 & 2.077 & 0.525 & 8.172 & 0.901 & 13.216 & 2.103 \\
+Agreements only & 0.539 & 2.048 & 0.526 & 1.451 & 0.547 & 12.783 & 2.173 \\
+Frequency & 0.594 & 2.076 & 0.530 & 6.547 & 0.648 & 13.209 & 2.133 \\
+One fifth & 0.559 & 2.065 & 0.530 & 3.275 & 0.577 & 13.179 & 2.159 \\
+Binary discount & 0.556 & 2.065 & 0.531 & 2.902 & 0.573 & 13.173 & 2.161 \\
+First + count & 0.556 & 2.100 & 0.546 & 0.749 & 0.541 & 0.876 & 2.128 \\
+\midrule
+Two raw & 0.662 & 2.058 & 0.517 & 8.340 & 0.889 & 13.220 & 2.080 \\
+Direct discount & 0.564 & 2.052 & 0.531 & 4.398 & 0.591 & 13.211 & 2.145 \\
+Two + count & 0.545 & 2.065 & 0.568 & 0.684 & 0.538 & 0.736 & 2.113 \\
+\midrule
+Historical weight & 0.583 & 2.062 & 0.531 & 5.009 & 0.569 & 13.217 & 2.138 \\
+Historical corrected & 0.559 & 2.069 & 0.548 & 0.678 & 0.538 & 0.876 & 2.144 \\
+\midrule
+Singleton keys & 0.619 & -- & 0.426 & 0.409 & 0.544 & 4.061 & -- \\
+Best linkage score & -- & 2.141 & -- & -- & -- & -- & 2.251 \\
+Integrated & 0.756 & 2.030 & 0.493 & 8.753 & 0.869 & 13.220 & 2.030 \\
+Integrated + correction & 0.538 & 2.030 & 0.609 & 0.668 & 0.545 & 0.571 & 2.251 \\
+Hard proportion L1 & 0.500 & -- & 0.552 & 0.503 & 0.534 & 1.043 & -- \\
+EasyLLP adaptation & 0.874 & -- & 0.491 & 2.747 & 0.546 & 0.568 & -- \\
+\midrule
+Clean validation & 0.621 & 2.030 & 0.621 & 0.621 & 0.621 & 0.621 & 2.030 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How much can go wrong despite an accurate count?}
+With date and route only, just $19.30\%$ of links were right.
+Agreement missed this fraction by .54 points in mean absolute
+error. The count rule substantially reduced regret against
+raw scores, including exact assignment averaging
+(Table~\ref{tab:allperiod}). Yet its accuracy estimates missed by
+9.04 points on average. Even a classifier selected using the
+$4.71\%$ of rows with unique keys had lower test regret (.409).
+This is evidence against using the count to certify individual
+accuracies on informative groups.
+
+The random-eights control had $12.56\%$ correct links and just
+$12.92\%$ precision on agreements. Correcting one file reduced
+regret by 12.34 points relative to the first assignment.
+With full groups the EasyLLP adaptation and correction of the
+integrated score did better still. At the other extreme, with
+one-hour keys ($84.10\%$ correct), the count lost to the original
+file. For balanced accuracy a common positive correction does
+nothing to the covariance ranking. The first and count rules
+both lost .795 points on four-hour flights and .721 on authors.
+The binary discounts lost .719 and 1.526 respectively.
+
+\paragraph{What the experiment supports.}
+Averaging more assignments can estimate a misleading objective
+more precisely. Correcting for chance can matter when the only
+alternative is trusting that objective. The evidence gives no
+general preference for the count over agreement flags, a strong
+historical model, or group-aware validation. It also cannot
+establish the minimax constants in this paper. All seven designs
+and both objectives are in the four \code{selection} tables.
+The comparisons use only the two public sources described here.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,x=1cm,y=.38cm]
+\node[anchor=west,text=muted,font=\scriptsize\sffamily] at (0,14.55) {PERIOD};
+\node[anchor=west,text=ink,font=\bfseries\small\sffamily] at (1.6,14.55) {Four-hour bin};
+\node[anchor=east,text=muted] at (6.5,14.55) {primary};
+\node[anchor=west,text=ink,font=\bfseries\small\sffamily] at (8.15,14.55) {Day only};
+\node[anchor=east,text=muted] at (13.05,14.55) {secondary};
+\foreach \k in {1,3,...,13}
+  \fill[mist] (0,{14-\k-.46}) rectangle (13.4,{14-\k+.46});
+\foreach \k in {1,...,13}
+  \node[anchor=east,text=ink,font=\scriptsize\sffamily] at (.84,{14-\k}) {\k};
+\foreach \g in {-1,0,1}{
+  \draw[grid] ({4.05+1.52*\g},.5)--({4.05+1.52*\g},13.5);
+  \node[text=muted] at ({4.05+1.52*\g},-.2) {$\g$};}
+\foreach \g in {0,10,20}{
+  \draw[grid] ({8.4+.165*\g},.5)--({8.4+.165*\g},13.5);
+  \node[text=muted] at ({8.4+.165*\g},-.2) {$\g$};}
+\foreach \k/\valuex/\showx/\col in {
+  1/-0.0367/-0.04/rust,
+  2/1.1258/1.13/sea,
+  3/0.8453/0.85/sea,
+  4/-1.3500/-1.35/rust,
+  5/0.1486/0.15/sea,
+  6/-0.2974/-0.30/rust,
+  7/0.4506/0.45/sea,
+  8/1.0541/1.05/sea,
+  9/0.0800/0.08/sea,
+  10/-0.3415/-0.34/rust,
+  11/-0.3182/-0.32/rust,
+  12/0.3969/0.40/sea,
+  13/-0.3761/-0.38/rust}{
+  \draw[\col,line width=2.7pt] (4.05,{14-\k})--({4.05+1.52*\valuex},{14-\k});
+  \node[anchor=east,text=\col,font=\scriptsize\sffamily] at (7.02,{14-\k}) {$\showx$};}
+\foreach \k/\valuex/\showx/\col in {
+  1/1.9729/1.97/sea,
+  2/24.2673/24.27/sea,
+  3/15.2019/15.20/sea,
+  4/2.1963/2.20/sea,
+  5/8.2734/8.27/sea,
+  6/2.3176/2.32/sea,
+  7/5.3307/5.33/sea,
+  8/5.5297/5.53/sea,
+  9/7.4296/7.43/sea,
+  10/7.3324/7.33/sea,
+  11/8.9603/8.96/sea,
+  12/6.0797/6.08/sea,
+  13/1.5979/1.60/sea}{
+  \draw[\col,line width=2.7pt] (8.4,{14-\k})--({8.4+.165*\valuex},{14-\k});
+  \node[anchor=east,text=\col,font=\scriptsize\sffamily] at (13.45,{14-\k}) {$\showx$};}
+\end{tikzpicture}
+\caption{Next-week accuracy gained by correcting a single assignment
+on flights, in percentage points. Each bar averages 512 paired
+replications. The same 13 periods appear in order on different
+horizontal scales. Both designs retain date and route. Suppressing
+departure time makes a single assignment much less reliable.
+The correction helps in seven periods on the left and all thirteen on
+the right. A rule chosen on June alone still has lower mean regret
+in both designs.}\label{fig:periods}
+\end{figure}

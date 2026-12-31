@@ -1,10 +1,39 @@
-# Learning from sampled record linkages
+# Learning from uncertain pairings
 
-[Research paper](paper/posterior-draws.pdf) · [Proof sources](paper/posterior.tex) · [Prior work](RELATED.md) · [Simulation supplement](paper/simulation-supplement.pdf) · [Earlier companion](paper/finite-links.pdf) · [Parent study](../README.md)
+[Learning from Sampled Matchings Without Recovering the Links](paper/pooling.pdf) · [Proof guide](paper/pooling.pdf#page=11) · [Source](paper/pooling.tex) · [What is new?](RELATED.md) · [Use the learner and reproduce the comparisons](REPRODUCE.md) · [Public-data results](VALIDATION_RESULTS.md)
 
-Can a single file of paired records retain enough evidence for learning? The first eight pages of the [new paper](paper/posterior-draws.pdf) give the main results. Page 12 links to the proofs. The new work is mathematical. The [earlier frozen analysis](PROTOCOL.md) remains a separate study.
+An analyst has two lists and a few proposed assignments between them. Can they learn a classifier even if almost every proposed link is wrong? With **two indexed assignments**, follow the first assignment forward and the second in reverse. Every row on the resulting cycle must share a hidden group. Score all cross-pairs in that cycle, including pairs neither sample proposed. A true partner may still lie outside the cycle. The correction uses the number of agreements across both assignments to estimate the common scale.
 
-## What the new paper proves
+## What the samples tell us
+
+Suppose there are `G` hidden groups of size `b`. The true assignment and proposals are independent uniform permutations within groups. True feature and label pairs are iid from a common distribution, independent of the groups. The following effective sample sizes give the worst-case excess classification risk up to constants as `min(1, sqrt(d / n_eff))` for VC dimension `d`, or with `log N` in place of `d` for a fixed pool of `N` candidates.
+
+| Observation | Effective sample size |
+|---|---:|
+| One assignment, even on original positions, known size | `min(G, 1 + G/b)` |
+| Two or more, one shuffled file with `K` possible symbols per pair | `min(G, K + G/b)` |
+| Two or more indexed assignments | `G` |
+| True group membership | `G` |
+
+The provider can choose any partial matching and all its marks together before a private shuffle. This limits distinguishable positions, with no general privacy promise. The proposed two-draw learner needs no knowledge of `b`. For unequal sizes the direct-access rule changes. Its three-draw version attains the known-group rate for any size profile.
+
+For a particular weak binary signal, the paper also gives sharp constants as `G` and `b` both grow. One assignment leaves chance error. Direct access to two preserves half the squared signal available from the groups and a third preserves all of it. Averaging signed scores needs about `b` assignments to match two pooled assignments. Storing the full matrix of assignment frequencies would retain the connections. This is a loss from reducing each assignment to its score.
+
+**When is this useful?** Both sides need stable indices across draws, or the intermediary must mark the cycles first. If the sampler can supply true group numbers, request those. If a strong decision is possible without linkage, test it before acquiring linked data. None of these rates is a guarantee for a fitted linker or a collection of independently shuffled tables of repeated values.
+
+## What held up in the comparisons
+
+* On [controlled signs](results/cycles_sign.csv) at `G=256` and `b=64`, averaging two scores had 43.23% error. The adjusted cycle rule had 24.83%. On [small exact problems](results/cycles_exact.csv) raw pooling missed the best two-draw decision by 1.45–3.84 percentage points. [Imbalanced pools](results/cycles_pool.csv) expose the extra cost of ignoring class proportions. See the [controlled design](GROUPS.md).
+* On real [flight records with imposed ambiguity](TRAINING.md), 1.56% of proposed training links were correct at `b=64`. A distance threshold learned with corrected pooling reached 98.30% mean May accuracy versus 94.00% for corrected averaging. An equal-row cycle alternative reached 97.81%. **A fixed cutoff using no links won at 99.07%.** Three of four planned contrasts passed. Only the threshold learner passed both.
+* A [separate earlier validation study](VALIDATION.md) compared one assignment plus a count against the first draw or agreements alone. Just **one of four** comparisons passed with time and route keys for flights and author-based linkage for papers. It did not use cycles. The studies have different goals and must be kept separate.
+
+## Research record
+
+[What should a matched file remember?](paper/posterior-draws.pdf) · [Detailed proofs](paper/posterior-draws.pdf#page=13) · [Sources](paper/posterior.tex) · [Simulation supplement](paper/simulation-supplement.pdf) · [Earlier companion](paper/finite-links.pdf) · [Parent study](../README.md)
+
+The rest of this page covers the longer report and its earlier comparisons. It starts from a **different assumption** about certain links. Its Appendix M.19 includes the full count analysis. The [earlier frozen analysis](PROTOCOL.md) is separate again.
+
+## What the longer report proves
 
 Two lists have `m` entries each. A service can sample assignments between them. In the main theorem the actual assignment and the samples are independent draws from the same law, possibly conditional on external information. The service cannot use the task values for selection. Its three private permutations shuffle paired records jointly and the two unused lists separately. The analyst gets no shuffle keys.
 
@@ -34,6 +63,10 @@ These are minimum counts. Both targets were chosen after deriving the bounds to 
 **More symbols.** Allow an alphabet of `K` symbols per displayed pair. Every `2 <= K = o(m)` has the same limiting error as a binary field. For growing `K <= m` the gain over binary has order `K/m`. Matching the limiting error of direct access requires `liminf K/m > .4418`. A code with `K = .4505m + O(sqrt(m))` achieves that error to order `1/m`. Exact reconstruction of the two draws on the displayed positions needs at least `floor(m/2) - 1` symbols for `m >= 10` and is possible with `floor(m/2) + O(sqrt(m))`. These count available symbols per mark, with fixed shuffling and no use of task values. Appendices M.12–M.13 leave the exact decision threshold open.
 
 **If none of the links are certain.** In M.15, some unknown `ceil(m/2)` disjoint links have total absence probability at most `m*epsilon`. Truth and samples still follow the same law independently. Each of the three minimax errors increases from its clean limit by between `.49*c*epsilon` and `1.70*c*epsilon` up to additive order `1/m`. At `c=1`, every fixed `epsilon < .00150` suffices to retain both strict separations for large lists. This conservative guarantee puts no upper limit on the range where they actually hold.
+
+### What can go wrong with dependent samples?
+
+Sections M.17–M.18 study the half-certain model. Suppose the second assignment repeats the first with probability `q`, otherwise it is freshly drawn. The copy decision is hidden. At `c=1` the limiting differences between plain, binary and direct formats vanish at `q ≈ 0.384244`. Independent draws can also coincide. The bound on `q` has to come from the sampling mechanism. [refresh.py](src/refresh.py) uses this input. A second result bounds the effect of dependence by the average discrepancy across pairs of rows. Even independent time series in each row and inverse column do not suffice to exclude a loss.
 
 ### How much does another assignment help?
 
@@ -148,11 +181,11 @@ For maximum link probability error `delta <= 0.1`, binary and direct signed thre
 
 * At 64 rows and `c=1` a [shared sampler](src/exact_joint.py) within 0.30 in TV of two different truths yields full-data Bayes error `24.3765%`, above the clean `24.0599%`, for every draw budget. This uses a fair prior over the two designs and signs. At 4, 16 and 36 rows the corresponding Bayes errors are still below the clean references.
 
-These are deterministic bounds and calculations on constructed problems. There is no new earthquake forecast, empirical accuracy claim, privacy guarantee or validation of any fitted linkage model.
+These are deterministic bounds and calculations on constructed problems. These eight calculations give no empirical accuracy or privacy guarantee and no new earthquake forecast.
 
 ## Reproduce the mathematical checks
 
-Keep the parent directory intact and install the [parent dependencies](../requirements.txt) into a compatible environment. The replay here used Python 3.10.20. From the parent directory run
+Keep the parent directory intact and install the [full dependencies](requirements.txt) into a compatible environment. The replay here used Python 3.10.20. From the parent directory run
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS
@@ -183,13 +216,19 @@ python -B -W error src/verify_balanced.py
 python -B -W error src/exact_two.py
 python -B -W error src/verify_stable.py
 python -B -W error src/verify_vote_audit.py
+python -B -W error src/verify_refresh.py
+python -B -W error src/verify_dependence.py
+python -B -W error src/verify_validation.py
+python -B -W error src/check_selection.py
+python -B -W error src/verify_cycles.py
+python -B -W error src/verify_training.py results
 ~~~
 
 For M.9–M.16, `verify_quota.py` checks the count and pooled weights. `verify_sharp.py` checks the two minimizers, supporting polynomials, finite error constants and likelihood identities. `verify_symbols.py` tests directed paths, cycles, recoveries and permutations on small cases. `verify_ratio.py` verifies the inequalities bounding the leading alphabet constant. `verify_absence.py` checks the effect of restoring missing pairs. `verify_balanced.py` checks the class objective, biased likelihoods, limiting percentages and relative validation sizes. `exact_two.py` encloses each of the 36 common-design risks with integer arithmetic.
 
 Leave assertions enabled. These commands require no trial files or network services. `exact_flags.py` sums all 13,327 selections and 4,096 sign arrays per selection, then computes the two risk polynomials. `exact_release.py` computes the eight-draw vote errors and optimal risks on the same selection. `verify_learning.py` uses ordered ballots to reproduce the paper's histogram calculation, checks both signs, the printed numbers, integer coefficient identities and the tilted prior, and enumerates decoder support. It also checks the flagged rule on all 256 ordered ballot patterns and the 128 level tickets. `verify_labels.py` checks the mean matrices, orbit bounds, full and partial cycle identities, identical marginals with different overlap variances, 1,536 exact coefficient and decision calculations, all 1,024 joint relative probabilities for the five-group construction and the printed normal limits. `verify_sampling.py` exercises 1,792 small matching laws and 7,088 quota cases. `verify_mismatch.py` checks 8,000 draw histograms, 85,400 fixed-quota deficit terms and 43,505 flag counts using exact arithmetic. `exact_joint.py` encloses the critical radius for `c=1` and sums the two-design lower bound using integer likelihoods. `verify_few.py` checks the finite inequalities, 1,414 edge laws, 131,966 quotas, 65 shuffle orbits and 185,760 small group configurations. `verify_unanimity.py` checks the polynomial certificates and 11,462 small matching laws. `exact_groups.py` uses integer convolutions on a common family. `verify_choice.py` checks the product law, variance, posterior histories, two likelihood expansions, 1,836 lattice differences and rational certificates for the finite draw budgets and 26% lower bound. `verify_stable.py` checks the same-probability example and clipped-loss estimates. `verify_vote_audit.py` checks 3,060,752 increasing-event derivatives and 2,032 path moments, plus a counterexample outside the signal range, the two audit designs and the intact-file weights. Finite checks can expose errors. The asymptotic results depend on the proofs.
 
-To build the learning paper, [supplement](paper/simulation.tex) and earlier companion, run `tectonic posterior.tex`, `tectonic simulation.tex` and `tectonic main.tex` from [paper](paper). The distributed copies are named `posterior-draws.pdf`, `simulation-supplement.pdf` and `finite-links.pdf`. Dates in PDF metadata can change between builds.
+For the focused article run `tectonic pooling.tex` inside [paper](paper). It uses the included rendered references from [the bibliography](paper/pool-references.bib). See [REPRODUCE.md](REPRODUCE.md) for all ten new tables. To build the long report, [supplement](paper/simulation.tex) and earlier companion, run `tectonic posterior.tex`, `tectonic simulation.tex` and `tectonic main.tex` from [paper](paper). The distributed copies are named `posterior-draws.pdf`, `simulation-supplement.pdf` and `finite-links.pdf`. Dates in PDF metadata can change between builds.
 
 ## Use the learning code
 

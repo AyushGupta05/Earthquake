@@ -10,6 +10,8 @@ Imagine knowing half the links between two files. That could mean receiving ever
 
 **Follow-up on learning from sampled links.** [What should a matched file remember?](finite/paper/posterior-draws.pdf) studies the number of independent linkage draws needed by a learner. A suitably chosen binary field comes within one draw of direct access for the specified tolerance, yet can leave a permanent accuracy gap. The [separate supplement](finite/paper/simulation-supplement.pdf) considers replacing training files for unspecified future decisions. [Related work and limits](finite/RELATED.md) · [Reproduce the comparisons](finite/README.md)
 
+**Learning without recovering the links.** The [focused article](finite/paper/pooling.pdf) asks how many candidate assignments a classifier needs when no link is certain. [Use the weighted learner](finite/REPRODUCE.md) · [See both public-data comparisons](finite/VALIDATION_RESULTS.md) · [Check what overlaps with prior work](finite/RELATED.md). The studies use randomized linkage or validation assignments on public records. No earthquake endpoint was reopened.
+
 ## Claims and evidence
 
 | Question | Main result | Where to check |
